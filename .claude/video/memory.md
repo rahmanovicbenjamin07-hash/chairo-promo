@@ -1,0 +1,75 @@
+# Video Memory
+
+Read at the start of every video. Agents update it as they work. One line per entry, newest first.
+If this file conflicts with the playbook's reference files, this file wins.
+
+## Never do (user dislikes)
+<!-- YYYY-MM-DD: what — context -->
+- 2026-11-08: stacked/layered SFX — one sound per story beat; busy layers made viewers "unable to focus" (amer promo).
+- 2026-11-08: synth/bitcrushed hits, sub-drops, cartoon boings, a swish on every text change — use soft, real, physical sounds.
+- 2026-11-01: titles or labels above the phone during an app flow, running labels, closing slogans, red marker circles.
+- 2026-11-01: too fast / rushed app section (first detective cut rejected) — clarity over speed.
+- 2026-11-01: music dropping out at a cut.
+- Earlier SPECs: dark empty void, glow, decorative gradients, pill chips, everything fading up at once, text moving while read, logo in a corner, emoji in titles, fake HUD, WhatsApp/Viber/iMessage look.
+- Stepped / "wait then jump" motion, sped-up characters, effects vanishing in one frame, two copies of a character on screen.
+
+## Keep doing (user likes)
+<!-- YYYY-MM-DD: what — context -->
+- 2026-11-01: on app screens show the header first, then a clearly visible white stripe passes over the key text (text keeps its colour).
+- 2026-11-01: big, energetic payoff sounds; every tap and landing gets its own sound.
+- `poruke-vs-chairo-b` is the bar: dynamic yet instantly understandable, steers attention to the selling point.
+- Offer 2–3 directions built to equal depth (look + music mood + BPM + hook line + one still each) before building.
+- Variants side by side (`-b`, `-c` folders or branches), never overwriting.
+
+## Standing preferences
+- B-roll is made by the user. Never generate it unless asked.
+- Polish and fluid motion over speed.
+- Free tools first. Higgsfield only when the user asks.
+- Default output: 1080×1920, 30 fps, ≤ 30 s, Bosnian copy. Other ratios only if the brief asks.
+- Final voice: the user's own recording, optionally voice-changed in ElevenLabs ("Will"; "Brian"/"Sarah" tried). Drafts use the free edge-tts stand-in.
+- Music is synthesized in code (`tools/build.mjs`); no HeyGen account. SFX: reuse repo sfx, else CC0 (Openverse/Freesound, Kenney), HyperFrames bundled set.
+- Sound is measured, not heard: say so in REVIEW.md.
+
+## Chairo
+Use these directly; don't search for them again. Paths are relative to the repo root.
+
+**Start a film:** `./new-video.sh <slug> "Name"` copies `_template/` → `<slug>/`. Workflow, SPEC format, voice modes and house rules: `_template/README.md`. Older projects: `HANDOFF.md`.
+
+**Brand tokens**
+- `_template/config.js` → `colors` (ink `#141414`, deep `#0b0b0b`, cream `#F2EFE6`, accent `#515151`, warm `#AFC4A3`) and `window.CHAIRO.colors` (bg/bgDeep/cream/accent/black, read by `lib/screens.js`).
+- App design palette (from the design boards' tweak defaults): base `#141414`, text `#F2EFE6`, accent `#515151`; gradient bottom = base × 0.55. Alt accents offered there: `#C6F432 #FFD23F #FF8A3D #7CF2C4`. Client home uses Inter; boards use Plus Jakarta Sans.
+
+**Fonts** — `_template/assets/fonts/`: Plus Jakarta Sans 400–800 and Inter 400–700, woff2, latin + latin-ext (load latin-ext with `unicode-range: U+0100-02AF` for č/ć/š/ž/đ). Instrument Serif (400 + italic) in `dm-deleted-vo-b/assets/fonts/`.
+
+**Logo** — Chairo chair: inline SVG `#e-logo` in `_template/index.html` (5 stroke paths, viewBox `232 262 560 500`, stroke-width 45, round caps, cream stroke). Stroke-by-stroke draw animation in `_template/lib/film.js` (end card section). Older standalone end cards: `*/compositions/endcard.html` (e.g. `kosa-raste/compositions/endcard.html`).
+
+**Design / frames (app screens source of truth)**
+- `Dizajn.dc.html` — design board v1, whole app (7 sections: 1 Klijent — zakazivanje, 2 Prekidač klijent ⇄ salon, 3 Salon — svaki dan, 4 Salon — analitika, 5 Profil, 6 Profil — uređivanje i nalog, 7 Početna kad nema termina). Uses `{{g1}} {{g2}} {{cr}} {{acc}} {{onacc}}` tokens resolved by its script at the bottom.
+- `dizajn.html` — same board with tokens baked in (use this one for copying exact markup/colours). Includes the salon side (Danas, Raspored) and portrait illustrations (SVG tiles, viewBox `0 0 100 120`, faceless; dot eyes/mouth/brows OK). Demo salon "Brko Barber".
+- `chairo-307.html` — early standalone motion prototype.
+- No Figma file or image frames in the repo yet (2026-11-28). New ones the user provides go in `<slug>/source/` — add their paths here.
+
+**Reusable code (copy, don't rewrite)**
+- `_template/lib/iphone.js` — iPhone 16 Pro frame, `IPhone.create(host, {time, battery, …})`; scale/move `root` with GSAP only.
+- `_template/lib/screens.js` — client screens: lock, booking flow (barber → day → time drums), "Zakazano", portraits `kenan/long/curly/short`.
+- `_template/lib/people.js` — illustrated people (also in `stalni/`, `zakazivanje/`, `pomjeranje*/`).
+- `_template/lib/film.js` — whole film on one paused GSAP timeline, timed from `timing.js`.
+- `_template/tools/` — `build.mjs` (VO + timing + synthesized music), `transcribe.mjs` (`--free` local Whisper, else ElevenLabs Scribe), `tts.py` (edge-tts), `voice-change.mjs`, `final.mjs` (mux + loudness), `env.mjs` (reads root `.env`).
+- `_template/assets/sfx/` — click-soft, haptic, buzz, chime, notification, pop, tick, thud, whoosh-short, riser, sparkle, impact-bass-1, flip, tear, scratch, scrape, clipper, key-press, room-night, shop-ambience. More in `kosa-raste/assets/sfx` and `chairo-307/assets/sfx`.
+
+**Existing HyperFrames compositions (reference films)**
+- Voice-timed (template pattern): `_template/`, `stalni/` (flat illustrated), `zakazivanje/`, `komentar/`, `pomjeranje/`, `pomjeranje-anime/`.
+- Phone-led: `poruke-vs-chairo/`, `poruke-vs-chairo-b/` (`compositions/duel.html`: barber Raspored screen, generic messenger, lock screens; the quality bar).
+- 3D room / overlay: `off-the-clock/` … `off-the-clock-e/` (`compositions/phone.html`, `overlay.html`, `endcard.html`).
+- Paper / calendar, beat grid: `kosa-raste/` (`growth.html`, `booking.html`), `kosa-raste-c/` (`cuts.html`).
+- DM / deleted: `dm-deleted/`, `dm-deleted-vo/`, `dm-deleted-vo-b/` (`phone.html`, `overlay.html`).
+- Footage: `chairo-307/` (`full.html`, `lockscreen.html`, `footage-cut.html`, `angry-client.html`), `video2/` (clips in `config.js`).
+- Other: `character-360/`, `setup-cinematic/`, `power-up/`.
+
+**App truth** — see `_template/README.md` §6. Key: booking → "Zakazano"; barber push "Novi termin" / `Mirza: Fade, pet 23.10. u 17:00`; "Termin pomjeren"; no banner while app is open; "Nova rezervacija" only in the design file. Names: barber Kenan; clients Mirza, Senad, Adnan, Edin, Tarik, Dino, Faruk, Haris, Emir; "Brko Barber", Ferhadija 12; prices in KM. CTA `chairo.app`.
+
+## Barber shop openings
+<!-- barber template (structure, durations, music style), shops done so far -->
+
+## Video log
+<!-- YYYY-MM-DD <slug> (<type>, <length>, <ratios>): worked / didn't / settings to keep / music + license URLs -->
