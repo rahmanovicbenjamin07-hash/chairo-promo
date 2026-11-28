@@ -43,17 +43,33 @@ Only ask for what isn't covered: new screenshots, recordings or frames of a feat
 
 Ask with **AskUserQuestion in batches** (up to 4 questions, 2–4 options each). Keep going until the pitch and brief have no gaps. **Skip anything memory.md, the Chairo asset map or the conversation already answers**, and mark the option used in past videos "(Recommended)". Before writing SPEC.md, check that every named asset file actually exists, then show a short summary for confirmation.
 
-**Always ask (unless memory or the conversation answers it):**
+**Step 1, alone in its own AskUserQuestion call (one question, nothing else in the batch):**
 - Type: Chairo marketing / Barber shop opening / Other
+
+Every later question depends on this answer, so never bundle it with other questions. Then ask only the branch for the chosen type.
+
+**Step 2a, Chairo marketing:**
 - The pitch: whose problem (barbers or clients), the feeling, the one app feature that fixes it
 - Length: 15 s / 30 s / Other (default ≤ 30 s)
-- Platforms only if not the default 1080×1920 Reels/TikTok/Shorts
 - Goal and CTA (default `chairo.app`)
 - Reference videos to match (links), if any
+- Only the source material that is **missing** from the asset map: e.g. "The design boards cover the booking flow and Raspored; do you have a recording of <new feature>?". Must-show screens come from the design boards or `screens.js` unless the feature is newer than them.
 
-**Chairo marketing:** the one key message, and only the source material that is **missing** from the asset map: e.g. "The design boards cover the booking flow and Raspored; do you have a recording of <new feature>?". Must-show screens come from the design boards or `screens.js` unless the feature is newer than them. Voice and music are not asked: they follow the standing preferences (stand-in voice → user recording; synthesized music, mood chosen in the directions).
+**Step 2b, Barber shop opening** (no Chairo-feature or app-pitch questions):
+- Shop name, social handle, address
+- Opening date and hours
+- Featured barbers, services, prices or opening offer
+- Booking CTA (via Chairo?)
+- Shop, team and cut photos or videos; logo and colors
+- Vibe: classic / premium / street / modern
+- Length: 15 s / 30 s / Other
+- **Consent from everyone shown**
 
-**Barber shop opening:** shop name and social handle, address, opening date and hours, featured barbers, services, prices or opening offer, booking CTA (via Chairo?), shop, team and cut photos or videos, logo and colors, vibe (classic, premium, street, modern), and **consent from everyone shown**. Once the first barber video is approved, save its structure as the barber template in memory.md. After that, only ask shop-specific questions and reuse the template.
+Once the first barber video is approved, save its structure as the barber template in memory.md. After that, only ask shop-specific questions and reuse the template.
+
+**Step 2c, Other:** the pitch in one line, length, CTA, references; then follow up on whatever is unclear.
+
+**Never asked:** platforms (default 1080×1920 Reels/TikTok/Shorts unless the user brings it up), voice and music (they follow the standing preferences: stand-in voice → user recording; synthesized music, mood chosen in the directions).
 
 ## Subagents and handoffs
 
