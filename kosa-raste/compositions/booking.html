@@ -1,0 +1,91 @@
+<template>
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-600-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2"); unicode-range: U+0100-02AF; }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2"); unicode-range: U+0100-02AF; }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url("assets/fonts/plus-jakarta-sans-latin-400-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url("assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2"); unicode-range: U+0100-02AF; }
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; }
+    #b-scrim { position: absolute; inset: 0; background: #141414; opacity: 0; }
+
+    /* iOS banner, dark, at 2.6× (372 × ~92 pt) */
+    #b-push { position: absolute; left: 44px; top: 190px; width: 992px; padding: 30px 34px; border-radius: 60px; display: flex; gap: 30px; align-items: center;
+      background: rgba(28, 28, 28, 0.94); color: #F2EFE6; box-shadow: 0 30px 80px rgba(20, 20, 20, 0.35); }
+    #b-push .ic { width: 118px; height: 118px; border-radius: 28px; background: #141414; flex: none; display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 0 0 2px rgba(242, 239, 230, 0.12); }
+    #b-push .tx { flex: 1; min-width: 0; }
+    #b-push .h { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+    #b-push .ttl { font-weight: 700; font-size: 42px; letter-spacing: -0.6px; white-space: nowrap; }
+    #b-push .when { font-weight: 400; font-size: 32px; color: rgba(242, 239, 230, 0.55); }
+    #b-push .body { font-weight: 400; font-size: 37px; letter-spacing: -0.4px; margin-top: 4px; white-space: nowrap; color: rgba(242, 239, 230, 0.92); }
+
+    #b-finger { position: absolute; left: 640px; top: 300px; width: 120px; height: 120px; border-radius: 50%;
+      background: rgba(242, 239, 230, 0.55); box-shadow: 0 0 0 5px rgba(20, 20, 20, 0.35); opacity: 0; }
+    #b-phone { position: absolute; inset: 0; }
+  </style>
+
+  <div data-hf-id="hf-uxiy" id="root" data-composition-id="booking" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-1wn0" id="b-scrim"></div>
+    <div data-hf-id="hf-tmqd" id="b-phone" data-layout-allow-overlap data-layout-allow-occlusion data-layout-allow-overflow></div>
+    <div data-hf-id="hf-43jo" id="b-push" data-layout-allow-overlap data-layout-allow-occlusion>
+      <div data-hf-id="hf-w92w" class="ic">
+        <svg data-hf-id="hf-w4ir" viewBox="232 262 560 500" width="78" height="70" fill="none" stroke="#F2EFE6" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path data-hf-id="hf-voya" d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+          <path data-hf-id="hf-pefi" d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+          <path data-hf-id="hf-17ib" d="M412 512H612" /><path data-hf-id="hf-ylun" d="M387 687V737" /><path data-hf-id="hf-gkpr" d="M637 687V737" />
+        </svg>
+      </div>
+      <div data-hf-id="hf-xias" class="tx">
+        <div data-hf-id="hf-kj5c" class="h"><span data-hf-id="hf-fic0" class="ttl" id="b-title"></span><span data-hf-id="hf-lxpo" class="when" id="b-when"></span></div>
+        <div data-hf-id="hf-qom1" class="body" id="b-body"></div>
+      </div>
+    </div>
+    <div data-hf-id="hf-uke5" id="b-finger"></div>
+  </div>
+
+  <script>
+    (function () {
+      const K = window.KOSA, B = 60 / K.bpm;
+      const $ = (id) => document.getElementById(id);
+      const at = (beat) => (beat - K.push.at) * B; // local time: this scene starts with the push
+      $("b-title").textContent = K.push.title;
+      $("b-when").textContent = K.push.when;
+      $("b-body").textContent = K.push.body;
+
+      Screens.injectCss();
+      const ph = IPhone.create($("b-phone"), { id: "b-ph", time: "10:14", battery: 64 });
+      ph.content.innerHTML = Screens.done();
+
+      const tl = gsap.timeline({ paused: true });
+      const tap = at(K.tap), out = at(K.phoneOut);
+
+      // banner drops in
+      tl.fromTo("#b-push", { y: -420 }, { y: 0, duration: 0.55, ease: "expo.out" }, 0);
+      // a finger comes in, presses on the beat, the banner gives
+      tl.fromTo("#b-finger", { opacity: 0, scale: 1.6, x: 60, y: 40 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.4, ease: "power3.out" }, tap - 0.45);
+      tl.to("#b-finger", { scale: 0.82, duration: 0.08, ease: "power2.in" }, tap - 0.06);
+      tl.to("#b-push", { scale: 0.965, duration: 0.08, ease: "power2.in" }, tap - 0.06);
+      tl.to("#b-finger", { opacity: 0, scale: 1.1, duration: 0.2, ease: "power2.out" }, tap + 0.06);
+      tl.to("#b-push", { y: -460, scale: 1, duration: 0.32, ease: "power3.in" }, tap + 0.06);
+
+      // the phone rises with Zakazano
+      tl.to("#b-scrim", { opacity: 0.42, duration: 0.3, ease: "power2.out" }, tap);
+      tl.fromTo(ph.root, { scale: 1.86, y: 2500, rotation: 4 }, { y: 40, rotation: 0, duration: 0.5, ease: "expo.out" }, tap + 0.02);
+      gsap.set("#done", { visibility: "visible", opacity: 1 });
+      const tb = tap + 0.12;
+      [[".rise", 0.16], [".rise2", 0.24], [".rise3", 0.34], [".rise4", 0.44]].forEach(([q, d]) => {
+        tl.fromTo(`#done ${q}`, { opacity: 0, y: -25 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, tb + d);
+      });
+      const tick = $("dn-tick"), len = tick.getTotalLength();
+      tl.fromTo(tick, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.36, ease: "power2.inOut" }, tb + 0.34);
+      tl.to(ph.root, { keyframes: { x: [0, -6, 6, -3, 3, 0] }, duration: 0.26, ease: "none" }, tb + 0.7);
+
+      // and drops away
+      tl.to(ph.root, { y: 2100, rotation: -3, duration: 0.34, ease: "power3.in" }, out - 0.3);
+      tl.to("#b-scrim", { opacity: 0, duration: 0.3, ease: "power2.in" }, out - 0.3);
+
+      window.__timelines["booking"] = tl;
+    })();
+  </script>
+</template>

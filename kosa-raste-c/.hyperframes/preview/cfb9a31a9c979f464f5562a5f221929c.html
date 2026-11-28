@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+<meta name="hf-scene-parts" content="{&quot;shared&quot;:&quot;1dbdd9a9b83c0aab&quot;,&quot;scenes&quot;:{&quot;cuts&quot;:&quot;6f224585b4f89a20&quot;,&quot;booking&quot;:&quot;4163e46385a63500&quot;,&quot;endcard&quot;:&quot;bef6aeb18236f2c1&quot;}}"><script data-hf-gsap-fallback>
+(function(){
+  var cdnBase="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/";
+  var loaded={};
+  function loadFallback(file){
+    if(loaded[file])return loaded[file];
+    return loaded[file]=new Promise(function(ok,fail){
+      var s=document.createElement("script");
+      s.src=cdnBase+file;s.hfGsapFallback=true;s.onload=ok;s.onerror=fail;
+      document.head.appendChild(s);
+    });
+  }
+  document.addEventListener("error",function(e){
+    var t=e.target;
+    if(!t||t.tagName!=="SCRIPT"||!t.src||t.hfGsapFallback)return;
+    var m=t.src.match(/gsap[^/]*\/dist\/(.+\.js)/);
+    if(m)loadFallback(m[1]).catch(function(){
+      reportError(new Error("GSAP could not load from "+t.src+" or "+cdnBase+m[1]+", so this preview's animations will not play."));
+    });
+  },true);
+})();
+</script>
+<meta name="hyperframes-studio-preview"><script>(function(){var seen=window.__hfPreviewErrors=[];
+addEventListener("error",function(e){seen.push(e.message||String(e))});})();</script>
+<base href="/api/projects/kosa-raste-c/preview/"><style data-hf-scene-fonts="">@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2"); unicode-range: U+0100-02AF; }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2"); unicode-range: U+0100-02AF; }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2"); unicode-range: U+0100-02AF; }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url("assets/fonts/plus-jakarta-sans-latin-400-normal.woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url("assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2"); unicode-range: U+0100-02AF; }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url("assets/fonts/plus-jakarta-sans-latin-500-normal.woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-600-normal.woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"); }</style><style data-hyperframes-text-rendering="true">html,body,*{text-rendering:geometricPrecision}</style><script data-hf-after-fonts-fallback="">document.addEventListener("DOMContentLoaded", function () {
+  if (window.__hfAfterFontsClaimed) return;
+  var T = "text/hf-after-fonts";
+  var all = [].slice.call(document.querySelectorAll('script[type="text/hf-after-fonts"], script[type="text/hf-after-fonts+module"]'));
+  if (!all.length) return;
+  console.warn("[hyperframes] the runtime has no web-font gate; composition scripts run without waiting for fonts");
+  var late = function (el) { return el.type !== T || el.matches('[defer][src], [defer][data-hf-inlined-src]'); };
+  var queue = all.filter(function (el) { return !late(el); }).concat(all.filter(late));
+  (function next() {
+    var el = queue.shift();
+    if (!el) return;
+    var s = document.createElement("script");
+    for (var i = 0; i < el.attributes.length; i++) s.setAttribute(el.attributes[i].name, el.attributes[i].value);
+    if (el.type === T) s.removeAttribute("type"); else s.type = "module";
+    s.async = el.hasAttribute("async");
+    s.text = el.text;
+    var waits = s.type !== "module" && s.hasAttribute("src") && !s.async && !s.noModule;
+    if (waits) { s.addEventListener("load", next); s.addEventListener("error", next); }
+    el.replaceWith(s);
+    if (!waits) next();
+  })();
+});
+//# sourceURL=hyperframes://after-fonts-fallback</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Chairo — Kosa raste (hard cuts)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script data-hf-inlined-src="config.js">window.KOSA = {
+  bpm: 100,
+  beats: 44,
+  // → 26.4 s
+  colors: { ink: "#141414", cream: "#F2EFE6" },
+  /* the counter: [beat, day]; between two keys it rolls (a time-lapse), on a key it holds */
+  days: [[0, 1], [4, 1], [7.5, 21], [16, 21], [19.5, 40], [32, 40], [32.02, 1]],
+  /* hair and beard grow with the counter; the ground flips only on the milestones */
+  grounds: [[0, "cream"], [7.5, "ink"], [19.5, "cream"], [32, "ink"]],
+  /* shots: [beat, framing, (optional) framing to zoom into across the shot]; a hard cut on each key.
+     W wide bust · M medium · F his face, caption-safe · T<y> the top of the head, centred on y (viewBox units) */
+  shots: [
+    [0, "W"],
+    // Dan 1, fresh
+    [4, "W", "M"],
+    // the time-lapse: a slow push while it all grows
+    [8, "F", "F2"],
+    // Dan 21: slow zoom into the mess (hair, beard)
+    [12, "M"],
+    // mama
+    [16, "W"],
+    // the second roll; the bird glides in
+    [20, "T6"],
+    // it lands, builds a nest, chicks
+    [24, "W"],
+    // pull back: the whole state of him
+    [32, "W"],
+    // the drop: fresh again
+    [34, "T6"]
+    // the bird glares, lets go of the nest, leaves
+  ],
+  /* his face over time: [beat, state] (happy · up · annoyed · upBird · deadpan · grin · watch) */
+  faces: [[0, "happy"], [5.5, "up"], [11, "annoyed"], [16.5, "upBird"], [21, "deadpan"], [32, "grin"], [34.5, "watch"]],
+  blinks: [2.5, 9.2, 15.2, 23.5, 27.2, 33.6],
+  captions: [
+    { at: 0.5, to: 4, lines: ["SVJE\u017D FADE."] },
+    { at: 8.5, to: 11, lines: ["ZARASLO SE?"] },
+    { at: 21.5, to: 26, lines: ["KIRIJU NE PLA\u0106AJU."], size: 84 },
+    { at: 32.5, to: 35.95, lines: ["SVJE\u017D FADE.", "OPET."] }
+  ],
+  mama: { at: 11, out: 15.5, text: ["Daj se", "o\u0161i\u0161aj."], who: "mama" },
+  bird: {
+    flyIn: 16.5,
+    land: 19.5,
+    nest: 20.25,
+    babies: [21, 21.25, 21.5],
+    grab: 32.5,
+    leave: 34,
+    gone: 36,
+    drop: 1.3
+    /* s for the empty nest to fall out */
+  },
+  push: { at: 25, app: "Chairo", when: "sada", title: "Vrijeme je za fade?", body: "Opet isto: Fade \xB7 Kenan \xB7 pet 17:30" },
+  tap: 28,
+  phoneOut: 31.5,
+  snap: 32,
+  // the drop
+  end: 36,
+  // hard cut to the end card
+  squawk: 43,
+  // the bird gets the last word; the track ends on it
+  booking: {
+    appFont: "Plus Jakarta Sans",
+    barbers: [{ name: "Kenan", look: "kenan" }],
+    barberPick: 0,
+    days: [{ phrase: ["u ", "petak"] }],
+    dayPick: 0,
+    timesPick: ["17:30"],
+    timePick: 0,
+    done: {
+      label: "Zakazano",
+      seeYou: "Vidimo se",
+      service: "Fade \xB7 30 min",
+      price: "15 KM",
+      rows: [["Dan", "Petak, 20. novembar"], ["Vrijeme", "17:30 \u2013 18:00"], ["Pla\u0107anje", "U salonu"]],
+      whereLabel: "Gdje",
+      where: "Ferhadija 12",
+      directions: "Upute",
+      calendar: "Dodaj u kalendar",
+      button: "Gotovo"
+    }
+  },
+  endCard: {
+    word: "Chairo",
+    lines: ["Kosa raste.", "Termin je jedan dodir."],
+    url: "chairo.app",
+    // as in chairo-307 / video2: the chair draws itself, the word and url rise out of a blur,
+    // and the line is typed calmly with a caret that blinks before and after
+    drawDuration: 1,
+    drawStagger: 0.07,
+    wordAt: 37.25,
+    // beats
+    caretAt: 37.75,
+    // the caret appears and blinks on the beat
+    typeAt: [38.5, 39.75],
+    // each line starts typing on its beat
+    typeMs: 34,
+    wordPause: 0.045,
+    urlAt: 41,
+    keyVolume: 0.45
+    // the typing track (assets/audio/typing.wav, built by tools/build.mjs)
+  }
+};
+window.CHAIRO = { colors: { bg: "#141414", bgDeep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", black: "#000" }, booking: window.KOSA.booking };</script>
+    <script data-hf-inlined-src="lib/iphone.js">(function() {
+  const CSS = `
+  .iph{position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px}
+  .iph *{box-sizing:border-box}
+  .iph-btn{position:absolute;width:4px;border-radius:2px;
+    background:linear-gradient(90deg,#2a2a2c,#77777b 45%,#3b3b3e 70%,#1d1d1f)}
+  .iph-btn.l{left:-13.5px}.iph-btn.r{right:-13.5px}
+  .iph-btn.cc{width:3px;right:-12.5px;background:linear-gradient(90deg,#141416,#3a3a3e 50%,#141416);
+    box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
+  /* the titanium shows only in the outer 4px; the inside is bezel-black, so when Chrome mis-draws the
+     bezel's rounded corner on a tilted phone, no gray can show through */
+  .iph-rim{position:absolute;inset:-11px;border-radius:66px;padding:4px;
+    background:linear-gradient(#030303,#030303) content-box,
+      linear-gradient(140deg,#7a7a7e 0%,#38383b 14%,#5c5c60 30%,#2a2a2d 48%,#4d4d51 66%,#262629 82%,#6d6d72 100%) border-box;
+    box-shadow:0 0 0 .75px #8b8b90,inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 2.5px #1a1a1c,
+      0 60px 140px rgba(0,0,0,.7),0 18px 40px rgba(0,0,0,.5)}
+  .iph-rim::after{content:"";position:absolute;inset:3px;border-radius:63px;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(0,0,0,.6)}
+  .iph-bezel{position:absolute;inset:-7px;border-radius:62px;background:#030303;
+    box-shadow:inset 0 0 0 1px #0f0f10}
+  .iph-scr{position:absolute;inset:0;border-radius:55px;overflow:hidden;background:#000;isolation:isolate}
+  .iph-content{position:absolute;inset:0}
+  .iph-stb{position:absolute;top:0;left:0;right:0;height:54px;z-index:40;pointer-events:none;
+    font-family:-apple-system,system-ui,sans-serif;color:#fff}
+  .iph-stb .tm{position:absolute;left:0;width:132px;top:17px;text-align:center;font-weight:600;font-size:17px;
+    letter-spacing:-.2px;font-feature-settings:'tnum'}
+  .iph-stb .ic{position:absolute;right:0;width:132px;top:20px;display:flex;justify-content:center;align-items:center;gap:6px}
+  .iph-isl{position:absolute;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:19px;background:#000;z-index:41}
+  .iph-isl::after{content:"";position:absolute;right:22px;top:12px;width:13px;height:13px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,#1d2a3c 0,#0a0e15 55%,#000 70%)}
+  .iph-home{position:absolute;bottom:8px;left:50%;width:139px;height:5px;margin-left:-69.5px;border-radius:3px;background:#fff;z-index:40}
+  /* clip-path, not only overflow: 3D-transformed children (the barber carousel) make Chrome drop the rounded clip */
+  .iph-scr{clip-path:inset(0 round 55px);-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
+  .iph.bare .iph-scr{border-radius:0;clip-path:none}
+  /* the bezel ring drawn again above the screen edge: covers anti-aliasing slivers from 3D layers at the corners */
+  .iph-ring{position:absolute;inset:0;border-radius:55px;box-shadow:0 0 0 7px #030303,inset 0 0 0 1.5px #030303;z-index:46;pointer-events:none}
+  .iph-glare{position:absolute;inset:0;z-index:45;pointer-events:none;border-radius:55px;
+    background:linear-gradient(115deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 70%,rgba(255,255,255,.03) 100%)}
+  `;
+  function injectCss() {
+    if (document.getElementById("iph-css")) return;
+    const s = document.createElement("style");
+    s.id = "iph-css";
+    s.textContent = CSS;
+    document.head.appendChild(s);
+  }
+  function battery(pct, id) {
+    const low = pct <= 20;
+    const w = Math.max(1.6, 19 * pct / 100);
+    return `<svg width="27" height="13" viewBox="0 0 27 13" fill="none" aria-hidden="true">
+      <rect x=".5" y=".5" width="23" height="12" rx="3.8" stroke="#fff" stroke-opacity=".38"/>
+      <rect id="${id}-bat" x="2.5" y="2.5" width="${w}" height="8" rx="1.8" fill="${low ? "#FF3B30" : "#fff"}"/>
+      <path d="M25 4.6v3.8c.75-.3 1.25-1.05 1.25-1.9s-.5-1.6-1.25-1.9z" fill="#fff" fill-opacity=".4"/></svg>`;
+  }
+  const SIGNAL = `<svg width="18" height="12" viewBox="0 0 18 12" fill="#fff" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".9"/><rect x="5" y="5.5" width="3" height="6.5" rx=".9"/><rect x="10" y="3" width="3" height="9" rx=".9"/><rect x="15" y="0" width="3" height="12" rx=".9"/></svg>`;
+  const WIFI = `<svg width="16" height="12" viewBox="0 0 16 12" fill="#fff" aria-hidden="true"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.4l1.2-1.2C13.4 1.5 10.8.5 8 .5S2.6 1.5.6 3.4l1.2 1.2C3.4 3.1 5.6 2.2 8 2.2zm0 3.3c1.5 0 2.8.5 3.9 1.4l1.2-1.2C11.7 4.4 9.9 3.8 8 3.8s-3.7.6-5.1 1.9l1.2 1.2c1.1-.9 2.4-1.4 3.9-1.4zm0 3.3c-.7 0-1.3.2-1.8.6L8 11.2l1.8-1.8c-.5-.4-1.1-.6-1.8-.6z"/></svg>`;
+  function create(host, opts) {
+    injectCss();
+    const o = Object.assign({ id: "iph", time: "9:41", battery: 80, carrier: "", homeColor: "#fff", glare: true, bare: false }, opts);
+    const el = document.createElement("div");
+    el.className = o.bare ? "iph bare" : "iph";
+    el.id = o.id;
+    const hw = o.bare ? "" : `
+      <div class="iph-btn l" style="top:150px;height:32px"></div>
+      <div class="iph-btn l" style="top:212px;height:60px"></div>
+      <div class="iph-btn l" style="top:284px;height:60px"></div>
+      <div class="iph-btn r" style="top:236px;height:94px"></div>
+      <div class="iph-btn cc" style="top:500px;height:58px"></div>
+      <div class="iph-rim"></div>
+      <div class="iph-bezel"></div>`;
+    el.innerHTML = `${hw}
+      <div class="iph-scr" id="${o.id}-scr">
+        <div class="iph-content" id="${o.id}-content"></div>
+        <div class="iph-stb" id="${o.id}-stb">
+          <div class="tm">${o.carrier ? `<span style="font-size:15px;font-weight:600">${o.carrier}</span>` : o.time}</div>
+          <div class="ic">${SIGNAL}${WIFI}${battery(o.battery, o.id)}</div>
+        </div>
+        ${o.bare ? "" : `<div class="iph-isl" id="${o.id}-isl"></div>`}
+        <div class="iph-home" id="${o.id}-home" style="background:${o.homeColor}"></div>
+        ${o.glare && !o.bare ? '<div class="iph-glare"></div>' : ""}
+      </div>${o.bare ? "" : '<div class="iph-ring"></div>'}`;
+    host.appendChild(el);
+    return {
+      root: el,
+      screen: el.querySelector(".iph-scr"),
+      content: el.querySelector(".iph-content"),
+      status: el.querySelector(".iph-stb"),
+      home: el.querySelector(".iph-home")
+    };
+  }
+  window.IPhone = { create };
+})();</script>
+    <script data-hf-inlined-src="lib/screens.js">(function() {
+  const C = window.CHAIRO;
+  const K = C.colors;
+  const CSS = `
+  .app{position:absolute;inset:0;background:${K.bgDeep};color:${K.cream};
+    font-family:'${C.booking.appFont}',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+  .app *{box-sizing:border-box}
+  .app .grad{position:absolute;inset:0;background:linear-gradient(180deg,${K.bg},${K.bgDeep})}
+  .app .scr{position:absolute;left:0;right:0;top:0;bottom:0;padding:58px 18px 110px;display:flex;flex-direction:column;gap:14px}
+  .app .t{font-feature-settings:'tnum'}
+  .app .r{display:flex;align-items:center;gap:10px}
+  .app .sp{justify-content:space-between}
+  .app .u{white-space:nowrap;text-decoration:underline;text-decoration-color:${K.accent};text-decoration-thickness:5px;
+    text-underline-offset:2px;text-decoration-skip-ink:none}
+  .app .ttl{font-size:28px;font-weight:600;letter-spacing:-.7px;line-height:1.3}
+  .app .ttl>span.ln{display:block}
+  .app .back{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center}
+  .app .bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+  .app .bar.on{background:${K.cream}}
+  .app .cta{position:absolute;left:0;right:0;bottom:0;padding:0 18px 34px}
+  .app .btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:25px;
+    background:${K.accent};color:#fff;font-size:17px;font-weight:600;letter-spacing:-.2px}
+  .app .glass{background:rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08);
+    backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5)}
+  .app .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);font-size:15px;font-weight:600}
+  .app .wi{position:absolute;line-height:1;white-space:nowrap}
+  .app .hi{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:${K.cream}}
+  .pg{position:absolute;inset:0;overflow:hidden}
+  .pg .shade{position:absolute;inset:0;background:#000;opacity:0;z-index:30;pointer-events:none}
+  `;
+  const ARROW = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;transform:scaleX(-1)"><g fill="none" stroke="${K.cream}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19 M13 6 L19 12 L13 18"/></g></svg>`;
+  const SPARK = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><g fill="none" stroke="${K.cream}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L13.8 9.2 L20 11 L13.8 12.8 L12 19 L10.2 12.8 L4 11 L10.2 9.2 Z"/></g></svg>`;
+  const SEARCH = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`;
+  const CAL = (s) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><g fill="none" stroke="${K.cream}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10 H20.5 M8 3 V7 M16 3 V7"/></g></svg>`;
+  const PIN = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><g fill="none" stroke="${K.cream}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 C7 15.5 5.5 12.5 5.5 9.8 C5.5 6 8.4 3.5 12 3.5 C15.6 3.5 18.5 6 18.5 9.8 C18.5 12.5 17 15.5 12 21 Z"/><circle cx="12" cy="9.8" r="2.3"/></g></svg>`;
+  const u = (s) => `<span class="u">${s}</span>`;
+  const LOOKS = {
+    kenan: {
+      bg: ["#C9B8A6", "#8C7B6B"],
+      shirt: "#2F3B36",
+      skin: "#D9B79A",
+      extra: `<path d="M30 40 C29 16 71 16 70 40 C64 30 36 30 30 40 Z" fill="#3A2A20"/><path d="M31 50 C32 76 68 76 69 50 C62 61 38 61 31 50 Z" fill="#3A2A20"/>`
+    },
+    long: {
+      bg: ["#BFC6BC", "#7E8A80"],
+      shirt: "#2E5446",
+      skin: "#E2BFA4",
+      back: `<path d="M26 44 C22 72 22 98 28 116 L72 116 C78 98 78 72 74 44 C70 18 30 18 26 44 Z" fill="#4A2418"/>`,
+      extra: ""
+    },
+    curly: {
+      bg: ["#D8C3A8", "#A58A6C"],
+      shirt: "#7A3A2A",
+      skin: "#C99A7B",
+      extra: [[34, 30], [44, 22], [56, 21], [66, 28], [70, 39], [30, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9.5" fill="#241913"/>`).join("")
+    },
+    short: {
+      bg: ["#AEB7C2", "#6F7B88"],
+      shirt: "#1F2A3A",
+      skin: "#E8C4A8",
+      extra: `<path d="M29 42 C27 14 73 14 71 42 C68 28 60 24 50 24 C40 24 32 28 29 42 Z" fill="#6B4A2E"/>`
+    }
+  };
+  function portrait(look, w, h) {
+    const L = LOOKS[look];
+    return `<div aria-hidden="true" style="position:relative;width:${w}px;height:${h}px;overflow:hidden;background:${L.bg[1]}">
+      <div style="position:absolute;left:-6%;top:-6%;width:112%;height:112%;filter:blur(1.2px)">
+        <div style="position:absolute;inset:0;background:linear-gradient(160deg,${L.bg[0]},${L.bg[1]})"></div>
+        <div style="position:absolute;left:55%;top:-10%;width:60%;height:70%;background:radial-gradient(circle,rgba(255,240,220,.55),transparent 60%)"></div>
+        <div style="position:absolute;left:8%;top:10%;width:84%;height:94%">
+          <svg viewBox="0 0 100 120" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" style="position:absolute;left:0;top:0;display:block">
+            ${L.back || ""}
+            <path d="M4 124 C6 94 26 84 50 84 C74 84 94 94 96 124 Z" fill="${L.shirt}"/>
+            <rect x="42" y="64" width="16" height="24" fill="${L.skin}" style="filter:brightness(.82)"/>
+            <ellipse cx="50" cy="46" rx="20" ry="24" fill="${L.skin}"/>
+            <ellipse cx="44" cy="40" rx="8" ry="11" fill="#fff" style="opacity:.16"/>
+            ${L.extra}
+          </svg></div></div>
+      <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.2px),radial-gradient(rgba(0,0,0,.16) 1px,transparent 1.2px);background-size:3px 3px,4px 4px;background-position:0 0,1px 2px;mix-blend-mode:overlay"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.28) 100%)"></div>
+    </div>`;
+  }
+  const BUBBLE = `<svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 1C5.9 1 1 5.1 1 10.1c0 2.9 1.6 5.4 4.1 7.1-.2 1.5-1 2.9-2.2 3.8 2.3 0 4.3-.9 5.6-2.2 1.1.3 2.3.4 3.5.4 6.1 0 11-4.1 11-9.1S18.1 1 12 1z" fill="#fff"/></svg>`;
+  const LOCK_CSS = `
+  .lk{position:absolute;inset:0;font-family:-apple-system,system-ui,sans-serif;color:#fff;overflow:hidden}
+  .lk .wp{position:absolute;inset:-40px;background:
+    radial-gradient(60% 38% at 18% 88%,#1b2754 0%,transparent 70%),
+    radial-gradient(55% 34% at 88% 66%,#35184a 0%,transparent 70%),
+    radial-gradient(70% 45% at 50% 6%,#0f1530 0%,transparent 75%),#04050a}
+  .lk .lock{position:absolute;top:60px;left:50%;margin-left:-8px}
+  .lk .ldate{position:absolute;top:86px;left:0;right:0;text-align:center;font-weight:600;font-size:21px;color:rgba(255,255,255,.82)}
+  .lk .ltime{position:absolute;top:108px;left:0;right:0;text-align:center;font-weight:700;font-size:106px;line-height:1;
+    letter-spacing:-2px;color:rgba(255,255,255,.92);font-feature-settings:'tnum'}
+  .lk .nl{position:absolute;inset:0}
+  .lk .nf{position:absolute;left:9px;right:9px;top:0;height:72px;border-radius:23px;display:flex;align-items:center;gap:10px;
+    padding:0 14px 0 12px;background:rgba(72,72,84,.44);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+    box-shadow:inset 0 .5px 0 rgba(255,255,255,.14);opacity:0}
+  .lk .nf .ai{width:38px;height:38px;border-radius:9px;flex:none;background:linear-gradient(#6ef07f,#1fc33a);display:flex;align-items:center;justify-content:center}
+  .lk .nf .tx{flex:1;min-width:0}
+  .lk .nf .h{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px}
+  .lk .nf .h span:last-child{font-weight:400;font-size:13px;color:rgba(255,255,255,.55)}
+  .lk .nf .m{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.92)}
+  .lk .qb{position:absolute;bottom:46px;width:50px;height:50px;border-radius:50%;background:rgba(60,60,70,.5);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center}
+  `;
+  function lock() {
+    const L = C.lock;
+    const notes = [];
+    for (let i = 0; i < L.count; i++) {
+      const [n, m] = L.messages[i % L.messages.length];
+      notes.push(`<div class="nf" id="nf${i}"><div class="ai">${BUBBLE}</div><div class="tx"><div class="h"><span>${n}</span><span>${L.stamp}</span></div><div class="m">${m}</div></div></div>`);
+    }
+    return `<div class="lk" id="lk"><div class="wp" id="lk-wp"></div>
+      <svg class="lock" width="16" height="20" viewBox="0 0 16 20" fill="none" aria-hidden="true"><rect x="1" y="8.5" width="14" height="10.5" rx="2.5" fill="#fff" fill-opacity=".85"/><path d="M4 8.5V5.5a4 4 0 018 0v3" stroke="#fff" stroke-opacity=".85" stroke-width="2"/></svg>
+      <div class="ldate">${L.date}</div><div class="ltime">${L.time}</div>
+      <div class="nl" id="lk-nl">${notes.join("")}</div>
+      <div class="qb" style="left:46px"><svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h10v4l-2 4v12H7V10L5 6z"/><path d="M10 13v3"/></svg></div>
+      <div class="qb" style="right:46px"><svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h4l2-3h8l2 3h4v12H2z"/><circle cx="12" cy="11.5" r="3.8"/></svg></div>
+    </div>`;
+  }
+  const INK2 = "rgba(242,239,230,0.6)";
+  const FILL = "rgba(255,255,255,0.08)";
+  const CARD = "rgba(255,255,255,0.09)";
+  const GEO = {
+    titleTop: 133,
+    lineH: 36,
+    card: { left: 97, top: 272, w: 196, h: 256, step: 171 },
+    infoTop: 558,
+    dotsTop: 665,
+    service: { top: 279, h: 360, row: 72, band: 90, left: 34, right: 36, font: 32 },
+    day: { top: 292, h: 310, row: 50, left: 32, width: 130, font: 22 },
+    time: { top: 292, h: 310, row: 62, left: 156, width: 200, font: 62 },
+    timeBand: 104
+  };
+  function titleHTML(parts, size) {
+    const lh = Math.round(size * 1.3);
+    let html = "";
+    parts.forEach((part) => {
+      const marked = typeof part !== "string";
+      const value = marked ? part.mark : part;
+      const words = value.split(/(?<= )/);
+      words.forEach((word, i) => {
+        const label = word.replace(/ /g, "&nbsp;");
+        if (!marked) html += `<span>${label}</span>`;
+        else html += `<span style="position:relative;display:inline-block"><span style="position:absolute;left:0;right:${i === words.length - 1 ? 0 : -1}px;height:5px;bottom:${Math.round(size * 0.1)}px;background:${K.accent}"></span><span style="position:relative">${label}</span></span>`;
+      });
+    });
+    return `<div style="white-space:nowrap;font-size:${size}px;line-height:${lh}px;letter-spacing:-.7px;font-weight:600">${html}</div>`;
+  }
+  function drum(id, items, g, align) {
+    const inset = (g.h - g.row) / 2;
+    const lh = Math.min(Math.round(g.font * 1.08), g.row);
+    const right = align === "right";
+    const rows = items.map((it, i) => `
+      <div id="${id}${i}" style="position:absolute;left:0;right:0;top:${inset}px;height:${g.row}px;display:flex;flex-direction:column;justify-content:center;opacity:0">
+        <div id="${id}${i}l" class="t" style="transform-origin:${right ? "right" : "left"} center;font-size:${g.font}px;line-height:${lh}px;letter-spacing:${(-g.font * 0.045).toFixed(2)}px;font-weight:700;white-space:nowrap;${right ? "text-align:right" : ""}">${it.label}</div>
+        ${it.sub != null ? `<div class="t" style="font-size:14px;line-height:18px;color:${INK2};white-space:nowrap;font-weight:400;${right ? "text-align:right" : ""}">${it.sub}${it.strong ? ` \xB7 <span style="font-weight:600;color:${K.cream}">${it.strong}</span>` : ""}</div>` : ""}
+      </div>`).join("");
+    return `<div id="${id}" style="position:absolute;left:${g.left}px;${g.width ? `width:${g.width}px` : `right:${g.right}px`};top:${g.top}px;height:${g.h}px;overflow:hidden">${rows}</div>`;
+  }
+  function chip(label, icon) {
+    return `<span class="r" style="gap:6px;padding:8px 13px;border-radius:999px;background:${FILL};font-size:13px;font-weight:700;white-space:nowrap;line-height:16px">${icon || ""}${label}</span>`;
+  }
+  function flow() {
+    const B = C.booking;
+    const cards = B.barbers.map((b, i) => `
+      <div id="bc${i}" data-layout-allow-overflow style="position:absolute;left:${GEO.card.left}px;top:${GEO.card.top}px;width:196px;height:256px;border-radius:30px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45)">${portrait(b.look, 196, 256)}</div>`).join("");
+    const infos = B.barbers.map((b, i) => `
+      <div id="bi${i}" style="position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;opacity:0">
+        <div style="font-size:30px;font-weight:700;letter-spacing:-.7px;line-height:36px">${b.name}</div>
+        <div style="font-size:14px;color:${INK2};line-height:18px">${b.sub}</div>
+        <div style="margin-top:10px;height:30px;display:flex;align-items:center;padding:0 12px;border-radius:999px;background:${FILL};color:${INK2};font-size:13px;font-weight:700">${b.next}</div>
+      </div>`).join("");
+    const dots = B.barbers.map((_, i) => `<span id="bd${i}" style="display:block;width:6px;height:6px;border-radius:3px;background:${K.cream};opacity:.22"></span>`).join("");
+    const chips = B.chips.map((c, i) => {
+      const on = i === B.activeChip;
+      return `<span class="r" style="flex-shrink:0;gap:5px;padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;line-height:18px;${on ? `background:${K.cream};color:${K.bg}` : `background:${FILL}`}">${c.label}${on && c.count ? `<span style="opacity:.5">${c.count}</span>` : ""}</span>`;
+    }).join("");
+    const sv = GEO.service;
+    const svc = drum("sv", B.services.map((x) => ({ label: x.name, sub: x.sub, strong: x.price })), sv);
+    const dayDrum = drum("dw", B.days.map((d) => ({ label: d.label, sub: d.sub })), GEO.day);
+    const tStart = drum("ta", B.timesStart.map((x) => ({ label: x })), GEO.time, "right");
+    const tPick = drum("tb", B.timesPick.map((x) => ({ label: x })), GEO.time, "right");
+    const notes = [0, 1, 2].map((i) => `<div id="fn${i}" class="t" style="position:absolute;left:0;right:0;top:0;text-align:center;font-size:15px;line-height:19px;font-weight:600;opacity:0"></div>`).join("");
+    return `<div class="app" id="flow"><div class="grad"></div>
+      <div style="position:absolute;left:18px;right:18px;top:59px;height:42px" class="r sp">
+        <span class="back">${ARROW}</span>
+        <span style="position:relative;width:30px;height:16px">${[1, 2, 3].map((n) => `<span id="cnt${n}" class="t" style="position:absolute;right:0;top:0;font-size:13px;line-height:16px;font-weight:600;opacity:${n === 1 ? 0.55 : 0}">${n}/3</span>`).join("")}</span>
+      </div>
+      <div class="r" style="position:absolute;left:18px;right:18px;top:115px;gap:6px">${[1, 2, 3].map((n) => `<span id="bar${n}" class="bar${n === 1 ? " on" : ""}"></span>`).join("")}</div>
+      <div id="stepview" style="position:absolute;inset:0">
+        <div id="title" style="position:absolute;left:18px;right:18px;top:${GEO.titleTop}px">
+          <div id="tl0" style="position:relative;height:${GEO.lineH}px"></div>
+          <div id="tl1" style="position:relative;height:${GEO.lineH}px"></div>
+          <div id="tl2" style="position:relative;height:${GEO.lineH}px"></div>
+        </div>
+        <div id="b-barber" style="position:absolute;inset:0">${cards}
+          <div style="position:absolute;left:0;right:0;top:${GEO.infoTop}px;height:94px">${infos}</div>
+          <div class="r" style="position:absolute;left:0;right:0;top:${GEO.dotsTop}px;justify-content:center;gap:6px">${dots}</div>
+        </div>
+        <div id="b-service" style="position:absolute;inset:0;visibility:hidden">
+          <div style="position:absolute;left:0;right:0;top:219px;height:52px;display:flex;align-items:center;gap:6px;padding:0 18px;overflow:hidden">${chips}</div>
+          <div style="position:absolute;left:14px;right:14px;top:${sv.top + (sv.h - sv.band) / 2}px;height:${sv.band}px;border-radius:30px;background:${CARD}"></div>
+          ${svc}
+          <div class="r" style="position:absolute;left:0;right:0;top:${sv.top + sv.h + 16}px;justify-content:center">${chip(B.searchLabel, SEARCH.replace('width="16" height="16"', 'width="14" height="14"'))}</div>
+        </div>
+        <div id="b-time" style="position:absolute;inset:0;visibility:hidden">
+          <div style="position:absolute;left:14px;right:14px;top:${GEO.time.top + (GEO.time.h - GEO.timeBand) / 2}px;height:${GEO.timeBand}px;border-radius:30px;background:${CARD}"></div>
+          ${dayDrum}${tStart}${tPick}
+          <div class="r" style="position:absolute;left:0;right:0;top:${GEO.time.top + GEO.time.h + 16}px;justify-content:center">${chip(B.otherDate, CAL(15))}</div>
+          <div style="position:absolute;left:18px;right:18px;top:${GEO.time.top + GEO.time.h + 60}px;height:19px">${notes}</div>
+          <div style="position:absolute;left:0;right:0;top:${GEO.time.top + GEO.time.h + 83}px;text-align:center;font-size:12px;line-height:16px;color:${INK2}">${B.onlyFree}</div>
+        </div>
+      </div>
+      <div class="cta"><div class="btn" id="cta" style="position:relative">
+        <span id="cta0">${B.continueLabel}</span><span id="cta1" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0">${B.bookLabel}</span></div></div>
+      <div class="hi"></div></div>`;
+  }
+  function done() {
+    const B = C.booking, D = B.done;
+    const kenan = B.barbers[B.barberPick];
+    const day = B.days[B.dayPick];
+    const time = B.timesPick[B.timePick];
+    const rows = D.rows.map(([k, v], i) => `<div class="r sp" style="padding:12px 0;${i ? "border-top:1px solid rgba(255,255,255,.08)" : ""}"><span style="font-size:15px;color:${INK2}">${k}</span><span class="t" style="font-size:15px;font-weight:600">${v}</span></div>`).join("");
+    return `<div class="app" id="done" style="opacity:0;visibility:hidden"><div class="grad"></div>
+      <div style="position:absolute;left:18px;right:18px;top:93px;display:flex;flex-direction:column;gap:12px">
+        <div class="r rise" style="gap:14px">
+          <span id="dn-check" style="width:52px;height:52px;border-radius:50%;background:${K.accent};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path id="dn-tick" d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="rise2" style="flex:1">
+            <div style="font-size:15px;line-height:19px;color:${INK2}">${D.label}</div>
+            ${titleHTML([D.seeYou], 32)}
+            ${titleHTML([day.phrase[0], { mark: day.phrase[1] }, " u ", { mark: time }, "."], 32)}
+          </div></div>
+        <div class="rise3" style="border-radius:26px;padding:16px 18px;background:${CARD}">
+          <div class="r" style="gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)">
+            <span style="display:block;width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0">${portrait(kenan.look, 48, 48)}</span>
+            <div style="flex:1"><div style="font-size:17px;font-weight:700">${kenan.name}</div><div style="font-size:13px;color:${INK2}">${D.service}</div></div>
+            <span class="t" style="font-size:18px;font-weight:700">${D.price}</span></div>
+          ${rows}
+          <div class="r sp" style="gap:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
+            <div><div style="font-size:13px;color:${INK2}">${D.whereLabel}</div><div style="font-size:16px;font-weight:700">${D.where}</div></div>
+            ${chip(D.directions, PIN)}</div>
+        </div></div>
+      <div class="cta rise4">
+        <div class="btn" style="background:${FILL};color:${K.cream};gap:8px;margin-bottom:10px">${CAL(17)}${D.calendar}</div>
+        <div class="btn">${D.button}</div></div>
+      <div class="hi"></div></div>`;
+  }
+  function injectCss() {
+    const s = document.createElement("style");
+    s.textContent = CSS + LOCK_CSS;
+    document.head.appendChild(s);
+  }
+  window.Screens = { injectCss, lock, flow, done, drum, titleHTML, GEO };
+})();</script>
+    <style>* { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #141414; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; }</style><style data-hf-scene="cuts">[data-composition-id="cuts"] [data-hf-authored-id="root"] { position: absolute; inset: 0; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; }
+    [data-composition-id="cuts"] #c-bg { position: absolute; inset: 0; background: #F2EFE6; }
+
+    /* the counter, as big as the frame allows, behind him */
+    [data-composition-id="cuts"] #c-count { position: absolute; left: 0; right: 0; top: 168px; text-align: center; color: #141414; z-index: 1; }
+    [data-composition-id="cuts"] #c-lab { font-weight: 800; font-size: 112px; letter-spacing: -5px; line-height: 1; }
+    [data-composition-id="cuts"] #c-num { font-weight: 800; font-size: 740px; letter-spacing: -48px; line-height: 0.8; margin-top: 10px; font-feature-settings: "tnum"; transform-origin: 50% 60%; }
+
+    [data-composition-id="cuts"] #c-art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
+    [data-composition-id="cuts"] #c-art .ol { stroke: #141414; stroke-width: 5px; vector-effect: non-scaling-stroke; paint-order: stroke; }
+    [data-composition-id="cuts"] #c-art.dark .ol { stroke: #F2EFE6; }
+    [data-composition-id="cuts"] #c-strands { stroke: #5A3D26; }
+    [data-composition-id="cuts"] #c-art.dark #c-strands { stroke: #9A7148; }
+    [data-composition-id="cuts"] #c-pop { stroke: #141414; }
+    [data-composition-id="cuts"] #c-art.dark #c-pop { stroke: #F2EFE6; }
+
+    /* slam captions, boxed in the opposite colour of the ground */
+    [data-composition-id="cuts"] .c-cap { position: absolute; left: 56px; bottom: 590px; z-index: 4; transform-origin: 0 100%; display: none; }
+    [data-composition-id="cuts"] .c-cap .ln { display: table; padding: 4px 24px 10px; margin-top: 8px; font-weight: 800; font-size: 104px; letter-spacing: -4px; line-height: 1.02; white-space: nowrap; }
+    [data-composition-id="cuts"] .c-cap.two .ln { font-size: 90px; letter-spacing: -3.4px; }
+    [data-composition-id="cuts"] .c-cap .sm { display: table; padding: 10px 24px 14px; margin-top: 8px; font-weight: 600; font-size: 44px; letter-spacing: -1px; white-space: nowrap; }
+
+    [data-composition-id="cuts"] #c-bubble { position: absolute; left: 34px; top: 540px; width: 540px; padding: 34px 40px 30px 46px; background: #fff; border: 7px solid #141414; border-radius: 52px;
+      transform-origin: 0 100%; transform: scale(0); z-index: 4; color: #141414; }
+    [data-composition-id="cuts"] #c-bubble .t { font-weight: 800; font-size: 66px; line-height: 1.06; letter-spacing: -2.4px; }
+    [data-composition-id="cuts"] #c-bubble .who { font-weight: 600; font-size: 32px; color: rgba(20, 20, 20, 0.6); margin-top: 12px; }
+    [data-composition-id="cuts"] #c-bubble svg { position: absolute; left: -48px; bottom: 26px; }</style><style data-hf-scene="booking">[data-composition-id="booking"] [data-hf-authored-id="root"] { position: absolute; inset: 0; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; }
+    [data-composition-id="booking"] #b-scrim { position: absolute; inset: 0; background: #141414; opacity: 0; }
+
+    /* iOS banner, dark, at 2.6× (372 × ~92 pt) */
+    [data-composition-id="booking"] #b-push { position: absolute; left: 44px; top: 190px; width: 992px; padding: 30px 34px; border-radius: 60px; display: flex; gap: 30px; align-items: center;
+      background: rgba(28, 28, 28, 0.94); color: #F2EFE6; box-shadow: 0 30px 80px rgba(20, 20, 20, 0.35); }
+    [data-composition-id="booking"] #b-push .ic { width: 118px; height: 118px; border-radius: 28px; background: #141414; flex: none; display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 0 0 2px rgba(242, 239, 230, 0.12); }
+    [data-composition-id="booking"] #b-push .tx { flex: 1; min-width: 0; }
+    [data-composition-id="booking"] #b-push .h { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+    [data-composition-id="booking"] #b-push .ttl { font-weight: 700; font-size: 42px; letter-spacing: -0.6px; white-space: nowrap; }
+    [data-composition-id="booking"] #b-push .when { font-weight: 400; font-size: 32px; color: rgba(242, 239, 230, 0.55); }
+    [data-composition-id="booking"] #b-push .body { font-weight: 400; font-size: 37px; letter-spacing: -0.4px; margin-top: 4px; white-space: nowrap; color: rgba(242, 239, 230, 0.92); }
+
+    [data-composition-id="booking"] #b-finger { position: absolute; left: 640px; top: 300px; width: 120px; height: 120px; border-radius: 50%;
+      background: rgba(242, 239, 230, 0.55); box-shadow: 0 0 0 5px rgba(20, 20, 20, 0.35); opacity: 0; }
+    [data-composition-id="booking"] #b-phone { position: absolute; inset: 0; }</style><style data-hf-scene="endcard">/* the end card as in chairo-307 / video2: one centred column on #141414 */
+    [data-composition-id="endcard"] [data-hf-authored-id="root"] { position: absolute; inset: 0; background: #141414; color: #F2EFE6; font-family: "Plus Jakarta Sans", sans-serif; overflow: hidden; }
+    [data-composition-id="endcard"] #x-col { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    [data-composition-id="endcard"] #x-logo { width: 330px; height: 300px; margin-bottom: 56px; overflow: visible; }
+    [data-composition-id="endcard"] #x-word { font-size: 150px; font-weight: 800; letter-spacing: -5px; line-height: 1; opacity: 0; }
+    [data-composition-id="endcard"] #x-tag { margin-top: 40px; display: flex; flex-direction: column; align-items: center; }
+    [data-composition-id="endcard"] .tw { position: relative; font-size: 62px; font-weight: 500; line-height: 1.25; color: rgba(242, 239, 230, 0.85); white-space: nowrap; }
+    [data-composition-id="endcard"] .tw .st { position: absolute; left: 50%; top: 0; transform: translateX(-50%); visibility: hidden; }
+    [data-composition-id="endcard"] .tw .ghost { visibility: hidden; }
+    [data-composition-id="endcard"] .tw .car { display: inline-block; position: relative; width: 0; height: 1em; vertical-align: -0.12em; opacity: 0; }
+    [data-composition-id="endcard"] .tw .car::after { content: ""; position: absolute; left: 4px; top: 0.02em; width: 6px; height: 0.98em; border-radius: 3px; background: #F2EFE6; }
+    [data-composition-id="endcard"] #x-url { font-size: 40px; font-weight: 600; margin-top: 90px; color: rgba(242, 239, 230, 0.55); letter-spacing: 1px; opacity: 0; }
+    [data-composition-id="endcard"] #x-bird { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }</style>
+  
+<script data-hyperframes-preview-runtime="1" src="/api/runtime.js"></script>
+<meta name="hyperframes-project-signature" content="d45d821f1aa61907e4a3dcf1">
+</head>
+  <body>
+    <!-- Timed clips are written by tools/build.mjs from config.js (between BEGIN/END timeline). -->
+    <div data-hf-id="hf-kl88" id="root" data-composition-id="main" data-start="0" data-duration="26.4" data-width="1080" data-height="1920">
+      <!-- BEGIN:timeline -->
+      <div data-hf-scene-no-swap="a script outside the scene selects t" data-composition-file="compositions/cuts.html" data-hf-scene="cuts" data-hf-id="hf-azcp" id="cuts" class="clip" data-composition-id="cuts" data-start="0" data-duration="21.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"><div style="width:1080px;height:1920px" data-hf-inner-root="true" data-hf-authored-id="root" data-hf-id="hf-nlmi" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-0oss" id="c-bg"></div>
+    <div data-hf-id="hf-a0ul" id="c-count" data-layout-allow-overlap="" data-layout-ignore=""><div data-hf-id="hf-m2yh" id="c-lab">DAN</div><div data-hf-id="hf-rw5a" id="c-num">1</div></div>
+
+    <svg data-hf-id="hf-0wqc" id="c-art" data-layout-allow-overflow="" viewBox="-4 -56 108 192" preserveAspectRatio="none" aria-hidden="true">
+      <defs data-hf-id="hf-mh0t">
+        <lineargradient data-hf-id="hf-gw49" id="c-fade" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="46">
+          <stop data-hf-id="hf-y0ez" offset="0" stop-color="#5A3D26" />
+          <stop data-hf-id="hf-qisy" id="c-fade-low" offset="1" stop-color="#5A3D26" stop-opacity=".2" />
+        </lineargradient>
+      </defs>
+      <path data-hf-id="hf-xq97" class="ol" d="M4 124 C6 94 26 84 50 84 C74 84 94 94 96 124 L97 175 L3 175 Z" fill="#1F2A3A" />
+      <path data-hf-id="hf-mcl2" id="c-mullet" class="ol" d="" fill="#4A3220" />
+      <rect data-hf-id="hf-qz98" class="ol" x="42" y="64" width="16" height="24" fill="#C9A88E" />
+      <g data-hf-id="hf-p4wx" id="c-head">
+        <ellipse data-hf-id="hf-po8x" class="ol" cx="50" cy="46" rx="20" ry="24" fill="#E8C4A8" />
+        <ellipse data-hf-id="hf-k1l4" cx="44" cy="40" rx="8" ry="11" fill="#fff" opacity=".16" />
+        <path data-hf-id="hf-e4ah" id="c-beard" class="ol" d="" fill="#4A3220" fill-rule="evenodd" />
+        <g data-hf-id="hf-plui" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+          <path data-hf-id="hf-vibm" id="c-brow-l" stroke-width=".85" d="" />
+          <path data-hf-id="hf-bqo4" id="c-brow-r" stroke-width=".85" d="" />
+          <ellipse data-hf-id="hf-zjb1" id="c-eye-l" cx="43.5" cy="47.5" rx="1.35" ry="1.35" fill="#141414" stroke="none" />
+          <ellipse data-hf-id="hf-xt41" id="c-eye-r" cx="56.5" cy="47.5" rx="1.35" ry="1.35" fill="#141414" stroke="none" />
+          <path data-hf-id="hf-ry37" id="c-eyeh-l" stroke-width=".85" d="" />
+          <path data-hf-id="hf-znyx" id="c-eyeh-r" stroke-width=".85" d="" />
+          <path data-hf-id="hf-q5us" id="c-mouth" stroke-width=".9" d="" />
+        </g>
+        <g data-hf-id="hf-1jom" id="c-hairg">
+          <path data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#c-fade)&quot;,&quot;after&quot;:&quot;url(#c-fade)&quot;}]" data-hf-id="hf-rm2b" id="c-hair" class="ol" d="" fill="url(#c-fade)" />
+          <g data-hf-id="hf-afwr" id="c-strands" fill="none" stroke-width=".9" stroke-linecap="round" />
+        </g>
+      </g>
+      <g data-hf-id="hf-bdcg" id="c-pop" stroke-width="1.1" stroke-linecap="round" fill="none" />
+
+      <g data-hf-id="hf-fj1x" id="c-nest" opacity="0">
+        <g data-hf-id="hf-i30g" id="c-chicks" />
+        <path data-hf-id="hf-8wvp" class="ol" d="M-13.5 -3 Q-12.5 4.6 0 5 Q12.5 4.6 13.5 -3 Q0 -0.6 -13.5 -3 Z" fill="#6B4C2E" />
+        <g data-hf-id="hf-y7y5" id="c-twigs" fill="none" stroke-linecap="round" />
+      </g>
+
+      <g data-hf-id="hf-sf6e" id="c-bird" opacity="0">
+        <path data-hf-id="hf-skfj" class="ol" d="M4.5 -5.6 L12.4 -9.4 L13 -6.6 L5.4 -3.4 Z" fill="#1B1814" />
+        <path data-hf-id="hf-eubp" d="M-1.2 -1 L-1.6 0.4 M1.4 -1 L1 0.4" stroke="#B4772E" stroke-width=".55" stroke-linecap="round" />
+        <ellipse data-hf-id="hf-mea3" class="ol" cx="0" cy="-4.8" rx="6.2" ry="4.2" fill="#1B1814" />
+        <path data-hf-id="hf-kp2k" id="c-wing" d="" fill="#2C2722" />
+        <g data-hf-id="hf-z42p" id="c-bird-head">
+          <circle data-hf-id="hf-k06j" class="ol" cx="-5" cy="-8.8" r="3.3" fill="#1B1814" />
+          <path data-hf-id="hf-amjs" d="M-7.9 -9.7 L-11.8 -8.7 L-7.9 -7.8 Z" fill="#E9A23B" />
+          <circle data-hf-id="hf-cgpu" cx="-5.7" cy="-9.6" r=".95" fill="#1B1814" stroke="#E9A23B" stroke-width=".5" />
+          <path data-hf-id="hf-yq3z" id="c-bird-brow" d="M-7.3 -11.6 L-4.2 -10.7" stroke="#F2EFE6" stroke-width=".55" stroke-linecap="round" opacity="0" />
+        </g>
+      </g>
+    </svg>
+
+    <div data-hf-id="hf-sqa2" id="c-caps"></div>
+    <div data-hf-id="hf-dgjn" id="c-bubble">
+      <svg data-hf-id="hf-0tw9" width="60" height="70" viewBox="0 0 60 70" aria-hidden="true"><path data-hf-id="hf-05hi" d="M52 4 L4 62 L56 44" fill="#fff" stroke="#141414" stroke-width="7" stroke-linejoin="round" /><path data-hf-id="hf-oj0i" d="M56 2 L56 48 L50 50 L48 6 Z" fill="#fff" /></svg>
+      <div data-hf-id="hf-8fh7" class="t" id="c-bubble-t"></div>
+      <div data-hf-id="hf-njab" class="who" id="c-bubble-who"></div>
+    </div>
+  </div></div>
+      <div data-hf-scene-no-swap="a script outside the scene selects ic" data-composition-file="compositions/booking.html" data-hf-scene="booking" data-hf-id="hf-zkyi" id="booking" class="clip" data-composition-id="booking" data-start="15" data-duration="4.02" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"><div style="width:1080px;height:1920px" data-hf-inner-root="true" data-hf-authored-id="root" data-hf-id="hf-uxiy" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-1wn0" id="b-scrim"></div>
+    <div data-hf-id="hf-tmqd" id="b-phone" data-layout-allow-overlap="" data-layout-allow-occlusion="" data-layout-allow-overflow=""></div>
+    <div data-hf-id="hf-43jo" id="b-push" data-layout-allow-overlap="" data-layout-allow-occlusion="">
+      <div data-hf-id="hf-w92w" class="ic">
+        <svg data-hf-id="hf-w4ir" viewBox="232 262 560 500" width="78" height="70" fill="none" stroke="#F2EFE6" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path data-hf-id="hf-voya" d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+          <path data-hf-id="hf-pefi" d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+          <path data-hf-id="hf-17ib" d="M412 512H612" /><path data-hf-id="hf-ylun" d="M387 687V737" /><path data-hf-id="hf-gkpr" d="M637 687V737" />
+        </svg>
+      </div>
+      <div data-hf-id="hf-xias" class="tx">
+        <div data-hf-id="hf-kj5c" class="h"><span data-hf-id="hf-fic0" class="ttl" id="b-title"></span><span data-hf-id="hf-lxpo" class="when" id="b-when"></span></div>
+        <div data-hf-id="hf-qom1" class="body" id="b-body"></div>
+      </div>
+    </div>
+    <div data-hf-id="hf-uke5" id="b-finger"></div>
+  </div></div>
+      <div data-composition-file="compositions/endcard.html" data-hf-scene="endcard" data-hf-id="hf-7itw" id="endcard" class="clip" data-composition-id="endcard" data-start="21.6" data-duration="4.8" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"><div style="width:1080px;height:1920px" data-hf-inner-root="true" data-hf-authored-id="root" data-hf-id="hf-00mi" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-q3y6" id="x-col">
+      <svg data-hf-id="hf-0fw2" id="x-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path data-hf-id="hf-voya" d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+        <path data-hf-id="hf-pefi" d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+        <path data-hf-id="hf-17ib" d="M412 512H612" />
+        <path data-hf-id="hf-ylun" d="M387 687V737" />
+        <path data-hf-id="hf-gkpr" d="M637 687V737" />
+      </svg>
+      <div data-hf-id="hf-ze0g" id="x-word"></div>
+      <div data-hf-id="hf-cl9s" id="x-tag"><div data-hf-id="hf-ih6s" class="tw" id="x-l0"></div><div data-hf-id="hf-j8ul" class="tw" id="x-l1"></div></div>
+      <div data-hf-id="hf-8woj" id="x-url"></div>
+    </div>
+
+    <!-- the bird gets the last word: peeks in from the right edge and squawks -->
+    <svg data-hf-id="hf-dbki" id="x-bird" viewBox="0 0 108 192" aria-hidden="true" data-layout-allow-overflow="">
+      <g data-hf-id="hf-5xbg" id="x-b">
+        <g data-hf-id="hf-vera">
+          <path data-hf-id="hf-bb62" d="M4.5 -5.6 L12.4 -9.4 L13 -6.6 L5.4 -3.4 Z" fill="#1B1814" stroke="#F2EFE6" stroke-width=".45" />
+          <ellipse data-hf-id="hf-plfs" cx="0" cy="-4.8" rx="6.2" ry="4.2" fill="#1B1814" stroke="#F2EFE6" stroke-width=".45" />
+          <path data-hf-id="hf-rdsh" d="M-2.4 -6.2 Q3.6 -8.6 8.2 -5.2 Q3 -3.2 -2.4 -4.2 Z" fill="#2C2722" />
+          <g data-hf-id="hf-91ia" id="x-bhead">
+            <circle data-hf-id="hf-w3dc" cx="-5" cy="-8.8" r="3.3" fill="#1B1814" stroke="#F2EFE6" stroke-width=".45" />
+            <path data-hf-id="hf-vkva" id="x-beak-u" d="M-7.9 -9.7 L-11.8 -8.7 L-7.9 -7.8 Z" fill="#E9A23B" />
+            <path data-hf-id="hf-j4yd" id="x-beak-l" d="M-7.9 -8.6 L-11.2 -8.2 L-7.9 -7.8 Z" fill="#C9822A" opacity="0" />
+            <circle data-hf-id="hf-cgpu" cx="-5.7" cy="-9.6" r=".95" fill="#1B1814" stroke="#E9A23B" stroke-width=".5" />
+            <path data-hf-id="hf-zr4f" d="M-7.3 -11.6 L-4.2 -10.7" stroke="#F2EFE6" stroke-width=".55" stroke-linecap="round" />
+          </g>
+        </g>
+      </g>
+    </svg>
+
+  </div></div>
+      <audio data-hf-id="hf-nnao" id="music" class="clip" src="assets/audio/music.wav" data-start="0" data-duration="26.4" data-track-index="4" data-volume="0.45" data-end="26.4"></audio>
+      <audio data-hf-id="hf-pa54" id="typing" class="clip" src="assets/audio/typing.wav" data-start="22.9" data-duration="3.5" data-track-index="5" data-volume="0.45" data-end="26.4"></audio>
+      <audio data-hf-id="hf-a1iu" id="sfx-00-pop" class="clip" src="assets/sfx/pop.mp3" data-start="6.513" data-duration="0.72" data-track-index="6" data-volume="0.7" data-end="7.233"></audio>
+      <audio data-hf-id="hf-v30a" id="sfx-01-flap-light" class="clip" src="assets/sfx/flap-light.wav" data-start="9.775" data-duration="2.143" data-track-index="6" data-volume="0.8" data-end="11.918"></audio>
+      <audio data-hf-id="hf-eb2h" id="sfx-02-flap-short" class="clip" src="assets/sfx/flap-short.wav" data-start="11.417" data-duration="1.358" data-track-index="7" data-volume="0.6" data-end="12.775"></audio>
+      <audio data-hf-id="hf-kqgz" id="sfx-03-chirp-a" class="clip" src="assets/sfx/chirp-a.mp3" data-start="11.657" data-duration="0.309" data-track-index="8" data-volume="0.7" data-end="11.966"></audio>
+      <audio data-hf-id="hf-h3nv" id="sfx-04-chirp-b" class="clip" src="assets/sfx/chirp-b.mp3" data-start="12.016" data-duration="0.974" data-track-index="6" data-volume="0.6" data-end="12.99"></audio>
+      <audio data-hf-id="hf-i0nl" id="sfx-05-babies" class="clip" src="assets/sfx/babies.mp3" data-start="12.333" data-duration="1.762" data-track-index="8" data-volume="0.65" data-end="14.095"></audio>
+      <audio data-hf-id="hf-p1qs" id="sfx-06-notification" class="clip" src="assets/sfx/notification.mp3" data-start="14.804" data-duration="2.456" data-track-index="6" data-volume="0.9" data-end="17.26"></audio>
+      <audio data-hf-id="hf-29rp" id="sfx-07-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="16.76" data-duration="0.366" data-track-index="7" data-volume="1" data-end="17.126"></audio>
+      <audio data-hf-id="hf-9yi5" id="sfx-08-haptic" class="clip" src="assets/sfx/haptic.wav" data-start="17.653" data-duration="0.12" data-track-index="6" data-volume="0.7" data-end="17.773"></audio>
+      <audio data-hf-id="hf-s55e" id="sfx-09-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="18.471" data-duration="0.575" data-track-index="6" data-volume="0.75" data-end="19.046"></audio>
+      <audio data-hf-id="hf-venf" id="sfx-10-pop" class="clip" src="assets/sfx/pop.mp3" data-start="19.113" data-duration="0.72" data-track-index="6" data-volume="1" data-end="19.833"></audio>
+      <audio data-hf-id="hf-98qo" id="sfx-11-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="19.16" data-duration="2.116" data-track-index="7" data-volume="0.45" data-end="21.276"></audio>
+      <audio data-hf-id="hf-4f18" id="sfx-12-chirp-b" class="clip" src="assets/sfx/chirp-b.mp3" data-start="19.306" data-duration="0.974" data-track-index="8" data-volume="0.85" data-end="20.28"></audio>
+      <audio data-hf-id="hf-q7p2" id="sfx-13-flap-short" class="clip" src="assets/sfx/flap-short.wav" data-start="20.357" data-duration="1.358" data-track-index="6" data-volume="0.9" data-end="21.715"></audio>
+      <audio data-hf-id="hf-t6tj" id="sfx-14-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="25.071" data-duration="0.575" data-track-index="6" data-volume="0.45" data-end="25.646"></audio>
+      <audio data-hf-id="hf-c4ck" id="sfx-15-squawk" class="clip" src="assets/sfx/squawk.wav" data-start="25.593" data-duration="0.807" data-track-index="7" data-volume="1" data-end="26.4"></audio>
+      <!-- END:timeline -->
+    </div>
+    
+  <script type="text/hf-after-fonts">window.__timelines = window.__timelines || {};
+window.__timelines["main"] = gsap.timeline({ paused: true });</script><script type="text/hf-after-fonts" data-hf-scene="cuts">(function() {
+  (function() {
+    "use strict";
+    (() => {
+      function I(e) {
+        return e ? /[\w-]/.test(e) || e.charCodeAt(0) >= 128 : false;
+      }
+      function _(e) {
+        return e === " " || e === "	" || e === `
+` || e === "\r" || e === "\f";
+      }
+      var j = /^[0-9a-fA-F]{1,6}/;
+      function G(e) {
+        let n = e >= 55296 && e <= 57343;
+        return e === 0 || e > 1114111 || n ? 65533 : e;
+      }
+      function $(e, n) {
+        return e[n] === "\r" && e[n + 1] === `
+` ? n + 2 : _(e[n]) ? n + 1 : n;
+      }
+      function R(e, n) {
+        let t = e[n + 1];
+        if (t === void 0 || /[\n\r\f]/.test(t)) return null;
+        let i = j.exec(e.slice(n + 1, n + 7));
+        if (!i) return { value: t, end: n + 2 };
+        let o = G(Number.parseInt(i[0], 16));
+        return { value: String.fromCodePoint(o), end: $(e, n + 1 + i[0].length) };
+      }
+      function H(e, n) {
+        let t = (o) => I(o) && !/[0-9-]/.test(o), i = (o) => e[o] === "\\" && R(e, o) !== null;
+        return e[n] === "-" ? e[n + 1] === "-" || t(e[n + 1]) || i(n + 1) : t(e[n]) || i(n);
+      }
+      function y(e, n) {
+        let t = n;
+        for (; e.startsWith("/*", t); ) {
+          let i = e.indexOf("*/", t + 2);
+          t = i < 0 ? e.length : i + 2;
+        }
+        return t;
+      }
+      function A(e, n) {
+        let t = y(e, n);
+        for (; _(e[t]); ) t = y(e, t + 1);
+        return t;
+      }
+      function h(e, n) {
+        if (!H(e, n)) return null;
+        let t = n, i = "";
+        for (; t < e.length; ) {
+          let o = e[t];
+          if (o === "\\") {
+            let a = R(e, t);
+            if (!a) break;
+            i += a.value, t = a.end;
+            continue;
+          }
+          if (!I(o)) break;
+          i += o, t += 1;
+        }
+        return t === n ? null : { value: i, end: t };
+      }
+      var C = 45;
+      function T(e) {
+        return e >= 48 && e <= 57;
+      }
+      function z(e) {
+        return e >= 128 || e === C || e === 95 || T(e) || e >= 65 && e <= 90 || e >= 97 && e <= 122;
+      }
+      function J(e, n) {
+        let t = e.charCodeAt(n);
+        return t >= 1 && t <= 31 || t === 127 ? true : T(t) ? n === 0 || n === 1 && e.charCodeAt(0) === C : false;
+      }
+      function k(e) {
+        let n = "";
+        for (let t = 0; t < e.length; t += 1) {
+          let i = e.charCodeAt(t), o = e[t];
+          i === 0 ? n += "\uFFFD" : J(e, t) ? n += `\\${i.toString(16)} ` : t === 0 && e.length === 1 && i === C ? n += `\\${o}` : z(i) ? n += o : n += `\\${o}`;
+        }
+        return n;
+      }
+      var W = /\/\*(?:[^*]|\*(?!\/))*\*\/|\\(?:[0-9a-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[\s\S])|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|\[(?:\/\*(?:[^*]|\*(?!\/))*\*\/|\\[\s\S]|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|[^\]"'\\/]|\/(?!\*))*\]/g;
+      function Q(e) {
+        let n = new Array(e.length).fill(true);
+        for (let t of e.matchAll(W)) {
+          let i = t.index;
+          n.fill(false, i, i + t[0].length);
+        }
+        return n;
+      }
+      function q(e, n, t) {
+        if (n.length === 0 || !e.includes("#")) return e;
+        let i = new Set(n), o = Q(e), a = "", u = 0;
+        for (; u < e.length; ) {
+          let d = o[u] && e[u] === "#" ? h(e, u + 1) : null;
+          d && i.has(d.value) ? (a += t(d.value), u = d.end) : (a += e[u], u += 1);
+        }
+        return a;
+      }
+      function X(e) {
+        let n = "";
+        for (let t = 0; t < e.length; t += 1) {
+          if (e[t] === "\\") {
+            let i = e[t + 1];
+            if (i !== void 0 && /[\n\r\f]/.test(i)) {
+              t = $(e, t + 1) - 1;
+              continue;
+            }
+            let o = R(e, t);
+            if (o) {
+              n += o.value, t = o.end - 1;
+              continue;
+            }
+          }
+          n += e[t];
+        }
+        return n;
+      }
+      function N(e) {
+        return Array.from(e, (n) => {
+          let t = n.charCodeAt(0);
+          return t === 0 ? "\uFFFD" : t < 32 || t === 127 ? `\\${t.toString(16)} ` : n === '"' || n === "\\" ? `\\${n}` : n;
+        }).join("");
+      }
+      function Y(e, n) {
+        return e ? { kind: "any" } : n === void 0 ? { kind: "none" } : { kind: "named", prefix: n };
+      }
+      function Z(e, n) {
+        return e[n] === "|" && e[n + 1] !== "=";
+      }
+      function B(e, n) {
+        let t = e[n] === "*", i = t ? { value: "*", end: n + 1 } : h(e, n), o = y(e, i?.end ?? n);
+        if (!Z(e, o)) return t ? null : i ? { token: i, namespace: { kind: "none" } } : null;
+        let a = h(e, y(e, o + 1));
+        return a ? { token: a, namespace: Y(t, i?.value) } : null;
+      }
+      function K(e) {
+        if (e[0] !== "[") return null;
+        let n = A(e, 1), t = B(e, n);
+        if (!t) return null;
+        let { token: i, namespace: o } = t;
+        return { name: i.value, rawName: e.slice(n, i.end), namespace: o, end: i.end };
+      }
+      function ee(e, n) {
+        let t = /^(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)')/.exec(e.slice(n));
+        return t ? { value: X(t[1] ?? t[2]), end: n + t[0].length } : h(e, n);
+      }
+      function ne(e, n) {
+        let t = A(e, n), i = h(e, t);
+        if (i) {
+          if (!/^[is]$/i.test(i.value)) return null;
+          t = A(e, i.end);
+        }
+        return e[t] !== "]" || t !== e.length - 1 ? null : { flag: i?.value };
+      }
+      function F(e) {
+        let n = K(e);
+        if (!n) return null;
+        let t = A(e, n.end), o = ["=", "~=", "|=", "^=", "$=", "*="].find((d) => e.startsWith(d, t));
+        if (!o) return null;
+        let a = ee(e, A(e, t + o.length));
+        if (!a) return null;
+        let u = ne(e, a.end);
+        return u ? { name: n.name, rawName: n.rawName, namespace: n.namespace, operator: o, value: a.value, flag: u.flag } : null;
+      }
+      function E(e, n) {
+        return e.replace(W, (t) => t.startsWith("[") ? n(t) : t);
+      }
+      var re = "data-hf-svg-reference-aliases";
+      function O(e, n, t, i) {
+        let o = { "=": (s, r) => s === r, "~=": (s, r) => s.split(/[ \t\r\n\f]+/).includes(r), "|=": (s, r) => s === r || s.startsWith(r + "-"), "^=": (s, r) => s.startsWith(r), "$=": (s, r) => s.endsWith(r), "*=": (s, r) => s.includes(r) }, a = (s, r, l) => !r && l !== "=" && l !== "|=" ? false : o[l](s, r), u = (s) => s.replace(/[A-Z]/g, (r) => r.toLowerCase()), d = (s) => {
+          let r = F(s);
+          if (!r) return s;
+          let { name: l, rawName: g, namespace: m, operator: b, value: D, flag: w } = r;
+          if (m.kind === "named" != (i !== void 0)) return s;
+          let x = w?.toLowerCase() === "i" ? u : (S) => S, L = u(l), P = t.filter((S) => {
+            let V = m.kind === "none" ? S.name : S.localName, U = m.kind === "named" ? i.get(m.prefix) : null;
+            return (m.kind === "any" || S.namespaceURI === U) && u(V) === L;
+          }), v = /* @__PURE__ */ new Set([s]);
+          for (let S of P) a(x(S.before), x(D), b) && v.add(`[${g}="${N(S.after)}"${w ? ` ${w}` : ""}]`);
+          return v.size === 1 ? s : `:is(${[...v].join(", ")})`;
+        };
+        if (i) return E(e, d);
+        let p = new Map(n.map(({ id: s, replacement: r }) => [s, r])), f = /* @__PURE__ */ new Map();
+        for (let s of t) {
+          if (s.name !== "id" || s.before === s.after || p.has(s.before)) continue;
+          let r = f.get(s.before);
+          r || (r = /* @__PURE__ */ new Set([`#${k(s.before)}`]), f.set(s.before, r)), r.add(`#${k(s.after)}`);
+        }
+        for (let [s, r] of f) p.set(s, `:is(${[...r].join(", ")})`);
+        let c = q(e, [...p.keys()], (s) => p.get(s));
+        return E(c, d);
+      }
+      function se(e, n, t = true) {
+        let i = [], a = (t ? [...e.querySelectorAll(`[${n}]`)] : []).map((d) => d.getAttribute(n)), u = e.getAttribute?.(n);
+        u && a.unshift(u);
+        for (let d of a) {
+          let p;
+          try {
+            p = JSON.parse(d);
+          } catch {
+            continue;
+          }
+          if (!Array.isArray(p)) continue;
+          let f = p;
+          for (let c of f) {
+            if (!ie(c)) continue;
+            let { name: s, localName: r, namespaceURI: l, before: g, after: m } = c;
+            i.push({ name: s, localName: r, namespaceURI: l, before: g, after: m });
+          }
+        }
+        return i;
+      }
+      function ie(e) {
+        if (!e || typeof e != "object") return false;
+        let { name: n, localName: t, namespaceURI: i, before: o, after: a } = e;
+        return typeof n == "string" && typeof t == "string" && (i === null || typeof i == "string") && typeof o == "string" && typeof a == "string";
+      }
+      function oe(e) {
+        let n = [], t = [], i = false, o, a = /* @__PURE__ */ new WeakMap(), u = (f, c) => {
+          for (let s of f) {
+            if ("selectorText" in s) {
+              let r = s, l = a.get(r), g = r.selectorText, m = l?.applied === g ? l.authored : g, b = O(m, [], t, c);
+              b !== g && (r.selectorText = b), b === m ? a.delete(r) : a.set(r, { authored: m, applied: r.selectorText });
+            }
+            "cssRules" in s && u(s.cssRules, c);
+          }
+        }, d = () => {
+          if (t.length) for (let f of e.document.styleSheets) {
+            let c;
+            try {
+              c = f.cssRules;
+            } catch {
+              continue;
+            }
+            let s = /* @__PURE__ */ new Map();
+            for (let r of c) {
+              if (!("namespaceURI" in r)) continue;
+              let { prefix: l, namespaceURI: g } = r;
+              l && s.set(l, g || null);
+            }
+            s.size && u(c, s);
+          }
+        }, p = { rewrite: (f, c = []) => {
+          if (typeof f != "string" || !f.includes("#") && !f.includes("[")) return f;
+          let s = O(f, c.length ? [...c, ...n] : n, t);
+          if (s !== f) {
+            if (!o) {
+              let r = e.document.createElement("div");
+              o = r.matches.bind(r);
+            }
+            o(f);
+          }
+          return s;
+        }, refresh() {
+          t = se(e.document, re).filter((r) => r.before !== r.after);
+          let f = new Set(t.filter((r) => r.name === "id").map((r) => r.before)), c = /* @__PURE__ */ new Set();
+          n = [];
+          for (let r of e.document.querySelectorAll("[data-hf-authored-id][id]")) {
+            let l = r.getAttribute("data-hf-authored-id");
+            if (!l || l === r.id || c.has(l) || f.has(l)) continue;
+            c.add(l);
+            let g = N(l);
+            n.push({ id: l, replacement: `:is(#${k(l)}, [data-hf-authored-id="${g}"])` });
+          }
+          if (d(), i || !n.length && !t.length) return;
+          let s = e.Element.prototype;
+          s.querySelector = new Proxy(s.querySelector, { apply(r, l, g) {
+            return Reflect.apply(r, l, [p.rewrite(g[0])]);
+          } }), s.querySelectorAll = new Proxy(s.querySelectorAll, { apply(r, l, g) {
+            return Reflect.apply(r, l, [p.rewrite(g[0])]);
+          } }), i = true;
+        } };
+        e.__hfSvgSelectorAliases = p, p.refresh();
+      }
+      function M() {
+        let e = window;
+        e.__hfSvgSelectorAliases || oe(e);
+      }
+      M();
+    })();
+  })();
+  var __hfCompId = "cuts";
+  var __hfTimelineCompId = "cuts";
+  var __hfErrorLabel = "[HyperFrames] composition script error:";
+  var __hfAuthoredRootId = "root";
+  var __hfCompositionSrc = "compositions/cuts.html";
+  var __hfAuthoredRootAttr = "data-hf-authored-id";
+  var __hfEscapeAttr = function(value) {
+    return (value + "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  };
+  var __hfRootSelector = '[data-composition-id="cuts"]';
+  var __hfRoot = null;
+  var __hfRootSelectorPattern = `\\[\\s*data-composition-id\\s*=\\s*(?:"cuts"|'cuts')\\s*\\]`;
+  var __hfTimingSelectorPattern = `\\s*\\[\\s*data-(?:start|duration)\\s*=\\s*(?:"[^"]*"|'[^']*')\\s*\\]`;
+  var __hfAuthoredRootSelector = __hfAuthoredRootId ? "[" + __hfAuthoredRootAttr + '="' + __hfEscapeAttr(__hfAuthoredRootId) + '"]' : "";
+  var __hfAuthoredRootEntries = __hfAuthoredRootSelector ? [{ id: __hfAuthoredRootId, replacement: __hfAuthoredRootSelector }] : [];
+  var __hfNormalizeSelector = function(selector) {
+    if (!__hfCompId || typeof selector !== "string") return selector;
+    var normalized = selector.replace(new RegExp(__hfRootSelectorPattern + "(?:" + __hfTimingSelectorPattern + ")+", "g"), __hfRootSelector).replace(new RegExp("(?:" + __hfTimingSelectorPattern + ")+" + __hfRootSelectorPattern, "g"), __hfRootSelector);
+    return window.__hfSvgSelectorAliases.rewrite(normalized, __hfAuthoredRootEntries);
+  };
+  var __hfFindRoot = function() {
+    if (!__hfRoot && __hfRootSelector) {
+      __hfRoot = window.document.querySelector(__hfRootSelector);
+    }
+    return __hfRoot;
+  };
+  var __hfContains = function(node) {
+    var root = __hfFindRoot();
+    return !root || node === root || root.contains(node);
+  };
+  var __hfQueryAll = function(selector) {
+    var root = __hfFindRoot();
+    if (!root || typeof selector !== "string") {
+      return window.document.querySelectorAll(selector);
+    }
+    return Array.prototype.filter.call(window.document.querySelectorAll(__hfNormalizeSelector(selector)), function(node) {
+      return __hfContains(node);
+    });
+  };
+  var __hfQueryOne = function(selector) {
+    var matches = __hfQueryAll(selector);
+    return matches[0] || null;
+  };
+  var __hfGetElementById = function(id) {
+    var found = window.document.getElementById(id);
+    if (found && __hfContains(found)) return found;
+    var root = __hfFindRoot();
+    if (!root) return found || null;
+    var idValue = id + "";
+    if (__hfAuthoredRootId && __hfAuthoredRootId === idValue && root.getAttribute && root.getAttribute(__hfAuthoredRootAttr) === idValue) {
+      return root;
+    }
+    if (root.id === idValue) return root;
+    if (typeof root.querySelector !== "function") return null;
+    try {
+      var authoredRootMatch = root.querySelector("[" + __hfAuthoredRootAttr + '="' + __hfEscapeAttr(idValue) + '"]');
+      if (authoredRootMatch) return authoredRootMatch;
+    } catch {
+    }
+    if (typeof CSS !== "undefined" && CSS && typeof CSS.escape === "function") {
+      try {
+        return root.querySelector("#" + CSS.escape(idValue)) || null;
+      } catch {
+      }
+    }
+    try {
+      return root.querySelector('[id="' + __hfEscapeAttr(idValue) + '"]') || null;
+    } catch {
+    }
+    return null;
+  };
+  var __hfScopedDocument = typeof Proxy === "function" ? new Proxy(window.document, {
+    get: function(target, prop, receiver) {
+      if (prop === "querySelector") return __hfQueryOne;
+      if (prop === "querySelectorAll") return __hfQueryAll;
+      if (prop === "getElementById") return __hfGetElementById;
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  }) : window.document;
+  var __hfTimelineRegistryProxy = null;
+  var __hfGetTimelineRegistry = function() {
+    window.__timelines = window.__timelines || {};
+    if (!__hfCompId || __hfCompId === __hfTimelineCompId || typeof Proxy !== "function") {
+      return window.__timelines;
+    }
+    if (!__hfTimelineRegistryProxy) {
+      __hfTimelineRegistryProxy = new Proxy(window.__timelines, {
+        get: function(target, prop, receiver) {
+          if (prop !== __hfCompId) {
+            return Reflect.get(target, prop, target);
+          }
+          var runtimeValue = Reflect.get(target, __hfTimelineCompId, target);
+          return runtimeValue === void 0 ? Reflect.get(target, prop, target) : runtimeValue;
+        },
+        set: function(target, prop, value, receiver) {
+          if (prop !== __hfCompId) {
+            return Reflect.set(target, prop, value, target);
+          }
+          var authoredValue = Reflect.get(target, __hfCompId, target);
+          var ownsAuthored = authoredValue === void 0 || authoredValue === Reflect.get(target, __hfTimelineCompId, target);
+          var runtimeSet = Reflect.set(target, __hfTimelineCompId, value, target);
+          if (!ownsAuthored) return runtimeSet;
+          return Reflect.set(target, __hfCompId, value, target) && runtimeSet;
+        }
+      });
+    }
+    return __hfTimelineRegistryProxy;
+  };
+  var __hfScopedWindow = typeof Proxy === "function" ? new Proxy(window, {
+    get: function(target, prop, receiver) {
+      if (prop === "__timelines") return __hfGetTimelineRegistry();
+      if (prop === "__hyperframes") return __hfScopedHyperframes;
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" && value.prototype === void 0 ? value.bind(target) : value;
+    },
+    set: function(target, prop, value, receiver) {
+      if (prop === "__timelines") {
+        if (value === __hfTimelineRegistryProxy) return true;
+        target.__timelines = value || {};
+        __hfTimelineRegistryProxy = null;
+        return true;
+      }
+      return Reflect.set(target, prop, value, target);
+    }
+  }) : window;
+  var __hfResolveGsapTarget = function(target) {
+    if (typeof target === "string") return __hfQueryAll(target);
+    if (!Array.isArray(target)) return target;
+    return target.reduce(function(resolved, item) {
+      if (typeof item === "string") {
+        return resolved.concat(Array.prototype.slice.call(__hfQueryAll(item)));
+      }
+      resolved.push(item);
+      return resolved;
+    }, []);
+  };
+  var __hfScopeTimeline = function(timeline) {
+    if (!timeline || timeline.__hfScopedCompositionRoot === __hfFindRoot()) return timeline;
+    ["to", "from", "fromTo", "set"].forEach(function(method) {
+      var original = timeline[method];
+      if (typeof original !== "function") return;
+      timeline[method] = function(target) {
+        var args = Array.prototype.slice.call(arguments);
+        args[0] = __hfResolveGsapTarget(target);
+        return original.apply(timeline, args);
+      };
+    });
+    try {
+      Object.defineProperty(timeline, "__hfScopedCompositionRoot", {
+        value: __hfFindRoot(),
+        configurable: true
+      });
+    } catch {
+    }
+    return timeline;
+  };
+  var __hfBaseGsap = typeof gsap === "undefined" ? window.gsap : gsap;
+  var __hfScopedGsap = !__hfBaseGsap || typeof Proxy !== "function" ? __hfBaseGsap : new Proxy(__hfBaseGsap, {
+    get: function(target, prop, receiver) {
+      if (prop === "timeline") {
+        return function() {
+          return __hfScopeTimeline(target.timeline.apply(target, arguments));
+        };
+      }
+      if (prop === "to" || prop === "from" || prop === "fromTo" || prop === "set") {
+        return function(firstArg) {
+          var args = Array.prototype.slice.call(arguments);
+          args[0] = __hfResolveGsapTarget(firstArg);
+          return target[prop].apply(target, args);
+        };
+      }
+      if (prop === "utils" && target.utils && typeof Proxy === "function") {
+        return new Proxy(target.utils, {
+          get: function(utilsTarget, utilsProp, utilsReceiver) {
+            if (utilsProp === "toArray") {
+              return function(firstArg) {
+                var args = Array.prototype.slice.call(arguments);
+                args[0] = __hfResolveGsapTarget(firstArg);
+                return utilsTarget.toArray.apply(utilsTarget, args);
+              };
+            }
+            if (utilsProp === "selector") {
+              return function(base) {
+                var baseEl = typeof base === "string" ? __hfQueryOne(base) : base;
+                var root = baseEl || __hfFindRoot();
+                return function(selector) {
+                  if (!root || typeof selector !== "string") return [];
+                  return Array.prototype.filter.call(
+                    window.document.querySelectorAll(__hfNormalizeSelector(selector)),
+                    function(node) {
+                      return node === root || typeof root.contains === "function" && root.contains(node);
+                    }
+                  );
+                };
+              };
+            }
+            var value2 = Reflect.get(utilsTarget, utilsProp, utilsTarget);
+            return typeof value2 === "function" ? value2.bind(utilsTarget) : value2;
+          }
+        });
+      }
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  });
+  var __hfBaseHyperframes = window.__hyperframes;
+  var __hfScopedHyperframes = !__hfBaseHyperframes ? __hfBaseHyperframes : Object.assign({}, __hfBaseHyperframes, {
+    assetUrl: function(path) {
+      var page = window.document.baseURI;
+      return new URL(path, __hfCompositionSrc ? new URL(__hfCompositionSrc, page) : page).href;
+    },
+    getVariables: function() {
+      var byComp = window.__hfVariablesByComp;
+      var scoped = byComp && __hfTimelineCompId ? byComp[__hfTimelineCompId] : null;
+      return scoped ? Object.assign({}, scoped) : {};
+    }
+  });
+  var __hfRun = function() {
+    var report = window.__hfScriptState;
+    if (typeof report === "function") report("start", __hfCompositionSrc || "index.html");
+    try {
+      (function(document, gsap2, window2, __hyperframes) {
+        (function() {
+          const K = window2.KOSA, B = 60 / K.bpm, INK = K.colors.ink, CREAM = K.colors.cream;
+          const NS = "http://www.w3.org/2000/svg";
+          const $ = (id) => document.getElementById(id);
+          const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+          const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+          const lerp = (a, b, p) => a + (b - a) * p;
+          const E = (n) => gsap2.parseEase(n);
+          const eOut = E("power3.out"), eIn = E("power3.in"), eInOut = E("power2.inOut"), eBack = E("back.out(2.2)");
+          const at = (beat) => beat * B;
+          const TOTAL = at(K.end);
+          const f2 = (v) => v.toFixed(2);
+          const hash = (i) => {
+            const s = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+            return s - Math.floor(s);
+          };
+          const vn = (x) => {
+            const i = Math.floor(x), f = x - i, s = f * f * (3 - 2 * f);
+            return lerp(hash(i), hash(i + 1), s) * 2 - 1;
+          };
+          function piecewise(keys, b) {
+            if (b <= keys[0][0]) return keys[0][1];
+            for (let i = 1; i < keys.length; i++) if (b <= keys[i][0]) return lerp(keys[i - 1][1], keys[i][1], (b - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]));
+            return keys[keys.length - 1][1];
+          }
+          const dayF = (t) => {
+            const b = t / B;
+            for (let i = 1; i < K.days.length; i++) if (K.days[i][0] - K.days[i - 1][0] < 0.05 && b >= K.days[i - 1][0] && b < K.days[i][0]) return K.days[i - 1][1];
+            return piecewise(K.days, b);
+          };
+          const dayAt = (t) => Math.round(dayF(t));
+          const LANDINGS = K.days.filter((k, i) => i > 0 && k[1] !== K.days[i - 1][1]).map((k) => at(k[0]));
+          const jumpT = (t) => {
+            let l = -9;
+            LANDINGS.forEach((x) => {
+              if (x <= t) l = x;
+            });
+            return l;
+          };
+          const dark = (t) => {
+            let g = "cream";
+            K.grounds.forEach(([b, v]) => {
+              if (t >= at(b)) g = v;
+            });
+            return g === "ink";
+          };
+          const byDay = (d, v) => piecewise([[1, v[0]], [14, v[1]], [21, v[2]], [30, v[3]], [40, v[4]]], d);
+          const HX = 50, HY = 46, RX = 20, RY = 24, N = 72;
+          function ell(u) {
+            const a = Math.PI + u * Math.PI, c = Math.cos(a), s = Math.sin(a);
+            let nx = c / RX, ny = s / RY;
+            const l = Math.hypot(nx, ny);
+            return [HX + RX * c, HY + RY * s, nx / l, ny / l];
+          }
+          function hairState(t) {
+            const d = dayF(t);
+            return {
+              d,
+              top: byDay(d, [2.6, 6.2, 8.2, 11.5, 15.5]),
+              side: byDay(d, [0.5, 2.4, 3.4, 5.2, 7.6]),
+              mess: byDay(d, [0, 0.8, 1.3, 2.2, 3.2]),
+              sLen: byDay(d, [0, 7.5, 8.5, 10, 12.5]),
+              beard: piecewise([[1, 0], [3, 0], [8, 0.3], [14, 0.65], [21, 1], [40, 1.7]], d),
+              sCount: byDay(d, [0, 10, 13, 19, 26]),
+              mullet: piecewise([[1, 0], [10, 0], [14, 9], [21, 40], [30, 45], [40, 50]], d),
+              bangs: byDay(d, [0, 0.4, 1.2, 3.5, 6]),
+              fadeLow: piecewise([[1, 0.2], [9, 1]], d),
+              boil: Math.floor(t * 12)
+            };
+          }
+          function outerAt(H, u) {
+            const [x, y, nx, ny] = ell(u), S = Math.sin(Math.PI * u);
+            let T = H.top * Math.pow(S, 1.2) + H.side * (1 - S);
+            T += H.mess * (0.55 * vn(u * 7 + 3.1) + 0.45 * vn(u * 17 + 9.7));
+            T += H.mess * 1.2 * Math.pow(Math.max(0, Math.sin(u * Math.PI * 9 + 1.3)), 8);
+            T += H.mess * 0.16 * vn(u * 23 + H.boil * 5.3);
+            T = Math.max(0.25, T);
+            return [x + nx * T, y + ny * T, nx, ny];
+          }
+          function curve(pts, moveTo = true) {
+            let d = moveTo ? `M${f2(pts[0][0])} ${f2(pts[0][1])}` : `L${f2(pts[0][0])} ${f2(pts[0][1])}`;
+            for (let i = 0; i < pts.length - 1; i++) {
+              const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+              d += `C${f2(p1[0] + (p2[0] - p0[0]) / 6)} ${f2(p1[1] + (p2[1] - p0[1]) / 6)} ${f2(p2[0] - (p3[0] - p1[0]) / 6)} ${f2(p2[1] - (p3[1] - p1[1]) / 6)} ${f2(p2[0])} ${f2(p2[1])}`;
+            }
+            return d;
+          }
+          function hairPath(H) {
+            const outer = [], inner = [];
+            for (let i = 0; i <= N; i++) {
+              const p = outerAt(H, i / N);
+              outer.push([p[0], p[1]]);
+            }
+            for (let i = N; i >= 0; i--) {
+              const u = i / N, a = Math.PI + u * Math.PI, S = Math.sin(Math.PI * u);
+              let y = 42 + 18 * Math.sin(a) + H.bangs * Math.pow(S, 2.5) + H.mess * 0.45 * vn(u * 13 + 4.2 + H.boil * 0.7) * S;
+              inner.push([50 + 18.6 * Math.cos(a), y]);
+            }
+            return curve(outer) + curve(inner, false) + "Z";
+          }
+          function mulletPath(H) {
+            if (H.mullet < 0.3) return "";
+            const L = H.mullet, by = 46 + L, flare = Math.min(1, L / 40) * 4, n = 12, bottom = [];
+            for (let i = 0; i <= n; i++) {
+              const u = i / n, x = lerp(33 - flare * 1.6, 67 + flare * 1.6, u);
+              const flick = Math.pow(Math.max(0, Math.sin(u * Math.PI * 6 + 0.6)), 4) * (2 + H.mess * 1.4);
+              bottom.push([x + H.mess * 0.4 * vn(u * 9 + H.boil * 0.8), by - 2.5 * Math.sin(Math.PI * u) + flick + H.mess * 0.5 * vn(u * 11 + 2 + H.boil)]);
+            }
+            const left = [[38, 58], [35.5, 66], [33.5 - flare, by - L * 0.25], bottom[0]];
+            const right = [bottom[n], [66.5 + flare, by - L * 0.25], [64.5, 66], [62, 58]];
+            return curve(left) + curve(bottom, false) + curve(right, false) + "Z";
+          }
+          function beardPath(H) {
+            const a = H.beard;
+            if (a < 0.02) return "";
+            const L = Math.max(0, a - 0.35) * 6, mess = Math.max(0, a - 0.6) * 1.8, out = [];
+            for (let i = 0; i <= 24; i++) {
+              const u = i / 24, ang = Math.PI * (0.06 + 0.88 * u), c = Math.cos(ang), sn = Math.sin(ang);
+              const chin = Math.pow(Math.sin(Math.PI * u), 1.6);
+              const r = 0.4 + L * chin + mess * (0.6 * vn(u * 11 + 5.1 + H.boil * 0.6) + 0.5 * Math.pow(Math.max(0, Math.sin(u * Math.PI * 7)), 6));
+              out.push([50 + (20 + r * 0.7) * c, 46 + (24 + r) * sn]);
+            }
+            const cheek = [[30.4, 48.5], [34.5, 53.5], [41, 55.2], [50, 53.4], [59, 55.2], [65.5, 53.5], [69.6, 48.5]];
+            const hole = `M45.6 57.6 Q50 55.6 54.4 57.6 Q50 60.6 45.6 57.6 Z`;
+            return curve(out) + curve(cheek, false) + "Z" + hole;
+          }
+          const STR = [];
+          for (let i = 0; i < 26; i++) {
+            const r = (k) => hash(i * 7.31 + k * 1.77 + 0.5);
+            const pref = [0.5, 0.42, 0.58, 0.33, 0.66, 0.47, 0.25, 0.75, 0.38, 0.62];
+            STR.push({ u: i < pref.length ? pref[i] + (r(1) - 0.5) * 0.04 : 0.08 + 0.84 * r(1), a: (r(2) - 0.5) * 1.1, l: 0.55 + 0.6 * r(3), c: (r(4) - 0.5) * 2 });
+          }
+          const strandEls = STR.map(() => {
+            const p = document.createElementNS(NS, "path");
+            $("c-strands").appendChild(p);
+            return p;
+          });
+          function drawStrands(H) {
+            STR.forEach((s, i) => {
+              const on = clamp(H.sCount - i, 0, 1);
+              if (on <= 0 || H.sLen < 0.2) {
+                strandEls[i].setAttribute("d", "");
+                return;
+              }
+              const [x, y, nx, ny] = outerAt(H, s.u);
+              const ang = s.a * Math.min(1, 0.4 + H.mess * 0.4) + 0.08 * vn(i * 3.3 + H.boil * 0.9) * H.mess;
+              const dx = nx * Math.cos(ang) - ny * Math.sin(ang), dy = nx * Math.sin(ang) + ny * Math.cos(ang);
+              const len = H.sLen * s.l * on, rx = x - nx * 1.2, ry = y - ny * 1.2, tx = rx + dx * len, ty = ry + dy * len;
+              const bend = len * 0.35 * s.c * (0.4 + H.mess * 0.25), cx = rx + dx * len * 0.55 - dy * bend, cy = ry + dy * len * 0.55 + dx * bend;
+              strandEls[i].setAttribute("d", `M${f2(rx)} ${f2(ry)}Q${f2(cx)} ${f2(cy)} ${f2(tx)} ${f2(ty)}`);
+            });
+          }
+          const FACES = {
+            happy: { mw: 5.6, mc: 2.6, open: 1, hap: 0, by: 42.6, bt: 0, lx: 0, ly: 0 },
+            up: { mw: 4.2, mc: 0.5, open: 1, hap: 0, by: 41.6, bt: -0.5, lx: 0.2, ly: -1.1 },
+            annoyed: { mw: 4.4, mc: -0.3, open: 1, hap: 0, by: 43.2, bt: 1.1, lx: -1.4, ly: 0.1 },
+            upBird: { mw: 3.2, mc: 0, open: 1.15, hap: 0, by: 41.4, bt: -0.4, lx: 0.1, ly: -1.3 },
+            deadpan: { mw: 4.6, mc: -0.5, open: 0.38, hap: 0, by: 43.4, bt: 0, lx: 0, ly: -0.2 },
+            grin: { mw: 7, mc: 4.2, open: 1, hap: 1, by: 42, bt: 0, lx: 0, ly: 0 },
+            watch: { mw: 6, mc: 3, open: 1, hap: 0, by: 42.2, bt: -0.2, lx: 1.4, ly: -1 }
+          };
+          const FACE_KEYS = K.faces, BLINKS = K.blinks;
+          function faceAt(t) {
+            const b = t / B;
+            let k = 0;
+            while (k + 1 < FACE_KEYS.length && b >= FACE_KEYS[k + 1][0]) k++;
+            const cur = FACES[FACE_KEYS[k][1]], prev = k ? FACES[FACE_KEYS[k - 1][1]] : cur;
+            const p = k ? eInOut(seg(t, at(FACE_KEYS[k][0]), at(FACE_KEYS[k][0]) + 0.24)) : 1;
+            const f = {};
+            for (const key in cur) f[key] = lerp(prev[key], cur[key], p);
+            f.hap = p > 0.5 ? cur.hap : prev.hap;
+            let blink = 0;
+            BLINKS.forEach((bb) => {
+              const q = seg(t, at(bb) - 0.02, at(bb) + 0.12);
+              if (q > 0 && q < 1) blink = Math.max(blink, Math.sin(Math.PI * q));
+            });
+            f.open *= 1 - 0.92 * blink;
+            return f;
+          }
+          function drawFace(f) {
+            const ey = 47.5 + f.ly;
+            ["l", "r"].forEach((s, i) => {
+              const x = i ? 56.5 : 43.5, e = $("c-eye-" + s);
+              if (f.hap) {
+                $("c-eyeh-" + s).setAttribute("d", `M${x - 1.7} ${ey + 0.5}Q${x} ${ey - 1.6} ${x + 1.7} ${ey + 0.5}`);
+                e.setAttribute("ry", 0);
+              } else {
+                $("c-eyeh-" + s).setAttribute("d", "");
+                e.setAttribute("cx", f2(x + f.lx));
+                e.setAttribute("cy", f2(ey));
+                e.setAttribute("ry", f2(Math.max(0.12, 1.35 * f.open)));
+              }
+            });
+            $("c-brow-l").setAttribute("d", `M40.6 ${f2(f.by - f.bt * 0.6)}L46 ${f2(f.by + f.bt * 0.6)}`);
+            $("c-brow-r").setAttribute("d", `M54 ${f2(f.by + f.bt * 0.6)}L59.4 ${f2(f.by - f.bt * 0.6)}`);
+            const my = 56.6, w = f.mw / 2, m = $("c-mouth");
+            if (f.mc > 3.4) {
+              m.setAttribute("d", `M${f2(50 - w)} ${my}Q50 ${f2(my + f.mc * 1.6)} ${f2(50 + w)} ${my}Z`);
+              m.setAttribute("fill", INK);
+            } else {
+              m.setAttribute("d", `M${f2(50 - w)} ${my}Q50 ${f2(my + f.mc)} ${f2(50 + w)} ${my}`);
+              m.setAttribute("fill", "none");
+            }
+          }
+          function nodY(t) {
+            const b = t / B, ph = b - Math.floor(b);
+            const amp = b < K.bird.land ? 0.8 : b >= K.snap + 0.25 ? 1 : 0;
+            return amp * Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * ph), 1.6);
+          }
+          function squash(t) {
+            const q = t - at(K.snap);
+            if (q < 0 || q > 0.4) return [1, 1];
+            if (q < 0.08) {
+              const p2 = q / 0.08;
+              return [lerp(1, 1.05, p2), lerp(1, 0.92, p2)];
+            }
+            if (q < 0.2) {
+              const p2 = (q - 0.08) / 0.12;
+              return [lerp(1.05, 0.98, p2), lerp(0.92, 1.04, p2)];
+            }
+            const p = eOut((q - 0.2) / 0.2);
+            return [lerp(0.98, 1, p), lerp(1.04, 1, p)];
+          }
+          function inflate(t) {
+            const a = at(K.snap - 0.5), s = at(K.snap);
+            if (t < a || t >= s) return { s: 1, x: 0 };
+            const p = (t - a) / (s - a);
+            return { s: 1 + 0.08 * E("power2.in")(p), x: (Math.floor(t * 30) % 2 ? 1 : -1) * 0.5 * p };
+          }
+          const headXf = (t) => {
+            const [sx, sy] = squash(t);
+            return { sx, sy, y: nodY(t) };
+          };
+          const toWorld = (x, y, hx, inf) => {
+            const x1 = 50 + (x - 50) * inf.s + inf.x, y1 = 46 + (y - 46) * inf.s;
+            return [50 + (x1 - 50) * hx.sx, 70 + (y1 - 70) * hx.sy + hx.y];
+          };
+          const POPS = [];
+          for (let i = 0; i < 12; i++) {
+            const p = document.createElementNS(NS, "path");
+            $("c-pop").appendChild(p);
+            POPS.push({ el: p, a: -Math.PI * (-0.08 + 1.16 * i / 11) });
+          }
+          function drawPop(t) {
+            const q = seg(t, at(K.snap), at(K.snap) + 0.32);
+            POPS.forEach((p) => {
+              if (q <= 0 || q >= 1) {
+                p.el.setAttribute("d", "");
+                return;
+              }
+              const r0 = 27 + 18 * eOut(q), r1 = r0 + 6 * (1 - q), c = Math.cos(p.a), s = Math.sin(p.a);
+              p.el.setAttribute("d", `M${f2(50 + c * r0 * 1.1)} ${f2(44 + s * r0)}L${f2(50 + c * r1 * 1.1)} ${f2(44 + s * r1)}`);
+            });
+          }
+          const TWIGS = [];
+          for (let i = 0; i < 16; i++) {
+            const r = (k) => hash(i * 3.91 + k * 2.13 + 11);
+            const x0 = -14 + 28 * r(1), x1 = x0 + (r(2) > 0.5 ? 1 : -1) * (8 + 8 * r(3)), y0 = -3 + 6 * r(4), y1 = -3 + 6 * r(5);
+            const p = document.createElementNS(NS, "path");
+            p.setAttribute("d", `M${f2(x0)} ${f2(y0)}Q${f2((x0 + x1) / 2)} ${f2(Math.max(y0, y1) + 2.5)} ${f2(x1)} ${f2(y1)}`);
+            p.setAttribute("stroke", i % 3 ? "#8A6A44" : "#4E3620");
+            p.setAttribute("stroke-width", i % 2 ? ".7" : ".5");
+            $("c-twigs").appendChild(p);
+            TWIGS.push(p);
+          }
+          const CHICKS = [-6.5, 0, 6.5].map((x, i) => {
+            const g = document.createElementNS(NS, "g");
+            g.innerHTML = `<circle class="ol" cx="0" cy="0" r="2.7" fill="#8C8378"/><path d="M-0.6 -2.6 L-1.2 -4 M0.4 -2.7 L0.7 -4.1" stroke="#8C8378" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="-1" cy="-0.6" r=".42" fill="#141414"/><circle cx="1" cy="-0.6" r=".42" fill="#141414"/><path class="bu" d="" fill="#F2B33D"/><path class="bl" d="" fill="#E39A2A"/>`;
+            $("c-chicks").appendChild(g);
+            return { g, x, at: K.bird.babies[i] };
+          });
+          const FLYERS = [0, 1, 2].map((i) => {
+            const g = document.createElementNS(NS, "g");
+            g.setAttribute("opacity", 0);
+            g.innerHTML = `<path class="w" d="" fill="#6F675E"/><circle class="ol" cx="0" cy="0" r="2.5" fill="#8C8378"/>
+          <circle cx="-0.9" cy="-0.6" r=".4" fill="#141414"/><circle cx="0.9" cy="-0.6" r=".4" fill="#141414"/><path d="M-0.9 0.5 L0.9 0.5 L0 1.7 Z" fill="#F2B33D"/>`;
+            $("c-art").appendChild(g);
+            return g;
+          });
+          function drawChicks(t) {
+            CHICKS.forEach((c, i) => {
+              const p = seg(t, at(c.at), at(c.at) + 0.25), y = lerp(4, -4.2, eBack(p));
+              const b = t / B * 2 + i * 0.67, ph = b - Math.floor(b);
+              const open = p > 0 ? 0.35 + 0.65 * Math.pow(Math.max(0, Math.sin(Math.PI * ph)), 2) : 0;
+              c.g.setAttribute("transform", `translate(${c.x} ${f2(y + (p >= 1 ? -0.5 * Math.sin(Math.PI * ph) : 0))})`);
+              c.g.querySelector(".bu").setAttribute("d", `M-1.3 0.7 Q0 ${f2(-0.2 - open * 1.4)} 1.3 0.7 Z`);
+              c.g.querySelector(".bl").setAttribute("d", `M-1.1 0.9 Q0 ${f2(1.6 + open * 1.4)} 1.1 0.9 Z`);
+            });
+          }
+          const WINGS = { fold: "M-2.4 -6.2 Q3.6 -8.6 8.2 -5.2 Q3 -3.2 -2.4 -4.2 Z", up: "M-0.6 -6.4 Q1.4 -16.6 9.6 -18.4 Q6.6 -10.6 3.2 -5.2 Z", down: "M-0.6 -4.8 Q2.6 2.2 8.6 4 Q5.6 -1.8 3.2 -4.2 Z" };
+          const qb = (p0, p1, p2, s) => [lerp(lerp(p0[0], p1[0], s), lerp(p1[0], p2[0], s), s), lerp(lerp(p0[1], p1[1], s), lerp(p1[1], p2[1], s), s)];
+          function birdPose(t, perchHair, perchNest, nestPos) {
+            const bd = K.bird, b = t / B, flap = Math.floor(t * 15) % 2 ? "up" : "down";
+            if (b < bd.flyIn) return null;
+            if (b < bd.land) {
+              const p2 = E("power2.out")(seg(b, bd.flyIn, bd.land)), [x2, y2] = qb([118, -78], [92, -70], perchHair, p2);
+              return { x: x2, y: y2, sy: 1, rot: lerp(-14, 0, p2), wing: p2 > 0.86 ? "fold" : flap, face: 1, head: 0, brow: 0 };
+            }
+            if (b < bd.grab) {
+              const q = seg(b, bd.nest - 0.3, bd.nest + 0.4);
+              const [x2, y2] = q > 0 ? [lerp(perchHair[0], perchNest[0], eInOut(q)), lerp(perchHair[1], perchNest[1], eInOut(q)) - Math.sin(Math.PI * q) * 3] : perchHair;
+              const land = seg(t, at(bd.land), at(bd.land) + 0.3);
+              const sy = land < 1 ? land < 0.3 ? lerp(1, 0.8, land / 0.3) : lerp(0.8, 1, eBack((land - 0.3) / 0.7)) : 1;
+              const head = [0, -12, 8, 0, 14, -6, 0, 10][Math.floor(b * 2) % 8];
+              return { x: x2, y: y2, sy, rot: 0, wing: q > 0 && q < 1 ? flap : "fold", face: b > 18 && b < 19.5 ? -1 : 1, head, brow: 0 };
+            }
+            const g = seg(b, bd.grab, bd.grab + 0.4), hover = [nestPos[0], nestPos[1] - 4 - 2 * Math.sin(t * 22)];
+            if (b < bd.leave) return { x: lerp(perchNest[0], hover[0], eOut(g)), y: lerp(perchNest[1], hover[1], eOut(g)), sy: 1, rot: 0, wing: flap, face: 1, head: -16, brow: seg(b, bd.grab + 0.25, bd.grab + 0.4) };
+            const p = E("power2.in")(seg(b, bd.leave, bd.gone)), [x, y] = qb(hover, [hover[0] + 30, hover[1] - 4], [140, -96], p);
+            return { x, y, sy: 1, rot: lerp(0, -20, p), wing: flap, face: -1, head: -8, brow: 1 };
+          }
+          function drawBird(pose) {
+            const el = $("c-bird");
+            if (!pose) {
+              el.setAttribute("opacity", 0);
+              return;
+            }
+            el.setAttribute("opacity", 1);
+            el.setAttribute("transform", `translate(${f2(pose.x)} ${f2(pose.y)}) rotate(${f2(pose.rot)}) scale(${pose.face} ${f2(pose.sy)})`);
+            $("c-wing").setAttribute("d", WINGS[pose.wing]);
+            $("c-bird-head").setAttribute("transform", `rotate(${f2(pose.head)} -3 -7)`);
+            $("c-bird-brow").setAttribute("opacity", f2(pose.brow));
+          }
+          function frame(code) {
+            if (code[0] === "T") return { s: 2.2, fy: Number(code.slice(1)), ay: 0.52 };
+            return { W: { s: 1, fy: 44, ay: 0.5 }, M: { s: 1.35, fy: 46, ay: 0.42 }, F: { s: 1.8, fy: 44, ay: 0.4 }, F2: { s: 2.05, fy: 45, ay: 0.4 } }[code];
+          }
+          function camera(t) {
+            const b = t / B;
+            let k = 0;
+            while (k + 1 < K.shots.length && b >= K.shots[k + 1][0]) k++;
+            const [b0, from, to] = K.shots[k], b1 = k + 1 < K.shots.length ? K.shots[k + 1][0] : K.end;
+            const p = seg(b, b0, b1), A = frame(from), Z = frame(to || from);
+            const q = to ? E("sine.inOut")(p) : p;
+            const sc = lerp(A.s, Z.s, q) * (to ? 1 : 1 + 0.05 * p) * (k > 0 ? 1 + 0.035 * (1 - eOut(seg(t, at(b0), at(b0) + 0.2))) : 1);
+            const fy = lerp(A.fy, Z.fy, q), ay = lerp(A.ay, Z.ay, q);
+            const w = 108 / sc, h = 192 / sc;
+            return `${f2(50 - w / 2)} ${f2(fy - ay * h)} ${f2(w)} ${f2(h)}`;
+          }
+          K.captions.forEach((c, i) => {
+            const d = document.createElement("div");
+            d.className = c.lines.length > 1 ? "c-cap two" : "c-cap";
+            d.id = "c-cap" + i;
+            d.innerHTML = c.lines.map((l) => `<span class="ln">${l}</span>`).join("") + (c.small ? `<span class="sm">${c.small}</span>` : "");
+            $("c-caps").appendChild(d);
+            if (c.size) d.querySelectorAll(".ln").forEach((ln) => {
+              ln.style.fontSize = `${c.size}px`;
+              ln.style.letterSpacing = `${(-c.size * 0.038).toFixed(1)}px`;
+            });
+          });
+          $("c-bubble-t").innerHTML = K.mama.text.join("<br>");
+          $("c-bubble-who").textContent = "\u2014 " + K.mama.who;
+          function drawType(t, isDark) {
+            const fg = isDark ? CREAM : INK, bg = isDark ? INK : CREAM;
+            $("c-bg").style.background = bg;
+            $("c-count").style.color = fg;
+            $("c-num").textContent = dayAt(t);
+            const jq = seg(t, jumpT(t), jumpT(t) + 0.14);
+            $("c-num").style.transform = `scale(${(1 + 0.08 * (1 - eOut(jq))).toFixed(4)})`;
+            K.captions.forEach((c, i) => {
+              const el = $("c-cap" + i), on = t >= at(c.at) && t < at(c.to);
+              el.style.display = on ? "block" : "none";
+              if (!on) return;
+              const q = seg(t, at(c.at), at(c.at) + 0.1);
+              el.style.transform = `scale(${(1 + 0.3 * (1 - eOut(q))).toFixed(4)})`;
+              el.querySelectorAll(".ln, .sm").forEach((ln) => {
+                ln.style.background = fg;
+                ln.style.color = bg;
+              });
+            });
+            const bi = seg(t, at(K.mama.at), at(K.mama.at) + 0.2), bo = seg(t, at(K.mama.out), at(K.mama.out) + 0.12);
+            $("c-bubble").style.transform = `scale(${Math.max(0, eBack(bi) * (1 - eIn(bo))).toFixed(4)})`;
+          }
+          function draw(t) {
+            const isDark = dark(t), H = hairState(t), hx = headXf(t), inf = inflate(t);
+            $("c-art").setAttribute("class", isDark ? "dark" : "");
+            $("c-art").setAttribute("viewBox", camera(t));
+            $("c-head").setAttribute("transform", `translate(0 ${f2(hx.y)}) translate(50 70) scale(${hx.sx.toFixed(4)} ${hx.sy.toFixed(4)}) translate(-50 -70)`);
+            $("c-hairg").setAttribute("transform", `translate(${f2(inf.x)} 0) translate(50 46) scale(${inf.s.toFixed(4)}) translate(-50 -46)`);
+            $("c-hair").setAttribute("d", hairPath(H));
+            $("c-fade-low").setAttribute("stop-opacity", H.fadeLow.toFixed(3));
+            drawStrands(H);
+            $("c-mullet").setAttribute("d", mulletPath(H));
+            $("c-beard").setAttribute("d", beardPath(H));
+            $("c-beard").setAttribute("fill-opacity", Math.min(1, 0.3 + H.beard).toFixed(3));
+            $("c-beard").style.strokeOpacity = Math.min(1, Math.max(0, (H.beard - 0.5) * 3)).toFixed(3);
+            drawFace(faceAt(t));
+            drawPop(t);
+            const tSnap = at(K.snap) - 1 / 60, b = t / B;
+            const topAt = (tt, u) => {
+              const o = outerAt(hairState(tt), u);
+              return toWorld(o[0], o[1] + 0.8, headXf(tt), inflate(tt));
+            };
+            let nestPos = topAt(Math.min(t, tSnap), 0.5);
+            if (b >= K.snap) nestPos = [nestPos[0], nestPos[1] + 1.5 * E("power2.in")(seg(b, K.snap + 0.15, K.bird.grab))];
+            const perchHair = topAt(Math.min(t, tSnap), 0.44), perchNest = [nestPos[0] + 11.5, nestPos[1] - 2.6];
+            const pose = birdPose(t, perchHair, perchNest, nestPos);
+            drawBird(pose);
+            const tLeave = at(K.bird.leave), carry = birdPose(tLeave - 1 / 120, perchHair, perchNest, nestPos);
+            const rel = carry ? [carry.x, carry.y + 4.5] : nestPos;
+            const nb = seg(b, K.bird.nest, K.bird.nest + 0.4), nest = $("c-nest");
+            if (nb <= 0) nest.setAttribute("opacity", 0);
+            else {
+              nest.setAttribute("opacity", 1);
+              let [nx, ny] = nestPos, rot = 0;
+              if (t >= tLeave) {
+                const q = (t - tLeave) / K.bird.drop;
+                nx = rel[0] - 52 * eOut(Math.min(1, q * 1.4));
+                ny = rel[1] - 6 * Math.sin(Math.PI * Math.min(1, q * 2.5)) + 170 * q * q;
+                rot = -95 * E("power1.in")(Math.min(1, q));
+              } else if (b >= K.bird.grab + 0.4 && pose) {
+                nx = pose.x;
+                ny = pose.y + 4.5;
+                rot = pose.rot * 0.5;
+              } else if (b >= K.bird.grab && pose) {
+                const g = seg(b, K.bird.grab, K.bird.grab + 0.4);
+                nx = lerp(nestPos[0], pose.x, g);
+                ny = lerp(nestPos[1], pose.y + 4.5, g);
+              }
+              nest.setAttribute("transform", `translate(${f2(nx)} ${f2(ny)}) rotate(${f2(rot)}) scale(${eBack(nb).toFixed(3)})`);
+              TWIGS.forEach((tw, i) => tw.setAttribute("opacity", b >= K.bird.nest + i * 0.025 ? 1 : 0));
+              $("c-chicks").setAttribute("opacity", t >= tLeave ? 0 : 1);
+              drawChicks(t);
+            }
+            FLYERS.forEach((g, i) => {
+              const t0 = tLeave + 0.04 * i, lag = 0.16 + 0.14 * i;
+              if (t < t0 || b >= K.bird.gone + 0.6) {
+                g.setAttribute("opacity", 0);
+                return;
+              }
+              const slot = [rel[0] + [-6.5, 0, 6.5][i], rel[1] - 4.2];
+              const lead = birdPose(Math.max(tLeave, t - lag), perchHair, perchNest, nestPos) || { x: slot[0], y: slot[1] };
+              const p = eOut(seg(t, t0, t0 + 0.3));
+              const x = lerp(slot[0], lead.x - 3 - 2 * i, p), y = lerp(slot[1], lead.y + 2 + 1.5 * i, p) - 2.5 * Math.sin(Math.PI * Math.min(1, (t - t0) / 0.3));
+              const up = Math.floor(t * 20 + i) % 2;
+              g.querySelector(".w").setAttribute("d", up ? "M-1 -0.5 L-4.4 -3.6 L-1.8 0.6 Z M1 -0.5 L4.4 -3.6 L1.8 0.6 Z" : "M-1 0 L-4.2 1.8 L-1.4 1.2 Z M1 0 L4.2 1.8 L1.4 1.2 Z");
+              g.setAttribute("opacity", 1);
+              g.setAttribute("transform", `translate(${f2(x)} ${f2(y)}) scale(0.9)`);
+            });
+            drawType(t, isDark);
+          }
+          const tl = gsap2.timeline({ paused: true });
+          tl.to({}, { duration: TOTAL }, 0);
+          tl.eventCallback("onUpdate", () => draw(tl.time()));
+          draw(0);
+          window2.__timelines["cuts"] = tl;
+        })();
+      }).call(window, __hfScopedDocument, __hfScopedGsap, __hfScopedWindow, __hfScopedHyperframes);
+    } catch (_err) {
+      console.error(__hfErrorLabel, __hfCompId, _err);
+    } finally {
+      if (typeof report === "function") report("finish", __hfCompositionSrc || "index.html");
+    }
+  };
+  var __hfRecordAnimations = function(run) {
+    if (window.__hfSceneAnimations === void 0) {
+      window.__hfSceneAnimations = window.document.querySelector('meta[name="hf-scene-parts"]') ? {} : null;
+    }
+    var byComp = window.__hfSceneAnimations;
+    var globalTimeline = __hfBaseGsap && __hfBaseGsap.globalTimeline;
+    if (!byComp || !globalTimeline || !__hfTimelineCompId) return run();
+    var before = globalTimeline.getChildren(false);
+    var autoRemove = globalTimeline.autoRemoveChildren;
+    globalTimeline.autoRemoveChildren = false;
+    run();
+    globalTimeline.autoRemoveChildren = autoRemove;
+    var recorded = byComp[__hfTimelineCompId] = byComp[__hfTimelineCompId] || [];
+    globalTimeline.getChildren(false).forEach(function(animation) {
+      if (before.indexOf(animation) >= 0) return;
+      recorded.push(animation);
+      if (autoRemove && !animation.getChildren && animation.totalProgress() === 1) globalTimeline.remove(animation);
+    });
+  };
+  __hfFindRoot();
+  __hfRecordAnimations(__hfRun);
+})();</script><script type="text/hf-after-fonts" data-hf-scene="booking">(function() {
+  (function() {
+    "use strict";
+    (() => {
+      function I(e) {
+        return e ? /[\w-]/.test(e) || e.charCodeAt(0) >= 128 : false;
+      }
+      function _(e) {
+        return e === " " || e === "	" || e === `
+` || e === "\r" || e === "\f";
+      }
+      var j = /^[0-9a-fA-F]{1,6}/;
+      function G(e) {
+        let n = e >= 55296 && e <= 57343;
+        return e === 0 || e > 1114111 || n ? 65533 : e;
+      }
+      function $(e, n) {
+        return e[n] === "\r" && e[n + 1] === `
+` ? n + 2 : _(e[n]) ? n + 1 : n;
+      }
+      function R(e, n) {
+        let t = e[n + 1];
+        if (t === void 0 || /[\n\r\f]/.test(t)) return null;
+        let i = j.exec(e.slice(n + 1, n + 7));
+        if (!i) return { value: t, end: n + 2 };
+        let o = G(Number.parseInt(i[0], 16));
+        return { value: String.fromCodePoint(o), end: $(e, n + 1 + i[0].length) };
+      }
+      function H(e, n) {
+        let t = (o) => I(o) && !/[0-9-]/.test(o), i = (o) => e[o] === "\\" && R(e, o) !== null;
+        return e[n] === "-" ? e[n + 1] === "-" || t(e[n + 1]) || i(n + 1) : t(e[n]) || i(n);
+      }
+      function y(e, n) {
+        let t = n;
+        for (; e.startsWith("/*", t); ) {
+          let i = e.indexOf("*/", t + 2);
+          t = i < 0 ? e.length : i + 2;
+        }
+        return t;
+      }
+      function A(e, n) {
+        let t = y(e, n);
+        for (; _(e[t]); ) t = y(e, t + 1);
+        return t;
+      }
+      function h(e, n) {
+        if (!H(e, n)) return null;
+        let t = n, i = "";
+        for (; t < e.length; ) {
+          let o = e[t];
+          if (o === "\\") {
+            let a = R(e, t);
+            if (!a) break;
+            i += a.value, t = a.end;
+            continue;
+          }
+          if (!I(o)) break;
+          i += o, t += 1;
+        }
+        return t === n ? null : { value: i, end: t };
+      }
+      var C = 45;
+      function T(e) {
+        return e >= 48 && e <= 57;
+      }
+      function z(e) {
+        return e >= 128 || e === C || e === 95 || T(e) || e >= 65 && e <= 90 || e >= 97 && e <= 122;
+      }
+      function J(e, n) {
+        let t = e.charCodeAt(n);
+        return t >= 1 && t <= 31 || t === 127 ? true : T(t) ? n === 0 || n === 1 && e.charCodeAt(0) === C : false;
+      }
+      function k(e) {
+        let n = "";
+        for (let t = 0; t < e.length; t += 1) {
+          let i = e.charCodeAt(t), o = e[t];
+          i === 0 ? n += "\uFFFD" : J(e, t) ? n += `\\${i.toString(16)} ` : t === 0 && e.length === 1 && i === C ? n += `\\${o}` : z(i) ? n += o : n += `\\${o}`;
+        }
+        return n;
+      }
+      var W = /\/\*(?:[^*]|\*(?!\/))*\*\/|\\(?:[0-9a-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[\s\S])|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|\[(?:\/\*(?:[^*]|\*(?!\/))*\*\/|\\[\s\S]|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|[^\]"'\\/]|\/(?!\*))*\]/g;
+      function Q(e) {
+        let n = new Array(e.length).fill(true);
+        for (let t of e.matchAll(W)) {
+          let i = t.index;
+          n.fill(false, i, i + t[0].length);
+        }
+        return n;
+      }
+      function q(e, n, t) {
+        if (n.length === 0 || !e.includes("#")) return e;
+        let i = new Set(n), o = Q(e), a = "", u = 0;
+        for (; u < e.length; ) {
+          let d = o[u] && e[u] === "#" ? h(e, u + 1) : null;
+          d && i.has(d.value) ? (a += t(d.value), u = d.end) : (a += e[u], u += 1);
+        }
+        return a;
+      }
+      function X(e) {
+        let n = "";
+        for (let t = 0; t < e.length; t += 1) {
+          if (e[t] === "\\") {
+            let i = e[t + 1];
+            if (i !== void 0 && /[\n\r\f]/.test(i)) {
+              t = $(e, t + 1) - 1;
+              continue;
+            }
+            let o = R(e, t);
+            if (o) {
+              n += o.value, t = o.end - 1;
+              continue;
+            }
+          }
+          n += e[t];
+        }
+        return n;
+      }
+      function N(e) {
+        return Array.from(e, (n) => {
+          let t = n.charCodeAt(0);
+          return t === 0 ? "\uFFFD" : t < 32 || t === 127 ? `\\${t.toString(16)} ` : n === '"' || n === "\\" ? `\\${n}` : n;
+        }).join("");
+      }
+      function Y(e, n) {
+        return e ? { kind: "any" } : n === void 0 ? { kind: "none" } : { kind: "named", prefix: n };
+      }
+      function Z(e, n) {
+        return e[n] === "|" && e[n + 1] !== "=";
+      }
+      function B(e, n) {
+        let t = e[n] === "*", i = t ? { value: "*", end: n + 1 } : h(e, n), o = y(e, i?.end ?? n);
+        if (!Z(e, o)) return t ? null : i ? { token: i, namespace: { kind: "none" } } : null;
+        let a = h(e, y(e, o + 1));
+        return a ? { token: a, namespace: Y(t, i?.value) } : null;
+      }
+      function K(e) {
+        if (e[0] !== "[") return null;
+        let n = A(e, 1), t = B(e, n);
+        if (!t) return null;
+        let { token: i, namespace: o } = t;
+        return { name: i.value, rawName: e.slice(n, i.end), namespace: o, end: i.end };
+      }
+      function ee(e, n) {
+        let t = /^(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)')/.exec(e.slice(n));
+        return t ? { value: X(t[1] ?? t[2]), end: n + t[0].length } : h(e, n);
+      }
+      function ne(e, n) {
+        let t = A(e, n), i = h(e, t);
+        if (i) {
+          if (!/^[is]$/i.test(i.value)) return null;
+          t = A(e, i.end);
+        }
+        return e[t] !== "]" || t !== e.length - 1 ? null : { flag: i?.value };
+      }
+      function F(e) {
+        let n = K(e);
+        if (!n) return null;
+        let t = A(e, n.end), o = ["=", "~=", "|=", "^=", "$=", "*="].find((d) => e.startsWith(d, t));
+        if (!o) return null;
+        let a = ee(e, A(e, t + o.length));
+        if (!a) return null;
+        let u = ne(e, a.end);
+        return u ? { name: n.name, rawName: n.rawName, namespace: n.namespace, operator: o, value: a.value, flag: u.flag } : null;
+      }
+      function E(e, n) {
+        return e.replace(W, (t) => t.startsWith("[") ? n(t) : t);
+      }
+      var re = "data-hf-svg-reference-aliases";
+      function O(e, n, t, i) {
+        let o = { "=": (s, r) => s === r, "~=": (s, r) => s.split(/[ \t\r\n\f]+/).includes(r), "|=": (s, r) => s === r || s.startsWith(r + "-"), "^=": (s, r) => s.startsWith(r), "$=": (s, r) => s.endsWith(r), "*=": (s, r) => s.includes(r) }, a = (s, r, l) => !r && l !== "=" && l !== "|=" ? false : o[l](s, r), u = (s) => s.replace(/[A-Z]/g, (r) => r.toLowerCase()), d = (s) => {
+          let r = F(s);
+          if (!r) return s;
+          let { name: l, rawName: g, namespace: m, operator: b, value: D, flag: w } = r;
+          if (m.kind === "named" != (i !== void 0)) return s;
+          let x = w?.toLowerCase() === "i" ? u : (S) => S, L = u(l), P = t.filter((S) => {
+            let V = m.kind === "none" ? S.name : S.localName, U = m.kind === "named" ? i.get(m.prefix) : null;
+            return (m.kind === "any" || S.namespaceURI === U) && u(V) === L;
+          }), v = /* @__PURE__ */ new Set([s]);
+          for (let S of P) a(x(S.before), x(D), b) && v.add(`[${g}="${N(S.after)}"${w ? ` ${w}` : ""}]`);
+          return v.size === 1 ? s : `:is(${[...v].join(", ")})`;
+        };
+        if (i) return E(e, d);
+        let p = new Map(n.map(({ id: s, replacement: r }) => [s, r])), f = /* @__PURE__ */ new Map();
+        for (let s of t) {
+          if (s.name !== "id" || s.before === s.after || p.has(s.before)) continue;
+          let r = f.get(s.before);
+          r || (r = /* @__PURE__ */ new Set([`#${k(s.before)}`]), f.set(s.before, r)), r.add(`#${k(s.after)}`);
+        }
+        for (let [s, r] of f) p.set(s, `:is(${[...r].join(", ")})`);
+        let c = q(e, [...p.keys()], (s) => p.get(s));
+        return E(c, d);
+      }
+      function se(e, n, t = true) {
+        let i = [], a = (t ? [...e.querySelectorAll(`[${n}]`)] : []).map((d) => d.getAttribute(n)), u = e.getAttribute?.(n);
+        u && a.unshift(u);
+        for (let d of a) {
+          let p;
+          try {
+            p = JSON.parse(d);
+          } catch {
+            continue;
+          }
+          if (!Array.isArray(p)) continue;
+          let f = p;
+          for (let c of f) {
+            if (!ie(c)) continue;
+            let { name: s, localName: r, namespaceURI: l, before: g, after: m } = c;
+            i.push({ name: s, localName: r, namespaceURI: l, before: g, after: m });
+          }
+        }
+        return i;
+      }
+      function ie(e) {
+        if (!e || typeof e != "object") return false;
+        let { name: n, localName: t, namespaceURI: i, before: o, after: a } = e;
+        return typeof n == "string" && typeof t == "string" && (i === null || typeof i == "string") && typeof o == "string" && typeof a == "string";
+      }
+      function oe(e) {
+        let n = [], t = [], i = false, o, a = /* @__PURE__ */ new WeakMap(), u = (f, c) => {
+          for (let s of f) {
+            if ("selectorText" in s) {
+              let r = s, l = a.get(r), g = r.selectorText, m = l?.applied === g ? l.authored : g, b = O(m, [], t, c);
+              b !== g && (r.selectorText = b), b === m ? a.delete(r) : a.set(r, { authored: m, applied: r.selectorText });
+            }
+            "cssRules" in s && u(s.cssRules, c);
+          }
+        }, d = () => {
+          if (t.length) for (let f of e.document.styleSheets) {
+            let c;
+            try {
+              c = f.cssRules;
+            } catch {
+              continue;
+            }
+            let s = /* @__PURE__ */ new Map();
+            for (let r of c) {
+              if (!("namespaceURI" in r)) continue;
+              let { prefix: l, namespaceURI: g } = r;
+              l && s.set(l, g || null);
+            }
+            s.size && u(c, s);
+          }
+        }, p = { rewrite: (f, c = []) => {
+          if (typeof f != "string" || !f.includes("#") && !f.includes("[")) return f;
+          let s = O(f, c.length ? [...c, ...n] : n, t);
+          if (s !== f) {
+            if (!o) {
+              let r = e.document.createElement("div");
+              o = r.matches.bind(r);
+            }
+            o(f);
+          }
+          return s;
+        }, refresh() {
+          t = se(e.document, re).filter((r) => r.before !== r.after);
+          let f = new Set(t.filter((r) => r.name === "id").map((r) => r.before)), c = /* @__PURE__ */ new Set();
+          n = [];
+          for (let r of e.document.querySelectorAll("[data-hf-authored-id][id]")) {
+            let l = r.getAttribute("data-hf-authored-id");
+            if (!l || l === r.id || c.has(l) || f.has(l)) continue;
+            c.add(l);
+            let g = N(l);
+            n.push({ id: l, replacement: `:is(#${k(l)}, [data-hf-authored-id="${g}"])` });
+          }
+          if (d(), i || !n.length && !t.length) return;
+          let s = e.Element.prototype;
+          s.querySelector = new Proxy(s.querySelector, { apply(r, l, g) {
+            return Reflect.apply(r, l, [p.rewrite(g[0])]);
+          } }), s.querySelectorAll = new Proxy(s.querySelectorAll, { apply(r, l, g) {
+            return Reflect.apply(r, l, [p.rewrite(g[0])]);
+          } }), i = true;
+        } };
+        e.__hfSvgSelectorAliases = p, p.refresh();
+      }
+      function M() {
+        let e = window;
+        e.__hfSvgSelectorAliases || oe(e);
+      }
+      M();
+    })();
+  })();
+  var __hfCompId = "booking";
+  var __hfTimelineCompId = "booking";
+  var __hfErrorLabel = "[HyperFrames] composition script error:";
+  var __hfAuthoredRootId = "root";
+  var __hfCompositionSrc = "compositions/booking.html";
+  var __hfAuthoredRootAttr = "data-hf-authored-id";
+  var __hfEscapeAttr = function(value) {
+    return (value + "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  };
+  var __hfRootSelector = '[data-composition-id="booking"]';
+  var __hfRoot = null;
+  var __hfRootSelectorPattern = `\\[\\s*data-composition-id\\s*=\\s*(?:"booking"|'booking')\\s*\\]`;
+  var __hfTimingSelectorPattern = `\\s*\\[\\s*data-(?:start|duration)\\s*=\\s*(?:"[^"]*"|'[^']*')\\s*\\]`;
+  var __hfAuthoredRootSelector = __hfAuthoredRootId ? "[" + __hfAuthoredRootAttr + '="' + __hfEscapeAttr(__hfAuthoredRootId) + '"]' : "";
+  var __hfAuthoredRootEntries = __hfAuthoredRootSelector ? [{ id: __hfAuthoredRootId, replacement: __hfAuthoredRootSelector }] : [];
+  var __hfNormalizeSelector = function(selector) {
+    if (!__hfCompId || typeof selector !== "string") return selector;
+    var normalized = selector.replace(new RegExp(__hfRootSelectorPattern + "(?:" + __hfTimingSelectorPattern + ")+", "g"), __hfRootSelector).replace(new RegExp("(?:" + __hfTimingSelectorPattern + ")+" + __hfRootSelectorPattern, "g"), __hfRootSelector);
+    return window.__hfSvgSelectorAliases.rewrite(normalized, __hfAuthoredRootEntries);
+  };
+  var __hfFindRoot = function() {
+    if (!__hfRoot && __hfRootSelector) {
+      __hfRoot = window.document.querySelector(__hfRootSelector);
+    }
+    return __hfRoot;
+  };
+  var __hfContains = function(node) {
+    var root = __hfFindRoot();
+    return !root || node === root || root.contains(node);
+  };
+  var __hfQueryAll = function(selector) {
+    var root = __hfFindRoot();
+    if (!root || typeof selector !== "string") {
+      return window.document.querySelectorAll(selector);
+    }
+    return Array.prototype.filter.call(window.document.querySelectorAll(__hfNormalizeSelector(selector)), function(node) {
+      return __hfContains(node);
+    });
+  };
+  var __hfQueryOne = function(selector) {
+    var matches = __hfQueryAll(selector);
+    return matches[0] || null;
+  };
+  var __hfGetElementById = function(id) {
+    var found = window.document.getElementById(id);
+    if (found && __hfContains(found)) return found;
+    var root = __hfFindRoot();
+    if (!root) return found || null;
+    var idValue = id + "";
+    if (__hfAuthoredRootId && __hfAuthoredRootId === idValue && root.getAttribute && root.getAttribute(__hfAuthoredRootAttr) === idValue) {
+      return root;
+    }
+    if (root.id === idValue) return root;
+    if (typeof root.querySelector !== "function") return null;
+    try {
+      var authoredRootMatch = root.querySelector("[" + __hfAuthoredRootAttr + '="' + __hfEscapeAttr(idValue) + '"]');
+      if (authoredRootMatch) return authoredRootMatch;
+    } catch {
+    }
+    if (typeof CSS !== "undefined" && CSS && typeof CSS.escape === "function") {
+      try {
+        return root.querySelector("#" + CSS.escape(idValue)) || null;
+      } catch {
+      }
+    }
+    try {
+      return root.querySelector('[id="' + __hfEscapeAttr(idValue) + '"]') || null;
+    } catch {
+    }
+    return null;
+  };
+  var __hfScopedDocument = typeof Proxy === "function" ? new Proxy(window.document, {
+    get: function(target, prop, receiver) {
+      if (prop === "querySelector") return __hfQueryOne;
+      if (prop === "querySelectorAll") return __hfQueryAll;
+      if (prop === "getElementById") return __hfGetElementById;
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  }) : window.document;
+  var __hfTimelineRegistryProxy = null;
+  var __hfGetTimelineRegistry = function() {
+    window.__timelines = window.__timelines || {};
+    if (!__hfCompId || __hfCompId === __hfTimelineCompId || typeof Proxy !== "function") {
+      return window.__timelines;
+    }
+    if (!__hfTimelineRegistryProxy) {
+      __hfTimelineRegistryProxy = new Proxy(window.__timelines, {
+        get: function(target, prop, receiver) {
+          if (prop !== __hfCompId) {
+            return Reflect.get(target, prop, target);
+          }
+          var runtimeValue = Reflect.get(target, __hfTimelineCompId, target);
+          return runtimeValue === void 0 ? Reflect.get(target, prop, target) : runtimeValue;
+        },
+        set: function(target, prop, value, receiver) {
+          if (prop !== __hfCompId) {
+            return Reflect.set(target, prop, value, target);
+          }
+          var authoredValue = Reflect.get(target, __hfCompId, target);
+          var ownsAuthored = authoredValue === void 0 || authoredValue === Reflect.get(target, __hfTimelineCompId, target);
+          var runtimeSet = Reflect.set(target, __hfTimelineCompId, value, target);
+          if (!ownsAuthored) return runtimeSet;
+          return Reflect.set(target, __hfCompId, value, target) && runtimeSet;
+        }
+      });
+    }
+    return __hfTimelineRegistryProxy;
+  };
+  var __hfScopedWindow = typeof Proxy === "function" ? new Proxy(window, {
+    get: function(target, prop, receiver) {
+      if (prop === "__timelines") return __hfGetTimelineRegistry();
+      if (prop === "__hyperframes") return __hfScopedHyperframes;
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" && value.prototype === void 0 ? value.bind(target) : value;
+    },
+    set: function(target, prop, value, receiver) {
+      if (prop === "__timelines") {
+        if (value === __hfTimelineRegistryProxy) return true;
+        target.__timelines = value || {};
+        __hfTimelineRegistryProxy = null;
+        return true;
+      }
+      return Reflect.set(target, prop, value, target);
+    }
+  }) : window;
+  var __hfResolveGsapTarget = function(target) {
+    if (typeof target === "string") return __hfQueryAll(target);
+    if (!Array.isArray(target)) return target;
+    return target.reduce(function(resolved, item) {
+      if (typeof item === "string") {
+        return resolved.concat(Array.prototype.slice.call(__hfQueryAll(item)));
+      }
+      resolved.push(item);
+      return resolved;
+    }, []);
+  };
+  var __hfScopeTimeline = function(timeline) {
+    if (!timeline || timeline.__hfScopedCompositionRoot === __hfFindRoot()) return timeline;
+    ["to", "from", "fromTo", "set"].forEach(function(method) {
+      var original = timeline[method];
+      if (typeof original !== "function") return;
+      timeline[method] = function(target) {
+        var args = Array.prototype.slice.call(arguments);
+        args[0] = __hfResolveGsapTarget(target);
+        return original.apply(timeline, args);
+      };
+    });
+    try {
+      Object.defineProperty(timeline, "__hfScopedCompositionRoot", {
+        value: __hfFindRoot(),
+        configurable: true
+      });
+    } catch {
+    }
+    return timeline;
+  };
+  var __hfBaseGsap = typeof gsap === "undefined" ? window.gsap : gsap;
+  var __hfScopedGsap = !__hfBaseGsap || typeof Proxy !== "function" ? __hfBaseGsap : new Proxy(__hfBaseGsap, {
+    get: function(target, prop, receiver) {
+      if (prop === "timeline") {
+        return function() {
+          return __hfScopeTimeline(target.timeline.apply(target, arguments));
+        };
+      }
+      if (prop === "to" || prop === "from" || prop === "fromTo" || prop === "set") {
+        return function(firstArg) {
+          var args = Array.prototype.slice.call(arguments);
+          args[0] = __hfResolveGsapTarget(firstArg);
+          return target[prop].apply(target, args);
+        };
+      }
+      if (prop === "utils" && target.utils && typeof Proxy === "function") {
+        return new Proxy(target.utils, {
+          get: function(utilsTarget, utilsProp, utilsReceiver) {
+            if (utilsProp === "toArray") {
+              return function(firstArg) {
+                var args = Array.prototype.slice.call(arguments);
+                args[0] = __hfResolveGsapTarget(firstArg);
+                return utilsTarget.toArray.apply(utilsTarget, args);
+              };
+            }
+            if (utilsProp === "selector") {
+              return function(base) {
+                var baseEl = typeof base === "string" ? __hfQueryOne(base) : base;
+                var root = baseEl || __hfFindRoot();
+                return function(selector) {
+                  if (!root || typeof selector !== "string") return [];
+                  return Array.prototype.filter.call(
+                    window.document.querySelectorAll(__hfNormalizeSelector(selector)),
+                    function(node) {
+                      return node === root || typeof root.contains === "function" && root.contains(node);
+                    }
+                  );
+                };
+              };
+            }
+            var value2 = Reflect.get(utilsTarget, utilsProp, utilsTarget);
+            return typeof value2 === "function" ? value2.bind(utilsTarget) : value2;
+          }
+        });
+      }
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  });
+  var __hfBaseHyperframes = window.__hyperframes;
+  var __hfScopedHyperframes = !__hfBaseHyperframes ? __hfBaseHyperframes : Object.assign({}, __hfBaseHyperframes, {
+    assetUrl: function(path) {
+      var page = window.document.baseURI;
+      return new URL(path, __hfCompositionSrc ? new URL(__hfCompositionSrc, page) : page).href;
+    },
+    getVariables: function() {
+      var byComp = window.__hfVariablesByComp;
+      var scoped = byComp && __hfTimelineCompId ? byComp[__hfTimelineCompId] : null;
+      return scoped ? Object.assign({}, scoped) : {};
+    }
+  });
+  var __hfRun = function() {
+    var report = window.__hfScriptState;
+    if (typeof report === "function") report("start", __hfCompositionSrc || "index.html");
+    try {
+      (function(document, gsap2, window2, __hyperframes) {
+        (function() {
+          const K = window2.KOSA, B = 60 / K.bpm;
+          const $ = (id) => document.getElementById(id);
+          const at = (beat) => (beat - K.push.at) * B;
+          $("b-title").textContent = K.push.title;
+          $("b-when").textContent = K.push.when;
+          $("b-body").textContent = K.push.body;
+          Screens.injectCss();
+          const ph = IPhone.create($("b-phone"), { id: "b-ph", time: "10:14", battery: 64 });
+          ph.content.innerHTML = Screens.done();
+          const tl = gsap2.timeline({ paused: true });
+          const tap = at(K.tap), out = at(K.phoneOut);
+          tl.fromTo("#b-push", { y: -420 }, { y: 0, duration: 0.55, ease: "expo.out" }, 0);
+          tl.fromTo("#b-finger", { opacity: 0, scale: 1.6, x: 60, y: 40 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.4, ease: "power3.out" }, tap - 0.45);
+          tl.to("#b-finger", { scale: 0.82, duration: 0.08, ease: "power2.in" }, tap - 0.06);
+          tl.to("#b-push", { scale: 0.965, duration: 0.08, ease: "power2.in" }, tap - 0.06);
+          tl.to("#b-finger", { opacity: 0, scale: 1.1, duration: 0.2, ease: "power2.out" }, tap + 0.06);
+          tl.to("#b-push", { y: -460, scale: 1, duration: 0.32, ease: "power3.in" }, tap + 0.06);
+          tl.to("#b-scrim", { opacity: 0.42, duration: 0.3, ease: "power2.out" }, tap);
+          tl.fromTo(ph.root, { scale: 1.86, y: 2500, rotation: 4 }, { y: 40, rotation: 0, duration: 0.5, ease: "expo.out" }, tap + 0.02);
+          gsap2.set("#done", { visibility: "visible", opacity: 1 });
+          const tb = tap + 0.12;
+          [[".rise", 0.16], [".rise2", 0.24], [".rise3", 0.34], [".rise4", 0.44]].forEach(([q, d]) => {
+            tl.fromTo(`#done ${q}`, { opacity: 0, y: -25 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, tb + d);
+          });
+          const tick = $("dn-tick"), len = tick.getTotalLength();
+          tl.fromTo(tick, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.36, ease: "power2.inOut" }, tb + 0.34);
+          tl.to(ph.root, { keyframes: { x: [0, -6, 6, -3, 3, 0] }, duration: 0.26, ease: "none" }, tb + 0.7);
+          tl.to(ph.root, { y: 2100, rotation: -3, duration: 0.34, ease: "power3.in" }, out - 0.3);
+          tl.to("#b-scrim", { opacity: 0, duration: 0.3, ease: "power2.in" }, out - 0.3);
+          window2.__timelines["booking"] = tl;
+        })();
+      }).call(window, __hfScopedDocument, __hfScopedGsap, __hfScopedWindow, __hfScopedHyperframes);
+    } catch (_err) {
+      console.error(__hfErrorLabel, __hfCompId, _err);
+    } finally {
+      if (typeof report === "function") report("finish", __hfCompositionSrc || "index.html");
+    }
+  };
+  var __hfRecordAnimations = function(run) {
+    if (window.__hfSceneAnimations === void 0) {
+      window.__hfSceneAnimations = window.document.querySelector('meta[name="hf-scene-parts"]') ? {} : null;
+    }
+    var byComp = window.__hfSceneAnimations;
+    var globalTimeline = __hfBaseGsap && __hfBaseGsap.globalTimeline;
+    if (!byComp || !globalTimeline || !__hfTimelineCompId) return run();
+    var before = globalTimeline.getChildren(false);
+    var autoRemove = globalTimeline.autoRemoveChildren;
+    globalTimeline.autoRemoveChildren = false;
+    run();
+    globalTimeline.autoRemoveChildren = autoRemove;
+    var recorded = byComp[__hfTimelineCompId] = byComp[__hfTimelineCompId] || [];
+    globalTimeline.getChildren(false).forEach(function(animation) {
+      if (before.indexOf(animation) >= 0) return;
+      recorded.push(animation);
+      if (autoRemove && !animation.getChildren && animation.totalProgress() === 1) globalTimeline.remove(animation);
+    });
+  };
+  __hfFindRoot();
+  __hfRecordAnimations(__hfRun);
+})();</script><script type="text/hf-after-fonts" data-hf-scene="endcard">(function() {
+  (function() {
+    "use strict";
+    (() => {
+      function I(e) {
+        return e ? /[\w-]/.test(e) || e.charCodeAt(0) >= 128 : false;
+      }
+      function _(e) {
+        return e === " " || e === "	" || e === `
+` || e === "\r" || e === "\f";
+      }
+      var j = /^[0-9a-fA-F]{1,6}/;
+      function G(e) {
+        let n = e >= 55296 && e <= 57343;
+        return e === 0 || e > 1114111 || n ? 65533 : e;
+      }
+      function $(e, n) {
+        return e[n] === "\r" && e[n + 1] === `
+` ? n + 2 : _(e[n]) ? n + 1 : n;
+      }
+      function R(e, n) {
+        let t = e[n + 1];
+        if (t === void 0 || /[\n\r\f]/.test(t)) return null;
+        let i = j.exec(e.slice(n + 1, n + 7));
+        if (!i) return { value: t, end: n + 2 };
+        let o = G(Number.parseInt(i[0], 16));
+        return { value: String.fromCodePoint(o), end: $(e, n + 1 + i[0].length) };
+      }
+      function H(e, n) {
+        let t = (o) => I(o) && !/[0-9-]/.test(o), i = (o) => e[o] === "\\" && R(e, o) !== null;
+        return e[n] === "-" ? e[n + 1] === "-" || t(e[n + 1]) || i(n + 1) : t(e[n]) || i(n);
+      }
+      function y(e, n) {
+        let t = n;
+        for (; e.startsWith("/*", t); ) {
+          let i = e.indexOf("*/", t + 2);
+          t = i < 0 ? e.length : i + 2;
+        }
+        return t;
+      }
+      function A(e, n) {
+        let t = y(e, n);
+        for (; _(e[t]); ) t = y(e, t + 1);
+        return t;
+      }
+      function h(e, n) {
+        if (!H(e, n)) return null;
+        let t = n, i = "";
+        for (; t < e.length; ) {
+          let o = e[t];
+          if (o === "\\") {
+            let a = R(e, t);
+            if (!a) break;
+            i += a.value, t = a.end;
+            continue;
+          }
+          if (!I(o)) break;
+          i += o, t += 1;
+        }
+        return t === n ? null : { value: i, end: t };
+      }
+      var C = 45;
+      function T(e) {
+        return e >= 48 && e <= 57;
+      }
+      function z(e) {
+        return e >= 128 || e === C || e === 95 || T(e) || e >= 65 && e <= 90 || e >= 97 && e <= 122;
+      }
+      function J(e, n) {
+        let t = e.charCodeAt(n);
+        return t >= 1 && t <= 31 || t === 127 ? true : T(t) ? n === 0 || n === 1 && e.charCodeAt(0) === C : false;
+      }
+      function k(e) {
+        let n = "";
+        for (let t = 0; t < e.length; t += 1) {
+          let i = e.charCodeAt(t), o = e[t];
+          i === 0 ? n += "\uFFFD" : J(e, t) ? n += `\\${i.toString(16)} ` : t === 0 && e.length === 1 && i === C ? n += `\\${o}` : z(i) ? n += o : n += `\\${o}`;
+        }
+        return n;
+      }
+      var W = /\/\*(?:[^*]|\*(?!\/))*\*\/|\\(?:[0-9a-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[\s\S])|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|\[(?:\/\*(?:[^*]|\*(?!\/))*\*\/|\\[\s\S]|"(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*'|[^\]"'\\/]|\/(?!\*))*\]/g;
+      function Q(e) {
+        let n = new Array(e.length).fill(true);
+        for (let t of e.matchAll(W)) {
+          let i = t.index;
+          n.fill(false, i, i + t[0].length);
+        }
+        return n;
+      }
+      function q(e, n, t) {
+        if (n.length === 0 || !e.includes("#")) return e;
+        let i = new Set(n), o = Q(e), a = "", u = 0;
+        for (; u < e.length; ) {
+          let d = o[u] && e[u] === "#" ? h(e, u + 1) : null;
+          d && i.has(d.value) ? (a += t(d.value), u = d.end) : (a += e[u], u += 1);
+        }
+        return a;
+      }
+      function X(e) {
+        let n = "";
+        for (let t = 0; t < e.length; t += 1) {
+          if (e[t] === "\\") {
+            let i = e[t + 1];
+            if (i !== void 0 && /[\n\r\f]/.test(i)) {
+              t = $(e, t + 1) - 1;
+              continue;
+            }
+            let o = R(e, t);
+            if (o) {
+              n += o.value, t = o.end - 1;
+              continue;
+            }
+          }
+          n += e[t];
+        }
+        return n;
+      }
+      function N(e) {
+        return Array.from(e, (n) => {
+          let t = n.charCodeAt(0);
+          return t === 0 ? "\uFFFD" : t < 32 || t === 127 ? `\\${t.toString(16)} ` : n === '"' || n === "\\" ? `\\${n}` : n;
+        }).join("");
+      }
+      function Y(e, n) {
+        return e ? { kind: "any" } : n === void 0 ? { kind: "none" } : { kind: "named", prefix: n };
+      }
+      function Z(e, n) {
+        return e[n] === "|" && e[n + 1] !== "=";
+      }
+      function B(e, n) {
+        let t = e[n] === "*", i = t ? { value: "*", end: n + 1 } : h(e, n), o = y(e, i?.end ?? n);
+        if (!Z(e, o)) return t ? null : i ? { token: i, namespace: { kind: "none" } } : null;
+        let a = h(e, y(e, o + 1));
+        return a ? { token: a, namespace: Y(t, i?.value) } : null;
+      }
+      function K(e) {
+        if (e[0] !== "[") return null;
+        let n = A(e, 1), t = B(e, n);
+        if (!t) return null;
+        let { token: i, namespace: o } = t;
+        return { name: i.value, rawName: e.slice(n, i.end), namespace: o, end: i.end };
+      }
+      function ee(e, n) {
+        let t = /^(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)')/.exec(e.slice(n));
+        return t ? { value: X(t[1] ?? t[2]), end: n + t[0].length } : h(e, n);
+      }
+      function ne(e, n) {
+        let t = A(e, n), i = h(e, t);
+        if (i) {
+          if (!/^[is]$/i.test(i.value)) return null;
+          t = A(e, i.end);
+        }
+        return e[t] !== "]" || t !== e.length - 1 ? null : { flag: i?.value };
+      }
+      function F(e) {
+        let n = K(e);
+        if (!n) return null;
+        let t = A(e, n.end), o = ["=", "~=", "|=", "^=", "$=", "*="].find((d) => e.startsWith(d, t));
+        if (!o) return null;
+        let a = ee(e, A(e, t + o.length));
+        if (!a) return null;
+        let u = ne(e, a.end);
+        return u ? { name: n.name, rawName: n.rawName, namespace: n.namespace, operator: o, value: a.value, flag: u.flag } : null;
+      }
+      function E(e, n) {
+        return e.replace(W, (t) => t.startsWith("[") ? n(t) : t);
+      }
+      var re = "data-hf-svg-reference-aliases";
+      function O(e, n, t, i) {
+        let o = { "=": (s, r) => s === r, "~=": (s, r) => s.split(/[ \t\r\n\f]+/).includes(r), "|=": (s, r) => s === r || s.startsWith(r + "-"), "^=": (s, r) => s.startsWith(r), "$=": (s, r) => s.endsWith(r), "*=": (s, r) => s.includes(r) }, a = (s, r, l) => !r && l !== "=" && l !== "|=" ? false : o[l](s, r), u = (s) => s.replace(/[A-Z]/g, (r) => r.toLowerCase()), d = (s) => {
+          let r = F(s);
+          if (!r) return s;
+          let { name: l, rawName: g, namespace: m, operator: b, value: D, flag: w } = r;
+          if (m.kind === "named" != (i !== void 0)) return s;
+          let x = w?.toLowerCase() === "i" ? u : (S) => S, L = u(l), P = t.filter((S) => {
+            let V = m.kind === "none" ? S.name : S.localName, U = m.kind === "named" ? i.get(m.prefix) : null;
+            return (m.kind === "any" || S.namespaceURI === U) && u(V) === L;
+          }), v = /* @__PURE__ */ new Set([s]);
+          for (let S of P) a(x(S.before), x(D), b) && v.add(`[${g}="${N(S.after)}"${w ? ` ${w}` : ""}]`);
+          return v.size === 1 ? s : `:is(${[...v].join(", ")})`;
+        };
+        if (i) return E(e, d);
+        let p = new Map(n.map(({ id: s, replacement: r }) => [s, r])), f = /* @__PURE__ */ new Map();
+        for (let s of t) {
+          if (s.name !== "id" || s.before === s.after || p.has(s.before)) continue;
+          let r = f.get(s.before);
+          r || (r = /* @__PURE__ */ new Set([`#${k(s.before)}`]), f.set(s.before, r)), r.add(`#${k(s.after)}`);
+        }
+        for (let [s, r] of f) p.set(s, `:is(${[...r].join(", ")})`);
+        let c = q(e, [...p.keys()], (s) => p.get(s));
+        return E(c, d);
+      }
+      function se(e, n, t = true) {
+        let i = [], a = (t ? [...e.querySelectorAll(`[${n}]`)] : []).map((d) => d.getAttribute(n)), u = e.getAttribute?.(n);
+        u && a.unshift(u);
+        for (let d of a) {
+          let p;
+          try {
+            p = JSON.parse(d);
+          } catch {
+            continue;
+          }
+          if (!Array.isArray(p)) continue;
+          let f = p;
+          for (let c of f) {
+            if (!ie(c)) continue;
+            let { name: s, localName: r, namespaceURI: l, before: g, after: m } = c;
+            i.push({ name: s, localName: r, namespaceURI: l, before: g, after: m });
+          }
+        }
+        return i;
+      }
+      function ie(e) {
+        if (!e || typeof e != "object") return false;
+        let { name: n, localName: t, namespaceURI: i, before: o, after: a } = e;
+        return typeof n == "string" && typeof t == "string" && (i === null || typeof i == "string") && typeof o == "string" && typeof a == "string";
+      }
+      function oe(e) {
+        let n = [], t = [], i = false, o, a = /* @__PURE__ */ new WeakMap(), u = (f, c) => {
+          for (let s of f) {
+            if ("selectorText" in s) {
+              let r = s, l = a.get(r), g = r.selectorText, m = l?.applied === g ? l.authored : g, b = O(m, [], t, c);
+              b !== g && (r.selectorText = b), b === m ? a.delete(r) : a.set(r, { authored: m, applied: r.selectorText });
+            }
+            "cssRules" in s && u(s.cssRules, c);
+          }
+        }, d = () => {
+          if (t.length) for (let f of e.document.styleSheets) {
+            let c;
+            try {
+              c = f.cssRules;
+            } catch {
+              continue;
+            }
+            let s = /* @__PURE__ */ new Map();
+            for (let r of c) {
+              if (!("namespaceURI" in r)) continue;
+              let { prefix: l, namespaceURI: g } = r;
+              l && s.set(l, g || null);
+            }
+            s.size && u(c, s);
+          }
+        }, p = { rewrite: (f, c = []) => {
+          if (typeof f != "string" || !f.includes("#") && !f.includes("[")) return f;
+          let s = O(f, c.length ? [...c, ...n] : n, t);
+          if (s !== f) {
+            if (!o) {
+              let r = e.document.createElement("div");
+              o = r.matches.bind(r);
+            }
+            o(f);
+          }
+          return s;
+        }, refresh() {
+          t = se(e.document, re).filter((r) => r.before !== r.after);
+          let f = new Set(t.filter((r) => r.name === "id").map((r) => r.before)), c = /* @__PURE__ */ new Set();
+          n = [];
+          for (let r of e.document.querySelectorAll("[data-hf-authored-id][id]")) {
+            let l = r.getAttribute("data-hf-authored-id");
+            if (!l || l === r.id || c.has(l) || f.has(l)) continue;
+            c.add(l);
+            let g = N(l);
+            n.push({ id: l, replacement: `:is(#${k(l)}, [data-hf-authored-id="${g}"])` });
+          }
+          if (d(), i || !n.length && !t.length) return;
+          let s = e.Element.prototype;
+          s.querySelector = new Proxy(s.querySelector, { apply(r, l, g) {
+            return Reflect.apply(r, l, [p.rewrite(g[0])]);
+          } }), s.querySelectorAll = new Proxy(s.querySelectorAll, { apply(r, l, g) {
+            return Reflect.apply(r, l, [p.rewrite(g[0])]);
+          } }), i = true;
+        } };
+        e.__hfSvgSelectorAliases = p, p.refresh();
+      }
+      function M() {
+        let e = window;
+        e.__hfSvgSelectorAliases || oe(e);
+      }
+      M();
+    })();
+  })();
+  var __hfCompId = "endcard";
+  var __hfTimelineCompId = "endcard";
+  var __hfErrorLabel = "[HyperFrames] composition script error:";
+  var __hfAuthoredRootId = "root";
+  var __hfCompositionSrc = "compositions/endcard.html";
+  var __hfAuthoredRootAttr = "data-hf-authored-id";
+  var __hfEscapeAttr = function(value) {
+    return (value + "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  };
+  var __hfRootSelector = '[data-composition-id="endcard"]';
+  var __hfRoot = null;
+  var __hfRootSelectorPattern = `\\[\\s*data-composition-id\\s*=\\s*(?:"endcard"|'endcard')\\s*\\]`;
+  var __hfTimingSelectorPattern = `\\s*\\[\\s*data-(?:start|duration)\\s*=\\s*(?:"[^"]*"|'[^']*')\\s*\\]`;
+  var __hfAuthoredRootSelector = __hfAuthoredRootId ? "[" + __hfAuthoredRootAttr + '="' + __hfEscapeAttr(__hfAuthoredRootId) + '"]' : "";
+  var __hfAuthoredRootEntries = __hfAuthoredRootSelector ? [{ id: __hfAuthoredRootId, replacement: __hfAuthoredRootSelector }] : [];
+  var __hfNormalizeSelector = function(selector) {
+    if (!__hfCompId || typeof selector !== "string") return selector;
+    var normalized = selector.replace(new RegExp(__hfRootSelectorPattern + "(?:" + __hfTimingSelectorPattern + ")+", "g"), __hfRootSelector).replace(new RegExp("(?:" + __hfTimingSelectorPattern + ")+" + __hfRootSelectorPattern, "g"), __hfRootSelector);
+    return window.__hfSvgSelectorAliases.rewrite(normalized, __hfAuthoredRootEntries);
+  };
+  var __hfFindRoot = function() {
+    if (!__hfRoot && __hfRootSelector) {
+      __hfRoot = window.document.querySelector(__hfRootSelector);
+    }
+    return __hfRoot;
+  };
+  var __hfContains = function(node) {
+    var root = __hfFindRoot();
+    return !root || node === root || root.contains(node);
+  };
+  var __hfQueryAll = function(selector) {
+    var root = __hfFindRoot();
+    if (!root || typeof selector !== "string") {
+      return window.document.querySelectorAll(selector);
+    }
+    return Array.prototype.filter.call(window.document.querySelectorAll(__hfNormalizeSelector(selector)), function(node) {
+      return __hfContains(node);
+    });
+  };
+  var __hfQueryOne = function(selector) {
+    var matches = __hfQueryAll(selector);
+    return matches[0] || null;
+  };
+  var __hfGetElementById = function(id) {
+    var found = window.document.getElementById(id);
+    if (found && __hfContains(found)) return found;
+    var root = __hfFindRoot();
+    if (!root) return found || null;
+    var idValue = id + "";
+    if (__hfAuthoredRootId && __hfAuthoredRootId === idValue && root.getAttribute && root.getAttribute(__hfAuthoredRootAttr) === idValue) {
+      return root;
+    }
+    if (root.id === idValue) return root;
+    if (typeof root.querySelector !== "function") return null;
+    try {
+      var authoredRootMatch = root.querySelector("[" + __hfAuthoredRootAttr + '="' + __hfEscapeAttr(idValue) + '"]');
+      if (authoredRootMatch) return authoredRootMatch;
+    } catch {
+    }
+    if (typeof CSS !== "undefined" && CSS && typeof CSS.escape === "function") {
+      try {
+        return root.querySelector("#" + CSS.escape(idValue)) || null;
+      } catch {
+      }
+    }
+    try {
+      return root.querySelector('[id="' + __hfEscapeAttr(idValue) + '"]') || null;
+    } catch {
+    }
+    return null;
+  };
+  var __hfScopedDocument = typeof Proxy === "function" ? new Proxy(window.document, {
+    get: function(target, prop, receiver) {
+      if (prop === "querySelector") return __hfQueryOne;
+      if (prop === "querySelectorAll") return __hfQueryAll;
+      if (prop === "getElementById") return __hfGetElementById;
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  }) : window.document;
+  var __hfTimelineRegistryProxy = null;
+  var __hfGetTimelineRegistry = function() {
+    window.__timelines = window.__timelines || {};
+    if (!__hfCompId || __hfCompId === __hfTimelineCompId || typeof Proxy !== "function") {
+      return window.__timelines;
+    }
+    if (!__hfTimelineRegistryProxy) {
+      __hfTimelineRegistryProxy = new Proxy(window.__timelines, {
+        get: function(target, prop, receiver) {
+          if (prop !== __hfCompId) {
+            return Reflect.get(target, prop, target);
+          }
+          var runtimeValue = Reflect.get(target, __hfTimelineCompId, target);
+          return runtimeValue === void 0 ? Reflect.get(target, prop, target) : runtimeValue;
+        },
+        set: function(target, prop, value, receiver) {
+          if (prop !== __hfCompId) {
+            return Reflect.set(target, prop, value, target);
+          }
+          var authoredValue = Reflect.get(target, __hfCompId, target);
+          var ownsAuthored = authoredValue === void 0 || authoredValue === Reflect.get(target, __hfTimelineCompId, target);
+          var runtimeSet = Reflect.set(target, __hfTimelineCompId, value, target);
+          if (!ownsAuthored) return runtimeSet;
+          return Reflect.set(target, __hfCompId, value, target) && runtimeSet;
+        }
+      });
+    }
+    return __hfTimelineRegistryProxy;
+  };
+  var __hfScopedWindow = typeof Proxy === "function" ? new Proxy(window, {
+    get: function(target, prop, receiver) {
+      if (prop === "__timelines") return __hfGetTimelineRegistry();
+      if (prop === "__hyperframes") return __hfScopedHyperframes;
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" && value.prototype === void 0 ? value.bind(target) : value;
+    },
+    set: function(target, prop, value, receiver) {
+      if (prop === "__timelines") {
+        if (value === __hfTimelineRegistryProxy) return true;
+        target.__timelines = value || {};
+        __hfTimelineRegistryProxy = null;
+        return true;
+      }
+      return Reflect.set(target, prop, value, target);
+    }
+  }) : window;
+  var __hfResolveGsapTarget = function(target) {
+    if (typeof target === "string") return __hfQueryAll(target);
+    if (!Array.isArray(target)) return target;
+    return target.reduce(function(resolved, item) {
+      if (typeof item === "string") {
+        return resolved.concat(Array.prototype.slice.call(__hfQueryAll(item)));
+      }
+      resolved.push(item);
+      return resolved;
+    }, []);
+  };
+  var __hfScopeTimeline = function(timeline) {
+    if (!timeline || timeline.__hfScopedCompositionRoot === __hfFindRoot()) return timeline;
+    ["to", "from", "fromTo", "set"].forEach(function(method) {
+      var original = timeline[method];
+      if (typeof original !== "function") return;
+      timeline[method] = function(target) {
+        var args = Array.prototype.slice.call(arguments);
+        args[0] = __hfResolveGsapTarget(target);
+        return original.apply(timeline, args);
+      };
+    });
+    try {
+      Object.defineProperty(timeline, "__hfScopedCompositionRoot", {
+        value: __hfFindRoot(),
+        configurable: true
+      });
+    } catch {
+    }
+    return timeline;
+  };
+  var __hfBaseGsap = typeof gsap === "undefined" ? window.gsap : gsap;
+  var __hfScopedGsap = !__hfBaseGsap || typeof Proxy !== "function" ? __hfBaseGsap : new Proxy(__hfBaseGsap, {
+    get: function(target, prop, receiver) {
+      if (prop === "timeline") {
+        return function() {
+          return __hfScopeTimeline(target.timeline.apply(target, arguments));
+        };
+      }
+      if (prop === "to" || prop === "from" || prop === "fromTo" || prop === "set") {
+        return function(firstArg) {
+          var args = Array.prototype.slice.call(arguments);
+          args[0] = __hfResolveGsapTarget(firstArg);
+          return target[prop].apply(target, args);
+        };
+      }
+      if (prop === "utils" && target.utils && typeof Proxy === "function") {
+        return new Proxy(target.utils, {
+          get: function(utilsTarget, utilsProp, utilsReceiver) {
+            if (utilsProp === "toArray") {
+              return function(firstArg) {
+                var args = Array.prototype.slice.call(arguments);
+                args[0] = __hfResolveGsapTarget(firstArg);
+                return utilsTarget.toArray.apply(utilsTarget, args);
+              };
+            }
+            if (utilsProp === "selector") {
+              return function(base) {
+                var baseEl = typeof base === "string" ? __hfQueryOne(base) : base;
+                var root = baseEl || __hfFindRoot();
+                return function(selector) {
+                  if (!root || typeof selector !== "string") return [];
+                  return Array.prototype.filter.call(
+                    window.document.querySelectorAll(__hfNormalizeSelector(selector)),
+                    function(node) {
+                      return node === root || typeof root.contains === "function" && root.contains(node);
+                    }
+                  );
+                };
+              };
+            }
+            var value2 = Reflect.get(utilsTarget, utilsProp, utilsTarget);
+            return typeof value2 === "function" ? value2.bind(utilsTarget) : value2;
+          }
+        });
+      }
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  });
+  var __hfBaseHyperframes = window.__hyperframes;
+  var __hfScopedHyperframes = !__hfBaseHyperframes ? __hfBaseHyperframes : Object.assign({}, __hfBaseHyperframes, {
+    assetUrl: function(path) {
+      var page = window.document.baseURI;
+      return new URL(path, __hfCompositionSrc ? new URL(__hfCompositionSrc, page) : page).href;
+    },
+    getVariables: function() {
+      var byComp = window.__hfVariablesByComp;
+      var scoped = byComp && __hfTimelineCompId ? byComp[__hfTimelineCompId] : null;
+      return scoped ? Object.assign({}, scoped) : {};
+    }
+  });
+  var __hfRun = function() {
+    var report = window.__hfScriptState;
+    if (typeof report === "function") report("start", __hfCompositionSrc || "index.html");
+    try {
+      (function(document, gsap2, window2, __hyperframes) {
+        (function() {
+          const K = window2.KOSA, B = 60 / K.bpm, X = K.endCard;
+          const at = (beat) => (beat - K.end) * B;
+          const END = (K.beats - K.end) * B;
+          const $ = (id) => document.getElementById(id);
+          $("x-word").textContent = X.word;
+          $("x-url").textContent = X.url;
+          const tl = gsap2.timeline({ paused: true });
+          const strokes = [...document.querySelectorAll("#x-logo path")];
+          const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);
+          const t0 = 0.05, span = X.drawDuration - X.drawStagger * (strokes.length - 1);
+          strokes.forEach((p, i) => {
+            gsap2.set(p, { strokeDasharray: `${lens[i]} ${lens[i] + 50}`, strokeDashoffset: lens[i], opacity: 0 });
+            tl.set(p, { opacity: 1 }, t0 + i * X.drawStagger);
+            tl.to(p, { strokeDashoffset: 0, duration: span * (0.55 + 0.45 * lens[i] / maxLen), ease: "power3.inOut" }, t0 + i * X.drawStagger);
+          });
+          tl.fromTo("#x-logo", { scale: 0.86, y: 14 }, { scale: 1, y: 0, duration: X.drawDuration + 0.35, ease: "expo.out" }, t0);
+          [["#x-word", X.wordAt], ["#x-url", X.urlAt]].forEach(([q, b]) => {
+            tl.fromTo(q, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, at(b));
+          });
+          const show = (el, a, b) => {
+            tl.set(el, { visibility: "inherit" }, a);
+            if (b != null) tl.set(el, { visibility: "hidden" }, b);
+          };
+          const ends = [];
+          X.lines.forEach((text, li) => {
+            const el = $("x-l" + li), chars = [...text];
+            el.innerHTML = `<span class="ghost">${text}</span>`;
+            const ts = at(X.typeAt[li]), times = [];
+            for (let i = 0, t = ts; i <= chars.length; i++) {
+              times.push(t);
+              if (i < chars.length) t += X.typeMs / 1e3 + (chars[i] === " " ? X.wordPause : 0);
+            }
+            ends.push(times[chars.length]);
+            const from = li === 0 ? at(X.caretAt) : ts, next = li + 1 < X.lines.length ? at(X.typeAt[li + 1]) : null;
+            times.forEach((st, k) => {
+              const span2 = document.createElement("span");
+              span2.className = "st";
+              span2.innerHTML = `${chars.slice(0, k).join("")}<span class="car"></span><span class="ghost">${chars.slice(k).join("")}</span>`;
+              el.appendChild(span2);
+              show(span2, k === 0 ? from : st, k < chars.length ? times[k + 1] : next);
+            });
+            if (next != null) {
+              const done = document.createElement("span");
+              done.className = "st";
+              done.textContent = text;
+              el.appendChild(done);
+              show(done, next, null);
+            }
+          });
+          const car = (li) => `#x-l${li} .car`;
+          const blink = (li, from, to) => {
+            for (let t = from, on = true; t < to - 0.02; t += B, on = !on) tl.set(car(li), { opacity: on ? 1 : 0 }, t);
+          };
+          blink(0, at(X.caretAt), at(X.typeAt[0]));
+          X.lines.forEach((_, li) => tl.set(car(li), { opacity: 1 }, at(X.typeAt[li])));
+          blink(X.lines.length - 1, ends[ends.length - 1] + B / 2, END);
+          tl.fromTo("#x-b", { x: 124, y: 150, scale: 2.6 }, { x: 100, duration: 0.22, ease: "back.out(2)", immediateRender: true }, at(K.squawk - 1));
+          tl.fromTo("#x-bhead", { rotation: 0 }, { rotation: -14, svgOrigin: "-3 -7", duration: 0.06, ease: "power2.out", immediateRender: true }, at(K.squawk) - 0.03);
+          tl.set("#x-beak-u", { attr: { d: "M-7.9 -9.9 L-11.8 -11.2 L-7.9 -8.4 Z" } }, at(K.squawk) - 0.03);
+          tl.set("#x-beak-l", { opacity: 1, attr: { d: "M-7.9 -8.2 L-11.6 -6.6 L-7.9 -7.6 Z" } }, at(K.squawk) - 0.03);
+          tl.to("#x-b", { keyframes: { x: [100, 98.8, 101, 99.2, 100.6, 100] }, duration: 0.3, ease: "none" }, at(K.squawk));
+          tl.set("#x-beak-u", { attr: { d: "M-7.9 -9.7 L-11.8 -8.7 L-7.9 -7.8 Z" } }, at(K.squawk) + 0.42);
+          tl.set("#x-beak-l", { opacity: 0 }, at(K.squawk) + 0.42);
+          tl.to({}, { duration: 0.01 }, END - 0.01);
+          window2.__timelines["endcard"] = tl;
+        })();
+      }).call(window, __hfScopedDocument, __hfScopedGsap, __hfScopedWindow, __hfScopedHyperframes);
+    } catch (_err) {
+      console.error(__hfErrorLabel, __hfCompId, _err);
+    } finally {
+      if (typeof report === "function") report("finish", __hfCompositionSrc || "index.html");
+    }
+  };
+  var __hfRecordAnimations = function(run) {
+    if (window.__hfSceneAnimations === void 0) {
+      window.__hfSceneAnimations = window.document.querySelector('meta[name="hf-scene-parts"]') ? {} : null;
+    }
+    var byComp = window.__hfSceneAnimations;
+    var globalTimeline = __hfBaseGsap && __hfBaseGsap.globalTimeline;
+    if (!byComp || !globalTimeline || !__hfTimelineCompId) return run();
+    var before = globalTimeline.getChildren(false);
+    var autoRemove = globalTimeline.autoRemoveChildren;
+    globalTimeline.autoRemoveChildren = false;
+    run();
+    globalTimeline.autoRemoveChildren = autoRemove;
+    var recorded = byComp[__hfTimelineCompId] = byComp[__hfTimelineCompId] || [];
+    globalTimeline.getChildren(false).forEach(function(animation) {
+      if (before.indexOf(animation) >= 0) return;
+      recorded.push(animation);
+      if (autoRemove && !animation.getChildren && animation.totalProgress() === 1) globalTimeline.remove(animation);
+    });
+  };
+  __hfFindRoot();
+  __hfRecordAnimations(__hfRun);
+})();</script></body>
+</html>

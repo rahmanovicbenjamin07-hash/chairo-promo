@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1170, height=2532" />
+    <title>Chairo 307 — lock screen</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1170px; height: 2532px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; -webkit-font-smoothing: antialiased; }
+      #lk-dim { position: absolute; inset: 0; background: #000; z-index: 44; }
+    </style>
+  </head>
+  <body>
+    <!-- The bare iOS lock screen at 1170×2532 (390×844 pt @3x) for compositing into phone footage. -->
+    <div id="root" data-composition-id="lockscreen" data-start="0" data-duration="4" data-width="1170" data-height="2532" data-layout-allow-overflow></div>
+
+    <script src="../config.js"></script>
+    <script src="../lib/iphone.js"></script>
+    <script src="../lib/screens.js"></script>
+    <script>
+      (function () {
+        const C = window.CHAIRO, L = C.lock;
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+        const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        /* Bake a procedural function of time into GSAP keyframes (seekable, no callbacks). */
+        function bake(target, t0, t1, fn, fps) {
+          const n = Math.max(1, Math.ceil((t1 - t0) * (fps || 60)));
+          const dt = (t1 - t0) / n;
+          const first = fn(t0);
+          gsap.set(target, first);
+          const kf = [];
+          for (let i = 1; i <= n; i++) kf.push(Object.assign(fn(t0 + i * dt), { duration: dt, ease: "none" }));
+          tl.set(target, first, t0);
+          tl.to(target, { keyframes: kf, ease: "none" }, t0);
+        }
+
+        Screens.injectCss();
+        const ph = IPhone.create(document.getElementById("root"), { id: "ph", carrier: L.carrier, battery: L.battery, bare: true });
+        ph.content.innerHTML = Screens.lock();
+        gsap.set(ph.root, { scale: 3 }); // 390×844 pt → 1170×2532 px
+
+        // screen wakes with the first message
+        if (L.wakeAt != null) {
+          const dim = document.createElement("div");
+          dim.id = "lk-dim";
+          ph.screen.appendChild(dim);
+          tl.to(dim, { opacity: 0, duration: 0.35, ease: "expo.out" }, L.wakeAt);
+        }
+
+        // arrival times, faster and faster
+        const nt = [];
+        for (let i = 0, tt = L.firstAt; i < L.count; i++) { nt.push(tt); tt += Math.max(L.minGap, L.firstGap * Math.pow(L.accel, i)); }
+        const ENTER = 0.38, BASE = 658, STEP = 80;
+        const enterE = gsap.parseEase("expo.out");
+        const prog = (t, i) => enterE(seg(t, nt[i], nt[i] + ENTER));
+        for (let i = 0; i < L.count; i++) {
+          bake(`#nf${i}`, nt[i], L.duration, (t) => {
+            let acc = 0;
+            for (let j = i + 1; j < L.count; j++) acc += prog(t, j);
+            const p = prog(t, i);
+            const y = BASE - acc * STEP + (1 - p) * 90;
+            const under = clamp((y - 222) / 110, 0, 1); // fades as it slides under the clock
+            return {
+              y,
+              opacity: Math.min(p * 1.6, under),
+              scale: (0.9 + 0.1 * p) * (0.92 + 0.08 * under),
+              filter: `blur(${((1 - under) * 7).toFixed(2)}px)`,
+            };
+          });
+        }
+
+        window.__timelines["lockscreen"] = tl;
+      })();
+    </script>
+  </body>
+</html>

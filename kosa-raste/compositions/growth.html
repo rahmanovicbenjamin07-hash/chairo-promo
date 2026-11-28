@@ -1,0 +1,541 @@
+<template>
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-600-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2"); unicode-range: U+0100-02AF; }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2"); unicode-range: U+0100-02AF; }
+    #root { position: absolute; inset: 0; perspective: 2400px; overflow: hidden; }
+    #g-page { position: absolute; inset: 0; background: #F2EFE6; transform-origin: 50% 0; font-family: "Plus Jakarta Sans", sans-serif; color: #141414; }
+    #g-shade { position: absolute; inset: 0; background: #141414; opacity: 0; z-index: 9; }
+
+    /* wall calendar, behind the client */
+    #g-cal { position: absolute; left: 790px; top: 600px; width: 240px; height: 292px; transform: rotate(3deg); z-index: 1; perspective: 900px; }
+    #g-cal .nail { position: absolute; left: 112px; top: -46px; width: 16px; height: 16px; border-radius: 50%; background: #141414; }
+    #g-cal .string { position: absolute; left: 0; top: -40px; width: 240px; height: 44px; }
+    #g-cal .head { position: absolute; left: 0; right: 0; top: 0; height: 62px; background: #141414; color: #F2EFE6; border-radius: 14px 14px 0 0;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 28px; letter-spacing: 3px; text-transform: uppercase; }
+    #g-cal .stack { position: absolute; left: 0; right: 0; top: 62px; bottom: 0; }
+    #g-cal .pg { position: absolute; inset: 0; background: #FBF8F0; border-radius: 0 0 14px 14px; box-shadow: 0 2px 0 #E2DCCB, 0 4px 0 #D8D1BE;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; transform-origin: 50% 0; backface-visibility: hidden; }
+    #g-cal .pg .d { font-weight: 800; font-size: 132px; line-height: 1; letter-spacing: -5px; }
+    #g-cal .pg .w { font-weight: 600; font-size: 30px; color: rgba(20,20,20,.6); margin-top: 6px; }
+
+    /* the counter + the journal line */
+    #g-counter { position: absolute; left: 76px; top: 150px; display: flex; align-items: baseline; gap: 26px; transform-origin: 0 80%; z-index: 3; white-space: nowrap; }
+    #g-counter .lab { font-weight: 600; font-size: 132px; letter-spacing: -4px; }
+    #g-counter .num { font-weight: 800; font-size: 300px; line-height: 1; letter-spacing: -14px; font-feature-settings: "tnum"; }
+    .g-note { position: absolute; left: 82px; top: 476px; font-weight: 600; font-size: 46px; letter-spacing: -1px; white-space: nowrap; z-index: 3; opacity: 0; }
+    .g-note b { font-weight: 800; }
+
+    /* mama's bubble, from off-screen left */
+    #g-bubble { position: absolute; left: 34px; top: 586px; width: 520px; padding: 34px 40px 30px 46px; background: #fff; border: 6px solid #141414; border-radius: 52px;
+      transform-origin: 0 100%; transform: scale(0); z-index: 4; }
+    #g-bubble .t { font-weight: 800; font-size: 60px; line-height: 1.08; letter-spacing: -2px; }
+    #g-bubble .who { font-weight: 600; font-size: 32px; color: rgba(20,20,20,.6); margin-top: 12px; }
+    #g-bubble svg { position: absolute; left: -46px; bottom: 26px; }
+
+    #g-art { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; }
+  </style>
+
+  <div data-hf-id="hf-0d5c" id="root" data-composition-id="growth" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-r3zw" id="g-page">
+      <div data-hf-id="hf-p216" id="g-cal" aria-hidden="true">
+        <svg data-hf-id="hf-3jd7" class="string" viewBox="0 0 240 44"><path data-hf-id="hf-bdmd" d="M40 44 L120 6 L200 44" fill="none" stroke="#141414" stroke-width="4" stroke-linejoin="round" /></svg>
+        <div data-hf-id="hf-ryng" class="nail"></div>
+        <div data-hf-id="hf-1frr" class="head" id="g-cal-month">Oktobar</div>
+        <div data-hf-id="hf-d1zs" class="stack">
+          <div data-hf-id="hf-gwkd" class="pg" id="g-cal-page" data-layout-allow-overlap><div data-hf-id="hf-a55w" class="d" id="g-cal-d">9</div><div data-hf-id="hf-ikb0" class="w" id="g-cal-w">petak</div></div>
+          <div data-hf-id="hf-e5as" class="pg" id="g-cal-flip" style="opacity: 0" data-layout-allow-overlap><div data-hf-id="hf-fhm8" class="d" id="g-cal-fd">9</div><div data-hf-id="hf-yrka" class="w" id="g-cal-fw">petak</div></div>
+        </div>
+      </div>
+
+      <svg data-hf-id="hf-fe38" id="g-art" data-layout-allow-overflow viewBox="-4 -70 108 192" preserveAspectRatio="none" aria-hidden="true">
+        <defs data-hf-id="hf-mh0t">
+          <linearGradient data-hf-id="hf-y8p9" id="g-fade" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="46">
+            <stop data-hf-id="hf-y0ez" offset="0" stop-color="#5A3D26" />
+            <stop data-hf-id="hf-ueqa" id="g-fade-low" offset="1" stop-color="#5A3D26" stop-opacity=".15" />
+          </linearGradient>
+        </defs>
+        <path data-hf-id="hf-pz84" d="M4 124 C6 94 26 84 50 84 C74 84 94 94 96 124 Z" fill="#1F2A3A" />
+        <path data-hf-id="hf-r3j4" id="g-mullet" d="" fill="#4A3220" />
+        <rect data-hf-id="hf-heqs" x="42" y="64" width="16" height="24" fill="#C9A88E" />
+        <g data-hf-id="hf-aob1" id="g-head">
+          <ellipse data-hf-id="hf-nyct" cx="50" cy="46" rx="20" ry="24" fill="#E8C4A8" />
+          <ellipse data-hf-id="hf-k1l4" cx="44" cy="40" rx="8" ry="11" fill="#fff" opacity=".16" />
+          <g data-hf-id="hf-g0zr" id="g-face" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+            <path data-hf-id="hf-2ep2" id="g-brow-l" stroke-width=".85" d="" />
+            <path data-hf-id="hf-3ahs" id="g-brow-r" stroke-width=".85" d="" />
+            <ellipse data-hf-id="hf-tzht" id="g-eye-l" cx="43.5" cy="47.5" rx="1.35" ry="1.35" fill="#141414" stroke="none" />
+            <ellipse data-hf-id="hf-qftx" id="g-eye-r" cx="56.5" cy="47.5" rx="1.35" ry="1.35" fill="#141414" stroke="none" />
+            <path data-hf-id="hf-3k2f" id="g-eyeh-l" stroke-width=".85" d="" />
+            <path data-hf-id="hf-zqad" id="g-eyeh-r" stroke-width=".85" d="" />
+            <path data-hf-id="hf-1s68" id="g-mouth" stroke-width=".9" d="" />
+          </g>
+          <g data-hf-id="hf-is42" id="g-hairg">
+            <path data-hf-id="hf-o8ip" id="g-hair" d="" fill="url(#g-fade)" />
+            <g data-hf-id="hf-49us" id="g-strands" fill="none" stroke="#5A3D26" stroke-width=".9" stroke-linecap="round"></g>
+          </g>
+        </g>
+        <g data-hf-id="hf-ohgx" id="g-pop" stroke="#141414" stroke-width="1.1" stroke-linecap="round" fill="none"></g>
+
+        <!-- nest with three chicks; positioned each frame -->
+        <g data-hf-id="hf-7yg9" id="g-nest" opacity="0">
+          <g data-hf-id="hf-8ass" id="g-chicks"></g>
+          <path data-hf-id="hf-mbxj" d="M-13.5 -3 Q-12.5 4.6 0 5 Q12.5 4.6 13.5 -3 Q0 -0.6 -13.5 -3 Z" fill="#6B4C2E" />
+          <g data-hf-id="hf-vvgx" id="g-twigs" fill="none" stroke-linecap="round"></g>
+        </g>
+
+        <!-- the blackbird, origin at its feet, facing left -->
+        <g data-hf-id="hf-1dtm" id="g-bird" opacity="0">
+          <g data-hf-id="hf-fjgz" id="g-bird-body">
+            <path data-hf-id="hf-b0rx" d="M4.5 -5.6 L12.4 -9.4 L13 -6.6 L5.4 -3.4 Z" fill="#1B1814" />
+            <path data-hf-id="hf-eubp" d="M-1.2 -1 L-1.6 0.4 M1.4 -1 L1 0.4" stroke="#B4772E" stroke-width=".55" stroke-linecap="round" />
+            <ellipse data-hf-id="hf-hh33" cx="0" cy="-4.8" rx="6.2" ry="4.2" fill="#1B1814" />
+            <path data-hf-id="hf-dnfk" id="g-wing" d="" fill="#2C2722" />
+            <g data-hf-id="hf-i52d" id="g-bird-head">
+              <circle data-hf-id="hf-k7pj" cx="-5" cy="-8.8" r="3.3" fill="#1B1814" />
+              <path data-hf-id="hf-amjs" d="M-7.9 -9.7 L-11.8 -8.7 L-7.9 -7.8 Z" fill="#E9A23B" />
+              <circle data-hf-id="hf-cgpu" cx="-5.7" cy="-9.6" r=".95" fill="#1B1814" stroke="#E9A23B" stroke-width=".5" />
+              <path data-hf-id="hf-g3e3" id="g-bird-brow" d="M-7.3 -11.6 L-4.2 -10.7" stroke="#F2EFE6" stroke-width=".55" stroke-linecap="round" opacity="0" />
+            </g>
+          </g>
+        </g>
+
+        <g data-hf-id="hf-d4dg" id="g-feather" opacity="0"><path data-hf-id="hf-it9r" d="M0 -0.4 C1.6 -1.6 1.5 -4.2 0.1 -6.2 C-1.4 -4.2 -1.5 -1.8 0 -0.4 Z" fill="#2A2622" /><path data-hf-id="hf-ahf0" d="M0 1 L0.05 -5.8" stroke="#8A8178" stroke-width=".22" stroke-linecap="round" /><path data-hf-id="hf-yk9w" d="M0 -2.2 L1 -2.9 M0 -3.6 L-1 -4.2" stroke="#F2EFE6" stroke-width=".18" opacity=".6" /></g>
+      </svg>
+
+      <div data-hf-id="hf-j8d7" id="g-counter"><span data-hf-id="hf-swed" class="lab">Dan</span><span data-hf-id="hf-76w6" class="num" id="g-num">1</span></div>
+      <div data-hf-id="hf-q710" id="g-notes"></div>
+
+      <div data-hf-id="hf-o5wn" id="g-bubble">
+        <svg data-hf-id="hf-0tw9" width="60" height="70" viewBox="0 0 60 70" aria-hidden="true"><path data-hf-id="hf-43lj" d="M52 4 L4 62 L56 44" fill="#fff" stroke="#141414" stroke-width="6" stroke-linejoin="round" /><path data-hf-id="hf-oj0i" d="M56 2 L56 48 L50 50 L48 6 Z" fill="#fff" /></svg>
+        <div data-hf-id="hf-e2pb" class="t" id="g-bubble-t"></div>
+        <div data-hf-id="hf-bzhj" class="who" id="g-bubble-who"></div>
+      </div>
+      <div data-hf-id="hf-nw7g" id="g-shade"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const K = window.KOSA, B = 60 / K.bpm;
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (id) => document.getElementById(id);
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+      const lerp = (a, b, p) => a + (b - a) * p;
+      const E = (n) => gsap.parseEase(n);
+      const eOut = E("power3.out"), eIn = E("power3.in"), eInOut = E("power2.inOut"), eBack = E("back.out(2.2)"), eExpo = E("expo.out");
+      const at = (beat) => beat * B;
+      const TOTAL = at(K.end) + 0.5;
+
+      /* ---------- deterministic noise ---------- */
+      const hash = (i) => { const s = Math.sin(i * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+      const vn = (x) => { const i = Math.floor(x), f = x - i, s = f * f * (3 - 2 * f); return lerp(hash(i), hash(i + 1), s) * 2 - 1; };
+
+      /* ---------- the days ---------- */
+      function piecewise(keys, b, ease) {
+        if (b <= keys[0][0]) return keys[0][1];
+        for (let i = 1; i < keys.length; i++) {
+          if (b <= keys[i][0]) { const p = (b - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]); return lerp(keys[i - 1][1], keys[i][1], ease ? ease(p) : p); }
+        }
+        return keys[keys.length - 1][1];
+      }
+      const counterDay = (t) => {
+        const b = t / B;
+        for (let i = 1; i < K.days.length; i++) if (K.days[i][0] - K.days[i - 1][0] < 0.05 && b >= K.days[i - 1][0] && b < K.days[i][0]) return K.days[i - 1][1];
+        return Math.round(piecewise(K.days, b));
+      };
+      // hair: creeps continuously, a little more during each hold; snaps back over 3 frames
+      const HAIR = [[0, 1], [2.5, 1], [6, 14], [7.5, 14.6], [8, 21], [11.5, 21.6], [12, 30], [15.5, 30.6], [16, 40], [K.snap, 40.4], [K.snap + 0.17, 1]];
+      const hairDay = (t) => piecewise(HAIR, t / B);
+      const byDay = (d, vals) => piecewise([[1, vals[0]], [14, vals[1]], [21, vals[2]], [30, vals[3]], [40, vals[4]]], d);
+
+      // landings of the counter (for the punch) and every page change (for the calendar)
+      const landings = [];
+      for (let i = 1; i < K.days.length; i++) if (K.days[i][1] !== K.days[i - 1][1] && (i + 1 >= K.days.length || K.days[i + 1][1] === K.days[i][1])) landings.push(at(K.days[i][0]));
+      const changes = [];
+      for (let t = 0, prev = counterDay(0); t < TOTAL; t += 1 / 240) { const d = counterDay(t); if (d !== prev) { changes.push({ t, from: prev, to: d }); prev = d; } }
+
+      const MONTHS = ["januar", "februar", "mart", "april", "maj", "juni", "juli", "august", "septembar", "oktobar", "novembar", "decembar"];
+      const WEEK = ["nedjelja", "ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota"];
+      const dateOf = (n) => { const f = K.firstDate, d = new Date(Date.UTC(f.year, f.month, f.day + n - 1)); return { d: d.getUTCDate(), m: MONTHS[d.getUTCMonth()], w: WEEK[d.getUTCDay()] }; };
+
+      /* ---------- smooth path through points (Catmull-Rom → cubic) ---------- */
+      const f2 = (v) => v.toFixed(2);
+      function curve(pts, moveTo = true) {
+        let d = moveTo ? `M${f2(pts[0][0])} ${f2(pts[0][1])}` : `L${f2(pts[0][0])} ${f2(pts[0][1])}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+          d += `C${f2(p1[0] + (p2[0] - p0[0]) / 6)} ${f2(p1[1] + (p2[1] - p0[1]) / 6)} ${f2(p2[0] - (p3[0] - p1[0]) / 6)} ${f2(p2[1] - (p3[1] - p1[1]) / 6)} ${f2(p2[0])} ${f2(p2[1])}`;
+        }
+        return d;
+      }
+
+      /* ---------- the hair ---------- */
+      const HX = 50, HY = 46, RX = 20, RY = 24, N = 72;
+      function ell(u) {
+        const a = Math.PI + u * Math.PI, c = Math.cos(a), s = Math.sin(a);
+        let nx = c / RX, ny = s / RY; const l = Math.hypot(nx, ny); nx /= l; ny /= l;
+        return [HX + RX * c, HY + RY * s, nx, ny];
+      }
+      function hairState(t) {
+        const d = hairDay(t);
+        return {
+          d,
+          top: byDay(d, [2.6, 6.2, 8.2, 11.5, 15.5]),
+          side: byDay(d, [0.5, 2.4, 3.4, 5.2, 7.6]),
+          mess: byDay(d, [0, 0.8, 1.3, 2.2, 3.2]),
+          sLen: byDay(d, [0, 7.5, 8.5, 10, 12.5]),
+          sCount: byDay(d, [0, 10, 13, 19, 26]),
+          mullet: piecewise([[1, 0], [10, 0], [14, 9], [21, 40], [30, 45], [40, 50]], d),
+          bangs: byDay(d, [0, 0.4, 1.2, 3.5, 6]),
+          fadeLow: piecewise([[1, 0.15], [9, 1]], d),
+          boil: Math.floor(t * 12),
+        };
+      }
+      function outerAt(H, u) {
+        const [x, y, nx, ny] = ell(u);
+        const S = Math.sin(Math.PI * u);
+        let T = H.top * Math.pow(S, 1.2) + H.side * (1 - S);
+        T += H.mess * (0.55 * vn(u * 7 + 3.1) + 0.45 * vn(u * 17 + 9.7));
+        T += H.mess * 1.2 * Math.pow(Math.max(0, Math.sin(u * Math.PI * 9 + 1.3)), 8);
+        T += H.mess * 0.16 * vn(u * 23 + H.boil * 5.3);
+        T = Math.max(0.25, T);
+        return [x + nx * T, y + ny * T, nx, ny];
+      }
+      function hairPath(H) {
+        const outer = [], inner = [];
+        for (let i = 0; i <= N; i++) { const p = outerAt(H, i / N); outer.push([p[0], p[1]]); }
+        for (let i = N; i >= 0; i--) {
+          const u = i / N, a = Math.PI + u * Math.PI, S = Math.sin(Math.PI * u);
+          let y = 42 + 18 * Math.sin(a) + H.bangs * Math.pow(S, 2.5);
+          y += H.mess * 0.45 * vn(u * 13 + 4.2 + H.boil * 0.7) * S;
+          inner.push([50 + 18.6 * Math.cos(a), y]);
+        }
+        return curve(outer) + curve(inner, false) + "Z";
+      }
+      // mullet: left edge, jagged bottom, right edge
+      function mulletPath(H) {
+        if (H.mullet < 0.3) return "";
+        const L = H.mullet, by = 46 + L, flare = Math.min(1, L / 40) * 4;
+        const n = 12, bottom = [];
+        for (let i = 0; i <= n; i++) {
+          const u = i / n, x = lerp(33 - flare * 1.6, 67 + flare * 1.6, u);
+          const flick = Math.pow(Math.max(0, Math.sin(u * Math.PI * 6 + 0.6)), 4) * (2 + H.mess * 1.4);
+          bottom.push([x + H.mess * 0.4 * vn(u * 9 + H.boil * 0.8), by - 2.5 * Math.sin(Math.PI * u) + flick + H.mess * 0.5 * vn(u * 11 + 2 + H.boil)]);
+        }
+        const left = [[38, 58], [35.5, 66], [33.5 - flare, by - L * 0.25], bottom[0]];
+        const right = [bottom[n], [66.5 + flare, by - L * 0.25], [64.5, 66], [62, 58]];
+        return curve(left) + curve(bottom, false) + curve(right, false) + "Z";
+      }
+
+      // strands sticking out of the silhouette
+      const STR = [];
+      for (let i = 0; i < 26; i++) {
+        const r = (k) => hash(i * 7.31 + k * 1.77 + 0.5);
+        const pref = [0.5, 0.42, 0.58, 0.33, 0.66, 0.47, 0.25, 0.75, 0.38, 0.62];
+        STR.push({ u: i < pref.length ? pref[i] + (r(1) - 0.5) * 0.04 : 0.08 + 0.84 * r(1), a: (r(2) - 0.5) * 1.1, l: 0.55 + 0.6 * r(3), c: (r(4) - 0.5) * 2, k: r(5) });
+      }
+      const strandEls = STR.map(() => { const p = document.createElementNS(NS, "path"); $("g-strands").appendChild(p); return p; });
+      function drawStrands(H, t) {
+        STR.forEach((s, i) => {
+          const on = clamp(H.sCount - i, 0, 1);
+          if (on <= 0 || H.sLen < 0.2) { strandEls[i].setAttribute("d", ""); return; }
+          const [x, y, nx, ny] = outerAt(H, s.u);
+          const ang = s.a * Math.min(1, 0.4 + H.mess * 0.4) + 0.08 * vn(i * 3.3 + H.boil * 0.9) * H.mess;
+          const dx = nx * Math.cos(ang) - ny * Math.sin(ang), dy = nx * Math.sin(ang) + ny * Math.cos(ang);
+          const len = H.sLen * s.l * on, rx = x - nx * 1.2, ry = y - ny * 1.2;
+          const tx = rx + dx * len, ty = ry + dy * len;
+          const bend = len * 0.35 * s.c * (0.4 + H.mess * 0.25);
+          const cx = rx + dx * len * 0.55 - dy * bend, cy = ry + dy * len * 0.55 + dx * bend;
+          strandEls[i].setAttribute("d", `M${f2(rx)} ${f2(ry)}Q${f2(cx)} ${f2(cy)} ${f2(tx)} ${f2(ty)}`);
+        });
+      }
+
+      /* ---------- the face: keyed states, eased takes, blinks ---------- */
+      const FACES = {
+        happy:    { mw: 5.6, mc: 2.6, open: 1, hap: 0, by: 42.6, bt: 0, lx: 0, ly: 0 },
+        up:       { mw: 4.2, mc: 0.5, open: 1, hap: 0, by: 41.6, bt: -0.5, lx: 0.2, ly: -1.1 },
+        annoyed:  { mw: 4.4, mc: -0.3, open: 1, hap: 0, by: 43.2, bt: 1.1, lx: -1.4, ly: 0.1 },
+        upBird:   { mw: 3.2, mc: 0, open: 1.15, hap: 0, by: 41.4, bt: -0.4, lx: 0.1, ly: -1.3 },
+        deadpan:  { mw: 4.6, mc: -0.5, open: 0.38, hap: 0, by: 43.4, bt: 0, lx: 0, ly: -0.2 },
+        grin:     { mw: 7, mc: 4.2, open: 1, hap: 1, by: 42, bt: 0, lx: 0, ly: 0 },
+        watch:    { mw: 6, mc: 3, open: 1, hap: 0, by: 42.2, bt: -0.2, lx: 1.4, ly: -1.0 },
+      };
+      const FACE_KEYS = [[0, "happy"], [6.1, "up"], [9.1, "annoyed"], [12.05, "upBird"], [16.3, "deadpan"], [K.snap, "grin"], [26.1, "watch"]];
+      const BLINKS = [2.2, 6.1, 9.1, 14.6, 16.3, 19.5, 26.1, 27.4];
+      const TAKE = 0.22;
+      function faceAt(t) {
+        const b = t / B;
+        let k = 0;
+        while (k + 1 < FACE_KEYS.length && b >= FACE_KEYS[k + 1][0]) k++;
+        const cur = FACES[FACE_KEYS[k][1]], prev = k ? FACES[FACE_KEYS[k - 1][1]] : cur;
+        const p = k ? eInOut(seg(t, at(FACE_KEYS[k][0]), at(FACE_KEYS[k][0]) + TAKE)) : 1;
+        const f = {};
+        for (const key in cur) f[key] = lerp(prev[key], cur[key], p);
+        f.hap = p > 0.5 ? cur.hap : prev.hap;
+        let blink = 0;
+        BLINKS.forEach((bb) => { const q = seg(t, at(bb) - 0.02, at(bb) + 0.14); if (q > 0 && q < 1) blink = Math.max(blink, Math.sin(Math.PI * q)); });
+        f.open *= 1 - 0.92 * blink;
+        return f;
+      }
+      function drawFace(f) {
+        const ey = 47.5 + f.ly, exl = 43.5 + f.lx, exr = 56.5 + f.lx;
+        if (f.hap) {
+          ["l", "r"].forEach((s, i) => {
+            const x = i ? 56.5 : 43.5;
+            $("g-eyeh-" + s).setAttribute("d", `M${x - 1.7} ${ey + 0.5}Q${x} ${ey - 1.6} ${x + 1.7} ${ey + 0.5}`);
+            $("g-eye-" + s).setAttribute("ry", 0);
+          });
+        } else {
+          ["l", "r"].forEach((s, i) => {
+            $("g-eyeh-" + s).setAttribute("d", "");
+            const e = $("g-eye-" + s);
+            e.setAttribute("cx", f2(i ? exr : exl)); e.setAttribute("cy", f2(ey));
+            e.setAttribute("ry", f2(Math.max(0.12, 1.35 * f.open)));
+          });
+        }
+        $("g-brow-l").setAttribute("d", `M40.6 ${f2(f.by - f.bt * 0.6)}L46 ${f2(f.by + f.bt * 0.6)}`);
+        $("g-brow-r").setAttribute("d", `M54 ${f2(f.by + f.bt * 0.6)}L59.4 ${f2(f.by - f.bt * 0.6)}`);
+        const my = 56.6, w = f.mw / 2, m = $("g-mouth");
+        if (f.mc > 3.4) { m.setAttribute("d", `M${f2(50 - w)} ${my}Q50 ${f2(my + f.mc * 1.6)} ${f2(50 + w)} ${my}Z`); m.setAttribute("fill", "#141414"); }
+        else { m.setAttribute("d", `M${f2(50 - w)} ${my}Q50 ${f2(my + f.mc)} ${f2(50 + w)} ${my}`); m.setAttribute("fill", "none"); }
+      }
+
+      /* ---------- head motion: nod on the beat, squash on the snap ---------- */
+      function nodY(t) {
+        const b = t / B, ph = b - Math.floor(b);
+        let amp = 0;
+        if (b < 16) amp = 0.9;
+        else if (b >= K.snap + 0.5 && b < K.end) amp = 1.1;
+        return amp * Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * ph), 1.6);
+      }
+      function squash(t) {
+        const s0 = at(K.snap), q = t - s0;
+        if (q < 0 || q > 0.45) return [1, 1];
+        if (q < 0.1) { const p = q / 0.1; return [lerp(1, 1.04, p), lerp(1, 0.93, p)]; }
+        if (q < 0.22) { const p = (q - 0.1) / 0.12; return [lerp(1.04, 0.98, p), lerp(0.93, 1.03, p)]; }
+        const p = eOut((q - 0.22) / 0.23); return [lerp(0.98, 1, p), lerp(1.03, 1, p)];
+      }
+      // anticipation: the hair swells and shivers for half a beat before the snap
+      function inflate(t) {
+        const a = at(K.snap - 0.5), s = at(K.snap);
+        if (t < a || t >= s) return { s: 1, x: 0 };
+        const p = (t - a) / (s - a);
+        return { s: 1 + 0.07 * E("power2.in")(p), x: (Math.floor(t * 30) % 2 ? 1 : -1) * 0.45 * p };
+      }
+      const headXf = (t) => { const [sx, sy] = squash(t); return { sx, sy, y: nodY(t) }; };
+      const toWorld = (x, y, hx, inf) => {
+        const x1 = 50 + (x - 50) * inf.s + inf.x, y1 = 46 + (y - 46) * inf.s;
+        return [50 + (x1 - 50) * hx.sx, 70 + (y1 - 70) * hx.sy + hx.y];
+      };
+
+      /* ---------- pop lines ---------- */
+      const POPS = [];
+      for (let i = 0; i < 10; i++) { const p = document.createElementNS(NS, "path"); $("g-pop").appendChild(p); POPS.push({ el: p, a: -Math.PI * (0.05 + 0.9 * i / 9) }); }
+      function drawPop(t) {
+        const q = seg(t, at(K.snap), at(K.snap) + 0.38);
+        POPS.forEach((p, i) => {
+          if (q <= 0 || q >= 1) { p.el.setAttribute("d", ""); return; }
+          const r0 = 27 + 16 * eOut(q), r1 = r0 + 5 * (1 - q);
+          const cx = 50, cy = 44, c = Math.cos(p.a), s = Math.sin(p.a);
+          p.el.setAttribute("d", `M${f2(cx + c * r0 * 1.1)} ${f2(cy + s * r0)}L${f2(cx + c * r1 * 1.1)} ${f2(cy + s * r1)}`);
+        });
+      }
+
+      /* ---------- nest + chicks ---------- */
+      const TWIGS = [];
+      for (let i = 0; i < 16; i++) {
+        const r = (k) => hash(i * 3.91 + k * 2.13 + 11);
+        const x0 = -14 + 28 * r(1), x1 = x0 + (r(2) > 0.5 ? 1 : -1) * (8 + 8 * r(3));
+        const y0 = -3 + 6 * r(4), y1 = -3 + 6 * r(5);
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", `M${f2(x0)} ${f2(y0)}Q${f2((x0 + x1) / 2)} ${f2(Math.max(y0, y1) + 2.5)} ${f2(x1)} ${f2(y1)}`);
+        p.setAttribute("stroke", i % 3 ? "#8A6A44" : "#4E3620");
+        p.setAttribute("stroke-width", i % 2 ? ".7" : ".5");
+        $("g-twigs").appendChild(p);
+        TWIGS.push(p);
+      }
+      const CHICKS = [-6.5, 0, 6.5].map((x, i) => {
+        const g = document.createElementNS(NS, "g");
+        g.innerHTML = `<circle cx="0" cy="0" r="2.7" fill="#8C8378"/><path d="M-0.6 -2.6 L-1.2 -4 M0.4 -2.7 L0.7 -4.1" stroke="#8C8378" stroke-width=".5" stroke-linecap="round"/>
+          <circle cx="-1" cy="-0.6" r=".42" fill="#141414"/><circle cx="1" cy="-0.6" r=".42" fill="#141414"/>
+          <path class="bu" d="" fill="#F2B33D"/><path class="bl" d="" fill="#E39A2A"/>`;
+        $("g-chicks").appendChild(g);
+        return { g, x, at: K.bird.babies[i] };
+      });
+      function drawChicks(t) {
+        CHICKS.forEach((c, i) => {
+          const p = seg(t, at(c.at), at(c.at) + 0.32);
+          const y = lerp(4, -4.2, eBack(p));
+          const b = t / B * 2 + i * 0.67, ph = b - Math.floor(b);
+          const open = p > 0 ? 0.35 + 0.65 * Math.pow(Math.max(0, Math.sin(Math.PI * ph)), 2) : 0;
+          const bob = p >= 1 ? -0.5 * Math.sin(Math.PI * ph) : 0;
+          c.g.setAttribute("transform", `translate(${c.x} ${f2(y + bob)})`);
+          c.g.querySelector(".bu").setAttribute("d", `M-1.3 0.7 Q0 ${f2(-0.2 - open * 1.4)} 1.3 0.7 Z`);
+          c.g.querySelector(".bl").setAttribute("d", `M-1.1 0.9 Q0 ${f2(1.6 + open * 1.4)} 1.1 0.9 Z`);
+        });
+      }
+
+      /* ---------- the bird ---------- */
+      const WINGS = {
+        fold: "M-2.4 -6.2 Q3.6 -8.6 8.2 -5.2 Q3 -3.2 -2.4 -4.2 Z",
+        up: "M-0.6 -6.4 Q1.4 -16.6 9.6 -18.4 Q6.6 -10.6 3.2 -5.2 Z",
+        down: "M-0.6 -4.8 Q2.6 2.2 8.6 4 Q5.6 -1.8 3.2 -4.2 Z",
+      };
+      const qb = (p0, p1, p2, s) => [lerp(lerp(p0[0], p1[0], s), lerp(p1[0], p2[0], s), s), lerp(lerp(p0[1], p1[1], s), lerp(p1[1], p2[1], s), s)];
+      function birdPose(t, perchHair, perchNest, nestPos) {
+        const bd = K.bird, b = t / B;
+        const flap = Math.floor(t * 12) % 2 ? "up" : "down";
+        if (b < bd.flyIn) return null;
+        if (b < bd.land) {
+          const p = E("power2.out")(seg(b, bd.flyIn, bd.land));
+          const [x, y] = qb([118, -78], [92, -70], perchHair, p);
+          return { x, y, sx: 1, sy: 1, rot: lerp(-14, 0, p), wing: p > 0.86 ? "fold" : flap, face: 1, head: 0, brow: 0 };
+        }
+        // perched: on the hair until the nest is built, then on the nest's rim
+        if (b < bd.grab) {
+          const q = seg(b, bd.nest - 0.3, bd.nest + 0.4);
+          const [x, y] = q > 0 ? [lerp(perchHair[0], perchNest[0], eInOut(q)), lerp(perchHair[1], perchNest[1], eInOut(q)) - Math.sin(Math.PI * q) * 3] : perchHair;
+          const land = seg(t, at(bd.land), at(bd.land) + 0.4);
+          const sy = land < 1 ? (land < 0.3 ? lerp(1, 0.8, land / 0.3) : lerp(0.8, 1, eBack((land - 0.3) / 0.7))) : 1;
+          const hop = (bb) => { const h = seg(b, bb, bb + 0.5); return h > 0 && h < 1 ? Math.sin(Math.PI * h) * 2.2 : 0; };
+          // head snaps on eighth notes, like birds do
+          const e8 = Math.floor(b * 2), head = [0, -12, 8, 0, 14, -6, 0, 10][e8 % 8];
+          return { x, y: y - hop(13.5) - hop(14.5), sx: 1, sy, rot: 0, wing: q > 0 && q < 1 ? flap : "fold", face: b > 14 && b < 15.2 ? -1 : 1, head, brow: 0 };
+        }
+        // offended: grabs the nest, glares at him, then leaves with the family
+        const g = seg(b, bd.grab, bd.grab + 0.35);
+        const hover = [nestPos[0], nestPos[1] - 4 - 2 * Math.sin(t * 20)];
+        if (b < bd.leave) {
+          const [x, y] = [lerp(perchNest[0], hover[0], eOut(g)), lerp(perchNest[1], hover[1], eOut(g))];
+          return { x, y, sx: 1, sy: 1, rot: 0, wing: flap, face: 1, head: -16, brow: seg(b, bd.grab + 0.2, bd.grab + 0.35) };
+        }
+        const p = E("power2.in")(seg(b, bd.leave, bd.gone));
+        const [x, y] = qb(hover, [hover[0] + 30, hover[1] - 4], [140, -96], p);
+        return { x, y, sx: 1, sy: 1, rot: lerp(0, -20, p), wing: flap, face: -1, head: -8, brow: 1 };
+      }
+      function drawBird(pose) {
+        const el = $("g-bird");
+        if (!pose) { el.setAttribute("opacity", 0); return; }
+        el.setAttribute("opacity", 1);
+        el.setAttribute("transform", `translate(${f2(pose.x)} ${f2(pose.y)}) rotate(${f2(pose.rot)}) scale(${pose.face * pose.sx} ${f2(pose.sy)})`);
+        $("g-wing").setAttribute("d", WINGS[pose.wing]);
+        $("g-bird-head").setAttribute("transform", `rotate(${f2(pose.head)} -3 -7)`);
+        $("g-bird-brow").setAttribute("opacity", f2(pose.brow));
+      }
+
+      /* ---------- HTML layers: counter, calendar, notes, bubble ---------- */
+      K.notes.forEach((n, i) => {
+        const d = document.createElement("div");
+        d.className = "g-note"; d.id = "g-note" + i;
+        d.innerHTML = (n.bold ? `<b>${n.bold}</b>` : "") + n.text;
+        $("g-notes").appendChild(d);
+      });
+      $("g-bubble-t").innerHTML = K.mama.text.join("<br>");
+      $("g-bubble-who").textContent = "— " + K.mama.who;
+
+      function drawHtml(t) {
+        const day = counterDay(t);
+        $("g-num").textContent = day;
+        let punch = 1;
+        landings.forEach((lt) => { const q = seg(t, lt, lt + 0.28); if (q > 0 && q < 1) punch = 1 + 0.07 * Math.pow(1 - q, 2); });
+        $("g-counter").style.transform = `scale(${punch.toFixed(4)})`;
+
+        const cur = dateOf(day);
+        $("g-cal-month").textContent = cur.m;
+        $("g-cal-d").textContent = cur.d; $("g-cal-w").textContent = cur.w;
+        let last = null;
+        for (const c of changes) if (c.t <= t) last = c;
+        const flip = $("g-cal-flip");
+        const fp = last ? seg(t, last.t, last.t + 0.3) : 1;
+        if (fp < 1) {
+          const prev = dateOf(last.from);
+          $("g-cal-fd").textContent = prev.d; $("g-cal-fw").textContent = prev.w;
+          flip.style.opacity = (1 - Math.pow(fp, 3)).toFixed(3);
+          flip.style.transform = `rotateX(${(eIn(fp) * 115).toFixed(2)}deg) translateY(${(-eIn(fp) * 30).toFixed(1)}px)`;
+        } else flip.style.opacity = 0;
+
+        K.notes.forEach((n, i) => {
+          const a = at(n.at), z = i + 1 < K.notes.length ? at(K.notes[i + 1].at) : 99;
+          const p = n.at === 0 ? 1 : seg(t, a, a + 0.32), out = seg(t, z - 0.14, z);
+          const el = $("g-note" + i);
+          el.style.opacity = (eOut(p) * (1 - out)).toFixed(3);
+          el.style.transform = `translateY(${((1 - eOut(p)) * 26).toFixed(1)}px)`;
+        });
+
+        const bi = seg(t, at(K.mama.at), at(K.mama.at) + 0.36), bo = seg(t, at(K.mama.out), at(K.mama.out) + 0.18);
+        $("g-bubble").style.transform = `scale(${Math.max(0, eBack(bi) * (1 - eIn(bo))).toFixed(4)}) rotate(${((1 - bi) * -6).toFixed(2)}deg)`;
+      }
+
+      /* ---------- one frame ---------- */
+      function draw(t) {
+        const H = hairState(t), hx = headXf(t), inf = inflate(t);
+        $("g-head").setAttribute("transform", `translate(0 ${f2(hx.y)}) translate(50 70) scale(${hx.sx.toFixed(4)} ${hx.sy.toFixed(4)}) translate(-50 -70)`);
+        $("g-hairg").setAttribute("transform", `translate(${f2(inf.x)} 0) translate(50 46) scale(${inf.s.toFixed(4)}) translate(-50 -46)`);
+        $("g-hair").setAttribute("d", hairPath(H));
+        $("g-fade-low").setAttribute("stop-opacity", H.fadeLow.toFixed(3));
+        drawStrands(H, t);
+        $("g-mullet").setAttribute("d", mulletPath(H));
+        drawFace(faceAt(t));
+        drawPop(t);
+
+        // the perch: top of the hair, in world space; after the snap the nest hangs where it was (cartoon physics)
+        const tSnap = at(K.snap) - 1 / 60;
+        const topAt = (tt, u) => { const HH = hairState(tt), o = outerAt(HH, u); return toWorld(o[0], o[1] + 0.8, headXf(tt), inflate(tt)); };
+        const nestT = Math.min(t, tSnap);
+        let nestPos = topAt(nestT, 0.5);
+        const b = t / B;
+        if (b >= K.snap) {
+          const hang = seg(b, K.snap + 0.15, K.bird.grab);
+          nestPos = [nestPos[0], nestPos[1] + 1.5 * E("power2.in")(hang)];
+        }
+        const perchHair = topAt(Math.min(t, tSnap), 0.44);
+        const perchNest = [nestPos[0] + 11.5, nestPos[1] - 2.6];
+        const pose = birdPose(t, perchHair, perchNest, nestPos);
+        drawBird(pose);
+
+        // the nest rides along under the bird when it leaves
+        const nb = seg(b, K.bird.nest, K.bird.nest + 0.5);
+        const nest = $("g-nest");
+        if (nb <= 0) nest.setAttribute("opacity", 0);
+        else {
+          nest.setAttribute("opacity", 1);
+          let [nx, ny] = nestPos, rot = 0;
+          if (b >= K.bird.grab + 0.35 && pose) { nx = pose.x + (pose.face < 0 ? -2 : 0); ny = pose.y + 4.5; rot = pose.rot * 0.5; }
+          else if (b >= K.bird.grab && pose) { const g = seg(b, K.bird.grab, K.bird.grab + 0.35); nx = lerp(nestPos[0], pose.x, g); ny = lerp(nestPos[1], pose.y + 4.5, g); }
+          const s = eBack(nb);
+          nest.setAttribute("transform", `translate(${f2(nx)} ${f2(ny)}) rotate(${f2(rot)}) scale(${s.toFixed(3)})`);
+          TWIGS.forEach((tw, i) => tw.setAttribute("opacity", seg(b, K.bird.nest + i * 0.03, K.bird.nest + i * 0.03 + 0.05) > 0 ? 1 : 0));
+          drawChicks(t);
+        }
+
+        // one feather drifts down after they leave and lands on the fresh fade
+        const fq = seg(b, K.bird.leave + 0.3, K.end - 0.1);
+        const fe = $("g-feather");
+        if (fq <= 0) fe.setAttribute("opacity", 0);
+        else {
+          const land = topAt(t, 0.6);
+          const x = lerp(78, land[0], eInOut(fq)) + 4 * Math.sin(fq * 9) * (1 - fq);
+          const y = lerp(-40, land[1] - 0.3, E("sine.inOut")(fq));
+          fe.setAttribute("opacity", 1);
+          fe.setAttribute("transform", `translate(${f2(x)} ${f2(y)}) rotate(${f2(lerp(70, 105, fq) + 25 * Math.sin(fq * 9) * (1 - fq))}) scale(1.3)`);
+        }
+
+        drawHtml(t);
+
+        // the page tears off: rotates up around its top edge
+        const tp = seg(t, at(K.end), at(K.end) + 0.38);
+        $("g-page").style.transform = tp > 0 ? `rotateX(${(eIn(tp) * 100).toFixed(2)}deg)` : "none";
+        $("g-shade").style.opacity = (tp * 0.5).toFixed(3);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: TOTAL }, 0);
+      tl.eventCallback("onUpdate", () => draw(tl.time()));
+      draw(0);
+      window.__timelines["growth"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Night Setup</title>
+    <style>
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: "Inter", system-ui, sans-serif; }
+      #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      #title { position: absolute; left: 0; right: 0; top: 452px; text-align: center; color: #F4F1EA; opacity: 0; }
+      #title .t { font-weight: 600; font-size: 78px; letter-spacing: 34px; padding-left: 34px; text-shadow: 0 0 40px rgba(160, 140, 255, 0.45); }
+      #title .s { margin-top: 22px; font-weight: 400; font-size: 26px; letter-spacing: 10px; padding-left: 10px; color: rgba(244, 241, 234, 0.72); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1920" data-height="1080">
+      <canvas id="gl" width="1920" height="1080"></canvas>
+      <div id="title"><div class="t">BATTLESTATION</div><div class="s">BUILT FOR THE NIGHT SHIFT</div></div>
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="26" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      // the picture is drawn by scene.js (three adapter, hf-seek); this empty timeline only marks the length
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true }).to({}, { duration: 26 });
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.setup = new Promise((resolve) => { window.__setupReady = resolve; });
+    </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="scene.js"></script>
+  </body>
+</html>

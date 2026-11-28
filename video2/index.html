@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Ne mogu sad</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #f2efe6; -webkit-font-smoothing: antialiased; }
+      .scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; }
+      .cam { position: absolute; inset: 0; }
+
+      /* 1–3 — footage: each clip in its own punch-in frame */
+      .frame { position: absolute; inset: 0; overflow: hidden; }
+      #hook-black { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+      .frame video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* 2 — text card */
+      #s-text { background: #000; display: flex; align-items: center; justify-content: center; }
+      #line { position: relative; font-size: 88px; font-weight: 700; letter-spacing: -2px; color: #f2efe6; white-space: nowrap; }
+      #line .st { position: absolute; left: 50%; top: 0; transform: translateX(-50%); visibility: hidden; }
+      #line .ghost { visibility: hidden; }
+      #line .car { display: inline-block; position: relative; width: 0; height: 1em; vertical-align: -0.12em; }
+      #line .car::after { content: ""; position: absolute; left: 4px; top: 0.02em; width: 7px; height: 0.98em; border-radius: 3px; background: #f2efe6; }
+
+      /* 3 — booking */
+      #s-book { background: radial-gradient(90% 60% at 50% 45%, #1f1f1f 0%, #141414 60%, #0c0c0c 100%); }
+      #touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      #ripple { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43;
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); opacity: 0; }
+      #cap { position: absolute; left: 0; right: 0; top: 1545px; display: flex; justify-content: center; gap: 22px;
+        font-size: 66px; font-weight: 700; letter-spacing: -1.5px; }
+      #cap span { display: block; opacity: 0; }
+
+      /* 4 — end card */
+      #s-end { background: #141414; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #logo { width: 330px; height: 300px; margin-bottom: 56px; overflow: visible; }
+      
+      #w8 { font-size: 150px; font-weight: 800; letter-spacing: -5px; line-height: 1; }
+      #l8 { font-size: 62px; font-weight: 500; margin-top: 40px; color: rgba(242, 239, 230, 0.85); }
+      #u8 { font-size: 40px; font-weight: 600; margin-top: 90px; color: rgba(242, 239, 230, 0.55); letter-spacing: 1px; }
+      #w8, #l8, #u8 { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="ne-mogu-sad" data-start="0" data-duration="33.3167" data-width="1080" data-height="1920"
+      data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;truepeak&quot;,&quot;id&quot;:&quot;m1&quot;,&quot;label&quot;:&quot;No Clipping&quot;,&quot;params&quot;:{&quot;ceiling&quot;:-1}}]}">
+      <!-- BEGIN:timeline (generated by tools/build.mjs from config.js — edit config, not this block) -->
+      <div class="frame" id="frame-irritated" style="transform: scale(1); transform-origin: 50% 50%;"><video id="irritated" class="clip" src="irritated.mp4" muted playsinline data-start="0" data-duration="4.65" data-media-start="0.4" data-track-index="0"></video></div>
+      <div class="frame" id="frame-angry" style="transform: scale(1.1); transform-origin: 50% 35%;"><video id="angry" class="clip" src="angry.mp4" muted playsinline data-start="4.65" data-duration="3.7" data-media-start="0" data-track-index="0"></video></div>
+      <div class="frame" id="frame-leaving-a" style="transform: scale(1.2); transform-origin: 50% 35%;"><video id="leaving-a" class="clip" src="leaving.mp4" muted playsinline data-start="8.35" data-duration="1.9" data-media-start="0" data-track-index="0"></video></div>
+      <div class="frame" id="frame-leaving-b" style="transform: scale(1.2); transform-origin: 50% 35%;"><video id="leaving-b" class="clip" src="leaving.mp4" muted playsinline data-start="10.25" data-duration="0.3" data-media-start="1.9" data-playback-rate="3" data-track-index="0"></video></div>
+      <div class="frame" id="frame-leaving-c" style="transform: scale(1.2); transform-origin: 50% 35%;"><video id="leaving-c" class="clip" src="leaving.mp4" muted playsinline data-start="10.55" data-duration="3.2667" data-media-start="2.8" data-track-index="0"></video></div>
+      <!-- shop ambience, quietly under clips 1–3 -->
+      <audio id="ambience" src="shop-ambience.mp3" data-start="0" data-duration="13.8167" data-media-start="20" data-track-index="1" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Lift&quot;,&quot;params&quot;:{&quot;gain&quot;:8}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:13.75,&quot;v&quot;:1},{&quot;t&quot;:13.8167,&quot;v&quot;:0}]}]}"></audio>
+      <!-- clipper — cut off with a 2-frame fade every time the barber stops -->
+      <audio id="clipper-1" src="clipper.mp3" data-start="0" data-duration="0.7" data-media-start="2" data-track-index="2" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Lift&quot;,&quot;params&quot;:{&quot;gain&quot;:12}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:0.6333,&quot;v&quot;:1},{&quot;t&quot;:0.7,&quot;v&quot;:0}]}]}"></audio>
+      <audio id="clipper-2" src="clipper.mp3" data-start="4.65" data-duration="1.45" data-media-start="5" data-track-index="2" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Lift&quot;,&quot;params&quot;:{&quot;gain&quot;:12}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0},{&quot;t&quot;:0.03,&quot;v&quot;:1},{&quot;t&quot;:1.3833,&quot;v&quot;:1},{&quot;t&quot;:1.45,&quot;v&quot;:0}]}]}"></audio>
+      <audio id="clipper-3" src="clipper.mp3" data-start="8.35" data-duration="1.8" data-media-start="8" data-track-index="2" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Lift&quot;,&quot;params&quot;:{&quot;gain&quot;:12}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0},{&quot;t&quot;:0.03,&quot;v&quot;:1},{&quot;t&quot;:1.7333,&quot;v&quot;:1},{&quot;t&quot;:1.8,&quot;v&quot;:0}]}]}"></audio>
+      <!-- phone buzz — call 1 in scene 1, call 2 a beat into scene 2; both stop on the decline press -->
+      <audio id="buzz-1" src="assets/audio/buzz-call.wav" data-start="0.5" data-duration="1.6333" data-media-start="0" data-track-index="3" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Level&quot;,&quot;params&quot;:{&quot;gain&quot;:-2}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:1.5666,&quot;v&quot;:1},{&quot;t&quot;:1.6333,&quot;v&quot;:0}]}]}"></audio>
+      <audio id="buzz-2" src="assets/audio/buzz-call.wav" data-start="5.4" data-duration="1.4667" data-media-start="0" data-track-index="3" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Level&quot;,&quot;params&quot;:{&quot;gain&quot;:-2}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:1.4,&quot;v&quot;:1},{&quot;t&quot;:1.4667,&quot;v&quot;:0}]}]}"></audio>
+      <!-- call 3 leads the cut into scene 3 and keeps buzzing until the fade to black -->
+      <audio id="buzz-3" src="assets/audio/buzz-call.wav" data-start="8.2167" data-duration="5.6" data-media-start="0" data-track-index="3" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Level&quot;,&quot;params&quot;:{&quot;gain&quot;:-2}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:5.1,&quot;v&quot;:1},{&quot;t&quot;:5.6,&quot;v&quot;:0}]}]}"></audio>
+      <!-- client gets up — one quick creak -->
+      <audio id="chair" src="chair.mp3" data-start="10.64" data-duration="0.42" data-media-start="0.95" data-track-index="4" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Lift&quot;,&quot;params&quot;:{&quot;gain&quot;:6}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:0.34,&quot;v&quot;:1},{&quot;t&quot;:0.42,&quot;v&quot;:0}]}]}"></audio>
+      <!-- he goes out the door: the shop bell, and the street swells in -->
+      <audio id="door-bell" src="assets/sfx/door-bell.mp3" data-start="11.15" data-duration="1.3" data-media-start="0" data-track-index="5" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Level&quot;,&quot;params&quot;:{&quot;gain&quot;:-4}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:0.9,&quot;v&quot;:1},{&quot;t&quot;:1.3,&quot;v&quot;:0}]}]}"></audio>
+      <audio id="street" src="street.mp3" data-start="11.15" data-duration="2" data-media-start="6" data-track-index="10" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Lift&quot;,&quot;params&quot;:{&quot;gain&quot;:5}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0},{&quot;t&quot;:0.2,&quot;v&quot;:1},{&quot;t&quot;:1.1,&quot;v&quot;:1},{&quot;t&quot;:2,&quot;v&quot;:0}]}]}"></audio>
+      <!-- hook into black — riser builds over the stare and crests on the cut -->
+      <audio id="riser" src="assets/sfx/riser.mp3" data-start="11.6167" data-duration="2.2" data-media-start="1.9" data-track-index="8" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Level&quot;,&quot;params&quot;:{&quot;gain&quot;:-9}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:0},{&quot;t&quot;:1.4,&quot;v&quot;:1},{&quot;t&quot;:2.17,&quot;v&quot;:1},{&quot;t&quot;:2.2,&quot;v&quot;:0}]}]}"></audio>
+      <!-- … and a low impact lands on the black -->
+      <audio id="impact" src="assets/sfx/impact-bass-1.mp3" data-start="13.8167" data-duration="0.95" data-media-start="0" data-track-index="9" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Level&quot;,&quot;params&quot;:{&quot;gain&quot;:-12}}]}" data-automation="{&quot;version&quot;:1,&quot;lanes&quot;:[{&quot;target&quot;:&quot;volume&quot;,&quot;points&quot;:[{&quot;t&quot;:0,&quot;v&quot;:1},{&quot;t&quot;:0.25,&quot;v&quot;:1},{&quot;t&quot;:0.95,&quot;v&quot;:0}]}]}"></audio>
+      <!-- main sequence — sound copied from chairo-307 (key clicks, taps, ticks, haptics) -->
+      <audio id="main-sfx" src="assets/audio/main-sfx.wav" data-start="14.8167" data-duration="18.5" data-media-start="0" data-track-index="6"></audio>
+      <!-- main sequence — chairo-307's music (creeps in after the line, resolves on Zakazano, ends on the logo) -->
+      <audio id="main-music" src="assets/audio/main-music.wav" data-start="14.8167" data-duration="18.5" data-media-start="0" data-track-index="7" data-fx-chain="{&quot;version&quot;:1,&quot;nodes&quot;:[{&quot;type&quot;:&quot;gain&quot;,&quot;id&quot;:&quot;n1&quot;,&quot;label&quot;:&quot;Level&quot;,&quot;params&quot;:{&quot;gain&quot;:-5.2}}]}"></audio>
+
+
+
+
+
+
+      <!-- END:timeline -->
+      <div id="hook-black"></div>
+
+      <section class="scene" id="s-text"><div id="line"></div></section>
+
+      <section class="scene" id="s-book">
+        <div class="cam" id="cam3" data-layout-allow-overflow></div>
+        <div id="cap"><span id="cap1"></span><span id="cap2"></span></div>
+      </section>
+
+      <section class="scene" id="s-end">
+        <svg id="logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+          <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+          <path d="M412 512H612" />
+          <path d="M387 687V737" />
+          <path d="M637 687V737" />
+        </svg>
+        <div id="w8"></div>
+        <div id="l8"></div>
+        <div id="u8"></div>
+      </section>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/screens.js"></script>
+    <script>
+      (function () {
+        const C = window.CHAIRO, B = C.booking, X = C.end;
+        // the main sequence starts where the footage ends; its scene times are local to it
+        const mainAt = C.clips.reduce((s, c) => s + c.duration, 0);
+        const S = Object.fromEntries(Object.entries(C.scenes).map(([k, v]) => [k, { start: mainAt + v.start, duration: v.duration }]));
+        const $ = (s) => document.querySelector(s);
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+        const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+        const lerp = (a, b, p) => a + (b - a) * p;
+        const ease = (name) => gsap.parseEase(name);
+
+        const tl = gsap.timeline({ paused: true });
+
+        /* Bake a procedural function of time into GSAP keyframes (seekable, no callbacks).
+           fn(t) returns GSAP props for absolute time t. */
+        function bake(target, t0, t1, fn, fps) {
+          const n = Math.max(1, Math.ceil((t1 - t0) * (fps || 60)));
+          const dt = (t1 - t0) / n;
+          const first = fn(t0);
+          gsap.set(target, first);
+          const kf = [];
+          for (let i = 1; i <= n; i++) kf.push(Object.assign(fn(t0 + i * dt), { duration: dt, ease: "none" }));
+          tl.set(target, first, t0);
+          tl.to(target, { keyframes: kf, ease: "none" }, t0);
+        }
+
+        /* Piecewise driver: keys = [[t, value, easeName?], ...] (absolute times). */
+        function driver(keys) {
+          const ks = keys.map(([t, v, e]) => [t, v, e ? ease(e) : (p) => p]);
+          return (t) => {
+            if (t <= ks[0][0]) return ks[0][1];
+            for (let i = 1; i < ks.length; i++) {
+              if (t <= ks[i][0]) { const p = (t - ks[i - 1][0]) / (ks[i][0] - ks[i - 1][0]); return lerp(ks[i - 1][1], ks[i][1], ks[i][2](p)); }
+            }
+            return ks[ks.length - 1][1];
+          };
+        }
+
+        function sceneWindow(id, sc) {
+          tl.set(id, { autoAlpha: 1 }, sc.start);
+          tl.set(id, { autoAlpha: 0 }, sc.start + sc.duration);
+        }
+
+        Screens.injectCss();
+
+        /* =============== hook into black: slow push-in on the stare, fade to black on the cut =============== */
+        {
+          const H = C.hook, stare = C.moments.stare, last = C.clips.at(-1);
+          tl.fromTo(`#frame-${last.id}`, { scale: last.scale }, { scale: last.scale * H.push, duration: mainAt - stare, ease: "sine.in" }, stare);
+          tl.fromTo("#hook-black", { opacity: 0 }, { opacity: 1, duration: H.fadeOut, ease: "power1.in" }, mainAt - H.fadeOut);
+        }
+
+        /* =============== SCENE 2 — "Postoji lakši način." =============== */
+        const t2 = S.text.start, T = C.text;
+        sceneWindow("#s-text", S.text);
+        // typewriter, as the app types its titles: every state is the whole line (untyped letters
+        // invisible) so the centered line never shifts; a caret blinks before and after typing
+        const lineEl = $("#line"), chars = [...T.line];
+        lineEl.innerHTML = `<span class="ghost">${T.line}</span>`;
+        const typeAt = t2 + T.typeAt, times = [];
+        for (let i = 0, t = typeAt; i <= chars.length; i++) {
+          times.push(t);
+          if (i < chars.length) t += T.typeMs / 1000 + (chars[i] === " " ? T.wordPause : 0);
+        }
+        const typedEnd = times[chars.length];
+        times.forEach((st, k) => {
+          const el = document.createElement("span");
+          el.className = "st";
+          el.innerHTML = `${chars.slice(0, k).join("")}<span class="car"></span><span class="ghost">${chars.slice(k).join("")}</span>`;
+          lineEl.appendChild(el);
+          flip(el, "visibility", "hidden", "inherit", k === 0 ? t2 + T.inAt : st);
+          if (k < chars.length) flip(el, "visibility", "inherit", "hidden", times[k + 1]);
+        });
+        // caret: solid while typing, blinking (on/off every caretBlink s) in the black before and while holding
+        const blinks = (from, to) => { for (let t = from + T.caretBlink, on = false; t < to - 0.05; t += T.caretBlink, on = !on) flip("#line .car", "opacity", on ? 0 : 1, on ? 1 : 0, t); };
+        blinks(t2 + T.inAt, typeAt);
+        gsap.set("#line .car", { opacity: 1 });
+        flip("#line .car", "opacity", 0, 1, typeAt);
+        blinks(typedEnd, t2 + T.outAt);
+        flip("#line .car", "opacity", 1, 0, t2 + T.outAt);
+        tl.to("#line", { opacity: 0, filter: "blur(10px)", duration: T.outDuration, ease: "power2.in" }, t2 + T.outAt);
+
+        /* =============== SCENE 3 — booking flow (as in the app) =============== */
+        const t3 = S.booking.start;
+        const at = (lt) => t3 + lt;
+        sceneWindow("#s-book", S.booking);
+        const ph3 = IPhone.create($("#cam3"), { id: "ph3", time: B.statusTime, battery: 64 });
+        ph3.home.style.display = "none";
+        ph3.content.innerHTML = Screens.flow() + Screens.done();
+        const touch = document.createElement("div"); touch.id = "touch";
+        const ripple = document.createElement("div"); ripple.id = "ripple";
+        ph3.screen.append(touch, ripple);
+        gsap.set([touch, ripple], { xPercent: -50, yPercent: -50 });
+        const G = Screens.GEO;
+
+        // fly in, zoom in, zoom out
+        tl.fromTo(ph3.root, { y: 1900, rotation: -12, scale: 1.45 },
+          { y: 0, rotation: 0, scale: 1.62, duration: B.flyIn.duration, ease: "back.out(1.15)" }, at(B.flyIn.at));
+        tl.to(ph3.root, { scale: B.zoomIn.scale, duration: B.zoomIn.duration, ease: "power3.inOut" }, at(B.zoomIn.at));
+        tl.to(ph3.root, { scale: B.zoomOut.scale, y: B.zoomOut.y, duration: B.zoomOut.duration, ease: "power3.inOut" }, at(B.zoomOut.at));
+        tl.fromTo("#cam3", { y: 18, rotation: 0.4 }, { y: -18, rotation: -0.4, duration: S.booking.duration, ease: "sine.inOut" }, t3);
+
+        // ---- touch ----
+        function tap(lt, x, y, btn) {
+          const t = at(lt);
+          tl.set(touch, { x, y }, t - 0.24);
+          tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out" }, t - 0.24);
+          tl.to(touch, { scale: 0.82, duration: 0.08, ease: "power2.out" }, t - 0.06);
+          if (btn) tl.to(btn, { scale: 0.965, backgroundColor: "#6a6a6a", duration: 0.08, ease: "power2.out" }, t - 0.06);
+          tl.to(touch, { scale: 1.1, opacity: 0, duration: 0.24, ease: "power2.out" }, t + 0.06);
+          tl.set(ripple, { x, y }, t + 0.04);
+          tl.fromTo(ripple, { opacity: 0.7, scale: 1 }, { opacity: 0, scale: 2.4, duration: 0.4, ease: "power2.out" }, t + 0.04);
+          if (btn) tl.to(btn, { scale: 1, backgroundColor: C.colors.accent, duration: 0.3, ease: "back.out(2)" }, t + 0.06);
+        }
+        function drag(lt, dur, x0, y0, x1, y1) {
+          const t = at(lt);
+          tl.set(touch, { x: x0, y: y0 }, t - 0.16);
+          tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 0.9, duration: 0.14, ease: "power2.out" }, t - 0.16);
+          tl.to(touch, { x: x1, y: y1, duration: dur, ease: "power1.inOut" }, t);
+          tl.to(touch, { opacity: 0, scale: 1.15, duration: 0.18, ease: "power2.out" }, t + dur);
+        }
+
+        // ---- the step change: body + title fade out (140 ms, cubic in), swap, fade in (260 ms, cubic out) ----
+        const OUT = 0.14, IN = 0.26, DRIFT = 22;
+        /* A switch with both states written out, so seeking backwards restores the exact
+           "before" value. Children use "inherit" (never "visible") so a hidden step body
+           can't leak them onto another step. */
+        function flip(target, prop, from, to, t) {
+          tl.fromTo(target, { [prop]: from }, { [prop]: to, duration: 0, immediateRender: false }, t);
+        }
+        function stepChange(lt, fromBody, toBody, n) {
+          const t = at(lt);
+          tl.to("#stepview", { opacity: 0, x: -DRIFT, duration: OUT, ease: "power3.in" }, t);
+          flip(fromBody, "visibility", "inherit", "hidden", t + OUT);
+          flip(toBody, "visibility", "hidden", "inherit", t + OUT);
+          flip(`#cnt${n - 1}`, "opacity", 0.55, 0, t + OUT);
+          flip(`#cnt${n}`, "opacity", 0, 0.55, t + OUT);
+          tl.to(`#bar${n}`, { backgroundColor: C.colors.cream, duration: 0.28, ease: "power2.out" }, t + OUT);
+          tl.fromTo("#stepview", { opacity: 0, x: DRIFT }, { opacity: 1, x: 0, duration: IN, ease: "power3.out", immediateRender: false }, t + OUT);
+          return t + OUT; // when the view (and so the title) changes
+        }
+
+        // ---- the typed title (MarkedTitle / TypedLine) ----
+        const flat = (parts) => {
+          let text = "", mask = "";
+          parts.forEach((p) => { const v = typeof p === "string" ? p : p.mark; text += v; mask += (typeof p === "string" ? "0" : "1").repeat(v.length); });
+          return { text, mask };
+        };
+        const unflat = (text, mask) => {
+          const parts = []; let s0 = 0;
+          for (let i = 1; i <= text.length; i++) {
+            if (i < text.length && mask[i] === mask[s0]) continue;
+            const v = text.slice(s0, i); parts.push(mask[s0] === "1" ? { mark: v } : v); s0 = i;
+          }
+          return parts;
+        };
+        // events: [[absTime, parts]] — the first is shown whole when `whole`, else typed in.
+        function typeLine(lineEl, events, whole) {
+          const typeS = B.typeMs / 1000, eraseS = B.eraseMs / 1000;
+          let shown = whole ? flat(events[0][1]) : { text: "", mask: "" };
+          let time = events[0][0], k = 0;
+          const states = [[time, shown]];
+          for (let guard = 0; guard < 2000; guard++) {
+            while (k + 1 < events.length && events[k + 1][0] <= time) k++;
+            const target = flat(events[k][1]);
+            if (shown.text === target.text && shown.mask === target.mask) {
+              if (k + 1 >= events.length) break;
+              time = events[++k][0];
+              continue;
+            }
+            const onTrack = target.text.startsWith(shown.text) && target.mask.startsWith(shown.mask);
+            time += onTrack ? typeS : eraseS;
+            shown = onTrack
+              ? { text: target.text.slice(0, shown.text.length + 1), mask: target.mask.slice(0, shown.mask.length + 1) }
+              : { text: shown.text.slice(0, -1), mask: shown.mask.slice(0, -1) };
+            states.push([time, shown]);
+          }
+          states.forEach(([st, sv], i) => {
+            const el = document.createElement("div");
+            el.style.cssText = "position:absolute;left:0;top:0;visibility:hidden";
+            el.innerHTML = Screens.titleHTML(unflat(sv.text, sv.mask), 28);
+            lineEl.appendChild(el);
+            if (i === 0 && whole) gsap.set(el, { visibility: "inherit" });
+            else flip(el, "visibility", "hidden", "inherit", st);
+            if (i + 1 < states.length) flip(el, "visibility", "inherit", "hidden", states[i + 1][0]);
+          });
+        }
+
+        // ---- DrumWheel row pose (rows away → tilt / squash / fade / pull; label 100% → 80%) ----
+        const AWAY = [0, 1, 2, 3], TILT = [0, 26, 52, 78], SQUASH = [1, 0.9, 0.62, 0.21], FADE = [1, 0.42, 0.16, 0.06];
+        const interp = (x, xs, ys) => {
+          if (x <= xs[0]) return ys[0];
+          for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return lerp(ys[i - 1], ys[i], (x - xs[i - 1]) / (xs[i] - xs[i - 1]));
+          return ys[ys.length - 1];
+        };
+        function rowPose(row, pos, h) {
+          const offset = pos - row, away = Math.abs(offset), side = offset > 0 ? 1 : -1;
+          const pull = interp(away, AWAY, [0, 0, h * 0.14, h * 0.7]);
+          return {
+            row: { y: -offset * h + side * pull, rotationX: side * interp(away, AWAY, TILT), scaleY: interp(away, AWAY, SQUASH),
+              opacity: interp(away, AWAY, FADE), transformPerspective: 500 },
+            label: { scale: interp(away, [0, 1], [1, 0.8]) },
+          };
+        }
+        function poseDrum(id, n, pos, h) {
+          for (let i = 0; i < n; i++) { const p = rowPose(i, pos, h); gsap.set(`#${id}${i}`, p.row); gsap.set(`#${id}${i}l`, p.label); }
+        }
+        function rollDrum(id, n, posFn, t0, t1, h) {
+          for (let i = 0; i < n; i++) {
+            bake(`#${id}${i}`, t0, t1, (t) => rowPose(i, posFn(t), h).row);
+            bake(`#${id}${i}l`, t0, t1, (t) => rowPose(i, posFn(t), h).label);
+          }
+        }
+
+        // ---- 1/3 barber carousel (BarberCarousel: 171pt step, ±36° turn, 140/196 scale, 50% dim) ----
+        const sw = B.swipe, swEnd = sw.at + sw.duration;
+        const cdir = Math.sign(B.barberStart - B.barberPick);
+        const cpos = driver([[at(sw.at), B.barberStart], [at(swEnd), B.barberStart - cdir * 0.62, "power1.in"], [at(swEnd + sw.settle), B.barberPick, "power3.out"]]);
+        drag(sw.at, sw.duration, cdir > 0 ? 110 : 280, 400, cdir > 0 ? 260 : 130, 404);
+        const cardPose = (i, pos) => {
+          const offset = pos - i, away = Math.min(1, Math.abs(offset));
+          const s = 1 - (1 - 140 / 196) * away;
+          return { x: -offset * G.card.step, rotationY: clamp(offset, -1, 1) * 36, transformPerspective: 700, scale: s,
+            opacity: 1 - 0.5 * away, zIndex: Math.round((1 - away) * 10), borderRadius: 30 / s };
+        };
+        const infoPose = (i, pos) => ({ opacity: Math.max(0, 1 - Math.abs(i - pos) * 2.2) });
+        const dotPose = (i, pos) => { const k = Math.max(0, 1 - Math.abs(i - pos)); return { width: 6 + 12 * k, opacity: 0.22 + 0.78 * k }; };
+        B.barbers.forEach((_, i) => {
+          bake(`#bc${i}`, at(sw.at), at(swEnd + sw.settle), (t) => cardPose(i, cpos(t)));
+          bake(`#bi${i}`, at(sw.at), at(swEnd + sw.settle), (t) => infoPose(i, cpos(t)));
+          bake(`#bd${i}`, at(sw.at), at(swEnd + sw.settle), (t) => dotPose(i, cpos(t)));
+        });
+        tap(B.tap1, 195, 785, "#cta");
+        const S1 = stepChange(B.tap1 + 0.06, "#b-barber", "#b-service", 2);
+
+        // ---- 2/3 service drum ----
+        const sv = B.serviceScroll, svEnd = sv.at + sv.duration;
+        const sdir = Math.sign(B.servicePick - B.serviceStart);
+        const spos = driver([[at(sv.at), B.serviceStart], [at(svEnd), B.serviceStart + sdir * 2.1, "power1.in"], [at(svEnd + sv.settle), B.servicePick, "power3.out"]]);
+        poseDrum("sv", B.services.length, B.serviceStart, G.service.row);
+        drag(sv.at, sv.duration, 200, sdir > 0 ? 540 : 400, 200, sdir > 0 ? 390 : 550);
+        rollDrum("sv", B.services.length, spos, at(sv.at), at(svEnd + sv.settle), G.service.row);
+        tap(B.tap2, 195, 785, "#cta");
+        const S2 = stepChange(B.tap2 + 0.06, "#b-service", "#b-time", 3);
+        flip("#cta0", "opacity", 1, 0, S2);
+        flip("#cta1", "opacity", 0, 1, S2);
+
+        // ---- 3/3 day + time drums; a drum reports its row 110 ms after it settles ----
+        const SETTLE = 0.11;
+        const df = B.dayFlick, dfEnd = df.at + df.duration;
+        const dpos = driver([[at(df.at), B.dayStart], [at(dfEnd), lerp(B.dayStart, B.dayPick, 0.7), "power1.in"], [at(dfEnd + df.settle), B.dayPick, "power3.out"]]);
+        poseDrum("dw", B.days.length, B.dayStart, G.day.row);
+        drag(df.at, df.duration, 95, 500, 95, 430);
+        rollDrum("dw", B.days.length, dpos, at(df.at), at(dfEnd + df.settle), G.day.row);
+        const dayAt = at(dfEnd + df.settle + SETTLE);
+
+        // the start day's times, then the picked day's (a fresh drum on its first free time)
+        poseDrum("ta", B.timesStart.length, 0, G.time.row);
+        poseDrum("tb", B.timesPick.length, 0, G.time.row);
+        gsap.set("#ta", { opacity: 1 });
+        gsap.set("#tb", { opacity: 0 });
+        flip("#ta", "opacity", 1, 0, dayAt);
+        flip("#tb", "opacity", 0, 1, dayAt);
+
+        const tf = B.timeFlick, tfEnd = tf.at + tf.duration;
+        const tpos = driver([[at(tf.at), 0], [at(tfEnd), 1.6, "power1.in"], [at(tfEnd + tf.settle), B.timePick, "power3.out"]]);
+        drag(tf.at, tf.duration, 285, 520, 285, 400);
+        rollDrum("tb", B.timesPick.length, tpos, at(tf.at), at(tfEnd + tf.settle), G.time.row);
+        const timeAt = at(tfEnd + tf.settle + SETTLE);
+
+        // footnote: "Petak, 9. oktobar · 17:30 – 18:15"
+        const plus = (hm, m) => { const [h, mm] = hm.split(":").map(Number); const v = h * 60 + mm + m; return `${String(Math.floor(v / 60)).padStart(2, "0")}:${String(v % 60).padStart(2, "0")}`; };
+        const note = (d, hm) => `${d.long} · ${hm} – ${plus(hm, B.durationMin)}`;
+        const d0 = B.days[B.dayStart], d1 = B.days[B.dayPick];
+        $("#fn0").textContent = note(d0, B.timesStart[0]);
+        $("#fn1").textContent = note(d1, B.timesPick[0]);
+        $("#fn2").textContent = note(d1, B.timesPick[B.timePick]);
+        gsap.set("#fn0", { opacity: 1 });
+        flip("#fn0", "opacity", 1, 0, dayAt); flip("#fn1", "opacity", 0, 1, dayAt);
+        flip("#fn1", "opacity", 1, 0, timeAt); flip("#fn2", "opacity", 0, 1, timeAt);
+
+        // the sentence: "Kod koga ćeš?" → "Kenan mi radi…" → "Kenan mi radi / fade + brada, / danas u 15:30" → …
+        const name = B.barbers[B.barberPick].name;
+        const when = (d, hm) => [d.phrase[0], { mark: d.phrase[1] }, " u ", { mark: hm }].filter((p) => p !== "");
+        typeLine($("#tl0"), [[t3, [B.who]], [S1, [{ mark: name }, " " + B.doesWhat]], [S2, [{ mark: name }, " " + B.does]]], true);
+        typeLine($("#tl1"), [[S2, [{ mark: B.serviceTitle }, ","]]], false);
+        typeLine($("#tl2"), [[S2, when(d0, B.timesStart[0])], [dayAt, when(d1, B.timesPick[0])], [timeAt, when(d1, B.timesPick[B.timePick])]], false);
+        tap(B.tap3, 195, 785, "#cta");
+
+        // ---- Zakazano: the flow fades (200 ms), the confirmed screen rises in (380 ms, staggered) ----
+        const tb = at(B.tap3 + 0.25);
+        tl.to("#flow", { opacity: 0, duration: 0.2, ease: "power3.out" }, tb);
+        tl.set("#done", { visibility: "visible", opacity: 1 }, tb);
+        [[".rise", 0.16], [".rise2", 0.24], [".rise3", 0.34], [".rise4", 0.44]].forEach(([q, d]) => {
+          tl.fromTo(`#done ${q}`, { opacity: 0, y: -25 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, tb + d);
+        });
+        const tick = $("#dn-tick"), tickLen = tick.getTotalLength();
+        gsap.set(tick, { strokeDasharray: tickLen, strokeDashoffset: tickLen });
+        tl.to(tick, { strokeDashoffset: 0, duration: 0.36, ease: "power2.inOut" }, tb + 0.34);
+        // haptic bump
+        tl.to(ph3.root, { keyframes: { x: [0, -5, 5, -3, 3, 0] }, duration: 0.26, ease: "none" }, tb + 0.36);
+        tl.fromTo("#cam3 .iph-scr", { scale: 1 }, { scale: 1.012, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out" }, tb + 0.36);
+
+        // caption
+        $("#cap1").textContent = B.caption.text1;
+        $("#cap2").textContent = B.caption.text2;
+        tl.fromTo("#cap1", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, at(B.caption.at));
+        tl.fromTo("#cap2", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, at(B.caption.at + 0.4));
+        tl.to("#s-book", { opacity: 0, duration: B.fadeOut.duration, ease: "power2.in" }, at(B.fadeOut.at));
+
+        /* =============== SCENE 4 — end card =============== */
+        const t4 = S.end.start;
+        sceneWindow("#s-end", S.end);
+        $("#w8").textContent = X.word;
+        $("#l8").textContent = X.tagline;
+        $("#u8").textContent = X.url;
+        // one quick stroke: every path draws at once, lightly staggered, on one shared ease
+        const strokes = [...document.querySelectorAll("#logo path")];
+        const lens = strokes.map((p) => p.getTotalLength());
+        const maxLen = Math.max(...lens);
+        const t0 = t4 + X.drawAt, span = X.drawDuration - X.drawStagger * (strokes.length - 1);
+        strokes.forEach((p, i) => {
+          gsap.set(p, { strokeDasharray: `${lens[i]} ${lens[i] + 50}`, strokeDashoffset: lens[i], opacity: 0 });
+          const start = t0 + i * X.drawStagger;
+          tl.set(p, { opacity: 1 }, start);
+          // shorter strokes finish sooner so they land with the big one, not after it
+          tl.to(p, { strokeDashoffset: 0, duration: span * (0.55 + 0.45 * lens[i] / maxLen), ease: "power3.inOut" }, start);
+        });
+        tl.fromTo("#logo", { scale: 0.86, y: 14 }, { scale: 1, y: 0, duration: X.drawDuration + 0.35, ease: "expo.out" }, t0);
+        [["#w8", X.wordAt], ["#l8", X.taglineAt], ["#u8", X.urlAt]].forEach(([q, a]) => {
+          tl.fromTo(q, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, t4 + a);
+        });
+
+        window.__timelines["ne-mogu-sad"] = tl;
+      })();
+    </script>
+  </body>
+</html>

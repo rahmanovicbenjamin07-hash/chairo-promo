@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Pomjeranje</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F2EFE6; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F2EFE6;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+      .scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .blob { position: absolute; border-radius: 50%; filter: blur(60px); }
+
+      /* 1. the clock */
+      #s-clock { background: #E58A68; }
+      #clock-cam { position: absolute; inset: 0; transform-origin: 540px 700px; }
+      .call { position: absolute; left: 110px; right: 110px; top: 250px; padding: 34px 38px 38px; border-radius: 56px; background: rgba(24, 24, 26, 0.96); color: #F2EFE6;
+        box-shadow: 0 40px 90px rgba(40, 10, 0, 0.45); opacity: 0; }
+      .call .who { display: flex; align-items: center; gap: 26px; }
+      .call .av { width: 118px; height: 118px; border-radius: 50%; background: #E8C46A; flex: none; display: flex; align-items: center; justify-content: center; }
+      .call .nm { font-size: 52px; font-weight: 800; letter-spacing: -1.6px; line-height: 1.05; }
+      .call .sb { font-size: 32px; font-weight: 600; color: rgba(242, 239, 230, 0.6); margin-top: 6px; }
+      .call .btns { display: flex; justify-content: space-around; margin-top: 34px; }
+      .call .b { width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+      .call .b.no { background: #E2513F; }
+      .call .b.yes { background: #3FA35C; }
+
+      /* 2. the split screen */
+      #s-split { background: #2E6461; }
+      .bub { position: absolute; left: 40px; top: 244px; width: 460px; padding: 24px 30px 50px; border-radius: 40px; border-bottom-right-radius: 10px; background: #1F4A48; color: #F2EFE6;
+        font-size: 38px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.22; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25); opacity: 0; }
+      .bub .tx { position: relative; height: 140px; }
+      .bub .tx span { position: absolute; left: 0; top: 0; right: 0; visibility: hidden; }
+      .sent { position: absolute; right: 26px; bottom: 12px; font-size: 24px; font-weight: 700; color: rgba(242, 239, 230, 0.8); opacity: 0; }
+      .env { position: absolute; left: 0; top: 0; width: 86px; height: 62px; border-radius: 14px; background: #E8C46A; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); opacity: 0; display: flex; align-items: center; justify-content: center; }
+      .pill { position: absolute; left: 430px; top: 262px; width: 220px; height: 76px; border-radius: 38px; background: #F2EFE6; color: #141414; display: flex; align-items: center; justify-content: center; gap: 12px;
+        font-size: 38px; font-weight: 800; font-feature-settings: "tnum"; letter-spacing: -1px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25); opacity: 0; }
+      .pill .tv { position: relative; width: 100px; height: 46px; }
+      .pill .tv span { position: absolute; left: 0; top: 0; visibility: hidden; }
+
+      /* 3. + 6. the glass door */
+      #s-door, #s-open { background: #7A4434; }
+      #door-cam, #open-cam { position: absolute; inset: 0; transform-origin: 540px 760px; }
+      .say { position: absolute; top: 470px; left: 110px; padding: 22px 32px; border-radius: 34px; border-bottom-right-radius: 8px; background: #fff; font-size: 46px; font-weight: 700; letter-spacing: -1.2px; white-space: nowrap; box-shadow: 0 12px 30px rgba(20, 20, 20, 0.2); opacity: 0; }
+
+      /* 4. the turn */
+      #s-turn { background: transparent; color: #F2EFE6; }
+      #tveil { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 48%, rgba(14, 20, 28, 0.35) 0%, rgba(14, 20, 28, 0.72) 100%); opacity: 0; }
+      .tline { position: absolute; left: 0; right: 0; text-align: center; overflow: hidden; padding: 6px 0 16px; }
+      .tline .in { display: inline-block; font-weight: 700; white-space: nowrap; position: relative; isolation: isolate; }
+      #t1 { top: 810px; }
+      #t1 .in { font-size: 64px; letter-spacing: -2px; color: rgba(242, 239, 230, 0.78); }
+      #t2 { top: 910px; }
+      #t2 .in { font-size: 78px; letter-spacing: -2.6px; }
+      .mk { position: absolute; bottom: 8px; height: 26px; background: #E8C46A; z-index: -1; transform-origin: left center; border-radius: 6px; }
+
+      /* 5. the app: a stage with both phones */
+      #s-demo { background: transparent; color: #F2EFE6; }
+      #demo-bg { position: absolute; inset: 0; background: #1F4A48; }
+      #stage { position: absolute; left: 0; top: 0; width: 2160px; height: 1920px; transform-origin: 0 0; }
+      #grid { position: absolute; left: -2200px; top: -2400px; width: 6600px; height: 6800px;
+        background-image: radial-gradient(rgba(242, 239, 230, 0.10) 3px, transparent 3.5px); background-size: 46px 46px; }
+      .host { position: absolute; top: 0; width: 1080px; height: 1920px; }
+      #hostB { left: 0; }
+      #hostC { left: 1080px; }
+      .tag { position: absolute; top: 20px; width: 760px; margin-left: -380px; display: flex; justify-content: center; opacity: 0; }
+      .tag .p { display: flex; align-items: center; gap: 24px; padding: 18px 44px 18px 18px; border-radius: 999px; background: #F2EFE6; color: #141414; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
+      .tag .a { width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: 800; }
+      .tag .n { font-size: 70px; font-weight: 800; letter-spacing: -2px; }
+      .tag .r { font-size: 48px; font-weight: 600; color: rgba(20, 20, 20, 0.55); }
+      #tagB { left: 540px; }
+      #tagC { left: 1620px; }
+      .fc { position: absolute; left: 0; top: 0; width: 480px; margin-left: -240px; margin-top: -78px; padding: 26px 30px; border-radius: 40px; display: flex; align-items: center; gap: 24px;
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45); opacity: 0; }
+      .fc .ic { width: 104px; height: 104px; border-radius: 28px; flex: none; display: flex; align-items: center; justify-content: center; }
+      .fc .k { font-size: 30px; font-weight: 700; opacity: 0.7; }
+      .fc .v { font-size: 44px; font-weight: 800; letter-spacing: -1.4px; white-space: nowrap; font-feature-settings: "tnum"; }
+      #flyA { background: #F2EFE6; color: #141414; }
+      #flyA .ic { background: #141414; }
+      #flyB { background: #2F6B52; color: #F2EFE6; }
+      #flyB .ic { background: #F2EFE6; }
+      #link { position: absolute; left: 0; top: 0; width: 2160px; height: 1920px; overflow: visible; }
+      .lb { position: absolute; left: 1080px; top: 1530px; width: 760px; margin-left: -380px; display: flex; justify-content: center; opacity: 0; }
+      .lb .p { display: flex; align-items: center; gap: 22px; padding: 22px 46px 22px 22px; border-radius: 999px; background: #E8C46A; color: #141414; font-size: 66px; font-weight: 800; letter-spacing: -2px; white-space: nowrap; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
+      .lb .ok { width: 96px; height: 96px; border-radius: 50%; background: #141414; display: flex; align-items: center; justify-content: center; }
+      .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      .ripple { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); opacity: 0; }
+
+      /* app screens (390 × 844 pt, inside the phones) */
+      .ap { position: absolute; inset: 0; background: #0b0b0b; color: #F2EFE6; font-family: "Plus Jakarta Sans", system-ui, sans-serif; overflow: hidden; }
+      .ap .r { display: flex; align-items: center; gap: 10px; }
+      .ap .sp { justify-content: space-between; }
+      .ap .t { font-feature-settings: "tnum"; }
+      .ap .dim2 { color: rgba(242, 239, 230, 0.55); }
+      .ap .bell { width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; position: relative; }
+      .ap .badge { position: absolute; right: -2px; top: -2px; min-width: 18px; height: 18px; border-radius: 9px; background: #F2EFE6; color: #141414; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+      .ap .wk { position: absolute; left: 18px; right: 18px; top: 112px; display: flex; gap: 6px; }
+      .ap .wd { flex: 1; height: 58px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+      .ap .wd .k { font-size: 12px; opacity: 0.6; font-weight: 600; position: relative; }
+      .ap .wd .n { font-size: 19px; font-weight: 700; position: relative; }
+      .ap .wd .on { position: absolute; inset: 0; border-radius: 16px; background: #8E8E8E; opacity: 0; }
+      .ap .dl { position: absolute; left: 18px; right: 18px; top: 186px; }
+      .ap .rows { position: absolute; left: 18px; right: 18px; top: 220px; display: flex; flex-direction: column; gap: 8px; }
+      .ap .row { display: flex; gap: 10px; align-items: center; height: 64px; }
+      .ap .row .tm { width: 46px; font-size: 13px; font-weight: 700; font-feature-settings: "tnum"; flex: none; }
+      .ap .row .cd { position: relative; flex: 1; height: 64px; border-radius: 18px; background: rgba(255, 255, 255, 0.07); display: flex; align-items: center; gap: 10px; padding: 0 12px; isolation: isolate; }
+      .ap .row .hl { position: absolute; inset: 0; border-radius: 18px; background: #515151; z-index: -1; opacity: 0; }
+      .ap .row .ring { position: absolute; inset: 0; border-radius: 18px; box-shadow: inset 0 0 0 2px #F2EFE6; opacity: 0; }
+      .ap .av { width: 36px; height: 36px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #141414; }
+      .ap .row .nm { font-size: 16px; font-weight: 700; line-height: 20px; }
+      .ap .row .sv { font-size: 12px; opacity: 0.55; line-height: 16px; white-space: nowrap; }
+      .ap .row .pr { margin-left: auto; font-size: 14px; font-weight: 700; white-space: nowrap; position: relative; }
+      .ap .row .wt { position: absolute; right: 0; top: 50%; margin-top: -12px; height: 24px; padding: 0 9px; border-radius: 12px; background: #E8C46A; color: #141414; font-size: 10.5px; font-weight: 800; letter-spacing: 0.3px; display: flex; align-items: center; white-space: nowrap; opacity: 0; }
+      .ap .tabs { position: absolute; left: 50%; bottom: 30px; margin-left: -150px; width: 300px; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 5px; border-radius: 999px; background: #111113; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+      .ap .hi { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #F2EFE6; z-index: 30; }
+      .ap .dim { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 10; }
+      .ap .sheet { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 34px 34px 0 0; background: #1E1E20; z-index: 11; padding: 14px 18px 34px; box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5); }
+      .ap .grab { width: 40px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); margin: 0 auto 14px; }
+      .ap .kick { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: 0.6; }
+      .ap .h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-top: 4px; }
+      .ap .box { border-radius: 20px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); padding: 0 16px; }
+      .ap .box .ln { display: flex; justify-content: space-between; align-items: center; height: 46px; font-size: 14px; }
+      .ap .box .ln + .ln { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+      .ap .box .ln b { font-weight: 700; font-size: 15px; }
+      .ap .bt { height: 54px; border-radius: 27px; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700; flex: 1; }
+      .ap .bt.main { background: #F2EFE6; color: #141414; }
+      .ap .chip { padding: 9px 15px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); font-size: 14px; font-weight: 700; white-space: nowrap; position: relative; isolation: isolate; }
+      .ap .chip .on { position: absolute; inset: 0; border-radius: 999px; background: #F2EFE6; z-index: -1; opacity: 0; }
+      .ap .chip .tx2 { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #141414; opacity: 0; }
+      .ap .wheel { position: relative; height: 196px; margin-top: 10px; overflow: hidden; }
+      .ap .wheel .sel { position: absolute; left: 0; right: 0; top: 70px; height: 56px; border-radius: 16px; background: rgba(255, 255, 255, 0.09); }
+      .ap .wheel .it { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; font-feature-settings: "tnum"; letter-spacing: -0.8px; }
+      .ap .toast { position: absolute; left: 50%; bottom: 104px; margin-left: -140px; width: 280px; height: 46px; border-radius: 23px; background: #F2EFE6; color: #141414; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; z-index: 20; opacity: 0; }
+      .ap .push { position: absolute; left: 10px; right: 10px; top: 56px; padding: 12px 14px; border-radius: 24px; background: rgba(48, 48, 50, 0.97); display: flex; gap: 11px; align-items: flex-start; z-index: 25; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); opacity: 0; }
+      .ap .push .pi { width: 38px; height: 38px; border-radius: 10px; background: #141414; flex: none; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(242, 239, 230, 0.15); }
+      .ap .push .pt { font-size: 14.5px; font-weight: 700; line-height: 18px; }
+      .ap .push .pw { font-size: 12px; opacity: 0.55; font-weight: 500; margin-left: auto; padding-left: 8px; }
+      .ap .push .pb { font-size: 13px; line-height: 17px; opacity: 0.88; margin-top: 2px; }
+      .ap .tc { flex: 1; border-radius: 20px; padding: 14px 14px 12px; background: rgba(255, 255, 255, 0.06); }
+      .ap .tc.nw { background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 2px #F2EFE6; }
+      .ap .tc .k { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: 0.6; }
+      .ap .tc .v { font-size: 30px; font-weight: 800; letter-spacing: -1px; font-feature-settings: "tnum"; margin-top: 4px; }
+      .ap .tc .d { font-size: 12px; opacity: 0.65; }
+
+
+      /* 6. the next day: the card over the door */
+      .tk { position: absolute; left: 150px; right: 150px; top: 236px; padding: 30px 36px; border-radius: 44px; background: #F2EFE6; color: #141414;
+        display: flex; align-items: center; gap: 30px; box-shadow: 0 30px 70px rgba(20, 20, 20, 0.4); opacity: 0; }
+      .tk .ic { width: 112px; height: 112px; border-radius: 30px; background: #141414; flex: none; display: flex; align-items: center; justify-content: center; }
+      .tk .a { font-size: 34px; font-weight: 600; color: rgba(20, 20, 20, 0.6); letter-spacing: -0.5px; }
+      .tk .b { font-size: 64px; font-weight: 800; letter-spacing: -2.4px; line-height: 1.05; font-feature-settings: "tnum"; }
+      .tk .c { font-size: 32px; font-weight: 600; letter-spacing: -0.4px; margin-top: 4px; }
+      .tk .tag2 { margin-left: auto; align-self: flex-start; padding: 10px 18px; border-radius: 999px; background: #2F6B52; color: #F2EFE6; font-size: 26px; font-weight: 700; white-space: nowrap; }
+
+      /* end card */
+      #s-end { background: #141414; color: #F2EFE6; }
+      #e-wrap { position: absolute; left: 0; right: 0; top: 500px; display: flex; flex-direction: column; align-items: center; }
+      #e-logo { width: 300px; height: 268px; }
+      #e-word { font-weight: 800; font-size: 104px; letter-spacing: -4px; margin-top: 40px; opacity: 0; }
+      .e-line { font-weight: 700; font-size: 72px; letter-spacing: -2.4px; line-height: 1.12; opacity: 0; }
+      #e-l0 { margin-top: 90px; }
+      #e-url { font-weight: 600; font-size: 44px; letter-spacing: -0.5px; margin-top: 50px; color: rgba(242, 239, 230, 0.6); opacity: 0; }
+
+      /* subtitles: a solid box just below the centre, clear of TikTok's buttons (right) and caption area (bottom) */
+      #caps { position: absolute; left: 0; right: 0; top: 1010px; height: 260px; z-index: 50; }
+      .capw { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
+      .cap { max-width: 740px; padding: 20px 36px 22px; border-radius: 34px; background: rgba(20, 20, 20, 0.9); color: #F2EFE6; text-align: center;
+        font-size: 52px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.16; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.507" data-width="1080" data-height="1920">
+      <section class="scene" id="s-clock"><div id="clock-cam"><svg class="full" id="clock-svg" viewBox="0 0 1080 1920" aria-hidden="true"></svg></div>
+        <div class="call" id="call" data-layout-allow-overlap data-layout-allow-occlusion><div class="who"><span class="av"><svg width="66" height="66" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span><div><div class="nm" id="call-nm"></div><div class="sb" id="call-sb"></div></div></div>
+          <div class="btns"><span class="b no"><svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14.5c5-4.6 13-4.6 18 0l-2.4 2.6-3.6-1.4v-2.5c-2-.7-4-.7-6 0v2.5L5.4 17.1z"/></svg></span><span class="b yes" id="call-yes"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.5a11 11 0 0 0 7.1 7.1l1.5-2.1 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z"/></svg></span></div></div>
+      </section>
+
+      <section class="scene" id="s-split"><svg class="full" id="split-svg" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+        <div class="pill" id="pill"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span class="tv" id="pill-tv"></span></div>
+        <div class="bub" id="bub" data-layout-allow-overlap><div class="tx" id="bub-tx"></div><div class="sent" id="sent"></div></div>
+        <div class="env" id="env" data-layout-allow-overlap><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
+      </section>
+
+      <section class="scene" id="s-door"><div id="door-cam"><svg class="full" id="door-svg" viewBox="0 0 1080 1920" aria-hidden="true"></svg></div>
+        <div class="say" id="say"></div></section>
+
+      <section class="scene" id="s-turn"><div id="tveil"></div>
+        <div class="tline" id="t1"><span class="in" id="t1-in"></span></div><div class="tline" id="t2"><span class="in" id="t2-in"></span></div></section>
+
+      <section class="scene" id="s-demo"><div id="demo-bg"></div><div id="stage" data-layout-allow-overflow><div id="grid"></div>
+          <svg id="link" viewBox="0 0 2160 1920" aria-hidden="true"><path id="link-path" d="M560 1470 C 780 1650, 1380 1650, 1600 1470" fill="none" stroke="#E8C46A" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 28"/></svg>
+          <div class="host" id="hostB"></div><div class="host" id="hostC"></div>
+          <div class="tag" id="tagB"></div><div class="tag" id="tagC"></div>
+          <div class="lb" id="lb"></div>
+          <div class="fc" id="flyA"></div><div class="fc" id="flyB"></div>
+        </div></section>
+
+      <section class="scene" id="s-open"><div id="open-cam"><svg class="full" id="open-svg" viewBox="0 0 1080 1920" aria-hidden="true"></svg></div>
+        <div class="tk" id="nd" data-layout-allow-overlap data-layout-allow-occlusion><div class="ic"><svg viewBox="232 262 560 500" width="64" height="58" fill="none" stroke="#F2EFE6" stroke-width="56" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+            <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+            <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" /></svg></div><div><div class="a" id="nd-a"></div><div class="b" id="nd-b"></div><div class="c" id="nd-c"></div></div><span class="tag2" id="nd-tag"></span></div>
+      </section>
+
+      <section class="scene" id="s-end"><div class="blob" id="eglow0" style="left:-200px;top:300px;width:760px;height:760px;background:radial-gradient(circle,#2E8C86 0%,#2E8C8600 70%);opacity:.55"></div><div class="blob" id="eglow1" style="left:520px;top:900px;width:820px;height:820px;background:radial-gradient(circle,#D9822B 0%,#D9822B00 70%);opacity:.4"></div><div class="blob" id="eglow2" style="left:420px;top:-260px;width:640px;height:640px;background:radial-gradient(circle,#8C3A5E 0%,#8C3A5E00 70%);opacity:.35"></div>
+        <div id="e-wrap">
+          <svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+            <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+            <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" />
+          </svg>
+          <div id="e-word"></div><div class="e-line" id="e-l0"></div><div class="e-line" id="e-l1"></div><div id="e-url"></div>
+        </div>
+      </section>
+
+      <div id="caps"></div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="47.507" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/screens.js"></script>
+    <script src="lib/people.js"></script>
+    <script src="lib/anime.js"></script>
+    <script src="lib/scenes.js"></script>
+  </body>
+</html>

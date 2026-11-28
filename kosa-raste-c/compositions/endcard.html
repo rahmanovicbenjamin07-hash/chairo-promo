@@ -1,0 +1,120 @@
+<template>
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url("assets/fonts/plus-jakarta-sans-latin-500-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-600-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"); }
+    /* the end card as in chairo-307 / video2: one centred column on #141414 */
+    #root { position: absolute; inset: 0; background: #141414; color: #F2EFE6; font-family: "Plus Jakarta Sans", sans-serif; overflow: hidden; }
+    #x-col { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    #x-logo { width: 330px; height: 300px; margin-bottom: 56px; overflow: visible; }
+    #x-word { font-size: 150px; font-weight: 800; letter-spacing: -5px; line-height: 1; opacity: 0; }
+    #x-tag { margin-top: 40px; display: flex; flex-direction: column; align-items: center; }
+    .tw { position: relative; font-size: 62px; font-weight: 500; line-height: 1.25; color: rgba(242, 239, 230, 0.85); white-space: nowrap; }
+    .tw .st { position: absolute; left: 50%; top: 0; transform: translateX(-50%); visibility: hidden; }
+    .tw .ghost { visibility: hidden; }
+    .tw .car { display: inline-block; position: relative; width: 0; height: 1em; vertical-align: -0.12em; opacity: 0; }
+    .tw .car::after { content: ""; position: absolute; left: 4px; top: 0.02em; width: 6px; height: 0.98em; border-radius: 3px; background: #F2EFE6; }
+    #x-url { font-size: 40px; font-weight: 600; margin-top: 90px; color: rgba(242, 239, 230, 0.55); letter-spacing: 1px; opacity: 0; }
+    #x-bird { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="x-col">
+      <svg id="x-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+        <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+        <path d="M412 512H612" />
+        <path d="M387 687V737" />
+        <path d="M637 687V737" />
+      </svg>
+      <div id="x-word"></div>
+      <div id="x-tag"><div class="tw" id="x-l0"></div><div class="tw" id="x-l1"></div></div>
+      <div id="x-url"></div>
+    </div>
+
+    <!-- the bird gets the last word: peeks in from the right edge and squawks -->
+    <svg data-hf-id="hf-dbki" id="x-bird" viewBox="0 0 108 192" aria-hidden="true" data-layout-allow-overflow>
+      <g data-hf-id="hf-5xbg" id="x-b">
+        <g data-hf-id="hf-vera">
+          <path data-hf-id="hf-bb62" d="M4.5 -5.6 L12.4 -9.4 L13 -6.6 L5.4 -3.4 Z" fill="#1B1814" stroke="#F2EFE6" stroke-width=".45" />
+          <ellipse data-hf-id="hf-plfs" cx="0" cy="-4.8" rx="6.2" ry="4.2" fill="#1B1814" stroke="#F2EFE6" stroke-width=".45" />
+          <path data-hf-id="hf-rdsh" d="M-2.4 -6.2 Q3.6 -8.6 8.2 -5.2 Q3 -3.2 -2.4 -4.2 Z" fill="#2C2722" />
+          <g data-hf-id="hf-91ia" id="x-bhead">
+            <circle data-hf-id="hf-w3dc" cx="-5" cy="-8.8" r="3.3" fill="#1B1814" stroke="#F2EFE6" stroke-width=".45" />
+            <path data-hf-id="hf-vkva" id="x-beak-u" d="M-7.9 -9.7 L-11.8 -8.7 L-7.9 -7.8 Z" fill="#E9A23B" />
+            <path data-hf-id="hf-j4yd" id="x-beak-l" d="M-7.9 -8.6 L-11.2 -8.2 L-7.9 -7.8 Z" fill="#C9822A" opacity="0" />
+            <circle data-hf-id="hf-cgpu" cx="-5.7" cy="-9.6" r=".95" fill="#1B1814" stroke="#E9A23B" stroke-width=".5" />
+            <path data-hf-id="hf-zr4f" d="M-7.3 -11.6 L-4.2 -10.7" stroke="#F2EFE6" stroke-width=".55" stroke-linecap="round" />
+          </g>
+        </g>
+      </g>
+    </svg>
+
+  </div>
+
+  <script>
+    (function () {
+      const K = window.KOSA, B = 60 / K.bpm, X = K.endCard;
+      const at = (beat) => (beat - K.end) * B; // this scene starts on the cut to it
+      const END = (K.beats - K.end) * B;
+      const $ = (id) => document.getElementById(id);
+      $("x-word").textContent = X.word;
+      $("x-url").textContent = X.url;
+      const tl = gsap.timeline({ paused: true });
+
+      // the chair draws itself: every stroke at once, lightly staggered, on one shared ease; the mark settles up
+      const strokes = [...document.querySelectorAll("#x-logo path")];
+      const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);
+      const t0 = 0.05, span = X.drawDuration - X.drawStagger * (strokes.length - 1);
+      strokes.forEach((p, i) => {
+        gsap.set(p, { strokeDasharray: `${lens[i]} ${lens[i] + 50}`, strokeDashoffset: lens[i], opacity: 0 });
+        tl.set(p, { opacity: 1 }, t0 + i * X.drawStagger);
+        // shorter strokes finish sooner so they land with the big one, not after it
+        tl.to(p, { strokeDashoffset: 0, duration: span * (0.55 + 0.45 * lens[i] / maxLen), ease: "power3.inOut" }, t0 + i * X.drawStagger);
+      });
+      tl.fromTo("#x-logo", { scale: 0.86, y: 14 }, { scale: 1, y: 0, duration: X.drawDuration + 0.35, ease: "expo.out" }, t0);
+
+      // the word and the url rise out of a blur
+      [["#x-word", X.wordAt], ["#x-url", X.urlAt]].forEach(([q, b]) => {
+        tl.fromTo(q, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, at(b));
+      });
+
+      // the line types itself, as the app types its titles: every state is the whole line (untyped letters
+      // invisible) so the centred line never shifts; the caret blinks before and after, solid while typing
+      const show = (el, a, b) => { tl.set(el, { visibility: "inherit" }, a); if (b != null) tl.set(el, { visibility: "hidden" }, b); };
+      const ends = [];
+      X.lines.forEach((text, li) => {
+        const el = $("x-l" + li), chars = [...text];
+        el.innerHTML = `<span class="ghost">${text}</span>`;
+        const ts = at(X.typeAt[li]), times = [];
+        for (let i = 0, t = ts; i <= chars.length; i++) { times.push(t); if (i < chars.length) t += X.typeMs / 1000 + (chars[i] === " " ? X.wordPause : 0); }
+        ends.push(times[chars.length]);
+        const from = li === 0 ? at(X.caretAt) : ts, next = li + 1 < X.lines.length ? at(X.typeAt[li + 1]) : null;
+        times.forEach((st, k) => {
+          const span = document.createElement("span");
+          span.className = "st";
+          span.innerHTML = `${chars.slice(0, k).join("")}<span class="car"></span><span class="ghost">${chars.slice(k).join("")}</span>`;
+          el.appendChild(span);
+          show(span, k === 0 ? from : st, k < chars.length ? times[k + 1] : next);
+        });
+        if (next != null) { const done = document.createElement("span"); done.className = "st"; done.textContent = text; el.appendChild(done); show(done, next, null); }
+      });
+      const car = (li) => `#x-l${li} .car`;
+      const blink = (li, from, to) => { for (let t = from, on = true; t < to - 0.02; t += B, on = !on) tl.set(car(li), { opacity: on ? 1 : 0 }, t); };
+      blink(0, at(X.caretAt), at(X.typeAt[0]));
+      X.lines.forEach((_, li) => tl.set(car(li), { opacity: 1 }, at(X.typeAt[li])));
+      blink(X.lines.length - 1, ends[ends.length - 1] + B / 2, END);
+
+      // the bird: in from the right a beat before, squawks on its beat (beak open, a shake), holds to the end
+      tl.fromTo("#x-b", { x: 124, y: 150, scale: 2.6 }, { x: 100, duration: 0.22, ease: "back.out(2)", immediateRender: true }, at(K.squawk - 1));
+      tl.fromTo("#x-bhead", { rotation: 0 }, { rotation: -14, svgOrigin: "-3 -7", duration: 0.06, ease: "power2.out", immediateRender: true }, at(K.squawk) - 0.03);
+      tl.set("#x-beak-u", { attr: { d: "M-7.9 -9.9 L-11.8 -11.2 L-7.9 -8.4 Z" } }, at(K.squawk) - 0.03);
+      tl.set("#x-beak-l", { opacity: 1, attr: { d: "M-7.9 -8.2 L-11.6 -6.6 L-7.9 -7.6 Z" } }, at(K.squawk) - 0.03);
+      tl.to("#x-b", { keyframes: { x: [100, 98.8, 101, 99.2, 100.6, 100] }, duration: 0.3, ease: "none" }, at(K.squawk));
+      tl.set("#x-beak-u", { attr: { d: "M-7.9 -9.7 L-11.8 -8.7 L-7.9 -7.8 Z" } }, at(K.squawk) + 0.42);
+      tl.set("#x-beak-l", { opacity: 0 }, at(K.squawk) + 0.42);
+      tl.to({}, { duration: 0.01 }, END - 0.01);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

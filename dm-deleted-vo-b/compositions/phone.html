@@ -1,0 +1,226 @@
+<template>
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url("assets/fonts/plus-jakarta-sans-latin-400-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url("assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2"); unicode-range: U+0100-02AF; }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-600-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2"); unicode-range: U+0100-02AF; }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2"); unicode-range: U+0100-02AF; }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2"); unicode-range: U+0100-02AF; }
+
+    #ph-root { position: absolute; inset: 0; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; color: #F2EFE6; }
+    #ph-stage { position: absolute; inset: 0; perspective: 2200px; perspective-origin: 540px 880px; }
+    #ph-rig { position: absolute; left: 540px; top: 900px; width: 0; height: 0; transform-style: preserve-3d; }
+    #ph-host { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #ph-bars { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; transform-style: preserve-3d; transform: translateZ(2px); }
+
+    /* ---------- Raspored (the barber side of the app; lifted from poruke-vs-chairo) ---------- */
+    .ra { position: absolute; inset: 0; background: linear-gradient(180deg, #141414, #0b0b0b); color: #F2EFE6; font-family: "Plus Jakarta Sans", sans-serif; }
+    .ra .t { font-variant-numeric: tabular-nums; }
+    .ra .top { position: absolute; left: 18px; right: 18px; top: 58px; height: 42px; display: flex; align-items: center; justify-content: space-between; }
+    .ra .ttl { font-size: 24px; font-weight: 700; letter-spacing: -0.6px; }
+    .ra .bell { position: relative; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; }
+    .ra .bdg { position: absolute; right: -3px; top: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #F2EFE6; color: #141414;
+      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .ra .ds { position: absolute; left: 18px; right: 18px; top: 112px; display: flex; gap: 6px; }
+    .ra .ds > div { flex: 1; text-align: center; padding: 7px 0; border-radius: 16px; background: rgba(255, 255, 255, 0.08); }
+    .ra .ds > div.on { background: #F2EFE6; color: #141414; }
+    .ra .ds .w { font-size: 11px; font-weight: 600; opacity: 0.65; }
+    .ra .ds .n { font-size: 18px; font-weight: 700; }
+    .ra .dh { position: absolute; left: 18px; right: 18px; top: 176px; display: flex; justify-content: space-between; align-items: baseline; }
+    .ra .dh b { font-size: 15px; font-weight: 700; }
+    .ra .dh span { font-size: 13px; opacity: 0.6; }
+    .ra .row { position: absolute; left: 18px; right: 18px; height: 46px; display: flex; gap: 12px; }
+    .ra .tm { width: 44px; font-size: 13px; font-weight: 700; padding-top: 14px; }
+    .ra .card { position: absolute; left: 56px; right: 0; top: 0; height: 46px; border-radius: 16px; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+    .ra .pause { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 6px, transparent 6px 12px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      justify-content: space-between; }
+    .ra .pause b { font-size: 15px; font-weight: 700; }
+    .ra .pause span { font-size: 12px; opacity: 0.6; }
+    .ra .bk { background: #262626; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    .ra .bk .who { flex: 1; min-width: 0; }
+    .ra .bk .who b { display: block; font-size: 15px; font-weight: 600; }
+    .ra .bk .who span { display: block; font-size: 12px; opacity: 0.6; white-space: nowrap; }
+    .ra .bk .km { font-size: 13px; font-weight: 700; }
+    .ra .pt { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex: none; }
+    .ra .nav { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 999px;
+      background: rgba(38, 38, 38, 0.92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+    .ra .nav > span { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .ra .nav > span.on { width: auto; gap: 6px; padding: 0 16px; border-radius: 22px; background: #515151; font-size: 14px; font-weight: 700; }
+
+    /* ---------- feature cards: each pops out of the phone ---------- */
+    #ph-cards { position: absolute; left: 540px; top: 880px; width: 0; height: 0; transform-style: preserve-3d; }
+    .fc { position: absolute; left: -350px; width: 700px; top: -300px; border-radius: 52px; padding: 50px 54px; background: #161616; opacity: 0;
+      box-shadow: inset 0 0 0 2px rgba(242, 239, 230, 0.12), 0 50px 120px rgba(0, 0, 0, 0.55), 0 16px 40px rgba(0, 0, 0, 0.4); }
+    .fc .row { display: flex; align-items: center; gap: 26px; }
+    .fc .nm { font-size: 60px; font-weight: 800; letter-spacing: -2px; line-height: 1; }
+    .fc .sl { font-size: 28px; font-weight: 600; opacity: 0.6; margin-top: 10px; }
+    .fc .ln { height: 2px; background: rgba(242, 239, 230, 0.1); margin: 38px 0 32px; }
+    .fc .meta { font-size: 30px; font-weight: 700; letter-spacing: -0.4px; }
+    .fc .meta span { opacity: 0.55; font-weight: 600; }
+    .av { border-radius: 50%; overflow: hidden; flex: none; }
+    /* profile */
+    #fc0 .pf { position: relative; width: 190px; height: 190px; flex: none; }
+    #fc0 .lock { position: absolute; right: -14px; bottom: -6px; width: 86px; height: 86px; border-radius: 50%; background: #F2EFE6; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 8px #161616; }
+    #fc0 .stack { display: flex; }
+    #fc0 .stack .av { width: 64px; height: 64px; margin-right: -16px; box-shadow: 0 0 0 5px #161616; }
+    /* repeat */
+    #fc1 .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 8px; }
+    #fc1 .cal div { height: 66px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; border-radius: 22px;
+      color: rgba(242, 239, 230, 0.45); position: relative; font-variant-numeric: tabular-nums; }
+    #fc1 .cal div.hit { color: #141414; background: #F2EFE6; }
+    #fc1 .cal svg.ring { position: absolute; inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); overflow: visible; }
+    #fc1 .rep { width: 92px; height: 92px; border-radius: 50%; background: rgba(242, 239, 230, 0.08); display: flex; align-items: center; justify-content: center; margin-left: auto; }
+    /* no-show */
+    #fc2 .ns { display: flex; justify-content: space-between; align-items: center; font-size: 30px; font-weight: 700; padding: 18px 26px; border-radius: 26px;
+      background: rgba(255, 255, 255, 0.05); margin-top: 14px; }
+    #fc2 .ns span:last-child { color: #FF6A5A; }
+    #fc2 .stamp { position: absolute; right: 40px; top: 78px; display: flex; align-items: center; gap: 10px; padding: 10px 18px 10px 12px; border: 5px solid #FF4A3D; border-radius: 22px;
+      color: #FF4A3D; font-size: 36px; font-weight: 800; letter-spacing: 4px; opacity: 0; background: rgba(22, 22, 22, 0.9); }
+    /* bars */
+    .bar { position: absolute; transform-style: preserve-3d; }
+    .bar > i { position: absolute; display: block; }
+    #ph-count { position: absolute; left: 0; right: 0; top: 430px; text-align: center; opacity: 0; }
+    #ph-count b { display: block; font-size: 150px; font-weight: 800; letter-spacing: -6px; line-height: 1; font-variant-numeric: tabular-nums; }
+    #ph-count span { display: block; font-size: 30px; font-weight: 700; letter-spacing: 6px; text-transform: uppercase; opacity: 0.7; margin-top: 8px; }
+  </style>
+
+  <div id="ph-root" data-composition-id="phone" data-width="1080" data-height="1920">
+    <div id="ph-stage">
+      <div id="ph-rig">
+        <div id="ph-host"></div>
+        <div id="ph-bars"></div>
+      </div>
+      <div id="ph-cards"></div>
+    </div>
+    <div id="ph-count"><b id="ph-count-n">0</b><span>bookings counted</span></div>
+  </div>
+
+  <script>
+    (function () {
+      const C = window.DM, R = C.raspored;
+      const T0 = C.phoneFly;                              // this clip starts on the whoosh
+      const L = (t) => t - T0;                            // film time → clip time
+      const $ = (id) => document.getElementById(id);
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const seg = (t, a, b) => clamp((t - a) / (b - a));
+
+      /* ---------- icons + the design's portraits (viewBox 100×120) ---------- */
+      const BELL = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="#F2EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16 V11 a6 6 0 0 1 12 0 V16 L19.5 18 H4.5 Z"/><path d="M10 21 H14"/></g></svg>`;
+      const nav = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="display:block"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+      const LOCK = `<svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><g fill="none" stroke="#141414" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5 V7.5 a4 4 0 0 1 8 0 V10.5"/></g></svg>`;
+      const REPEAT = `<svg id="fc1-rep" viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><g fill="none" stroke="#F2EFE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12 a8 8 0 1 1 -2.4 -5.7"/><path d="M18.5 2.5 V6.8 H14.2"/></g></svg>`;
+      const BLOCK = `<svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><g fill="none" stroke="#FF4A3D" stroke-width="2.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 L18.4 18.4"/></g></svg>`;
+      const LOOKS = {
+        kenan: { bg: ["#C9B8A6", "#8C7B6B"], shirt: "#2F3B36", skin: "#D9B79A", extra: `<path d="M30 40 C29 16 71 16 70 40 C64 30 36 30 30 40 Z" fill="#3A2A20"/><path d="M31 50 C32 76 68 76 69 50 C62 61 38 61 31 50 Z" fill="#3A2A20"/>` },
+        long: { bg: ["#BFC6BC", "#7E8A80"], shirt: "#2E5446", skin: "#E2BFA4", back: `<path d="M26 44 C22 72 22 98 28 116 L72 116 C78 98 78 72 74 44 C70 18 30 18 26 44 Z" fill="#4A2418"/>`, extra: "" },
+        curly: { bg: ["#D8C3A8", "#A58A6C"], shirt: "#7A3A2A", skin: "#C99A7B", extra: [[34, 30], [44, 22], [56, 21], [66, 28], [70, 39], [30, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9.5" fill="#241913"/>`).join("") },
+        short: { bg: ["#AEB7C2", "#6F7B88"], shirt: "#1F2A3A", skin: "#E8C4A8", extra: `<path d="M29 42 C27 14 73 14 71 42 C68 28 60 24 50 24 C40 24 32 28 29 42 Z" fill="#6B4A2E"/>` },
+      };
+      const portrait = (look, s) => {
+        const P = LOOKS[look];
+        return `<div class="av" style="width:${s}px;height:${s}px;background:linear-gradient(160deg,${P.bg[0]},${P.bg[1]})"><svg viewBox="0 0 100 120" width="${s}" height="${s}" preserveAspectRatio="xMidYMax slice" style="display:block">${P.back || ""}<path d="M4 124 C6 94 26 84 50 84 C74 84 94 94 96 124 Z" fill="${P.shirt}"/><rect x="42" y="64" width="16" height="24" fill="${P.skin}" style="filter:brightness(.82)"/><ellipse cx="50" cy="46" rx="20" ry="24" fill="${P.skin}"/>${P.extra}<circle cx="42.5" cy="47" r="1.9" fill="#1a1a1a"/><circle cx="57.5" cy="47" r="1.9" fill="#1a1a1a"/></svg></div>`;
+      };
+
+      /* ---------- the phone with the Raspored screen ---------- */
+      const ph = IPhone.create($("ph-host"), { id: "phX", time: "09:41", battery: 82, carrier: "BH Mobile" });
+      const ROW0 = 206, PITCH = 52;
+      ph.content.innerHTML = `
+        <div class="ra">
+          <div class="top"><span class="ttl">${R.title}</span><span class="bell">${BELL}<span class="bdg">3</span></span></div>
+          <div class="ds">${R.dateStrip.map(([w, n], i) => `<div class="${i === R.dayPick ? "on" : ""}"><div class="w">${w}</div><div class="n t">${n}</div></div>`).join("")}</div>
+          <div class="dh"><b>${R.dayLabel}</b><span class="t">${R.summary}</span></div>
+          ${R.rows.map(([tm, n, sv, km, look], i) => `<div class="row" style="top:${ROW0 + i * PITCH}px"><span class="tm t">${tm}</span>${n
+            ? `<div class="card bk"><span class="pt">${portrait(look, 32)}</span><div class="who"><b>${n}</b><span>${sv}</span></div><span class="km t">${km} KM</span></div>`
+            : `<div class="card pause"><b>${R.pause.label}</b><span>${R.pause.sub}</span></div>`}</div>`).join("")}
+          <div class="nav"><span>${nav('<path d="M4 11 L12 4.5 L20 11 V19.5 a1 1 0 0 1 -1 1 H15 V14.5 H9 V20.5 H5 a1 1 0 0 1 -1 -1 Z"/>')}</span><span class="on">${nav('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10 H20.5 M8 3 V7 M16 3 V7"/>')}Raspored</span><span>${nav('<path d="M4 20 H20"/><path d="M7 16 V11"/><path d="M12 16 V6"/><path d="M17 16 V9"/>')}</span><span>${nav('<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20 C5.5 15.5 18.5 15.5 19.5 20"/>')}</span></div>
+        </div>`;
+
+      /* ---------- the four features ---------- */
+      const days = Array.from({ length: 35 }, (_, i) => i - 5);      // Mon-first grid; 1 = Sun 1 Nov 2026
+      const HITS = [7, 28];
+      $("ph-cards").innerHTML = `
+        <div class="fc" id="fc0">
+          <div class="row"><div class="pf">${portrait("kenan", 190)}<div class="lock">${LOCK}</div></div>
+            <div><div class="nm">${R.barber.name}</div><div class="sl">${R.barber.salon}</div></div></div>
+          <div class="ln"></div>
+          <div class="row"><div class="stack">${["short", "curly", "long", "short", "curly"].map((l) => portrait(l, 64)).join("")}</div>
+            <div class="meta" style="margin-left:22px">214 clients <span>· only you</span></div></div>
+        </div>
+        <div class="fc" id="fc1">
+          <div class="row">${portrait("short", 110)}<div><div class="nm" style="font-size:52px">Mirza · Fade</div><div class="sl">every 3 weeks</div></div><div class="rep">${REPEAT}</div></div>
+          <div class="ln" style="margin:30px 0 22px"></div>
+          <div class="cal">${days.map((d) => `<div class="${HITS.includes(d) ? "hit" : ""}" id="fc1-d${d}">${d > 0 && d <= 30 ? d : ""}${HITS.includes(d) ? `<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><rect id="fc1-r${d}" x="2" y="2" width="96" height="96" rx="34" fill="none" stroke="#F2EFE6" stroke-width="4" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="100"/></svg>` : ""}</div>`).join("")}</div>
+        </div>
+        <div class="fc" id="fc2">
+          <div class="row">${portrait("long", 140)}<div><div class="nm">Edin</div><div class="sl">2 no-shows</div></div></div>
+          <div class="ln" style="margin:34px 0 18px"></div>
+          <div class="ns"><span>Sat 10:00</span><span>No-show</span></div>
+          <div class="ns"><span>Fri 17:00</span><span>No-show</span></div>
+          <div class="stamp" id="fc2-stamp">${BLOCK}BLOCKED</div>
+        </div>`;
+
+      /* bars rising out of the screen: each bar = top + front + side faces, grown with scaleZ */
+      const BARS = [0.42, 0.58, 0.5, 0.74, 0.66, 0.88, 1.0];
+      const BW = 40, BD = 40, MAXH = 300;
+      $("ph-bars").innerHTML = BARS.map((h, i) => {
+        const x = 34 + i * 47, y = 560, H = MAXH * h, shade = 0.78 + 0.03 * i;
+        return `<div class="bar" id="bar${i}" style="left:${x}px;top:${y}px;width:${BW}px;height:${BD}px">
+          <i style="left:0;top:0;width:${BW}px;height:${BD}px;background:#F2EFE6;transform:translateZ(${H}px)"></i>
+          <i style="left:0;top:${BD}px;width:${BW}px;height:${H}px;background:rgb(${Math.round(200 * shade)},${Math.round(196 * shade)},${Math.round(186 * shade)});transform-origin:0 0;transform:rotateX(90deg)"></i>
+          <i style="left:${BW}px;top:0;width:${H}px;height:${BD}px;background:#8d8a82;transform-origin:0 0;transform:rotateY(-90deg)"></i>
+        </div>`;
+      }).join("");
+
+      /* ---------- timeline (clip time) ---------- */
+      const tl = gsap.timeline({ paused: true });
+      const fly = L(C.phoneFly), land = L(C.phoneLand);
+      // fly up from below, one full spin, land dead centre
+      tl.fromTo("#ph-rig", { y: 1500, rotationY: -360, rotationX: 18, scale: 0.86 },
+        { y: 0, rotationY: 0, rotationX: 0, scale: 1, duration: land - fly, ease: "power3.out", immediateRender: true }, fly);
+      tl.to("#ph-rig", { scale: 1.035, duration: 0.07, ease: "power2.out" }, land);
+      tl.to("#ph-rig", { scale: 1, duration: 0.25, ease: "power2.inOut" }, land + 0.07);
+
+      // features: pop out of the screen towards us; the previous one recedes out of focus
+      const F = C.features;
+      const cards = ["#fc0", "#fc1", "#fc2"];
+      cards.forEach((q, i) => {
+        const a = L(F[i].at), b = L(F[i + 1].at);
+        tl.fromTo(q, { opacity: 0, z: -420, scale: 0.42, y: 120, filter: "blur(8px)" },
+          { opacity: 1, z: 220, scale: 1, y: -20, filter: "blur(0px)", duration: 0.42, ease: "back.out(1.5)", immediateRender: true }, a);
+        tl.to(q, { opacity: 0, z: 40, scale: 0.86, y: -60, filter: "blur(12px)", duration: 0.3, ease: "power2.in" }, b - 0.12);
+      });
+      // the phone softens behind each card, sharpens again for the bars
+      tl.fromTo("#ph-host", { filter: "blur(0px) brightness(1)" }, { filter: "blur(5px) brightness(0.5)", duration: 0.3, ease: "power2.out", immediateRender: true }, L(F[0].at));
+      tl.to("#ph-host", { filter: "blur(0px) brightness(0.9)", duration: 0.3, ease: "power2.out" }, L(F[3].at) - 0.1);
+      // profile: the lock clicks shut
+      tl.fromTo("#fc0 .lock", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2.2)", immediateRender: true }, L(F[0].at) + 0.32);
+      // repeat: the icon keeps turning; rings loop around the booked dates
+      tl.fromTo("#fc1-rep", { rotation: 0 }, { rotation: -720, duration: 1.6, ease: "none", immediateRender: true }, L(F[1].at));
+      [0, 0.55].forEach((o) => HITS.forEach((d, k) => {
+        tl.fromTo(`#fc1-r${d}`, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.inOut", immediateRender: k + o === 0 }, L(F[1].at) + 0.3 + o + k * 0.25);
+      }));
+      // no-show: the stamp slams
+      tl.fromTo("#fc2-stamp", { opacity: 0, scale: 2.2, rotation: -4 }, { opacity: 1, scale: 1, rotation: -11, duration: 0.16, ease: "power4.in", immediateRender: true }, L(F[2].at) + 0.5);
+      tl.fromTo("#fc2", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 3, ease: "none", immediateRender: false }, L(F[2].at) + 0.66);
+      // bars: the phone tips back, bars rise out of the screen, the count climbs
+      const bt = L(F[3].at);
+      tl.to("#ph-rig", { rotationX: 56, y: 170, scale: 1.08, duration: 0.42, ease: "power3.inOut" }, bt);
+      BARS.forEach((h, i) => {   // GSAP has no scaleZ: grow a proxy and write scale3d ourselves
+    const el = $(`bar${i}`), g = { k: 0.001 };
+    const set = () => { el.style.transform = `scale3d(1, 1, ${Math.max(0.001, g.k)})`; el.style.opacity = Math.min(1, g.k * 4); };
+    set();
+    tl.fromTo(g, { k: 0.001 }, { k: 1, duration: 0.5, ease: "back.out(1.4)", onUpdate: set, immediateRender: true }, bt + 0.3 + i * 0.07);
+  });
+      tl.fromTo("#ph-count", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: true }, bt + 0.25);
+      const cnt = { v: 0 };
+      tl.fromTo(cnt, { v: 0 }, { v: 148, duration: 0.9, ease: "power2.out", onUpdate: () => { $("ph-count-n").textContent = Math.round(cnt.v); }, immediateRender: true }, bt + 0.3);
+      // everything goes with the fade to black
+      tl.to("#ph-root", { opacity: 0, duration: C.fadeToBlack[1] - C.fadeToBlack[0], ease: "power1.in" }, L(C.fadeToBlack[0]));
+      tl.to({}, { duration: 0.01 }, L(C.fadeToBlack[1]) + 0.04);
+      window.__timelines["phone"] = tl;
+    })();
+  </script>
+</template>

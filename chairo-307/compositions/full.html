@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="bs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo 307 — full cut</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #s-lock { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(70% 50% at 50% 50%, #0b0c12 0%, #000 70%); }
+      #lk-glow { position: absolute; left: 40px; right: 40px; top: 160px; bottom: 160px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(70, 80, 170, 0.32), rgba(70, 80, 170, 0) 100%); opacity: 0; }
+      .cam { position: absolute; inset: 0; }
+      #lockvid { position: absolute; inset: 0; width: 390px; height: 844px; object-fit: fill; }
+      #mainvid { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <!-- Full cut: the lock-screen render inside the iPhone frame (camera push + vibration),
+         a hard cut on the render's last frame, then the main-sequence render. Two audio tracks
+         over everything: sound effects (tools/build-sfx.mjs) and music (tools/build-music.mjs),
+         both timed from config.js. The music's data-volume mirrors config.music.volume. -->
+    <div id="root" data-composition-id="full" data-start="0" data-duration="23.5" data-width="1080" data-height="1920">
+      <!-- untimed on purpose: the lock video moves inside it, and a timed video may not sit in a timed wrapper -->
+      <section id="s-lock">
+        <div class="cam" id="cam1" data-layout-allow-overflow><div id="lk-glow"></div></div>
+      </section>
+      <video id="lockvid" src="../assets/video/lockscreen-screen-only.mp4" muted playsinline
+        data-start="0" data-duration="4" data-track-index="1"></video>
+      <video id="mainvid" class="clip" src="../assets/video/main-sequence.mp4" muted playsinline
+        data-start="4" data-duration="19.5" data-track-index="2"></video>
+      <audio id="sfx" src="../assets/audio/sfx-mix.wav" data-start="0" data-duration="23.5" data-track-index="3" data-volume="1"></audio>
+      <audio id="music" src="../assets/audio/music.wav" data-start="0" data-duration="23.5" data-track-index="4" data-volume="0.55"></audio>
+    </div>
+
+    <script src="../config.js"></script>
+    <script src="../lib/iphone.js"></script>
+    <script>
+      (function () {
+        const C = window.CHAIRO, L = C.lock, F = C.full, V = F.vibration;
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+        const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+        const lerp = (a, b, p) => a + (b - a) * p;
+        // deterministic value noise (no Math.random)
+        const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+        const noise = (x, seed) => { const i = Math.floor(x), f = x - i, w = f * f * (3 - 2 * f);
+          return lerp(hash(i + seed * 57.3), hash(i + 1 + seed * 57.3), w) * 2 - 1; };
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        /* Bake a procedural function of time into GSAP keyframes (seekable, no callbacks). */
+        function bake(target, t0, t1, fn, fps) {
+          const n = Math.max(1, Math.ceil((t1 - t0) * (fps || 60)));
+          const dt = (t1 - t0) / n;
+          const first = fn(t0);
+          gsap.set(target, first);
+          const kf = [];
+          for (let i = 1; i <= n; i++) kf.push(Object.assign(fn(t0 + i * dt), { duration: dt, ease: "none" }));
+          tl.set(target, first, t0);
+          tl.to(target, { keyframes: kf, ease: "none" }, t0);
+        }
+
+        // the phone, with the lock-screen render as its screen (status bar and home bar come from the render)
+        const ph = IPhone.create(document.getElementById("cam1"), { id: "ph1", carrier: L.carrier, battery: L.battery });
+        ph.status.style.display = "none";
+        ph.home.style.display = "none";
+        ph.content.appendChild(document.getElementById("lockvid"));
+        gsap.set(ph.root, { scale: F.phoneScale });
+
+        // hard cut on the lock render's last frame (the main sequence opens on black)
+        tl.fromTo("#s-lock", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0, immediateRender: false }, L.duration);
+
+        // camera push-in, glow wakes with the screen
+        tl.fromTo("#cam1", { scale: F.cameraPush[0], y: 0 }, { scale: F.cameraPush[1], y: 40, duration: L.duration, ease: "sine.inOut" }, 0);
+        tl.to("#lk-glow", { opacity: 1, duration: 0.6, ease: "power2.out" }, L.wakeAt ?? 0);
+
+        // vibration: a kick per message + a rising rumble
+        const nt = [];
+        for (let i = 0, t = L.firstAt; i < L.count; i++) { nt.push(t); t += Math.max(L.minGap, L.firstGap * Math.pow(L.accel, i)); }
+        bake(ph.root, L.firstAt, L.duration, (t) => {
+          let a = V.maxPx * Math.pow(seg(t, V.start, V.peakAt), 1.6);
+          for (let i = 0; i < L.count; i++) if (t >= nt[i]) a += V.perMessageKick * (0.7 + (1.6 * i) / L.count) * Math.exp(-(t - nt[i]) * 11);
+          const k = t * 34;
+          return { x: noise(k, 1) * a, y: noise(k, 2) * a * 0.6, rotation: noise(k, 3) * a * 0.06 };
+        });
+
+        window.__timelines["full"] = tl;
+      })();
+    </script>
+  </body>
+</html>

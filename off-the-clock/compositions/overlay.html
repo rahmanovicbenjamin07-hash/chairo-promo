@@ -1,0 +1,151 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Serif"; font-style: normal; src: url("assets/fonts/instrument-serif-latin-400-normal.woff2"); }
+    @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"); }
+
+    #ov-root { position: absolute; inset: 0; overflow: hidden; color: #fff; pointer-events: none; }
+    #ov-shake { position: absolute; inset: 0; transform-origin: 540px 960px; }
+    .ov-shadow { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.45), 0 6px 34px rgba(0, 0, 0, 0.5); }
+
+    /* scene 1: the headline, top */
+    #ov-head { position: absolute; left: 70px; right: 70px; top: 190px; text-align: center; font-family: "Instrument Serif", serif; font-size: 100px; line-height: 1.02; letter-spacing: -1px; }
+    #ov-head div { opacity: 0; }
+    #ov-head em { font-style: italic; color: #F4C66A; }
+
+    /* the DM counter chip, top left */
+    #ov-count { position: absolute; left: 64px; top: 200px; display: flex; align-items: center; gap: 18px; padding: 14px 30px 14px 22px; border-radius: 999px;
+      background: rgba(14, 14, 18, 0.82); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1), 0 14px 40px rgba(0, 0, 0, 0.4); opacity: 0; transform-origin: 0 50%; }
+    #ov-count .dot { width: 18px; height: 18px; border-radius: 50%; background: #E5372B; box-shadow: 0 0 0 5px rgba(229, 55, 43, 0.25); }
+    #ov-count .lab { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 4px; color: rgba(255, 255, 255, 0.82); }
+    #ov-count .num { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 50px; letter-spacing: -1px; font-variant-numeric: tabular-nums; min-width: 60px;
+      display: inline-block; transform-origin: 50% 60%; }
+
+    /* captions (the narration), lower middle */
+    #ov-cap { position: absolute; left: 70px; right: 70px; top: 1525px; text-align: center; font-family: "Instrument Serif", serif; font-style: italic;
+      font-size: 62px; line-height: 1.1; text-wrap: balance; opacity: 0; }
+
+    /* STOP */
+    #ov-stop { position: absolute; left: 540px; top: 880px; width: 0; height: 0; opacity: 0; }
+    #ov-stop svg { position: absolute; left: -330px; top: -330px; width: 660px; height: 660px; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55)); }
+
+    /* chips in the app scenes */
+    .ov-chip { position: absolute; left: 0; right: 0; display: flex; justify-content: center; opacity: 0; }
+    .ov-chip span { display: inline-flex; align-items: center; gap: 14px; padding: 18px 34px; border-radius: 999px; background: #F2EFE6; color: #141414;
+      font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 3px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
+    .ov-chip b { font-variant-numeric: tabular-nums; letter-spacing: 0; font-size: 34px; }
+    .ov-chip i { width: 14px; height: 14px; border-radius: 50%; background: #3BB273; }
+
+    #ov-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  </style>
+
+  <div id="ov-root" data-composition-id="overlay" data-width="1080" data-height="1920">
+    <div id="ov-shake">
+      <div id="ov-head" class="ov-shadow"><div id="ov-h1"></div><div id="ov-h2"></div></div>
+      <div id="ov-count"><span class="dot"></span><span class="lab"></span><span class="num" id="ov-num">1</span></div>
+      <div id="ov-stop">
+        <svg viewBox="-110 -110 220 220" aria-hidden="true">
+          <polygon points="-45.6,-110 45.6,-110 110,-45.6 110,45.6 45.6,110 -45.6,110 -110,45.6 -110,-45.6" fill="#ffffff" />
+          <polygon points="-41.4,-100 41.4,-100 100,-41.4 100,41.4 41.4,100 -41.4,100 -100,41.4 -100,-41.4" fill="#E5372B" />
+          <text x="0" y="17" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="62" letter-spacing="-1" fill="#ffffff">STOP</text>
+        </svg>
+      </div>
+      <div id="ov-chip0" class="ov-chip" style="top: 1418px"><span id="ov-chip0t"></span></div>
+      <div id="ov-chip1" class="ov-chip" style="top: 1000px"><span><i></i><b id="ov-chip1n">5</b><em id="ov-chip1t" style="font-style:normal"></em></span></div>
+      <div id="ov-cap" class="ov-shadow"></div>
+    </div>
+    <div id="ov-flash"></div>
+  </div>
+
+  <script>
+    (function () {
+      const C = window.OC;
+      const $ = (id) => document.getElementById(id);
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const seg = (t, a, b) => clamp((t - a) / (b - a));
+      const sm = (p) => { p = clamp(p); return p * p * (3 - 2 * p); };
+      const eo = (p) => 1 - (1 - clamp(p)) ** 3;
+      const spring = (x, k = 9, w = 17) => (x <= 0 ? 0 : 1 - Math.exp(-k * x) * Math.cos(w * x));
+
+      const H = C.headline;
+      $("ov-h1").textContent = H.line1;
+      $("ov-h2").innerHTML = `${H.line2}<em>${H.em}</em>`;
+      document.querySelector("#ov-count .lab").textContent = C.counter.label;
+      $("ov-chip0t").textContent = C.chips[0].text;
+      $("ov-chip1t").textContent = " " + C.chips[1].text;
+
+      function captionAt(t) {
+        for (const [a, b, text] of C.captions || []) {
+          if (t < a || t >= b) continue;
+          return { text, op: Math.min(sm(seg(t, a, a + 0.18)), 1 - sm(seg(t, b - 0.2, b))) };
+        }
+        return { text: "", op: 0 };
+      }
+
+      function draw(t) {
+        /* the whole layer shakes with the room */
+        const sh = window.OCFX.shake(t);
+        $("ov-shake").style.transform = `scale(${sh.z}) translate(${sh.x}px, ${sh.y}px)`;
+
+        /* headline: line 1, then line 2 */
+        [["ov-h1", H.in], ["ov-h2", H.in + 0.45]].forEach(([id, a]) => {
+          const el = $(id), k = eo(seg(t, a, a + 0.5));
+          el.style.opacity = Math.min(k, 1 - sm(seg(t, H.out - 0.25, H.out)));
+          el.style.transform = `translateY(${(1 - k) * 30}px)`;
+        });
+
+        /* the counter */
+        const K = C.counter, chip = $("ov-count");
+        const kin = t >= K.in && t < C.stop.out + 0.1;
+        const tf = Math.min(t, C.stop.freeze);
+        let v = 0, last = -9; for (const [at, n] of K.keys) if (tf >= at) { v = n; last = at; }
+        $("ov-num").textContent = String(v);
+        const pop = 1 + 0.32 * Math.exp(-(tf - last) * 14) * (tf >= last ? 1 : 0);
+        $("ov-num").style.transform = `scale(${pop})`;
+        chip.style.opacity = kin ? sm(seg(t, K.in, K.in + 0.15)) * (1 - sm(seg(t, C.stop.out - 0.15, C.stop.out))) : 0;
+        chip.style.transform = `scale(${0.6 + 0.4 * spring(t - K.in, 10, 16)})`;
+
+        /* STOP: slams in, settles, leaves before the flash */
+        const S = C.stop, st = $("ov-stop");
+        if (t < S.slam || t > S.out + 0.1) st.style.opacity = 0;
+        else {
+          const k = seg(t, S.slam, S.slam + 0.1);
+          let sc = 3.4 - 2.4 * k ** 4;
+          if (t > S.slam + 0.1) sc = 1 + 0.06 * Math.exp(-(t - S.slam - 0.1) * 9) * Math.sin((t - S.slam - 0.1) * 30);
+          const out = seg(t, S.out - 0.18, S.out);
+          sc *= 1 - 0.3 * out;
+          st.style.opacity = sm(seg(t, S.slam, S.slam + 0.03)) * (1 - out);
+          st.style.transform = `scale(${sc}) rotate(${-9 + 5 * k}deg)`;
+        }
+
+        /* chips in the app scenes */
+        C.chips.forEach((c, i) => {
+          const el = $("ov-chip" + i), k = spring(t - c.in, 11, 15);
+          el.style.opacity = t < c.in ? 0 : sm(seg(t, c.in, c.in + 0.12)) * (1 - sm(seg(t, c.out - 0.2, c.out)));
+          el.style.transform = `translateY(${(1 - k) * 40}px) scale(${0.85 + 0.15 * k})`;
+          if (c.count) {
+            const n = $("ov-chip1n");
+            n.textContent = String(t >= c.countAt ? c.count[1] : c.count[0]);
+            n.style.display = "inline-block";
+            n.style.transform = `scale(${1 + 0.45 * Math.exp(-(t - c.countAt) * 10) * (t >= c.countAt ? 1 : 0)})`;
+          }
+        });
+
+        /* caption */
+        const cp = captionAt(t), cap = $("ov-cap");
+        if (cap.textContent !== cp.text) cap.textContent = cp.text;
+        cap.style.opacity = cp.op;
+
+        /* the white flash into the golden room */
+        $("ov-flash").style.opacity = Math.min(sm(seg(t, C.flash - 0.08, C.flash)), 1 - sm(seg(t, C.flash + 0.05, C.flash + 0.45)));
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: C.duration }, 0);
+      tl.eventCallback("onUpdate", () => draw(tl.time()));
+      draw(0);
+      window.__timelines["overlay"] = tl;
+    })();
+  </script>
+</template>

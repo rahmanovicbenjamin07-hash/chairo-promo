@@ -1,0 +1,71 @@
+<template>
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-600-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"); }
+    #ec-root { position: absolute; inset: 0; overflow: hidden; color: #141414; font-family: "Plus Jakarta Sans", sans-serif; }
+    #ec-bg { position: absolute; inset: 0; background: #F2EFE6; }
+    #ec-wrap { position: absolute; left: 0; right: 0; top: 330px; display: flex; flex-direction: column; align-items: center; }
+    #ec-logo { width: 170px; height: 152px; }
+    #ec-word { font-weight: 800; font-size: 64px; letter-spacing: -2.5px; margin-top: 18px; opacity: 0; }
+    #ec-label { margin-top: 64px; font-weight: 800; font-size: 28px; letter-spacing: 5px; color: #515151; opacity: 0; }
+    .ec-h { font-weight: 800; font-size: 168px; line-height: 0.98; letter-spacing: -8px; opacity: 0; }
+    #ec-h1 { color: #1C2B4A; margin-top: 30px; }
+    #ec-h2 { color: #B1812E; }
+    #ec-cta { margin-top: 70px; padding: 30px 62px; border-radius: 999px; background: #141414; color: #F2EFE6; font-weight: 800; font-size: 48px; letter-spacing: -1px; opacity: 0;
+      box-shadow: 0 24px 60px rgba(20, 20, 20, 0.22); }
+    #ec-url { margin-top: 28px; font-weight: 700; font-size: 32px; color: #515151; opacity: 0; }
+  </style>
+  <div id="ec-root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-bg"></div>
+    <div id="ec-wrap">
+      <svg id="ec-logo" viewBox="232 262 560 500" fill="none" stroke="#141414" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+        <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+        <path d="M412 512H612" />
+        <path d="M387 687V737" />
+        <path d="M637 687V737" />
+      </svg>
+      <div id="ec-word">Chairo</div>
+      <div id="ec-label"></div>
+      <div id="ec-h1" class="ec-h"></div>
+      <div id="ec-h2" class="ec-h"></div>
+      <div id="ec-cta"></div>
+      <div id="ec-url"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const C = window.OC, X = C.endCard;
+      const START = X.in - 0.15;                       // this clip starts here (film time)
+      const at = (s) => s - START;
+      const $ = (id) => document.getElementById(id);
+      $("ec-label").textContent = X.label;
+      $("ec-h1").textContent = X.head1;
+      $("ec-h2").textContent = X.head2;
+      $("ec-cta").textContent = X.cta;
+      $("ec-url").textContent = X.url;
+      const tl = gsap.timeline({ paused: true });
+      // the cream card wipes up from the bottom as the phone drops away
+      tl.fromTo("#ec-bg", { yPercent: 100 }, { yPercent: 0, duration: 0.32, ease: "power3.inOut", immediateRender: true }, at(X.in - 0.12));
+      // the chair draws itself, stroke by stroke
+      const strokes = [...document.querySelectorAll("#ec-logo path")];
+      const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);
+      const t0 = at(X.logoAt), span = X.drawDuration - X.drawStagger * (strokes.length - 1);
+      strokes.forEach((p, i) => {
+        tl.fromTo(p, { strokeDasharray: `${lens[i]} ${lens[i] + 50}`, strokeDashoffset: lens[i], opacity: 0 },
+          { strokeDashoffset: 0, opacity: 1, duration: span * (0.55 + 0.45 * lens[i] / maxLen), ease: "power3.inOut", immediateRender: true }, t0 + i * X.drawStagger);
+      });
+      tl.fromTo("#ec-logo", { scale: 0.86, y: 14 }, { scale: 1, y: 0, duration: X.drawDuration + 0.35, ease: "expo.out", immediateRender: true }, t0);
+      tl.fromTo("#ec-word", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: true }, t0 + 0.4);
+      tl.fromTo("#ec-label", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: true }, at(X.labelAt));
+      tl.fromTo("#ec-h1", { opacity: 0, y: 60, scale: 1.08 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power4.out", immediateRender: true }, at(X.headAt));
+      tl.fromTo("#ec-h2", { opacity: 0, y: 60, scale: 1.08 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "power4.out", immediateRender: true }, at(X.headAt + 0.3));
+      tl.fromTo("#ec-cta", { opacity: 0, y: 30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: true }, at(X.ctaAt));
+      tl.fromTo("#ec-url", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out", immediateRender: true }, at(X.ctaAt + 0.02));
+      tl.to("#ec-cta", { scale: 1.04, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, at(X.ctaAt + 1.0));
+      tl.to({}, { duration: 0.01 }, C.duration - START - 0.01);
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,296 @@
+<template>
+  <style>
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url("assets/fonts/plus-jakarta-sans-latin-400-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url("assets/fonts/plus-jakarta-sans-latin-600-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url("assets/fonts/plus-jakarta-sans-latin-700-normal.woff2"); }
+    @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2"); }
+
+    #ph-root { position: absolute; inset: 0; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; color: #F2EFE6; }
+    #ph-stage { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 540px 860px; }
+    #ph-rig { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+    #ph-host { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+
+    /* ---------- app screens (390×844 pt), the Chairo look: dark, cream, Plus Jakarta ---------- */
+    .scr { position: absolute; inset: 0; background: linear-gradient(180deg, #161616, #0b0b0b); overflow: hidden; }
+    .t { font-variant-numeric: tabular-nums; }
+    .muted { color: rgba(242, 239, 230, 0.58); }
+    .lbl { font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(242, 239, 230, 0.5); }
+    .card { background: #222; border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+    .btn { display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #F2EFE6; color: #141414; font-weight: 800; }
+
+    /* splash */
+    #s-splash { display: flex; flex-direction: column; align-items: center; }
+    #s-splash svg { margin-top: 300px; width: 120px; height: 108px; }
+    #s-splash .w { font-size: 46px; font-weight: 800; letter-spacing: -2px; margin-top: 18px; }
+    #s-splash .tg { font-size: 11px; font-weight: 800; letter-spacing: 2.4px; margin-top: 10px; color: rgba(242, 239, 230, 0.55); }
+
+    /* join */
+    #s-join .ttl { position: absolute; left: 22px; right: 22px; top: 92px; font-size: 30px; font-weight: 800; letter-spacing: -1px; line-height: 1.08; }
+    #s-join .sub { position: absolute; left: 22px; right: 30px; top: 168px; font-size: 15px; line-height: 1.4; }
+    #s-join .lbl { position: absolute; left: 22px; top: 238px; }
+    #j-field { position: absolute; left: 18px; right: 18px; top: 258px; height: 56px; border-radius: 18px; background: #262626; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+      box-shadow: inset 0 0 0 2px #F2EFE6; font-size: 19px; font-weight: 700; }
+    #j-caret { width: 2px; height: 24px; background: #F2EFE6; margin-left: -8px; }
+    #j-res { position: absolute; left: 18px; right: 18px; top: 334px; height: 86px; display: flex; align-items: center; gap: 14px; padding: 0 14px; opacity: 0; }
+    .shop { width: 56px; height: 56px; border-radius: 16px; background: #E0A43A; color: #141414; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; letter-spacing: -1px; flex: none; }
+    #j-res .nm { font-size: 18px; font-weight: 800; letter-spacing: -0.4px; }
+    #j-res .ad { font-size: 13px; margin-top: 3px; }
+    #j-btn { margin-left: auto; width: 86px; height: 42px; font-size: 16px; gap: 6px; flex: none; }
+    #j-note { position: absolute; left: 22px; right: 22px; top: 440px; font-size: 13px; display: flex; gap: 8px; align-items: center; opacity: 0; }
+    #j-ok { position: absolute; left: 50%; top: 560px; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: #3BB273; display: flex; align-items: center; justify-content: center; opacity: 0;
+      box-shadow: 0 20px 50px rgba(59, 178, 115, 0.35); }
+
+    /* booking */
+    #s-book .hd { position: absolute; left: 18px; right: 18px; top: 62px; display: flex; align-items: center; gap: 12px; }
+    #s-book .hd .nm { font-size: 22px; font-weight: 800; letter-spacing: -0.6px; }
+    #s-book .hd .lk { margin-left: auto; display: flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 11px; font-weight: 800; letter-spacing: 0.6px; }
+    #s-book .sec { position: absolute; left: 20px; }
+    .svc { position: absolute; left: 18px; right: 18px; height: 50px; display: flex; align-items: center; padding: 0 16px; font-size: 16px; font-weight: 700; }
+    .svc span { margin-left: auto; font-size: 13px; font-weight: 600; color: rgba(242, 239, 230, 0.55); }
+    .svc.on { box-shadow: inset 0 0 0 2px #F2EFE6; }
+    .days { position: absolute; left: 18px; right: 18px; top: 404px; display: flex; gap: 7px; }
+    .days div { flex: 1; height: 44px; border-radius: 14px; background: #222; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+    .times { position: absolute; left: 18px; right: 18px; top: 490px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .times div { height: 46px; border-radius: 14px; background: #222; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; }
+    .on2 { background: #F2EFE6 !important; color: #141414; }
+    #b-go { position: absolute; left: 18px; right: 18px; top: 740px; height: 56px; font-size: 17px; }
+    #b-done { position: absolute; inset: 0; background: rgba(11, 11, 11, 0.94); display: flex; flex-direction: column; align-items: center; opacity: 0; }
+    #b-done .ck { margin-top: 250px; width: 120px; height: 120px; border-radius: 50%; background: #3BB273; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px rgba(59, 178, 115, 0.35); }
+    #b-done .h { font-size: 34px; font-weight: 800; letter-spacing: -1px; margin-top: 26px; }
+    #b-done .d { font-size: 17px; font-weight: 700; margin-top: 10px; }
+    #b-done .s { font-size: 14px; margin-top: 6px; }
+
+    /* today (the barber's side) */
+    #s-today .hd { position: absolute; left: 20px; right: 20px; top: 62px; display: flex; align-items: flex-start; }
+    #s-today .hd .h { font-size: 32px; font-weight: 800; letter-spacing: -1.2px; }
+    #s-today .hd .s { font-size: 14px; margin-top: 2px; }
+    #s-today .bell { margin-left: auto; position: relative; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; margin-top: 4px; }
+    #s-today .bdg { position: absolute; right: -3px; top: -3px; min-width: 20px; height: 20px; border-radius: 10px; background: #E5372B; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .row { position: absolute; left: 18px; right: 18px; height: 70px; display: flex; gap: 10px; }
+    .row .tm { width: 66px; font-size: 13px; font-weight: 800; padding-top: 25px; flex: none; }
+    .row .ap { flex: 1; position: relative; }
+    .row .ap > div { position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+    .row .who b { display: block; font-size: 17px; font-weight: 700; }
+    .row .who span { display: block; font-size: 13px; color: rgba(242, 239, 230, 0.58); }
+    .row .free { border-radius: 18px; border: 2px dashed rgba(242, 239, 230, 0.16); font-size: 14px; font-weight: 700; color: rgba(242, 239, 230, 0.35); }
+    .row .new { margin-left: auto; padding: 5px 10px; border-radius: 999px; background: #3BB273; color: #0b0b0b; font-size: 11px; font-weight: 800; letter-spacing: 1px; display: flex; gap: 5px; align-items: center; }
+    .av { border-radius: 50%; overflow: hidden; flex: none; }
+
+    /* the finger + tap ripple, confetti (composition space, can leave the phone) */
+    #ph-finger { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+    #ph-finger svg { position: absolute; left: -38px; top: -20px; width: 150px; height: 420px; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45)); }
+    #ph-ripple { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+    #ph-ripple div { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 6px solid rgba(255, 255, 255, 0.9); opacity: 0; }
+    #ph-confetti { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  </style>
+
+  <div id="ph-root" data-composition-id="phone" data-width="1080" data-height="1920">
+    <div id="ph-stage"><div id="ph-rig"><div id="ph-host"></div></div></div>
+    <canvas id="ph-confetti" width="1080" height="1920"></canvas>
+    <div id="ph-ripple"><div></div></div>
+    <div id="ph-finger">
+      <svg viewBox="0 0 75 210" aria-hidden="true">
+        <path d="M14 30 C14 12 24 4 37 4 C50 4 60 12 60 30 L62 210 L12 210 Z" fill="#B97E58" />
+        <path d="M22 26 C22 15 28 10 37 10 C46 10 52 15 52 26 L52 40 C47 44 27 44 22 40 Z" fill="#E7C2A6" />
+        <path d="M18 92 C28 97 48 97 58 92" stroke="#9A6544" stroke-width="3" fill="none" stroke-linecap="round" />
+        <path d="M17 140 C28 145 48 145 59 140" stroke="#9A6544" stroke-width="3" fill="none" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const C = window.OC, P = C.phone, BK = P.book, TD = P.today;
+      const START = C.flash - 0.1;                 // this clip starts here (film time)
+      const $ = (id) => document.getElementById(id);
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const seg = (t, a, b) => clamp((t - a) / (b - a));
+      const sm = (p) => { p = clamp(p); return p * p * (3 - 2 * p); };
+      const eo = (p) => 1 - (1 - clamp(p)) ** 3;
+      const eio = (p) => { p = clamp(p); return p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2; };
+      const spring = (x, k = 9, w = 17) => (x <= 0 ? 0 : 1 - Math.exp(-k * x) * Math.cos(w * x));
+      const SC = Object.fromEntries(C.scenes.map(([n, a, b]) => [n, [a, b]]));
+
+      /* ---------- icons + portraits (the design's SVG language) ---------- */
+      const CHAIR = (stroke, w) => `<svg viewBox="232 262 560 500" width="${w}" fill="none" stroke="${stroke}" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+        <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+        <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" /></svg>`;
+      const CHECK = (w, c = "#fff") => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const SEARCH = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="rgba(242,239,230,.6)" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16 L20 20"/></g></svg>`;
+      const LOCK = (w) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" aria-hidden="true"><g fill="none" stroke="#F2EFE6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5 V7.5 a4 4 0 0 1 8 0 V10.5"/></g></svg>`;
+      const BELL = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="#F2EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16 V11 a6 6 0 0 1 12 0 V16 L19.5 18 H4.5 Z"/><path d="M10 21 H14"/></g></svg>`;
+      const LOOKS = {
+        kenan: { bg: ["#C9B8A6", "#8C7B6B"], shirt: "#2F3B36", skin: "#D9B79A", extra: `<path d="M30 40 C29 16 71 16 70 40 C64 30 36 30 30 40 Z" fill="#3A2A20"/><path d="M31 50 C32 76 68 76 69 50 C62 61 38 61 31 50 Z" fill="#3A2A20"/>` },
+        long: { bg: ["#BFC6BC", "#7E8A80"], shirt: "#2E5446", skin: "#E2BFA4", back: `<path d="M26 44 C22 72 22 98 28 116 L72 116 C78 98 78 72 74 44 C70 18 30 18 26 44 Z" fill="#4A2418"/>`, extra: "" },
+        curly: { bg: ["#D8C3A8", "#A58A6C"], shirt: "#7A3A2A", skin: "#C99A7B", extra: [[34, 30], [44, 22], [56, 21], [66, 28], [70, 39], [30, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9.5" fill="#241913"/>`).join("") },
+        short: { bg: ["#AEB7C2", "#6F7B88"], shirt: "#1F2A3A", skin: "#E8C4A8", extra: `<path d="M29 42 C27 14 73 14 71 42 C68 28 60 24 50 24 C40 24 32 28 29 42 Z" fill="#6B4A2E"/>` },
+      };
+      const portrait = (look, s) => {
+        const L = LOOKS[look];
+        return `<div class="av" style="width:${s}px;height:${s}px;background:linear-gradient(160deg,${L.bg[0]},${L.bg[1]})"><svg viewBox="0 0 100 120" width="${s}" height="${s}" preserveAspectRatio="xMidYMax slice" style="display:block">${L.back || ""}<path d="M4 124 C6 94 26 84 50 84 C74 84 94 94 96 124 Z" fill="${L.shirt}"/><rect x="42" y="64" width="16" height="24" fill="${L.skin}" style="filter:brightness(.82)"/><ellipse cx="50" cy="46" rx="20" ry="24" fill="${L.skin}"/>${L.extra}<circle cx="42.5" cy="47" r="1.9" fill="#1a1a1a"/><circle cx="57.5" cy="47" r="1.9" fill="#1a1a1a"/></svg></div>`;
+      };
+      const SHOP = P.shop, mono = SHOP.name.split(" ").map((w) => w[0]).join("");
+
+      /* ---------- the phone + its four screens ---------- */
+      const ph = IPhone.create($("ph-host"), { id: "phA", time: "9:41", battery: 86 });
+      const ROW0 = 168, PITCH = 82;
+      ph.content.innerHTML = `
+        <div class="scr" id="s-splash">${CHAIR("#F2EFE6", 120).replace("<svg ", '<svg id="sp-logo" ')}<div class="w">Chairo</div></div>
+
+        <div class="scr" id="s-join">
+          <div class="ttl">Join your<br>barbershop</div>
+          <div class="sub muted">Type its name to book there.</div>
+          <div class="lbl">Your barbershop</div>
+          <div id="j-field">${SEARCH}<span id="j-text"></span><span id="j-caret"></span></div>
+          <div id="j-res" class="card"><div class="shop">${mono}</div><div><div class="nm">${SHOP.name}</div><div class="ad muted">${SHOP.addr} · ${SHOP.barbers}</div></div><div id="j-btn" class="btn"><span id="j-btnt">Join</span></div></div>
+          <div id="j-note" class="muted">${LOCK(14)}<span>One barbershop at a time. To switch, leave this one first.</span></div>
+          <div id="j-ok">${CHECK(64)}</div>
+        </div>
+
+        <div class="scr" id="s-book">
+          <div class="hd"><div class="shop" style="width:46px;height:46px;font-size:17px;border-radius:14px">${mono}</div><div><div class="lbl" style="position:static">Your barbershop</div><div class="nm">${SHOP.name}</div></div><div class="lk">${LOCK(12)} ONLY HERE</div></div>
+          <div class="sec lbl" style="top:142px">Service</div>
+          ${BK.services.map(([n, d], i) => `<div class="svc card ${n === BK.service ? "on" : ""}" style="top:${162 + i * 58}px">${n}<span>${d}</span></div>`).join("")}
+          <div class="sec lbl" style="top:384px">Day</div>
+          <div class="days">${BK.days.map((d, i) => `<div id="b-d${i}">${d}</div>`).join("")}</div>
+          <div class="sec lbl" style="top:470px">Time</div>
+          <div class="times">${BK.times.map((x, i) => `<div id="b-t${i}" class="t">${x}</div>`).join("")}</div>
+          <div id="b-go" class="btn">Book</div>
+          <div id="b-done"><div class="ck">${CHECK(64)}</div><div class="h">Booked</div><div class="d">${BK.service} · ${BK.day}, ${BK.time}</div><div class="s muted">${SHOP.name} · ${SHOP.addr}</div></div>
+        </div>
+
+        <div class="scr" id="s-today">
+          <div class="hd"><div><div class="h">Today</div><div class="s muted">${TD.date} · <span id="td-n" class="t">5</span> appointments</div></div><div class="bell">${BELL}<span class="bdg" id="td-bdg">1</span></div></div>
+          ${TD.rows.map(([tm, n, sv, look], i) => `<div class="row" style="top:${ROW0 + i * PITCH}px"><span class="tm t">${tm}</span><div class="ap">${n
+            ? `<div class="card">${portrait(look, 40)}<div class="who"><b>${n}</b><span>${sv}</span></div></div>`
+            : `<div class="free">Free</div><div class="card" id="td-new">${portrait(TD.newRow[3], 40)}<div class="who"><b>${TD.newRow[1]}</b><span>${TD.newRow[2]}</span></div><div class="new">${CHECK(12, "#0b0b0b")}NEW</div></div>`}</div></div>`).join("")}
+        </div>`;
+      const screens = ["s-splash", "s-join", "s-book", "s-today"].map($);
+      const logoPaths = [...document.querySelectorAll("#sp-logo path")], logoLens = logoPaths.map((p) => p.getTotalLength());
+
+      /* ---------- layout: where the phone sits (composition px) ---------- */
+      function rigAt(t) {
+        const big = { x: 540, y: 830, s: 1.45 }, small = { x: 540, y: 600, s: 1.02 };
+        const k = eio(seg(t, SC.today[0] - 0.05, SC.today[0] + 0.4));
+        const x = big.x + (small.x - big.x) * k, y = big.y + (small.y - big.y) * k, s = big.s + (small.s - big.s) * k;
+        // floats up into frame, bobs gently, drops away for the end card
+        const inK = spring(t - P.in, 7.5, 9), outK = eio(seg(t, P.out - 0.25, P.out + 0.15));
+        const bob = 8 * Math.sin(t * 1.9);
+        return { x, y: y + (1 - inK) * 1300 + bob - outK * 1500, s, ry: 12 * (1 - inK) + 3 * Math.sin(t * 1.3), rz: -6 * (1 - inK) + 0.8 * Math.sin(t * 1.1) };
+      }
+      const toComp = (r, sx, sy) => ({ x: r.x + (sx - 195) * r.s, y: r.y + (sy - 422) * r.s });
+
+      // taps: [time, screen point]
+      const TAPS = [
+        [P.join.tap, [195 + 120, 377]],
+        [BK.tapDay, [18 + (390 - 36 - 21) / 4 * 1.5 + 7, 426]],
+        [BK.tapTime, [18 + (390 - 36 - 16) / 6 + (390 - 36 - 16) / 3 * 0 + 0, 0]],
+        [BK.tapBook, [195, 768]],
+      ];
+      // the 2:30 PM button = 4th time (row 2, col 1)
+      { const cw = (390 - 36 - 16) / 3; TAPS[2][1] = [18 + cw / 2, 490 + 46 + 8 + 23]; }
+
+      /* ---------- confetti (seeded) ---------- */
+      const cf = $("ph-confetti").getContext("2d");
+      let seed = 909; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      const CONF = Array.from({ length: 90 }, () => ({ vx: (R() - 0.5) * 1500, vy: -900 - R() * 1100, c: ["#E0A43A", "#F2EFE6", "#3BB273", "#E5372B", "#5a7bd6"][Math.floor(R() * 5)], w: 12 + R() * 14, h: 7 + R() * 8, sp: (R() - 0.5) * 18, d: R() * 0.12, sw: R() * 6 }));
+
+      function draw(t) {
+        const r = rigAt(t);
+        const rig = $("ph-rig");
+        rig.style.transform = `translate(${r.x}px, ${r.y}px) rotateY(${r.ry}deg) rotateZ(${r.rz}deg) scale(${r.s})`;
+        $("ph-root").style.opacity = t < P.in - 0.05 ? 0 : 1;
+
+        /* screens: splash → join → book → today, each slides in from the right */
+        const cuts = [SC.join[0], SC.book[0], SC.today[0]];
+        screens.forEach((el, i) => {
+          const a = i ? cuts[i - 1] : -1, b = cuts[i] ?? 99;
+          const kIn = i ? eo(seg(t, a - 0.05, a + 0.3)) : 1, kOut = eo(seg(t, b - 0.05, b + 0.3));
+          el.style.transform = `translateX(${(1 - kIn) * 390 - kOut * 120}px)`;
+          el.style.opacity = t < a - 0.05 || t > b + 0.3 ? 0 : 1 - 0.6 * kOut;
+          el.style.zIndex = i;
+        });
+
+        /* splash: the chair draws itself */
+        const l0 = P.in + 0.35;
+        logoPaths.forEach((p, i) => { const k = eio(seg(t, l0 + i * 0.07, l0 + i * 0.07 + 0.7)); p.style.strokeDasharray = `${logoLens[i]} ${logoLens[i] + 50}`; p.style.strokeDashoffset = logoLens[i] * (1 - k); });
+
+        /* join: type the name, the result, tap Join → green check + the one-shop note */
+        const J = P.join, name = SHOP.name;
+        const n = Math.round(seg(t, J.typeAt[0], J.typeAt[1]) * name.length);
+        $("j-text").textContent = name.slice(0, n);
+        $("j-caret").style.opacity = t < J.tap && (t < J.typeAt[1] || Math.floor(t * 2.2) % 2 === 0) ? 1 : 0;
+        const rk = spring(t - J.resultAt, 11, 15);
+        $("j-res").style.opacity = sm(seg(t, J.resultAt, J.resultAt + 0.12));
+        $("j-res").style.transform = `translateY(${(1 - rk) * 24}px)`;
+        const joined = t >= J.tap + 0.06;
+        $("j-btn").style.background = joined ? "#3BB273" : "#F2EFE6";
+        $("j-btnt").innerHTML = joined ? `<span style="display:flex;align-items:center;gap:4px">${CHECK(16, "#0b0b0b")}Joined</span>` : "Join";
+        $("j-btn").style.transform = `scale(${1 - 0.1 * Math.exp(-((t - J.tap) ** 2) * 900)})`;
+        const ok = spring(t - J.tap - 0.08, 10, 16);
+        $("j-ok").style.opacity = t > J.tap ? sm(seg(t, J.tap + 0.08, J.tap + 0.2)) : 0;
+        $("j-ok").style.transform = `scale(${ok})`;
+        $("j-note").style.opacity = sm(seg(t, J.tap + 0.3, J.tap + 0.55));
+
+        /* booking: Tomorrow, 2:30 PM, Book → Booked + confetti */
+        BK.days.forEach((_, i) => $("b-d" + i).classList.toggle("on2", t >= BK.tapDay + 0.04 ? i === 1 : i === 0));
+        BK.times.forEach((x, i) => $("b-t" + i).classList.toggle("on2", t >= BK.tapTime + 0.04 && x === BK.time));
+        const ready = t >= BK.tapTime + 0.04;
+        $("b-go").textContent = ready ? `Book · ${BK.day}, ${BK.time}` : "Book";
+        $("b-go").style.opacity = ready ? 1 : 0.35;
+        $("b-go").style.transform = `scale(${1 - 0.06 * Math.exp(-((t - BK.tapBook) ** 2) * 900)})`;
+        const dk = spring(t - BK.doneAt, 10, 15);
+        $("b-done").style.opacity = sm(seg(t, BK.doneAt, BK.doneAt + 0.15));
+        $("b-done").querySelector(".ck").style.transform = `scale(${dk})`;
+
+        /* today: 5 → 6, the new booking slides into the free 4:00 slot */
+        const nk = spring(t - TD.newAt, 9, 13);
+        const nw = $("td-new");
+        nw.style.transform = `translateX(${(1 - nk) * 300}px)`;
+        nw.style.opacity = sm(seg(t, TD.newAt, TD.newAt + 0.1));
+        nw.style.boxShadow = `inset 0 0 0 2px rgba(59,178,115,${0.9 * Math.exp(-Math.max(0, t - TD.newAt - 0.3) * 1.2)}), inset 0 1px 0 rgba(255,255,255,.12)`;
+        $("td-n").textContent = t >= TD.newAt + 0.05 ? "6" : "5";
+
+        /* the finger: comes in from the lower right, presses, leaves */
+        let fx = 0, fy = 0, fo = 0, fs = 1;
+        for (const [at, [sx, sy]] of TAPS) {
+          if (t < at - 0.45 || t > at + 0.4) continue;
+          const p = toComp(r, sx, sy), k = eo(seg(t, at - 0.45, at - 0.08)), out = sm(seg(t, at + 0.12, at + 0.4));
+          fx = p.x + (1 - k) * 260 + out * 220; fy = p.y + (1 - k) * 420 + out * 380;
+          fo = Math.min(k, 1 - out); fs = 1 - 0.08 * Math.exp(-((t - at) ** 2) * 600);
+        }
+        const fg = $("ph-finger");
+        fg.style.opacity = fo; fg.style.transform = `translate(${fx}px, ${fy}px) rotate(-24deg) scale(${fs})`;
+        // ripple
+        const rp = $("ph-ripple"), rd = rp.firstElementChild;
+        let ro = 0;
+        for (const [at, [sx, sy]] of TAPS) {
+          const k = t - at; if (k < 0 || k > 0.45) continue;
+          const p = toComp(r, sx, sy); rp.style.transform = `translate(${p.x}px, ${p.y}px)`;
+          rd.style.transform = `scale(${0.3 + 1.1 * eo(k / 0.45)})`; ro = 1 - k / 0.45;
+        }
+        rd.style.opacity = ro;
+
+        /* confetti from the top of the phone */
+        cf.clearRect(0, 0, 1080, 1920);
+        const ck = t - BK.doneAt;
+        if (ck > 0 && ck < 2.2) {
+          const o = toComp(r, 195, 300);
+          CONF.forEach((q) => {
+            const k = ck - q.d; if (k <= 0) return;
+            const x = o.x + q.vx * k * 0.9 + 30 * Math.sin(k * q.sw), y = o.y + q.vy * k + 1300 * k * k;
+            cf.save(); cf.globalAlpha = 1 - seg(ck, 1.6, 2.2); cf.translate(x, y); cf.rotate(q.sp * k); cf.scale(1, Math.cos(k * q.sw * 2));
+            cf.fillStyle = q.c; cf.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); cf.restore();
+          });
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: C.phone.out + 0.3 - START }, 0);
+      tl.eventCallback("onUpdate", () => draw(tl.time() + START));
+      draw(START);
+      window.__timelines["phone"] = tl;
+    })();
+  </script>
+</template>
