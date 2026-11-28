@@ -11,8 +11,8 @@ These are practitioner heuristics, not measured laws. Use them as defaults and r
 
 ## Rhythm
 
-- A visual change every **1.5–3 s**: a cut, zoom punch, callout, camera move or new element.
-- Vary shot length. Mix quick 1 s punches with a few 3 s "breathe" shots so it doesn't feel monotonous.
+- Clarity beats speed: one idea per shot, held long enough to read. Change the picture when the idea changes (typically every 2–4 s), but never cut a shot short to hit a number. The first detective cut was rejected as too fast.
+- Vary shot length so it doesn't feel monotonous, without rushing the app section.
 - Cut on the beat of the music.
 - Every VO line gets a matching visual. Show what is being said, at the moment it's said (audio-anchored timeline).
 - One idea per shot. If a shot needs two sentences of explanation, split it.
@@ -33,9 +33,9 @@ These are practitioner heuristics, not measured laws. Use them as defaults and r
 
 ## Captions
 
-- Burned-in, word-by-word or short phrase groups (2–4 words), timed from WhisperX word timestamps.
-- Highlight the current word or key words in the brand accent color.
-- Use HyperFrames kinetic caption blocks (e.g. `caption-kinetic-slam`) instead of hand-built ones.
+- Subtitles only on the problem/story part: a solid dark box just below centre, short phrase groups, timed from `timing.js` (word times come from `tools/transcribe.mjs`).
+- **No subtitles or titles during the app demo**: the app does the talking.
+- No running labels and no closing slogans on top of the action. Text never moves while it's being read.
 - Keep captions inside platform safe zones (see `look-and-output.md`).
 
 ## Pacing review checklist (run on every draft)

@@ -6,7 +6,7 @@ Sound is half the polish. A silent transition feels cheap even if the motion is 
 
 1. **VO**: clean, normalized, the loudest element when present.
 2. **Music bed**: ducked under the VO and brought up in gaps and on the final payoff.
-3. **SFX**: on every transition and every UI interaction.
+3. **SFX**: every tap and every thing that lands gets its own sound, but **one sound per story beat, never stacked**.
 
 ## SFX map (default)
 
@@ -15,8 +15,8 @@ Sound is half the polish. A silent transition feels cheap even if the motion is 
 | Whip-pan / fast slide | whoosh, timed so its peak lands on the cut |
 | Cursor click / tap | soft UI click |
 | Element pops in | short pop/tick (vary pitch slightly across a stagger) |
-| Zoom punch-in | low thump or short swell |
-| Big reveal (device, logo, key feature) | riser leading in, impact on the reveal frame |
+| Zoom punch-in | soft physical thud (no sub-drop) |
+| Big reveal (device, logo, key feature) | a big, energetic payoff in the music plus one real sound on the frame |
 | Typing on screen | light keyboard ticks, not continuous |
 | Number counter / chart grow | rising tick or shimmer |
 | End card / logo | clean hit plus a short tail |
@@ -44,8 +44,8 @@ These are standard starting points. Adjust by ear.
 - Example ffmpeg duck: `sidechaincompress` with the VO as the sidechain input on the music track.
 - Check the mix on laptop speakers and on headphones before export.
 
-## VO (ElevenLabs)
+## VO (see `_template/README.md` §4)
 
-- Generate per scene, not one long take, so timing can be adjusted per shot.
-- After every regeneration, re-run WhisperX alignment and re-measure scene durations.
+- Drafts: edge-tts stand-in, per line, cached in `assets/vo/`. Final: the user's own recording in `snimak/`, optionally ElevenLabs Voice Changer. ElevenLabs TTS only if the user can't record.
+- After every voice change, run `node tools/transcribe.mjs <file> [--free]` and `npm run build`; the picture re-times itself.
 - Write VO lines short and punchy, one idea per line. Many viewers watch muted, so captions carry the message too.

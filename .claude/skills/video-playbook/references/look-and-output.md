@@ -9,19 +9,19 @@
 
 ## Stage and color
 
-- Dark or brand-gradient background stage. Keep it consistent across the whole video.
-- Brand colors from the brief: one accent for highlights, captions and CTA, used sparingly.
+- Stage from the brief: the app UI is dark (ink `#141414`); illustrated films use a cream ground (`#F2EFE6`) with ink type. Keep it consistent across the whole video. No decorative gradients, no dark empty void.
+- Brand colors from memory.md (Chairo section): one accent for highlights and CTA, used sparingly.
 - Soft, large-radius shadows under devices and floating UI cards.
-- Subtle film grain or noise overlay to remove the flat "digital" look (very low opacity).
+- Texture comes from the scene itself (paper, room, objects) so no frame feels plain. Grain only if the direction calls for it, very low opacity.
 - One consistent light direction across 2D shadows and 3D layers.
-- Gentle vignettes or glows to pull focus to the subject. No busy backgrounds behind UI.
+- No glow. Pull focus with framing, light and the white stripe on key text. No busy backgrounds behind UI.
 
 ## Devices and app footage
 
 - Flat mockups: put the recording in a rounded `overflow:hidden` div inside a bezel div. **Animate the outer frame, never the video.**
 - 3D device shots: first check the HyperFrames catalog (`ios26-liquid-glass`, the 3D section, `3D UI Reveal`, `App Showcase`). If a screen recording has to play inside a 3D phone with real camera moves, use Remotion `template-three` (use `@remotion/media` for video textures; `useVideoTexture()` is deprecated).
 - Use 2–3× screenshots for textures so they stay crisp in zooms.
-- Callouts: zoom into the real UI region, dim the rest, add a short label. Don't redraw the UI.
+- Callouts: show the screen's header first (so the viewer knows which screen it is), then a clearly visible **white stripe** passes over the key text; the text keeps its colour. Pushing in on the real UI region is fine. No labels or titles above the phone, no red circles. Rebuild screens only from the design boards (`dizajn.html`) or `lib/screens.js`.
 - Screen recordings: record at the highest resolution with OpenScreen/Recordly auto-zoom and smoothed cursor, or Playwright MCP (`--save-video=1920x1080`).
 
 ## Platform safe zones (9:16)

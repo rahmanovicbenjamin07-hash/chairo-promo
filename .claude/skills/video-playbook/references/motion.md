@@ -28,6 +28,7 @@ Avoid the default `{ mass: 1, damping: 10, stiffness: 100 }` for UI. It bounces 
 ## Choreography
 
 - Stagger related elements by **2–4 frames**, never all at once.
+- One continuous smooth move: stepped or "wait, then jump" motion reads as lag. Shorten a scene by cutting actions, not by speeding them up.
 - Overlap scene transitions. The next scene starts moving before the current one has fully left. (In Remotion, `TransitionSeries` transitions shorten total runtime, so account for that.)
 - Lead with the subject: the main element moves first, supporting elements follow.
 - Continuous subtle drift: 1–3% slow scale or parallax on every hold (Remotion `@remotion/noise` or a slow GSAP tween), so no frame is fully static.
