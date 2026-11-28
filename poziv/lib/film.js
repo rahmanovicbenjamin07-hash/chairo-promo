@@ -166,15 +166,31 @@
   const touch = document.createElement("div"); touch.className = "touch"; ph.screen.append(touch);
   {
     const [sl, sd] = KEN.skin;
-    $("#hand-back").innerHTML = `<defs><linearGradient id="hb-sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sl}"/><stop offset="1" stop-color="${sd}"/></linearGradient></defs>
-      <path d="M120 470 C200 560 250 700 290 900 L520 900 C470 700 380 520 260 400 Z" fill="#B98A2E"/>
-      <path d="M150 500 C215 590 255 700 285 880" stroke="#000" stroke-opacity=".12" stroke-width="18" fill="none"/>
-      <path d="M-150 300 C-170 420 -60 520 110 520 C220 520 280 450 250 330 C230 250 150 220 40 230 C-60 240 -140 240 -150 300 Z" fill="url(#hb-sk)"/>`;
+    /* v11 (user v10 note): the phone is in Kenan's LEFT hand, seen over his shoulder (his right arm holds the clippers, top right).
+       Rig units (phone screen x ±195, y ±422, outer rim ±206 / ±433). Back layer (under the phone): mustard sleeve + forearm from the
+       bottom LEFT → wrist under the phone's lower-left → palm behind the phone (thenar bulge left of the phone, heel below it, ulnar
+       edge running up to the finger bases behind the right edge). Front layer (over the bezel): the thumb up the LEFT edge, tip on the
+       bezel; four fingertips curled over the RIGHT edge, knuckles getting smaller down to the little finger near the bottom. */
+    const W = { x: -110, y: 510 }, D = { x: -0.62, y: 0.785 }, N = { x: 0.785, y: 0.62 }; // wrist, forearm direction (down-left), normal
+    const pt = (k, n = 0) => `${(W.x + D.x * k + N.x * n).toFixed(1)} ${(W.y + D.y * k + N.y * n).toFixed(1)}`;
+    $("#hand-back").innerHTML = `<defs><linearGradient id="hb-sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sl}"/><stop offset="1" stop-color="${sd}"/></linearGradient>
+        <clipPath id="hb-palm"><path id="hb-palm-p" d="M-196 540 C-232 512 -264 474 -272 424 C-278 380 -268 350 -244 330 C-200 270 -120 160 -20 96 C60 52 140 40 206 60 L214 360 C186 402 120 470 60 530 C20 568 -20 590 -60 598 C-120 606 -168 576 -196 540 Z"/></clipPath></defs>
+      <path d="M${pt(-30)} L${pt(90)}" stroke="${sd}" stroke-width="170" fill="none" stroke-linecap="round"/>
+      <path d="M${pt(80, -122)} L${pt(1500, -122)} L${pt(1500, 122)} L${pt(80, 122)} Z" fill="#B98A2E"/>
+      <path d="M${pt(100, 98)} L${pt(1500, 98)}" stroke="#000" stroke-opacity=".12" stroke-width="22" fill="none"/>
+      <path d="M${pt(80, -122)} L${pt(80, 122)}" stroke="#8E6A22" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <use href="#hb-palm-p" fill="url(#hb-sk)"/>
+      <g clip-path="url(#hb-palm)"><path d="M-300 446 L260 446" stroke="#000" stroke-opacity=".16" stroke-width="34"/></g>`;
+    // fingers: [centre y, thickness, reach] — index → little, each a little smaller, the little finger low on the edge
+    const F = [[118, 68, 60], [190, 68, 58], [258, 62, 54], [320, 52, 46]];
     $("#hand-front").innerHTML = `<defs><linearGradient id="hf-sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${sl}"/><stop offset=".7" stop-color="${sl}"/><stop offset="1" stop-color="${sd}"/></linearGradient></defs>
-      <path d="M-250 400 C-262 330 -238 250 -214 200 C-206 186 -192 188 -192 204 L-198 300 C-200 360 -190 420 -170 450 Z" fill="url(#hf-sk)"/>
-      <path d="M-214 210 C-206 196 -196 196 -194 208" stroke="#000" stroke-opacity=".18" stroke-width="4" fill="none"/>
-      <rect x="196" y="70" width="44" height="300" rx="22" fill="${sd}"/>
-      ${[[96, 62], [160, 64], [226, 64], [292, 60]].map(([y, h], i) => `<rect x="${182 + i * 1.5}" y="${y - h / 2}" width="${58 - i * 3}" height="${h}" rx="${h / 2}" fill="url(#hf-sk)"/><path d="M${190 + i} ${y - h / 2 + 10} C${184 + i} ${y - 6} ${184 + i} ${y + 6} ${190 + i} ${y + h / 2 - 10}" stroke="#fff" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${200 + i} ${y + h / 2 - 2} L${236 - i * 2} ${y + h / 2 - 2}" stroke="#000" stroke-opacity=".14" stroke-width="4" stroke-linecap="round"/>`).join("")}`;
+      <path d="M-254 506 C-258 470 -256 432 -246 404" stroke="${sl}" stroke-width="70" fill="none" stroke-linecap="round"/>
+      <path d="M-246 404 C-238 370 -226 344 -212 322" stroke="${sl}" stroke-width="54" fill="none" stroke-linecap="round"/>
+      <path d="M-284 496 C-290 456 -286 420 -276 394" stroke="#000" stroke-opacity=".1" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M-270 404 C-256 396 -240 396 -226 404" stroke="#000" stroke-opacity=".14" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-222 312 C-214 304 -204 306 -199 316" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="200" y="${F[0][0] - 20}" width="40" height="${F[3][0] - F[0][0] + 40}" rx="20" fill="${sd}"/>
+      ${F.map(([y, h, w], i) => `<rect x="${182 + i * 1.5}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="url(#hf-sk)"/><path d="M${190 + i} ${y - h / 2 + 10} C${184 + i} ${y - 6} ${184 + i} ${y + 6} ${190 + i} ${y + h / 2 - 10}" stroke="#fff" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${200 + i} ${y + h / 2 - 2} L${178 + w - i * 2} ${y + h / 2 - 2}" stroke="#000" stroke-opacity=".14" stroke-width="4" stroke-linecap="round"/>`).join("")}`;
   }
 
   // positions inside the screen (phone points), measured before anything is transformed

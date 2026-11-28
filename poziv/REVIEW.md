@@ -3,6 +3,29 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 11 (2026-11-28) → `renders/v11.mp4` (hand anatomy only; picture change only, audio identical to v10; v1–v10 untouched)
+**Change (user v10 note):** the phone hand was a left-hand grip (thumb left, fingers right) on a forearm + sleeve entering from the
+bottom RIGHT, so with the clipper arm (top right) Kenan had two right arms. Now the phone is in his **LEFT** hand, seen over his shoulder.
+
+- `lib/film.js`, phone-hand block only (`#hand-back` / `#hand-front`, rig units, so it rides the rig transform in every framing):
+  - **removed** the bottom-right sleeve + forearm and the palm blob that stuck out right of the phone;
+  - **back layer (under the phone):** mustard sleeve (`#B98A2E`, same as the clipper arm) + forearm entering from the bottom LEFT,
+    wrist under the phone's lower-left corner, one palm shape behind the phone: thenar bulge left of the phone, heel of the hand visible
+    under the phone bottom (with a soft contact shadow), ulnar edge running up behind the right edge to the finger bases;
+  - **front layer (over the bezel):** a short two-segment thumb up the LEFT edge, tip over the bezel (clear of the time labels);
+    four fingertips curled over the RIGHT edge as before (over the bezel, not over row text), now index → little getting smaller
+    (68/68/62/52 thick) with the little finger low on the edge (y 118 → 320 of ±422). Same skin tones (`KEN.skin`), flat fills.
+- Clipper arm, camera framings, timing, captions untouched. `npm run build`: mix.wav / timing.js unchanged.
+
+**Measured:** check 0 errors (77 warnings, same as v10). v11: 1171 frames, 1080×1920, 30 fps. Decoded audio PCM md5 v11 = v10
+(`f19faa514e218649cfa472e68547ff57`). Full-frame audit (all frames, 270×480 diff vs i−1 / i+1 / i−1 vs i+1): **no 1-frame spikes**; the
+jump list is frame-for-frame the same as v10's (split, push, sheet up/down, pull-back, dim/sveska, cut to dark). Tiles looked at: split
+f130–155, push f362–401, sheet f484–503 / f560–579, pull-back f678–717, dim f728–755 (hand moves with the phone, no pops). Full-res stills
+at 1.0 / 3.5 / 7.0 / 12.5 / 15.5 / 17.0 / 19.5 / 22.5 / 24.0 s. Delivery `renders/poziv-final.mp4` rebuilt from v11 (picture stream md5 =
+v11): −14.1 LUFS, −1.3 dBTP.
+**Not verified:** how the hand reads on a phone screen at arm's length. **Weakest:** in the opening MED / split framings only the thumb tip
+and fingertips are in frame (the palm and sleeve are below the frame edge); the sleeve shows only in the full-screen app framing (bottom-left corner).
+
 ## Round 10 (2026-11-28) → `renders/v10.mp4` (app reframing only; picture change only, audio identical to v9; v1–v9 untouched)
 **Change (user v9 note):** 0:13–0:24 the zoomed-in phone sat too high (top bezel / Dynamic Island / header cut by the frame top, strip
 of hand at the bottom), so the eye went to the top. Now the whole phone is in frame with margin and the active rows sit at the centre.
@@ -498,3 +521,6 @@ status bar) instead of from the top of the screen — reads as "from under the b
 
 ### User notes on v9 (2026-11-28, after approval)
 - 0:13–0:24 zoomed-in app: the phone sits too high (top touches the frame edge, header cut), so the eye goes to the top and gets lost while the action is lower. Move the phone down / zoom out slightly so the whole phone fits with margin and the key rows sit near the frame centre.
+
+### User notes on v10 (2026-11-28)
+- Phone hand is anatomically wrong (user screenshot, app section): left-hand fingers/thumb layout on a forearm entering from the bottom right. Kenan's right arm holds the clippers (top right), so the phone is in his LEFT hand: forearm/sleeve from the bottom LEFT, palm behind the phone, thumb on the left edge, four fingers curled around the right edge. Must be correct in every framing.
