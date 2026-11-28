@@ -4,9 +4,10 @@
      node tools/build.mjs        (npm run build)
 
    1. voice   speaks every config.vo line (edge / elevenlabs), cached in assets/vo/<id>.mp3 + .json — only new or
-              changed lines are spoken again; or, in "recording" mode, cuts your one-take recording into lines;
+              changed lines are spoken again (per speaker: voices[line.who]); or, in "recording" mode, cuts your
+              recording(s) into lines: one take for everything, one take per speaker, or one file per line;
    2. timing  lays the lines out and writes timing.js (line + per-letter times, subtitles, the cues from config.cues);
-   3. audio   mixes assets/audio/mix.wav = voice + music (ducked under the voice) + effects, at −15 LUFS,
+   3. audio   mixes assets/audio/mix.wav = voice + music (ducked under the voice) + effects, at −14 LUFS (true peak ≤ −1 dBTP),
               and writes the stems vo.wav / music.wav / fx.wav next to it;
    4. html    writes the film length and the one audio clip into index.html. */
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
@@ -28,29 +29,36 @@ const clean = (say) => say.split("|").map((s) => s.trim()).join(" ");
 
 /* ======================= 1. voice ======================= */
 mkdirSync(P("assets/vo"), { recursive: true });
+/* Per-speaker voices: a line's voice is Z.voice merged with Z.voices[line.who] (edge / elevenlabs; part of the cache
+   hash, so changing a speaker's voice re-speaks only their lines). Recording mode ignores voices{}. */
+const voiceOf = (line) => (Z.voice.provider === "recording" ? Z.voice : { ...Z.voice, ...((Z.voices && Z.voices[line.who]) || {}) });
+/* Recording mode: voice.file + voice.words = one take with every speaker in script order (film keeps its pauses), or
+   voice.files = { <who>: { file, words }, … } = one take per speaker (lines cut out of each, laid out with gap), or
+   voice.lines = "snimak/tts/{id}.mp3" = one file per line (trimmed to its speech, laid out with gap). */
 for (const line of Z.voice.provider === "recording" ? [] : Z.vo) {
   const text = clean(line.say);
-  const { tempo: _t, ...voiceKey } = Z.voice; // tempo is applied afterwards, so changing it does not re-speak
+  const V = voiceOf(line);
+  const { tempo: _t, ...voiceKey } = V; // tempo is applied afterwards, so changing it does not re-speak
   const hash = createHash("sha1").update(JSON.stringify([voiceKey, text])).digest("hex").slice(0, 12);
   const jf = P("assets/vo", `${line.id}.json`), mf = P("assets/vo", `${line.id}.mp3`);
   if (existsSync(jf) && existsSync(mf) && JSON.parse(readFileSync(jf, "utf8")).hash === hash) continue;
-  process.stdout.write(`speaking ${line.id}: ${text}\n`);
-  if (Z.voice.provider === "edge") {
+  process.stdout.write(`speaking ${line.id} (${line.who || "voice"} · ${V.id}): ${text}\n`);
+  if (V.provider === "edge") {
     const py = process.env.PYTHON || "python3";
-    const r = spawnSync(py, [P("tools/tts.py"), Z.voice.id, Z.voice.rate || "+0%", mf, jf, text], { encoding: "utf8" });
+    const r = spawnSync(py, [P("tools/tts.py"), V.id, V.rate || "+0%", mf, jf, text], { encoding: "utf8" });
     if (r.status !== 0) throw new Error(`${line.id}: edge-tts failed (pip3 install edge-tts?)\n${r.stderr}`);
     const j = JSON.parse(readFileSync(jf, "utf8"));
     writeFileSync(jf, JSON.stringify({ hash, text, alignment: j.alignment }));
-  } else if (Z.voice.provider === "elevenlabs") {
-    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${Z.voice.id}/with-timestamps?output_format=mp3_44100_128`, {
+  } else if (V.provider === "elevenlabs") {
+    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${V.id}/with-timestamps?output_format=mp3_44100_128`, {
       method: "POST", headers: { "xi-api-key": needKey(), "Content-Type": "application/json" },
-      body: JSON.stringify({ text, model_id: Z.voice.model, language_code: Z.voice.language, voice_settings: Z.voice.settings }),
+      body: JSON.stringify({ text, model_id: V.model, language_code: V.language, voice_settings: V.settings }),
     });
     const j = await r.json();
     if (!j.audio_base64) throw new Error(`${line.id}: ElevenLabs ${r.status} ${JSON.stringify(j).slice(0, 300)}`);
     writeFileSync(mf, Buffer.from(j.audio_base64, "base64"));
     writeFileSync(jf, JSON.stringify({ hash, text, alignment: j.alignment }));
-  } else throw new Error(`unknown voice provider "${Z.voice.provider}"`);
+  } else throw new Error(`unknown voice provider "${V.provider}"`);
 }
 
 // decode any audio file to Float32 stereo @ 48 kHz
@@ -66,15 +74,14 @@ function decode(file, af) {
 const lines = {};
 let t = 0;
 const isWord = (tok) => /[\p{L}\p{N}]/u.test(tok);
-if (Z.voice.provider === "recording") {
-  /* One continuous recording + its word timestamps (tools/transcribe.mjs). Film time = recording time, so the
-     film keeps your own rhythm and pauses. The script (all vo lines) is aligned to the transcript LETTER BY LETTER
-     (edit distance), so a transcriber that splits, merges or mishears words ("Zam si" for "Zamisli") still lands
-     every script word on the right moment. A line whose letters mostly don't match stops the build. */
-  const rec = decode(P(Z.voice.file));
-  const wj = JSON.parse(readFileSync(P(Z.voice.words), "utf8"));
+const fold = (ch) => ch.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace("đ", "d");
+/* Letter-level match of a list of script lines against one transcript (tools/transcribe.mjs). Returns, per line, the
+   per-letter times (on the recording's clock) and its first/last spoken word. Edit distance (Needleman–Wunsch), so a
+   transcriber that splits, merges or mishears words ("Zam si" for "Zamisli") still lands every script word on the right
+   moment. A line whose letters mostly don't match stops the build. */
+function alignTake(vlines, wordsFile, label) {
+  const wj = JSON.parse(readFileSync(P(wordsFile), "utf8"));
   const words = (Array.isArray(wj) ? wj : wj.words).filter((w) => !w.type || w.type === "word");
-  const fold = (ch) => ch.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace("đ", "d");
   // transcript letters, each with a time spread across its word
   const tc = [];
   words.forEach((w, wi) => {
@@ -83,8 +90,7 @@ if (Z.voice.provider === "recording") {
   });
   // script letters: (line, char index)
   const sc = [];
-  Z.vo.forEach((line, li) => [...clean(line.say)].forEach((ch, i) => { const f = fold(ch); if (/[\p{L}\p{N}]/u.test(f)) sc.push({ ch: f, li, i }); }));
-  // edit-distance alignment (Needleman–Wunsch), then walk back
+  vlines.forEach((line, li) => [...clean(line.say)].forEach((ch, i) => { const f = fold(ch); if (/[\p{L}\p{N}]/u.test(f)) sc.push({ ch: f, li, i }); }));
   const n = sc.length, m = tc.length, W = m + 1, D = new Int32Array((n + 1) * W);
   for (let i = 0; i <= n; i++) D[i * W] = i;
   for (let j = 0; j <= m; j++) D[j] = j;
@@ -98,29 +104,126 @@ if (Z.voice.provider === "recording") {
     else j--;
   }
   // per line: letter times (unmatched letters take the previous time), first/last spoken word
-  const per = Z.vo.map(() => ({ times: {}, ok: 0, all: 0, w0: Infinity, w1: -1 }));
+  const per = vlines.map(() => ({ times: {}, ok: 0, all: 0, w0: Infinity, w1: -1 }));
   let lastT = words[0]?.start ?? 0;
-  sc.forEach((s, k) => {
-    const p = per[s.li]; p.all++;
+  sc.forEach((sx, k) => {
+    const p = per[sx.li]; p.all++;
     if (hit[k] != null) { const c = tc[hit[k]]; lastT = c.t; p.w0 = Math.min(p.w0, c.wi); p.w1 = Math.max(p.w1, c.wi); if (same[k]) p.ok++; }
-    p.times[s.i] = lastT;
+    p.times[sx.i] = lastT;
   });
-  Z.vo.forEach((line, li) => {
+  return vlines.map((line, li) => {
     const text = clean(line.say), p = per[li];
-    if (p.w1 < 0 || p.ok / p.all < 0.5) throw new Error(`${line.id}: "${text}" doesn't match the recording (${Math.round(100 * p.ok / Math.max(1, p.all))}% of letters). Heard around there: "${words.slice(Math.max(0, p.w0 === Infinity ? 0 : p.w0), (p.w1 < 0 ? 0 : p.w1) + 1).map((w) => w.text).join(" ")}"\n  → make the say text match what you actually said`);
+    if (p.w1 < 0 || p.ok / p.all < 0.5) throw new Error(`${line.id}: "${text}" doesn't match ${label} (${Math.round(100 * p.ok / Math.max(1, p.all))}% of letters). Heard around there: "${words.slice(Math.max(0, p.w0 === Infinity ? 0 : p.w0), (p.w1 < 0 ? 0 : p.w1) + 1).map((w) => w.text).join(" ")}"\n  → make the say text match what you actually said`);
     const times = [...text].map((_, i) => p.times[i] ?? null);
     let prev = words[p.w0].start;
     for (let i = 0; i < times.length; i++) { if (times[i] === null) times[i] = prev; else prev = times[i]; }
-    const s0 = words[p.w0].start, e1 = words[p.w1].end;
-    const prevEnd = li ? words[per[li - 1].w1].end : 0, nextStart = li + 1 < Z.vo.length ? words[per[li + 1].w0].start : rec.dur;
-    const trim0 = Math.max(t, li ? (prevEnd + s0) / 2 : 0, s0 - 0.12), trim1 = Math.min(rec.dur, Math.max(nextStart - 0.02, e1), e1 + 0.22);
-    lines[line.id] = { id: line.id, start: r3(trim0), end: r3(trim1), text, times: times.map(r3), trim0, trim1, audio: rec };
+    return { line, text, times, s0: words[p.w0].start, e1: words[p.w1].end };
+  });
+}
+// 10 ms frames of a take that hold speech (peak over −38 dBFS, the same threshold transcribe.mjs splits at)
+function speechFrames(a) {
+  const F = 480, nf = Math.ceil(a.n / F), on = new Uint8Array(nf), thr = 10 ** (-38 / 20);
+  for (let f = 0; f < nf; f++) { let pk = 0; for (let i = f * F; i < Math.min(a.n, (f + 1) * F); i++) pk = Math.max(pk, Math.abs(a.L[i]), Math.abs(a.R[i])); on[f] = pk > thr ? 1 : 0; }
+  // close tiny gaps (< 60 ms, inside words) and drop tiny blips (< 40 ms, clicks)
+  for (let f = 0; f < nf;) { if (on[f]) { f++; continue; } let g = f; while (g < nf && !on[g]) g++; if (f > 0 && g < nf && g - f < 6) on.fill(1, f, g); f = g; }
+  for (let f = 0; f < nf;) { if (!on[f]) { f++; continue; } let g = f; while (g < nf && on[g]) g++; if (g - f < 4) on.fill(0, f, g); f = g; }
+  return on;
+}
+if (Z.voice.provider === "recording" && Z.voice.lines) {
+  /* One file per line (e.g. ElevenLabs v3 takes made by hand): voice.lines = "snimak/tts/{id}.mp3" ({id} = line id), words
+     next to each file as <same name>.json (node tools/transcribe.mjs <file>; or voice.words = "snimak/tts/{id}.json").
+     Each file is trimmed to its speech: first/last sample over −50 dBFS (TTS files have a clean −100 dB floor, so this is
+     the voice itself), + a short head/tail (line.head / line.tail override) and fades so cuts don't click. Lines are then
+     laid out on the film's clock with config gap, like TTS. voice.tempo (a number, or { <who>: number }) / line.tempo speeds a
+     file up after the fact (ffmpeg atempo, pitch kept); its word times are scaled to match. */
+  /* line.file = this line's own take (instead of the {id} pattern). line.join = true: the line is the next stretch of the
+     PREVIOUS line's take (same file): it starts exactly where that line's audio ends (gap ignored), no fades at the seam and
+     one shared level, so the two read as one uninterrupted take (set the previous line's to + tail: 0 at a pause). */
+  const thr = 10 ** (-50 / 20);
+  let prevLine = null;
+  for (const line of Z.vo) {
+    const file = line.file ?? Z.voice.lines.replaceAll("{id}", line.id);
+    const wfile = line.file ? line.file.replace(/\.[^.]+$/, ".json") : Z.voice.words ? Z.voice.words.replaceAll("{id}", line.id) : file.replace(/\.[^.]+$/, ".json");
+    if (!existsSync(P(file))) throw new Error(`${line.id}: missing ${file}`);
+    if (!existsSync(P(wfile))) throw new Error(`${line.id}: missing ${wfile} (node tools/transcribe.mjs ${file})`);
+    const vt = Z.voice.tempo, tempo = line.tempo ?? (typeof vt === "object" ? vt[line.who] : vt) ?? 1;
+    const audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
+    const loud = (i) => Math.abs(audio.L[i]) > thr || Math.abs(audio.R[i]) > thr;
+    // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
+    let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;
+    let i1 = Math.min(audio.n, Math.round(((line.to ?? Infinity) / tempo) * SR)) - 1; while (i1 > i0 && !loud(i1)) i1--;
+    const [x0] = alignTake([line], wfile, file);
+    const x = { ...x0, s0: x0.s0 / tempo, e1: x0.e1 / tempo, times: x0.times.map((v) => v / tempo) };
+    const head = line.head ?? 0.015, tail = line.tail ?? 0.06;
+    const pj = line.join ? lines[prevLine?.id] : null;
+    if (line.join && (!pj || pj.file !== file)) throw new Error(`${line.id}: join needs the previous line on the same file`);
+    const trim0 = pj ? pj.trim1 : Math.max(0, i0 / SR - head), trim1 = Math.min(audio.dur, (i1 + 1) / SR + tail);
+    t += pj ? 0 : (line.gap ?? 0.3);
+    const start = pj ? pj.endExact : t;
+    t = start + (trim1 - trim0);
+    if (pj) pj.fadeOut = 0;
+    lines[line.id] = { id: line.id, start: r3(start), end: r3(t), endExact: t, file, text: x.text, times: x.times.map((v) => r3(start + Math.max(0, v - trim0))),
+      trim0, trim1, audio, fadeIn: pj ? 0 : Math.max(0.003, Math.min(0.008, head)), fadeOut: 0.05, joinOf: pj ? pj.id : null };
+    prevLine = line;
+    process.stdout.write(`${line.id.padEnd(5)} ${(line.who || "").padEnd(6)} file ${trim0.toFixed(3)}–${trim1.toFixed(3)} (speech ${(i0 / SR).toFixed(3)}–${((i1 + 1) / SR).toFixed(3)}, words ${x.s0.toFixed(2)}–${x.e1.toFixed(2)}) → film ${start.toFixed(2)}–${t.toFixed(2)}${tempo !== 1 ? ` ×${tempo}` : ""}  ${x.text}\n`);
+  }
+} else if (Z.voice.provider === "recording" && Z.voice.files) {
+  /* Several takes, one per speaker (voice.files[who] = { file, words }): each speaker's lines, in script order, are matched
+     letter by letter against that speaker's transcript only. Each line is cut out of its take at the silences around it
+     (Whisper's times only say WHICH speech run is the line; the cut points come from the audio itself), with a short head
+     and tail of room tone and fades, so cuts don't click. The takes are separate, so the lines are then laid out on the
+     film's clock like TTS lines: config gap before each line, each line keeping its own internal rhythm from the take.
+     A line said twice: delete the earlier take's words from that speaker's .json (lines are matched in order). */
+  const HEAD = 0.06, TAIL = 0.2;
+  const cut = {};
+  for (const [who, take] of Object.entries(Z.voice.files)) {
+    const vl = Z.vo.filter((l) => l.who === who);
+    if (!vl.length) continue;
+    const audio = decode(P(take.file)), on = speechFrames(audio), nf = on.length;
+    const fr = (x) => Math.max(0, Math.min(nf - 1, Math.round(x * 100)));
+    const al = alignTake(vl, take.words, take.file);
+    // speech run edges for each line: grow from the transcript span out to the silences, never into the next line's words
+    const edges = al.map((x, k) => {
+      let a = fr(x.s0), b = fr(x.e1);
+      while (a < b && !on[a]) a++;           // transcript start sits in a pause: move to the first speech
+      while (b > a && !on[b]) b--;
+      const lo = k ? fr(al[k - 1].e1) + 1 : 0, hi = k + 1 < al.length ? fr(al[k + 1].s0) - 1 : nf - 1;
+      while (a > lo && on[a - 1]) a--;       // transcript start inside speech: back up to the onset
+      while (b < hi && on[b + 1]) b++;
+      return [a / 100, (b + 1) / 100];
+    });
+    al.forEach((x, k) => {
+      const [a, b] = edges[k];
+      const prevB = k ? edges[k - 1][1] : 0, nextA = k + 1 < al.length ? edges[k + 1][0] : audio.dur;
+      const trim0 = Math.max(0, a - HEAD, (prevB + a) / 2), trim1 = Math.min(audio.dur, b + TAIL, (b + nextA) / 2);
+      cut[x.line.id] = { ...x, trim0, trim1, audio, speech: [a, b] };
+    });
+  }
+  for (const line of Z.vo) {
+    const c = cut[line.id];
+    if (!c) throw new Error(`${line.id}: no recording for speaker "${line.who}" (voice.files has: ${Object.keys(Z.voice.files).join(", ")})`);
+    t += line.gap ?? 0.3;
+    const start = t;
+    t = start + (c.trim1 - c.trim0);
+    lines[line.id] = { id: line.id, start: r3(start), end: r3(t), text: c.text, times: c.times.map((x) => r3(start + Math.max(0, x - c.trim0))),
+      trim0: c.trim0, trim1: c.trim1, audio: c.audio, fadeIn: 0.015, fadeOut: 0.04 };
+    process.stdout.write(`${line.id.padEnd(5)} ${line.who.padEnd(6)} take ${c.trim0.toFixed(2)}–${c.trim1.toFixed(2)} (speech ${c.speech[0].toFixed(2)}–${c.speech[1].toFixed(2)}) → film ${start.toFixed(2)}–${t.toFixed(2)}  ${c.text}\n`);
+  }
+} else if (Z.voice.provider === "recording") {
+  /* One continuous recording (all lines, all speakers, in script order) + its word timestamps. Film time = recording
+     time, so the film keeps your own rhythm and pauses; gap is ignored. */
+  const rec = decode(P(Z.voice.file));
+  const al = alignTake(Z.vo, Z.voice.words, "the recording");
+  al.forEach((x, li) => {
+    const prevEnd = li ? al[li - 1].e1 : 0, nextStart = li + 1 < al.length ? al[li + 1].s0 : rec.dur;
+    const trim0 = Math.max(t, li ? (prevEnd + x.s0) / 2 : 0, x.s0 - 0.12), trim1 = Math.min(rec.dur, Math.max(nextStart - 0.02, x.e1), x.e1 + 0.22);
+    lines[x.line.id] = { id: x.line.id, start: r3(trim0), end: r3(trim1), text: x.text, times: x.times.map(r3), trim0, trim1, audio: rec };
     t = trim1;
   });
 } else for (const line of Z.vo) {
   const meta = JSON.parse(readFileSync(P("assets/vo", `${line.id}.json`), "utf8"));
   const al = meta.alignment, chars = al.characters;
-  const tempo = Z.voice.tempo || 1;
+  const tempo = voiceOf(line).tempo || 1;
   const audio = decode(P("assets/vo", `${line.id}.mp3`), tempo !== 1 ? `atempo=${tempo}` : null);
   const st = al.character_start_times_seconds.map((x) => x / tempo), en = al.character_end_times_seconds.map((x) => x / tempo);
   const first = chars.findIndex((c) => c.trim() !== "");
@@ -180,14 +283,19 @@ const F1 = 1 / 30; // a sound lands one frame after its picture
 // ---- voice: each line trimmed, levelled to the same speech RMS, 10 ms fades ----
 const TARGET_RMS = 10 ** (-19 / 20);
 const voActive = new Uint8Array(Math.ceil(N / 480) + 1); // 10 ms blocks with speech (for ducking)
+// joined lines (line.join) share one level (measured over the whole group) and sit sample-exact after each other
+const grp = (ln) => (ln.joinOf ? grp(lines[ln.joinOf]) : ln.id), gss = {}, gcnt = {}, endAt = {};
 for (const ln of Object.values(lines)) {
-  const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), n = i1 - i0;
-  let ss = 0, cnt = 0;
-  for (let i = i0; i < i1; i++) { const v = (a.L[i] + a.R[i]) / 2; if (Math.abs(v) > 0.02) { ss += v * v; cnt++; } }
-  const g = cnt ? TARGET_RMS / Math.sqrt(ss / cnt) : 1;
-  const o = idx(ln.start), fade = idx(0.01);
+  const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), G = grp(ln);
+  for (let i = i0; i < i1; i++) { const v = (a.L[i] + a.R[i]) / 2; if (Math.abs(v) > 0.02) { gss[G] = (gss[G] || 0) + v * v; gcnt[G] = (gcnt[G] || 0) + 1; } }
+}
+for (const ln of Object.values(lines)) {
+  const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), n = i1 - i0, G = grp(ln);
+  const g = gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1;
+  const o = ln.joinOf ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01), fo = idx(ln.fadeOut ?? 0.01);
+  endAt[ln.id] = o + n;
   for (let k = 0; k < n && o + k < N; k++) {
-    const env = Math.min(1, k / fade, (n - k) / fade);
+    const env = Math.min(1, fi ? k / fi : 1, fo ? (n - k) / fo : 1);
     voL[o + k] += a.L[i0 + k] * g * env; voR[o + k] += a.R[i0 + k] * g * env;
   }
   for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) voActive[b] = 1;
@@ -333,16 +441,30 @@ mkdirSync(P("assets/audio"), { recursive: true });
 wav(P("assets/audio/vo.wav"), voL, voR);
 wav(P("assets/audio/music.wav"), muL, muR, MUSIC);
 wav(P("assets/audio/fx.wav"), fxL, fxR, FX);
-// loudness: measure, then set the mix to −15 LUFS with the sample peak under −1.2 dBFS
+// loudness: −14 LUFS integrated, true peak ≤ −1 dBTP. Gain to the target, then a look-ahead peak limiter at −1.5 dBFS
+// (sample) catches the few peaks the gain pushes over; re-measured after.
 wav(P("assets/audio/mix.wav"), outL, outR);
 const sum = (txt) => (txt = txt.split("Summary:").pop(), { I: Number(/I:\s+(-?[\d.]+) LUFS/.exec(txt)?.[1]), peak: Number(/Peak:\s+(-?[\d.]+) dBFS/.exec(txt.split("True peak:").pop())?.[1]) });
 const lufsOf = (f) => spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"]).stderr.toString();
+const LUFS = -14, TP = -1.0;
 let m = sum(lufsOf(P("assets/audio/mix.wav")));
-let gain = 10 ** ((-15 - m.I) / 20);
-let pk = 0; for (let i = 0; i < N; i++) pk = Math.max(pk, Math.abs(outL[i]), Math.abs(outR[i]));
-gain = Math.min(gain, (10 ** (-1.2 / 20)) / pk);
-wav(P("assets/audio/mix.wav"), outL, outR, gain);
-m = sum(lufsOf(P("assets/audio/mix.wav")));
+function limit(gain) {
+  const thr = 10 ** (-1.5 / 20), look = idx(0.005), rel = 1 - Math.exp(-1 / (0.08 * SR));
+  const need = new Float32Array(N);
+  for (let i = 0; i < N; i++) { const a = Math.max(Math.abs(outL[i]), Math.abs(outR[i])) * gain; need[i] = a > thr ? thr / a : 1; }
+  // min over the look-ahead window (so the gain is already down when the peak arrives), then a smooth release
+  const gmin = new Float32Array(N); const dq = [];
+  for (let i = N - 1; i >= 0; i--) { while (dq.length && need[dq[dq.length - 1]] >= need[i]) dq.pop(); dq.push(i); while (dq[0] > i + look) dq.shift(); gmin[i] = need[dq[0]]; }
+  let g = 1;
+  for (let i = 0; i < N; i++) { g = gmin[i] < g ? gmin[i] : g + (gmin[i] - g) * rel; outL[i] *= g * gain; outR[i] *= g * gain; }
+}
+for (let pass = 0; pass < 3; pass++) {
+  const gain = 10 ** ((LUFS - m.I) / 20);
+  limit(gain);
+  wav(P("assets/audio/mix.wav"), outL, outR);
+  m = sum(lufsOf(P("assets/audio/mix.wav")));
+  if (Math.abs(m.I - LUFS) < 0.15 && m.peak <= TP) break;
+}
 
 /* ======================= 4. index.html ======================= */
 let html = readFileSync(P("index.html"), "utf8");
