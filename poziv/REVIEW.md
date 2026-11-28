@@ -3,6 +3,33 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 10 (2026-11-28) → `renders/v10.mp4` (app reframing only; picture change only, audio identical to v9; v1–v9 untouched)
+**Change (user v9 note):** 0:13–0:24 the zoomed-in phone sat too high (top bezel / Dynamic Island / header cut by the frame top, strip
+of hand at the bottom), so the eye went to the top. Now the whole phone is in frame with margin and the active rows sit at the centre.
+
+- **Framing** (`lib/film.js` camera block; effective on-screen scale = rig × `#cam` 1.12):
+  - FULL (push-in end) `{x −22, y −98, rot −3.2, scale 1.786}` → `{x −27, y −86, rot −3.2, scale 1.571}` · on screen ≈ 2.00× → **1.76×**
+  - FULL2 (end of the slow drift, = pull-back start) `{x −22, y −126, rot −3.7, scale 1.8}` → `{x −27, y −89, rot −3.7, scale 1.589}` ·
+    ≈ 2.02× → **1.78×**; the drift is now ≈ 3 px up instead of ≈ 31 px.
+  - "Kome zakazuješ?" sheet: the v3 `#cam` raise (y 0 → −60 on `sheet`, back on `sheetDown`) is **removed**; the sheet uses the same framing
+    (Dalje now ≈ y 1470 without it, clear of the bottom band). Push (SPL2 → FULL) and pull-back (FULL2 → PULL) are the same single tweens,
+    only their in-app endpoints moved, so both stay one continuous move.
+- **Measured on the render** (frames 398–682, dark-bezel scan of the top rows): phone top **≥ 92 px** below the frame top on every frame
+  (v9: 0 px, cut on every frame). At rest: top bezel ≈ y 85–140, 13:00 Mirza row ≈ y 950, 14:00 row (Slobodno · Zakaži → Senad) ≈ y 1045,
+  Dalje ≈ y 1470, phone bottom ≈ y 1635. Row names ≈ 26 px cap height at 1080 (≈ 17 px at 720p), readable. "+ Zakaži" moved in from x ≈ 850
+  to ≈ 760 (less into the side rail). Fingers still over the right bezel, clear of the row text.
+- Audio: `npm run build` left `mix.wav` / `timing.js` byte-identical (no cue changed); decoded audio PCM md5 of v10 = v9
+  (`f19faa514e218649cfa472e68547ff57`).
+
+**Measured:** check 0 errors (77 warnings, same count/kind as v9: safe-zone on phone UI text; in the app stretch only the 19.5 s sample:
+"12 KM" TikTok right edge, the hidden sheet's "Senad" field, status clock top edge). v10: 1171 frames, 39.03 s. Full-frame audit (all frames,
+270×480 diff vs i−1 / i+1 / i−1 vs i+1): **no 1-frame spikes**; jump flags all intended (same list as v9: hook fade, split, captions, push
+f370–397 ramping smoothly up and down, sheet up f487–498, sheet down/landing f565–576, pull-back f686–716, dim/sveska, cut to dark, logo).
+Tiles looked at: push f362–400, sheet up f484–502, sheet down + landing f558–596, pull-back f678–716; before/after stills at 13.5 / 15.5 /
+16.9 / 18.2 / 19.5 / 21.5 s. Delivery `renders/poziv-final.mp4` rebuilt from v10 (picture stream md5 = v10): −14.1 LUFS, −1.3 dBTP.
+**Not verified:** how 1.78× reads on a real phone at arm's length (text is smaller than v9 by ≈ 12 %). **Weakest shot:** the sheet's
+"Kome zakazuješ?" / Gost row still sits in the upper half (≈ y 750–800); centring it would push Dalje into the bottom band.
+
 ## Round 9 (2026-11-28) → `renders/v9.mp4` (opener swap; 39.03 s container / 39.006 s film, 1080×1920, 30 fps, −14.1 LUFS / −1.4 dBTP; v1–v8 untouched)
 **Change (user):** v01 "Zamisli da si frizer." + v02 "Usred šišanja, i opet telefon!" were two TTS takes glued with a 0.25 s gap and
 sounded disconnected. Now ONE continuous take, `snimak/tts/v01-02.mp3` (prompt `[energetic] [playful] Zamisli da si frizer usred šišanja
@@ -468,3 +495,6 @@ Build → check 0 errors (76 pre-existing safe-zone warnings on phone UI text, 1
 **Not verified / not heard**: audio byte-identical to v7, nothing new to hear. The banner slides out from an invisible edge at y 54 (under the
 status bar) instead of from the top of the screen — reads as "from under the bar"; flag if a Dynamic-Island grow is wanted instead.
 **Weakest shot:** unchanged (voiceless Gost → Senad → Dalje stretch, 17.8–19.8 s).
+
+### User notes on v9 (2026-11-28, after approval)
+- 0:13–0:24 zoomed-in app: the phone sits too high (top touches the frame edge, header cut), so the eye goes to the top and gets lost while the action is lower. Move the phone down / zoom out slightly so the whole phone fits with margin and the key rows sit near the frame centre.

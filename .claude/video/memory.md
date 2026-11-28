@@ -5,6 +5,7 @@ If this file conflicts with the playbook's reference files, this file wins.
 
 ## Never do (user dislikes)
 <!-- YYYY-MM-DD: what — context -->
+- 2026-11-28: a zoomed-in phone pushed up against the top edge (header cut, action low) — the eye goes to the top and gets lost. Full phone in frame with margin, the active rows near the frame centre — poziv.
 - 2026-11-28: a single leftover frame of the old scene after a cut (1-frame flash), ghosting/double exposures, a phone frame drawn over the fingers holding it, face parts (eyes, glasses, hair) not moving with the head, an object switching render/look before it animates — all read as glitches. Audit every frame before showing a render — poziv.
 - 2026-11-28: strike-through sounds: the scratch (v2) AND a synthesized 1.5 s pencil/noise swipe (v3, "why is it so strong") were both rejected. Use one short, plain, quiet real sound (e.g. `flip-a.mp3` ~0.12), never synthesized noise, never long — poziv.
 - 2026-11-28: chill/laid-back music beds — v1 of poziv was "too chill"; energetic is the default for all films.

@@ -219,10 +219,13 @@
   /* v2: during the call the frame splits — #senad slides down over the top 860 px while the shop (#cam) slides down by the same
      move so Mirza's head sits just under the seam and the phone (in-call pill) is lower right. At the push the panel leaves upward
      in the same move that takes the phone to full frame. FULL is framed so the status bar is whole at the top and the 16:00 / 17:30
-     rows sit above the platforms' bottom band (phone ≈ 2.0× on screen, a touch left of the action rail; status pill ≈ y 130 → 100 with the slow drift, Dino 17:30 ≈ y 1370 → 1340). */
+     rows sit above the platforms' bottom band (v10: phone ≈ 1.76 → 1.78× on screen, whole phone in frame, top ≥ ~90 px; 13:00 / 14:00 rows ≈ y 950 / 1045). */
   const MED0 = { x: 40, y: 470, rotation: -2, scale: 1.22 }, MED1 = { x: 36, y: 456, rotation: -2.3, scale: 1.25 },
     RING = { x: 26, y: 420, rotation: -2.8, scale: 1.36 }, SPL = { x: 205, y: 112, rotation: -3, scale: 1.02 }, SPL2 = { x: 200, y: 104, rotation: -3.3, scale: 1.04 },
-    FULL = { x: -22, y: -98, rotation: -3.2, scale: 1.786 }, FULL2 = { x: -22, y: -126, rotation: -3.7, scale: 1.8 },
+    // v10 (user v9 note): FULL was ≈ 2.0× on screen (rig 1.786–1.8 × cam 1.12) with the phone top cut off by the frame edge and the
+    // eye drawn to the top. Now ≈ 1.76× → 1.78× on screen: the WHOLE phone in frame (top bezel ≥ ~70 px below the frame top), the
+    // 13:00–14:00 rows (Mirza / Slobodno · Zakaži / Senad) at ≈ y 950–1050, the frame centre. Slow drift kept tiny (≈ 4 px up).
+    FULL = { x: -27, y: -86, rotation: -3.2, scale: 1.571 }, FULL2 = { x: -27, y: -89, rotation: -3.7, scale: 1.589 },
     PULL = { x: 70, y: 470, rotation: -4.6, scale: 1.12 }, PULL2 = { x: 64, y: 456, rotation: -4.2, scale: 1.15 };
   const CAM_SPLIT = { scale: 1.03, y: 603 }, CAM_SPLIT2 = { scale: 1.035, y: 596 };
   const pushD = c.pushD, pullD = c.pullD;
@@ -238,9 +241,8 @@
   move("#cam", { scale: 1.03, y: 0 }, CAM_SPLIT, c.split, c.splitDur, "power2.inOut");
   move("#cam", CAM_SPLIT, CAM_SPLIT2, c.split + c.splitDur, c.phoneIn - c.split - c.splitDur);
   move("#cam", CAM_SPLIT2, { scale: 1.12, y: 0 }, c.phoneIn, pushD, "power2.inOut");
-  // v3: while "Kome zakazuješ?" is up the frame rises 60 px so "Dalje" clears the platforms' bottom caption band
-  move("#cam", { y: 0 }, { y: -60 }, c.sheet, 0.5, "power2.inOut");
-  move("#cam", { y: -60 }, { y: 0 }, c.sheetDown, 0.45, "power2.inOut");
+  // v10: the v3 sheet raise (−60 px, so "Dalje" cleared the bottom caption band) is gone: at the v10 FULL framing Dalje already
+  // sits ≈ y 1470 and raising the frame pushed the phone top out of frame again. The sheet uses the same framing as the rest.
   move("#cam", { scale: 1.12, y: 0 }, { scale: 1.0, y: 0 }, c.pullBack, pullD, "power2.inOut");
   // the Senad half: in with the split, out (upward) in the push
   move("#senad", { y: -900 }, { y: 0 }, c.split, c.splitDur, "power2.inOut");
