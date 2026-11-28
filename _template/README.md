@@ -164,11 +164,13 @@ Scribe, which was spot on. It costs a few cents a run.
 - One continuous smooth move. Stepped or "wait, then jump" motion reads as lag.
 - Shorten a scene by cutting actions, not by speeding them up.
 - Effects dissolve, they never vanish in one frame. Never two copies of a character on screen.
+- No leftover frames: after a cut, nothing from the old scene shows for even one frame; no double exposures. Hands hold the phone with fingers OVER the frame. A character's face parts move as one with the head. An object that grows/moves keeps the same render the whole way (no look switch). Check every frame (frame diff) before a render goes to review.
 
 **Sound**
 - Every tap and every thing that lands gets its own sound, but **one sound per story beat**: never stacked.
 - Real, soft, physical sounds (click, paper, haptic) over synthetic hits, sub-drops or cartoon boings.
 - Music never drops out at a cut; payoff moments sound big and energetic.
+- Music is energetic by default (≈108 BPM, kick + claps, driving bass), never a chill bed. Strike-throughs and similar accents get a soft, pleasant sound, never a harsh scratch.
 
 **Brand**
 - Ink `#141414`, deep `#0b0b0b`, cream `#F2EFE6`, accent `#515151`. Plus Jakarta Sans 600–800, tight tracking.

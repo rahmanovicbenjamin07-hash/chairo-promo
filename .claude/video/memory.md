@@ -5,6 +5,9 @@ If this file conflicts with the playbook's reference files, this file wins.
 
 ## Never do (user dislikes)
 <!-- YYYY-MM-DD: what — context -->
+- 2026-11-28: a single leftover frame of the old scene after a cut (1-frame flash), ghosting/double exposures, a phone frame drawn over the fingers holding it, face parts (eyes, glasses, hair) not moving with the head, an object switching render/look before it animates — all read as glitches. Audit every frame before showing a render — poziv.
+- 2026-11-28: strike-through sounds: the scratch (v2) AND a synthesized 1.5 s pencil/noise swipe (v3, "why is it so strong") were both rejected. Use one short, plain, quiet real sound (e.g. `flip-a.mp3` ~0.12), never synthesized noise, never long — poziv.
+- 2026-11-28: chill/laid-back music beds — v1 of poziv was "too chill"; energetic is the default for all films.
 - 2026-11-08: stacked/layered SFX — one sound per story beat; busy layers made viewers "unable to focus" (amer promo).
 - 2026-11-08: synth/bitcrushed hits, sub-drops, cartoon boings, a swish on every text change — use soft, real, physical sounds.
 - 2026-11-01: titles or labels above the phone during an app flow, running labels, closing slogans, red marker circles.
@@ -15,6 +18,11 @@ If this file conflicts with the playbook's reference files, this file wins.
 
 ## Keep doing (user likes)
 <!-- YYYY-MM-DD: what — context -->
+- 2026-11-28: energetic music by default (poziv v2: 108 BPM, kick + claps + shaker, 8th-note bass, lifts on beats, biggest at CTA, duck voice ~−11 dB) — "right now".
+- 2026-11-28: end on the comment-bait CTA "Hoćeš li je za svoj salon?" / "Napiši FRIZER u komentar i dobij je besplatno!" (poziv wording; komentar/ had "Hoćeš je besplatno za svoj salon?" / "Napiši FRIZER u komentar.") (FRIZER typed in a comment pill → big 3D FRIZER → comment stream; code in `komentar/lib/scenes.js` §10 + `komentar/index.html`). Films may run past 30 s for it — poziv.
+- 2026-11-28: CTA comes right after the payoff line, the logo draw closes the film (payoff → FRIZER CTA → logo). The yellow "besplatno za tvoj salon" chip in the CTA is OK (only exception to no pill chips) — poziv.
+- 2026-11-28: during a phone call, split the frame: the caller (flat illustrated) on top, the shop below; drop the split when pushing into the app — poziv.
+- 2026-11-28: say "sveska" for notebook, not "teka" (more natural) — poziv.
 - 2026-11-01: on app screens show the header first, then a clearly visible white stripe passes over the key text (text keeps its colour).
 - 2026-11-01: big, energetic payoff sounds; every tap and landing gets its own sound.
 - `poruke-vs-chairo-b` is the bar: dynamic yet instantly understandable, steers attention to the selling point.
@@ -26,6 +34,7 @@ If this file conflicts with the playbook's reference files, this file wins.
 - Polish and fluid motion over speed.
 - Free tools first. Higgsfield only when the user asks.
 - Default output: 1080×1920, 30 fps, ≤ 30 s, Bosnian copy. Other ratios only if the brief asks.
+- 2026-11-28: ElevenLabs Voice Changer mangles Bosnian speech (user tried it on poziv: "fucked the actual talking"). Don't suggest it again. Poziv tries ElevenLabs v3 TTS with audio tags ([excited], [sighs]…), one file per line.
 - Final voice: the user's own recording, optionally voice-changed in ElevenLabs ("Will"; "Brian"/"Sarah" tried). Drafts use the free edge-tts stand-in.
 - Music is synthesized in code (`tools/build.mjs`); no HeyGen account. SFX: reuse repo sfx, else CC0 (Openverse/Freesound, Kenney), HyperFrames bundled set.
 - Sound is measured, not heard: say so in REVIEW.md.
@@ -67,9 +76,11 @@ Use these directly; don't search for them again. Paths are relative to the repo 
 - Other: `character-360/`, `setup-cinematic/`, `power-up/`.
 
 **App truth** — see `_template/README.md` §6. Key: booking → "Zakazano"; barber push "Novi termin" / `Mirza: Fade, pet 23.10. u 17:00`; "Termin pomjeren"; no banner while app is open; "Nova rezervacija" only in the design file. Names: barber Kenan; clients Mirza, Senad, Adnan, Edin, Tarik, Dino, Faruk, Haris, Emir; "Brko Barber", Ferhadija 12; prices in KM. CTA `chairo.app`.
+- Barber books a caller (in `dizajn.html`, Raspored): free row "Slobodno · 30 min" → "Zakaži" / "Zakaži klijentu" → "Kome zakazuješ?" (Iz aplikacije · Gost · "Ime ili broj telefona" · Nedavni klijenti) → row shows "Senad · Klasično · gost · 12 KM". Film: `poziv/`.
 
 ## Barber shop openings
 <!-- barber template (structure, durations, music style), shops done so far -->
 
 ## Video log
 <!-- YYYY-MM-DD <slug> (<type>, <length>, <ratios>): worked / didn't / settings to keep / music + license URLs -->
+- 2026-11-28 poziv (Chairo marketing, barbers, 39.0 s, 9:16): barber books an older caller (Senad) as "gost" in Raspored, synced with app bookings; flat illustrated shop (direction A), split screen with the caller on top during the call, white-band stripes in the app, sveska crossed out on the payoff, FRIZER comment CTA, logo close last. Worked: split-screen caller, energetic synthesized music (108 BPM), CTA right after the payoff, independent frame-by-frame audit after each polish pass (caught 12 glitches the builder missed). Didn't: ElevenLabs Voice Changer on Bosnian (mangled), synthesized strike sounds (scratch/swipe rejected twice), two TTS takes glued for one thought (sounded disconnected → one take). Voice: ElevenLabs v3 TTS with [tags], one file per line (`snimak/tts/`, prompts in `poziv/TTS-PROMPTS.md`; narrator Katie), sped ×1.12/1.1/1.05 to fit 40 s; Scribe timings. Music synthesized in build.mjs (no license); SFX from repo + ring synthesized in build.mjs. Final: `poziv/renders/poziv-final.mp4` (−14.1 LUFS, −1.3 dBTP).
