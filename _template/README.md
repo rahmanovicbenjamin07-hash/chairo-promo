@@ -91,9 +91,10 @@ The film re-times itself every time.
 |------|-----------|----------|-------------------|-----------|
 | **A. edge** (stand-in) | Microsoft neural voices "Vesna" (f) / "Goran" (m), spoken from the text | none, free | clear but robotic | every draft, animatics, testing script changes |
 | **B. elevenlabs** (TTS) | ElevenLabs speaks the text in a chosen voice | ElevenLabs + API key | natural voice, but Bosnian accent/stress is hit-and-miss | when you can't record |
-| **C. recording** | **You** read the script; optionally ElevenLabs *Voice Changer* swaps your voice for another, keeping your pronunciation and rhythm | none (own voice) or ElevenLabs (voice change) | best: real Bosnian, real emotion | the final film |
+| **C. recording** | Audio files you bring: **your own reading** (one take, or one per speaker), or **ElevenLabs v3 takes** made by hand on the website, one file per line | none, or ElevenLabs (v3 takes / Scribe) | best: real Bosnian, real emotion | the final film |
 
-Previous films ended on **C**: the user's own take, voice-changed into ElevenLabs "Will" (soft, friendly male), with "Brian" and "Sarah" also tried. TTS (B) got Bosnian stress wrong too often; your own reading fixes that because the voice changer keeps *how* you said it.
+Earlier films ended on **C** with the user's own take voice-changed into ElevenLabs "Will"; `poziv/` ended on **C** with
+ElevenLabs **v3** takes, one file per line. API TTS (B, multilingual v2) got Bosnian stress wrong too often.
 
 ### A. Stand-in (default)
 ```
@@ -101,8 +102,9 @@ pip3 install edge-tts         # once
 npm run build                 # speaks only new/changed lines (cached in assets/vo/)
 ```
 `voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+10%" }`. Use `rate` to speed up or slow down, and `gap` on each line for pauses.
+Several speakers: give each line a `who` and add `voices: { <who>: { id, rate } }` (merged over `voice`; works for B too).
 
-### Setting up ElevenLabs (for B, and for voice change / transcription in C)
+### Setting up ElevenLabs (for B, and for transcription with Scribe in C)
 1. Make an account at elevenlabs.io. The **free plan doesn't allow commercial use** (as far as I know; check their current terms). A promo for Chairo is commercial, so the final voice needs at least the cheapest paid plan. Free is fine for trying voices.
 2. Profile → **API Keys** → create a key.
 3. Put it in a file named `.env` in the **repo root** (it is gitignored, so it never gets committed):
@@ -118,19 +120,38 @@ voice: { provider: "elevenlabs", id: "<voice id>", model: "eleven_multilingual_v
 ```
 `npm run build`. Each line costs credits once and is cached. If a word is stressed wrong, respell it in `say` (e.g. "Čero" for Chairo) and use `cap` to keep the subtitle spelled correctly.
 
-### C. Your own recording (the plan for now)
-**You:**
-1. Record the whole script in one take (tips in `NARACIJA.md`).
-2. Swap the voice yourself on elevenlabs.io → Voice Changer (Will, Brian, Sarah…), or keep your own voice.
-3. Drop the file you want in the film into `snimak/` (e.g. `snimak/naracija-will.mp3`). If you're comparing voices, drop several.
+### C. Recordings (your voice, or ElevenLabs v3 takes)
+Three layouts, all in `config.js → voice` (commented examples there). Every file needs its word times next to it
+(`node tools/transcribe.mjs <file>` → `<same name>.json`).
+
+| Layout | `voice` | Film timing |
+|---|---|---|
+| **one take** (everything, in script order) | `{ provider: "recording", file, words }` | your pauses; `gap` ignored |
+| **one take per speaker** (`vo[].who`) | `files: { nar: { file, words }, barber: { file, words } }` | each line cut out at the silences around it (short head/tail, fades), laid out with `gap` |
+| **one file per line** | `lines: "snimak/tts/{id}.mp3"`, `tempo: { <who>: 1.1 }` | trimmed to its speech, laid out with `gap` |
+
+Per line (one file per line): `file` (its own take instead of `{id}`), `from` / `to` (seconds in the file: skip a breath),
+`head` / `tail` (seconds kept around the speech), `tempo`, and **`join: true`**: the line continues the *previous* line's take
+(same `file`, its `to` at the pause, `tail: 0`): it starts sample-exactly where that one ends, no fade at the seam, one
+level, `gap` ignored. Use it when one thought spans two lines (two subtitles, two cues, one breath).
+
+**You** (own voice): record the script in one take, or one take per speaker (tips in `NARACIJA.md`), and drop the files
+into `snimak/`. **Don't** run it through ElevenLabs *Voice Changer*: it mangles Bosnian.
+
+**ElevenLabs v3 takes** (website, Text to Speech → *Eleven v3*): one file per line, emotion via `[tags]`
+(`[playful] Zamisli da si frizer.`), 3–4 takes each, keep the best. A thought that spans two lines is generated as **one**
+take and split with `to` + `join`; two separate takes don't join into one sentence. Example prompt sheet: `poziv/TTS-PROMPTS.md`.
 
 **Claude:**
 ```
 node tools/transcribe.mjs snimak/naracija-will.mp3 --free   # word timings, local Whisper, no account
 ```
-then `voice: { provider: "recording", file: "snimak/naracija-will.mp3", words: "snimak/naracija-will.json" }`
-in `config.js`, fixes each `vo[].say` to match what you actually said, and runs `npm run build`. The film runs
-on *your* rhythm; the `gap` values are ignored, since your pauses are kept.
+then sets `voice` (one of the layouts above) in `config.js`, fixes each `vo[].say` to match what was actually said,
+and runs `npm run build`. With one take the film runs on *your* rhythm (`gap` ignored); otherwise `gap` sets the pauses.
+
+`--free` splits the file at its pauses (≥ 0.45 s under −38 dB) and transcribes each piece on its own (pieces under 0.2 s
+are skipped: Whisper hallucinates on clicks and breaths), because Whisper's times drift around long pauses. `--whole`
+transcribes the file in one pass (the old way).
 
 The build matches the script to the transcript **letter by letter**, so the transcriber splitting or mishearing
 a word ("Zam si" for "Zamisli") doesn't break anything. If a line was said differently from the script, the build
@@ -140,7 +161,7 @@ stops and shows what it heard there.
 Scribe). That's fine for scene changes; a tap or a word landing exactly on a spoken word may need a nudge in `cues`.
 If that gets annoying, an ElevenLabs API key in `.env` lets `node tools/transcribe.mjs <file>` (no `--free`) use
 Scribe, which was spot on. It costs a few cents a run.
-(`tools/voice-change.mjs` does the swap from the command line too, with the same key, if you'd rather not click through the website.)
+(`tools/voice-change.mjs` still does a Voice Changer swap from the command line, but see above: not for Bosnian.)
 
 ---
 

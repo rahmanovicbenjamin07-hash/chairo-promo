@@ -15,15 +15,27 @@ window.Z = {
      b) ElevenLabs text-to-speech (needs ELEVENLABS_API_KEY in ../.env):
           { provider: "elevenlabs", id: "<voice id>", model: "eleven_multilingual_v2", language: "bs",
             settings: { stability: 0.45, similarity_boost: 0.8, style: 0, use_speaker_boost: true } }
-     c) your own recording (one take, optionally voice-changed), timing from a transcript:
+     c) a recording (words: node tools/transcribe.mjs <file>), in one of three layouts:
+        c1) one take, every line and speaker in script order (film keeps your pauses, gap ignored):
           { provider: "recording", file: "snimak/naracija.m4a", words: "snimak/naracija.json" }
-     tempo: 1.08 speeds a TTS voice up after generation without re-speaking it (edge / elevenlabs only). */
+        c2) one take per speaker (vo[].who); lines cut out of each at the pauses, laid out with gap:
+          { provider: "recording", files: { nar: { file: "snimak/nar.m4a", words: "snimak/nar.json" },
+                                            barber: { file: "snimak/barber.m4a", words: "snimak/barber.json" } } }
+        c3) one file per line ({id} = line id, words in <same name>.json), trimmed to the speech, laid out with gap:
+          { provider: "recording", lines: "snimak/tts/{id}.mp3", tempo: { nar: 1.1 } }   (tempo: a number or per who)
+            per line: file (own take instead of {id}), from / to (file seconds: skip a breath), head / tail (seconds
+            kept around the speech), tempo, join: true (continue the previous line's take, same file, no gap / fade)
+     tempo: 1.08 speeds a TTS voice up after generation without re-speaking it (edge / elevenlabs; c3 too). */
   voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+10%" },
+  /* Several speakers in a TTS draft: give each line a who and a voice per who here; each line is spoken with
+     { ...voice, ...voices[line.who] } (a changed voice re-speaks only its lines). Recording mode ignores this.
+     voices: { nar: { id: "bs-BA-VesnaNeural" }, barber: { id: "bs-BA-GoranNeural", rate: "+8%" } }, */
 
   /* ---------- 2. the script (also kept readable in NARACIJA.md) ----------
      id     stable name, used by cues and the cache (assets/vo/<id>.mp3)
      say    exactly what is spoken. "|" splits the subtitle into chunks and is not spoken.
-     gap    seconds of silence BEFORE the line (TTS modes only; a recording keeps its own pauses)
+     who    speaker (optional): picks voices[who] for TTS, the take in voice.files, the tempo in voice.tempo
+     gap    seconds of silence BEFORE the line (TTS and per-speaker / per-line recordings; one take keeps its own pauses)
      cap    the subtitle text when it should differ from say (same "|" chunks)
      noCap  no subtitle for this line (house rule: during an app demo the app does the talking) */
   vo: [
