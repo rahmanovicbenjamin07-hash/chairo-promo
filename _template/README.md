@@ -118,28 +118,29 @@ voice: { provider: "elevenlabs", id: "<voice id>", model: "eleven_multilingual_v
 ```
 `npm run build`. Each line costs credits once and is cached. If a word is stressed wrong, respell it in `say` (e.g. "Čero" for Chairo) and use `cap` to keep the subtitle spelled correctly.
 
-### C. Your own recording (recommended for the final)
+### C. Your own recording (the plan for now)
+**You:**
+1. Record the whole script in one take (tips in `NARACIJA.md`).
+2. Swap the voice yourself on elevenlabs.io → Voice Changer (Will, Brian, Sarah…), or keep your own voice.
+3. Drop the file you want in the film into `snimak/` (e.g. `snimak/naracija-will.mp3`). If you're comparing voices, drop several.
+
+**Claude:**
 ```
-# 1. record the whole script in one take → snimak/naracija.m4a      (tips in NARACIJA.md)
-
-# 2. (optional) turn your voice into an ElevenLabs voice: same words, same timing, different voice
-node tools/voice-change.mjs snimak/naracija.m4a <voice id> snimak/naracija-will.mp3
-
-# 3. word timestamps for the file you'll use
-node tools/transcribe.mjs snimak/naracija-will.mp3          # ElevenLabs Scribe (best for Bosnian)
-node tools/transcribe.mjs snimak/naracija-will.mp3 --free   # local Whisper, no account (less accurate)
+node tools/transcribe.mjs snimak/naracija-will.mp3 --free   # word timings, local Whisper, no account
 ```
-4. In `config.js`:
-   ```js
-   voice: { provider: "recording", file: "snimak/naracija-will.mp3", words: "snimak/naracija-will.json" },
-   ```
-5. Make each `vo[].say` match **what you actually said**, word for word. The build counts words per line and
-   tells you exactly where it disagrees. If one line is off, give it `rec: [from, to]` (seconds in the recording,
-   which `transcribe` prints).
-6. `npm run build`. The film now runs on *your* rhythm. The `gap` values are ignored, since your pauses are kept.
+then `voice: { provider: "recording", file: "snimak/naracija-will.mp3", words: "snimak/naracija-will.json" }`
+in `config.js`, fixes each `vo[].say` to match what you actually said, and runs `npm run build`. The film runs
+on *your* rhythm; the `gap` values are ignored, since your pauses are kept.
 
-Want your own voice, not a changed one? Skip step 2 and point `file`/`words` at `naracija.m4a`/`.json`.
-Want to compare voices? Run step 2 with several voice IDs, transcribe each, then switch `file` and render each as its own version.
+The build matches the script to the transcript **letter by letter**, so the transcriber splitting or mishearing
+a word ("Zam si" for "Zamisli") doesn't break anything. If a line was said differently from the script, the build
+stops and shows what it heard there.
+
+**Timing accuracy:** free Whisper's Bosnian word times can be **0.3–0.5 s off** (measured on the stalni recording against ElevenLabs
+Scribe). That's fine for scene changes; a tap or a word landing exactly on a spoken word may need a nudge in `cues`.
+If that gets annoying, an ElevenLabs API key in `.env` lets `node tools/transcribe.mjs <file>` (no `--free`) use
+Scribe, which was spot on. It costs a few cents a run.
+(`tools/voice-change.mjs` does the swap from the command line too, with the same key, if you'd rather not click through the website.)
 
 ---
 

@@ -24,7 +24,6 @@ window.Z = {
      id     stable name, used by cues and the cache (assets/vo/<id>.mp3)
      say    exactly what is spoken. "|" splits the subtitle into chunks and is not spoken.
      gap    seconds of silence BEFORE the line (TTS modes only; a recording keeps its own pauses)
-     rec    [from, to] seconds in the recording (recording mode, optional: without it, words are taken in order)
      cap    the subtitle text when it should differ from say (same "|" chunks)
      noCap  no subtitle for this line (house rule: during an app demo the app does the talking) */
   vo: [

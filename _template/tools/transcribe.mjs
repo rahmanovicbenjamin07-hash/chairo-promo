@@ -5,8 +5,10 @@
      node tools/transcribe.mjs snimak/naracija.m4a --free     → snimak/naracija.json  (local Whisper via hyperframes, no account)
 
    Then in config.js:  voice: { provider: "recording", file: "snimak/naracija.m4a", words: "snimak/naracija.json" }
-   The words only need to be timed right; tools/build.mjs matches them to config.vo by order, not by spelling. */
-import { readFileSync, writeFileSync } from "node:fs";
+   The words only need to be timed right: tools/build.mjs aligns them to config.vo letter by letter, so split or
+   misheard words ("Zam si" for "Zamisli") are fine. Whisper's Bosnian is rougher than Scribe's; check the cues. */
+import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import os from "node:os";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { needKey } from "./env.mjs";
@@ -17,10 +19,12 @@ const out = file.replace(/\.[^.]+$/, ".json");
 let words;
 
 if (process.argv.includes("--free")) {
-  const r = spawnSync("npx", ["--yes", "hyperframes@0.9.94", "transcribe", file, "--engine", "whisper", "--model", "medium", "--language", "bs", "--json"], { encoding: "utf8", maxBuffer: 1 << 28 });
+  // first run downloads Whisper + the "medium" model (~1.5 GB) and takes several minutes; later runs ~1 min
+  const dir = mkdtempSync(path.join(os.tmpdir(), "hf-transcribe-"));
+  const r = spawnSync("npx", ["--yes", "hyperframes@0.9.94", "transcribe", path.resolve(file), "--engine", "whisper", "--model", "medium", "--language", "bs", "--json", "-d", dir], { encoding: "utf8", maxBuffer: 1 << 28 });
   if (r.status !== 0) { console.error(r.stderr.slice(-1500)); process.exit(1); }
-  const j = JSON.parse(r.stdout);
-  const list = Array.isArray(j) ? j : j.words || j.transcript || j.segments?.flatMap((s) => s.words || []) || [];
+  const j = JSON.parse(readFileSync(JSON.parse(r.stdout.trim().split("\n").pop()).transcriptPath, "utf8"));
+  const list = Array.isArray(j) ? j : j.words || [];
   words = list.map((w) => ({ type: "word", text: (w.text ?? w.word ?? "").trim(), start: w.start, end: w.end })).filter((w) => w.text);
 } else {
   const form = new FormData();

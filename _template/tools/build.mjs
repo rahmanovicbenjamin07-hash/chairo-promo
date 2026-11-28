@@ -68,26 +68,52 @@ let t = 0;
 const isWord = (tok) => /[\p{L}\p{N}]/u.test(tok);
 if (Z.voice.provider === "recording") {
   /* One continuous recording + its word timestamps (tools/transcribe.mjs). Film time = recording time, so the
-     film keeps your own rhythm and pauses. Each line takes the next N spoken words (N = words in line.say), or
-     the words inside its rec: [from, to] window when given. The spelling does not have to match, the count does. */
+     film keeps your own rhythm and pauses. The script (all vo lines) is aligned to the transcript LETTER BY LETTER
+     (edit distance), so a transcriber that splits, merges or mishears words ("Zam si" for "Zamisli") still lands
+     every script word on the right moment. A line whose letters mostly don't match stops the build. */
   const rec = decode(P(Z.voice.file));
-  const words = JSON.parse(readFileSync(P(Z.voice.words), "utf8")).words.filter((w) => !w.type || w.type === "word");
-  let wi = 0;
-  const spans = Z.vo.map((line) => {
-    if (line.rec) return words.filter((w) => w.start >= line.rec[0] && w.start < line.rec[1]);
-    const n = [...clean(line.say).matchAll(/\S+/g)].filter((m) => isWord(m[0])).length;
-    const s = words.slice(wi, wi + n); wi += n; return s;
+  const wj = JSON.parse(readFileSync(P(Z.voice.words), "utf8"));
+  const words = (Array.isArray(wj) ? wj : wj.words).filter((w) => !w.type || w.type === "word");
+  const fold = (ch) => ch.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace("đ", "d");
+  // transcript letters, each with a time spread across its word
+  const tc = [];
+  words.forEach((w, wi) => {
+    const ls = [...w.text].map(fold).filter((ch) => /[\p{L}\p{N}]/u.test(ch));
+    ls.forEach((ch, k) => tc.push({ ch, t: w.start + (w.end - w.start) * k / ls.length, wi }));
+  });
+  // script letters: (line, char index)
+  const sc = [];
+  Z.vo.forEach((line, li) => [...clean(line.say)].forEach((ch, i) => { const f = fold(ch); if (/[\p{L}\p{N}]/u.test(f)) sc.push({ ch: f, li, i }); }));
+  // edit-distance alignment (Needleman–Wunsch), then walk back
+  const n = sc.length, m = tc.length, W = m + 1, D = new Int32Array((n + 1) * W);
+  for (let i = 0; i <= n; i++) D[i * W] = i;
+  for (let j = 0; j <= m; j++) D[j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    D[i * W + j] = Math.min(D[(i - 1) * W + j - 1] + (sc[i - 1].ch === tc[j - 1].ch ? 0 : 1), D[(i - 1) * W + j] + 1, D[i * W + j - 1] + 1);
+  const hit = new Array(n).fill(null), same = new Array(n).fill(false);
+  for (let i = n, j = m; i > 0 && j > 0;) {
+    const d = D[i * W + j];
+    if (d === D[(i - 1) * W + j - 1] + (sc[i - 1].ch === tc[j - 1].ch ? 0 : 1)) { hit[i - 1] = j - 1; same[i - 1] = sc[i - 1].ch === tc[j - 1].ch; i--; j--; }
+    else if (d === D[(i - 1) * W + j] + 1) i--;
+    else j--;
+  }
+  // per line: letter times (unmatched letters take the previous time), first/last spoken word
+  const per = Z.vo.map(() => ({ times: {}, ok: 0, all: 0, w0: Infinity, w1: -1 }));
+  let lastT = words[0]?.start ?? 0;
+  sc.forEach((s, k) => {
+    const p = per[s.li]; p.all++;
+    if (hit[k] != null) { const c = tc[hit[k]]; lastT = c.t; p.w0 = Math.min(p.w0, c.wi); p.w1 = Math.max(p.w1, c.wi); if (same[k]) p.ok++; }
+    p.times[s.i] = lastT;
   });
   Z.vo.forEach((line, li) => {
-    const text = clean(line.say), ws = spans[li];
-    const toks = [...text.matchAll(/\S+/g)].filter((m) => isWord(m[0]));
-    if (toks.length !== ws.length || !ws.length) throw new Error(`${line.id}: "${text}" has ${toks.length} words, the recording gives ${ws.length}${line.rec ? ` in ${line.rec}` : ""}: ${ws.map((w) => w.text).join(" ")}\n  → fix the say text to match what you said, or set rec: [from, to] for this line`);
-    const times = new Array(text.length).fill(null);
-    toks.forEach((m, k) => { for (let i = 0; i < m[0].length; i++) times[m.index + i] = ws[k].start + (ws[k].end - ws[k].start) * i / m[0].length; });
-    let prev = ws[0].start;
+    const text = clean(line.say), p = per[li];
+    if (p.w1 < 0 || p.ok / p.all < 0.5) throw new Error(`${line.id}: "${text}" doesn't match the recording (${Math.round(100 * p.ok / Math.max(1, p.all))}% of letters). Heard around there: "${words.slice(Math.max(0, p.w0 === Infinity ? 0 : p.w0), (p.w1 < 0 ? 0 : p.w1) + 1).map((w) => w.text).join(" ")}"\n  → make the say text match what you actually said`);
+    const times = [...text].map((_, i) => p.times[i] ?? null);
+    let prev = words[p.w0].start;
     for (let i = 0; i < times.length; i++) { if (times[i] === null) times[i] = prev; else prev = times[i]; }
-    const prevEnd = li ? spans[li - 1].at(-1).end : 0, nextStart = li + 1 < Z.vo.length ? spans[li + 1][0].start : rec.dur;
-    const trim0 = Math.max(t, li ? (prevEnd + ws[0].start) / 2 : 0, ws[0].start - 0.12), trim1 = Math.min(rec.dur, nextStart - 0.02, ws.at(-1).end + 0.22);
+    const s0 = words[p.w0].start, e1 = words[p.w1].end;
+    const prevEnd = li ? words[per[li - 1].w1].end : 0, nextStart = li + 1 < Z.vo.length ? words[per[li + 1].w0].start : rec.dur;
+    const trim0 = Math.max(t, li ? (prevEnd + s0) / 2 : 0, s0 - 0.12), trim1 = Math.min(rec.dur, Math.max(nextStart - 0.02, e1), e1 + 0.22);
     lines[line.id] = { id: line.id, start: r3(trim0), end: r3(trim1), text, times: times.map(r3), trim0, trim1, audio: rec };
     t = trim1;
   });
