@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "grep -qiE 'video|storyboard|render|reel|hyperframes' && echo 'Video task detected: if the video-playbook skill is not loaded in this session, load it and follow it as orchestrator. If a video is in progress, continue its current phase.' || true"
+          }
+        ]
+      }
+    ]
+  }
+}
