@@ -5,6 +5,8 @@ If this file conflicts with the playbook's reference files, this file wins.
 
 ## Never do (user dislikes)
 <!-- YYYY-MM-DD: what — context -->
+- 2026-11-29: cutting a recorded sentence apart and inserting silence inside it ("uslugu … i vrijeme"). Keep every spoken sentence continuous as recorded; adapt the PICTURE to the voice (screen actions may run past the sentence into the gap before the next one) — kako-radi.
+- 2026-11-29: rendering every per-shop version before the template is approved. Perfect ONE template (one shop) first; render the others only after the user approves it — kako-radi.
 - 2026-11-29: ElevenLabs "Sarah" on Bosnian sounds like an English speaker speaking Croatian, and a tagged one-word line ("[excited] Zakazano!") came out dragged. Use a native BCS voice; keep single-word lines plain and short — kako-radi.
 - 2026-11-29: a slow-paced explainer (39 s) — "needs to be much faster"; aim ~28–30 s, tight gaps — kako-radi.
 - 2026-11-29: illustrated hands holding a phone ("isn't quite right"). Show the phone alone, centred, in focus, with the scene behind it blurred (depth of field) — kako-radi.

@@ -3,6 +3,42 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 10 · 2026-11-29 · renders/v11.mp4 → renders/kako-radi-v11-final.mp4 (Barbershop Stefan only)
+
+**Your note:** "In the part where I say 'uslugu i vrijeme' you made a silent part. Change that: adapt the VIDEO, but don't cut that part inside the audio."
+This round covers one template only (stefan), until you approve it. The other shops were not rendered.
+
+**Changed**
+- **v05 is one continuous piece** of r01 (5.52–7.85): "Odaberi frizera, uslugu i vrijeme." plays exactly as you said it. There is no cut
+  and no fade inside it; the u → i cut and both inserted gaps (0.3 s after "frizera", 1.15 s after "uslugu") are gone. The
+  sentence is level-matched as a whole (−18.2 → −19 LUFS), and the extra music duck on "uslugu" is no longer needed.
+- I checked the other lines for silence inserted inside a sentence. There was none: every other gap is between two sentences
+  ("termin," | "Odaberi…", "vrijeme." | "I to je to.", "to." | "Zakazano.", "Ne stižeš?" | "Pomjeri…").
+- **The picture follows your words:**
+  - Kenan is tapped as "frizera" starts (13.54 s; the word is at 13.66).
+  - Nastavi at 13.90 → 2/3 at 14.00.
+  - The service drum rolls from 14.30 and lands at 14.58, inside "uslugu" (14.38–14.70).
+  - Nastavi at 14.85 is on "vrijeme" (14.82) → 3/3 comes in at 14.95.
+  - Your sentence ends at 15.44. The **day drum (15.23 → lands 15.54) and the time drum (15.79 → 16.10)** run on after it, under the
+    0.2 s gap and "I to je to." (15.64–16.50).
+  - "u 17:30" fills in, then Zakaži · 20 KM is tapped at 16.42, as "to." ends.
+  - The gap before "I to je to." stays at 0.2 s: that is exactly what the screens need (5 ms of slack) and close to your own pause.
+- To fit the faster sentence:
+  - The service drum roll went 0.42 → 0.36 s and the day/time rolls 0.45 → 0.4 s.
+  - The finger dot lifts quicker on the Kenan and Nastavi taps (0.06 s after the press, over 0.08 s), so two dots are still never on screen at once.
+  - The drum rolls only once its screen push is ≥ 99.6 % in (0.3 s of the 0.34 s push).
+  - Each move is still one eased motion.
+
+**Measured:** v11-final **27.70 s** (was 29.20), −14.1 LUFS, −1.5 dBTP. Voice over music 11.8–14.0 dB. `npm run check`: 0 errors.
+Frame audit: no stills ≥ 0.5 s, and the only spikes are the 4 cuts. Through the picks (13.0–16.9 s) each push is one smooth bell, peaking at 8.8 per frame.
+The v05 edges are clean (≤ −73 dB at both ends, no step). Snapshots: `snaps/v11/s/`. Contact sheet: `snaps/v11/contact-sheet-1.jpg`.
+
+**Not verified:** not heard and not watched on a phone. The other 6 shops (and `renders/kako-radi-<id>-final.mp4`) still have the
+round 9 split v05: they need `npm run shops` once you approve this.
+
+**Weakest moment:** the time drum (17:30) now lands at 16.10, 0.66 s after "vrijeme" and under "I to je to.". The 3/3 screen opens on
+the word, but the actual pick comes later. Runner-up, as before: the code card is alone for about 0.8 s before the phone rises.
+
 ## Round 9 · 2026-11-29 · renders/v10.mp4 → renders/kako-radi-v10-final.mp4 (Barbershop Stefan master) + all 7 shops
 
 **Input:** replace the narration with the user's own voice, re-time the picture to it, remove the subtitles, and render every shop.

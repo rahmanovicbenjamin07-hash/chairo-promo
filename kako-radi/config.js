@@ -87,19 +87,18 @@ window.Z = {
   /* ---------- 2. the script (also kept readable in NARACIJA.md / NARACIJA-v2.md) ----------
      id / say (what he says, letter-matched to the file's Scribe words) / gap (silence BEFORE the line) / file + from / to.
      shop: true = the line is cut from the selected shop's own file (shops[id].voice: file, say, from, to).
-     v05 is one stretch of r01 ("odaberi frizera, uslugu i vrijeme") cut at his own pauses into v05a/b/c so each pick lands on its
-     word: frizera | uslugu (a 0.1 s dip at 6.71) | i vrijeme (no silence there: the cut sits on the u → i vowel change at 7.035, short
-     fades). v06 = "I to je to." + "Zakazano." (his own 0.3 s pause at 8.85–8.93), so "Zakazano" gets its own moment. */
+     round 10 (user): v05 "Odaberi frizera, uslugu i vrijeme." plays as ONE continuous piece of r01, exactly as he said it (no cut, no
+     inserted silence inside a sentence). The PICTURE adapts: the picks are cued on his words, and what the screens still need after
+     "vrijeme" (day + time drums) runs on into the short gap before "I to je to.". Gaps are only ever BETWEEN sentences.
+     v06 = "I to je to." + "Zakazano." (two sentences; his own 0.3 s pause at 8.85–8.93), so "Zakazano" gets its own moment. */
   vo: [
     { id: "v01", gap: 0.1, file: "snimak/ja/r01.m4a", from: 0.05, to: 3.3, say: "Ne moraš nas više zvati ni čekati odgovor na poruku." },
     { id: "v02", gap: 0.15, shop: true },                // "Termine kod {SHOP} sad zakazuješ u aplikaciji Čairo." (the turn, "Chairo" builds)
     { id: "v03a", gap: 0.15, shop: true },               // "Prvi put?" (the mirror with the code card)
     { id: "v03b", gap: 0.2, shop: true },                // "Unesi naš kod {KOD} i odmah si kod nas." (the code typed ON the spoken code)
     { id: "v04", noCap: true, gap: 0.55, file: "snimak/ja/r01.m4a", from: 3.54, to: 5.36, say: "Dodirni Zakaži termin." },  // from 3.54: a lip click at 3.47–3.50
-    { id: "v05a", noCap: true, gap: 0.2, file: "snimak/ja/r01.m4a", from: 5.52, to: 6.71, tail: 0, say: "Odaberi frizera," },
-    { id: "v05b", noCap: true, gap: 0.3, duck: -6, file: "snimak/ja/r01.m4a", from: 6.71, to: 7.035, head: 0, tail: 0, fade: [0.01, 0.035], say: "uslugu" }, // duck: −6 dB more music under this 0.33 s word (a kick lands on it in some shops)
-    { id: "v05c", noCap: true, gap: 1.15, file: "snimak/ja/r01.m4a", from: 7.035, to: 7.85, head: 0, fade: [0.02, 0.05], say: "i vrijeme." }, // gap = Nastavi → 3/3 → the day drum
-    { id: "v06a", noCap: true, gap: 0.25, file: "snimak/ja/r01.m4a", from: 7.88, to: 8.85, say: "I to je to." },
+    { id: "v05", noCap: true, gap: 0.2, file: "snimak/ja/r01.m4a", from: 5.52, to: 7.85, say: "Odaberi frizera, uslugu i vrijeme." }, // round 10: ONE piece, exactly as he said it
+    { id: "v06a", noCap: true, gap: 0.2, file: "snimak/ja/r01.m4a", from: 7.88, to: 8.85, say: "I to je to." },
     { id: "v06b", noCap: true, gap: 0.3, file: "snimak/ja/r01.m4a", from: 8.93, to: 9.95, say: "Zakazano." },           // gap = tap → Zakazano slides in → the check
     { id: "v07", noCap: true, gap: 0.15, file: "snimak/ja/r01.m4a", from: 10.06, to: 12.15, say: "Uveče prije termina stiže podsjetnik." },
     { id: "v08a", noCap: true, gap: 0.25, file: "snimak/ja/r01.m4a", from: 12.25, to: 13.08, say: "Ne stižeš?" },        // to 13.08: an inhale follows
@@ -169,19 +168,22 @@ window.Z = {
     c.tapZ = L.w("v04", "termin") + 0.28;
     c.frIn = c.tapZ + 0.14;                        // 1/3 Frizer slides in
     // 5. the picks
-    c.tapKenan = L.w("v05a", "frizera") - 0.02;
-    c.n1 = c.tapKenan + 0.4;                       // Nastavi
-    c.usIn = c.n1 + 0.12;                          // 2/3 Usluga
-    c.swipeS = Math.max(L.w("v05b", "uslugu") - 0.12, c.usIn + 0.3); // the drum rolls Fade → Fade + brada (after the push has landed)
-    c.rollS = 0.42; c.rollD = 0.45;                // round 8: drum rolls 0.55 / 0.6 → 0.42 / 0.45 s
-    c.n2 = c.swipeS + c.rollS + 0.18;              // the roll has landed + its tick (and the flick dot has lifted)
-    c.vrIn = c.n2 + 0.12;                          // 3/3 Vrijeme
-    // round 9: he says "uslugu i vrijeme" (no "dan"): the day drum rolls (Danas → Pet 11.) as soon as 3/3 has landed, the time drum
-    // (15:30 → 17:30) on the spoken "vrijeme"
-    c.swipeT = Math.max(L.w("v05c", "vrijeme") - 0.08, c.vrIn + 0.3 + 0.6);
-    c.swipeD = Math.max(c.vrIn + 0.3, c.swipeT - 0.75);                   // never two finger dots at once (≥ 0.6 s apart)
-    // 6. Zakazano (the payoff): "I to je to." over the full sentence → tap → Zakazano slides in → the check pops → "Zakazano!"
-    c.tapBook = L.e("v06a") - 0.08;                // "Zakaži · 20 KM" as "I to je to." ends (haptic only: the payoff sound is the chime)
+    // round 10: his sentence runs on without a pause ("frizera" → "uslugu" 0.72 s → "vrijeme" 0.44 s), so the chain is tighter:
+    // quick taps (the dot lifts 0.06 s after the press, film.js), service roll 0.36 s, drum rolls 0.4 s. One finger dot at a time:
+    // a tap holds the dot [t − 0.2, t + 0.14], a flick [t − 0.18, t + 0.7·roll + 0.1].
+    c.tapKenan = L.w("v05", "frizera") - 0.12;     // the press on Kenan's name as "frizera" starts
+    c.n1 = c.tapKenan + 0.36;                      // Nastavi
+    c.usIn = c.n1 + 0.1;                           // 2/3 Usluga (push 0.34 s, power3.out)
+    c.rollS = 0.36; c.rollD = 0.4;                 // round 10: 0.42 / 0.45 → 0.36 / 0.4 s
+    c.swipeS = Math.max(L.w("v05", "uslugu") - 0.13, c.usIn + 0.3);  // the service drum: Fade → Fade + brada LANDS on "uslugu" (screen landed)
+    c.n2 = c.swipeS + 0.7 * c.rollS + 0.1 + 0.2;   // Nastavi as the flick dot has lifted (≈ on "vrijeme")
+    c.vrIn = c.n2 + 0.1;                           // 3/3 Vrijeme comes in on "vrijeme"
+    // he says "uslugu i vrijeme" (no "dan"): the day drum (Danas → Pet 11.) rolls once 3/3 has landed, then the time drum
+    // (15:30 → 17:30); both run on after his sentence, into the gap before "I to je to."
+    c.swipeD = c.vrIn + 0.28;
+    c.swipeT = c.swipeD + 0.7 * c.rollD + 0.1 + 0.18; // never two finger dots at once
+    // 6. Zakazano (the payoff): "I to je to." over the full sentence → tap → Zakazano slides in → the check pops → "Zakazano."
+    c.tapBook = Math.max(L.e("v06a") - 0.08, c.swipeT + 0.62); // "Zakaži · 20 KM" as "I to je to." ends, after the time drum + "u 17:30" (haptic only)
     c.zakIn = c.tapBook + 0.12;
     c.check = Math.max(L.s("v06b") - 0.08, c.zakIn + 0.22);                 // the check pops as he starts "Zakazano."
     c.build2 = c.check + 0.12;                     // chime + the music's biggest section land on the same frame, under the word

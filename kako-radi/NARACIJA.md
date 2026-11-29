@@ -2,7 +2,7 @@
 
 <!-- The script, readable. config.js → vo[] (+ shops[id].voice) is the machine copy: keep them identical. -->
 
-Spoken BY THE SHOP to its clients ("kod nas"). Film (round 9, v10): 28.7–29.7 s depending on the shop (Stefan 29.17 s), max 32 s.
+Spoken BY THE SHOP to its clients ("kod nas"). Film (round 10, v11, Stefan): 27.67 s, max 32 s. (Round 9 shop finals: 28.7–29.8 s, made with the old split v05.)
 No subtitles (`captions: false` in config.js; `true` brings them back).
 
 **Voice (round 9): the user's own voice**, native Bosnian, phone recordings in `snimak/ja/`, word times by ElevenLabs Scribe in
@@ -18,9 +18,7 @@ the parts used, then each line ≥ 0.45 s matched on its own (±3 dB cap). (The 
 | 3 | v03a | shop file | Prvi put? | the mirror with the code card |
 | 4 | v03b | shop file | Unesi naš kod **{KOD}** i odmah si kod nas. | the code typed (last letter as he finishes the code) → "Je li ovo tvoj salon?" → Pridruži se → Početna |
 | 5 | v04 | r01 3.54–5.36 (a lip click at 3.47 left out) | Dodirni Zakaži termin. | Početna → stripe + tap on "Zakaži termin" |
-| 6 | v05a | r01 5.52–6.71 | Odaberi frizera, | 1/3: tap Kenan on "frizera" |
-| 7 | v05b | r01 6.71–7.035 (a 0.1 s dip) | uslugu | 2/3: the service drum on "uslugu" |
-| 8 | v05c | r01 7.035–7.85 (no silence: cut on the u → i vowel change, 35 / 20 ms fades) | i vrijeme. | 3/3: day drum in the gap, time drum on "vrijeme" |
+| 6–8 | v05 | r01 5.52–7.85, ONE continuous piece as he said it (round 10: no cut, no silence inside) | Odaberi frizera, uslugu i vrijeme. | 1/3 tap Kenan as "frizera" starts · 2/3 the service drum lands on "uslugu" · Nastavi → 3/3 on "vrijeme"; the day + time drums run on after the sentence |
 | 9 | v06a | r01 7.88–8.85 | I to je to. | the full sentence → tap Zakaži · 20 KM |
 | 10 | v06b | r01 8.93–9.95 | Zakazano. | the check pops, the stripe runs over "Zakazano" on the word |
 | 11 | v07 | r01 10.06–12.15 | Uveče prije termina stiže podsjetnik. | lock screen 18:00, "Sutra imaš termin" on "podsjetnik" |

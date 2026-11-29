@@ -751,9 +751,9 @@
   push("#L-home", "#L-fr", c.frIn); show("#L-fr", null, c.usIn + 0.45);
 
   /* ---- v05: Kenan (the tap lands on his name, not his face) → Nastavi → the service drum → Nastavi → day + time drums ---- */
-  tap(pKname, c.tapKenan);
+  tap(pKname, c.tapKenan, 0.06, 0.08); // round 10: quick lifts, his "frizera, uslugu i vrijeme" runs on without a pause
   tl.to("#dz-kenan", { scale: 0.96, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut" }, c.tapKenan);
-  tap(pN1, c.n1);
+  tap(pN1, c.n1, 0.06, 0.08);
   push("#L-fr", "#L-us", c.usIn); show("#L-us", null, c.vrIn + 0.45);
   {
     const sv = A.services;
@@ -767,7 +767,7 @@
     tl.fromTo("#dz-price1", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, c.swipeS + 0.23);
     swipe({ x: 160, y: pSband.y + 40 }, c.swipeS, 54, c.rollS);
   }
-  tap(pN2, c.n2);
+  tap(pN2, c.n2, 0.06, 0.08);
   push("#L-us", "#L-vr", c.vrIn); show("#L-vr", null, c.zakIn + 0.45);
   {
     const DD = drum($("#dz-ddrum"), A.days, { left: 32, right: 230, align: "left", fs: 24, ls: -1.1, tops: [345, 368, 409, 458, 512, 553, 580] });
