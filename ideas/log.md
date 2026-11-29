@@ -4,3 +4,4 @@ Picked and dropped idea cards. The idea round reads this to learn.
 
 
 - 2026-11-29 DROPPED zaboravio-termin: aimed at clients; marketing is for barbers.
+- 2026-11-29 DROPPED zaboravio-termin — Zaboravio termin
