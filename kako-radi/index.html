@@ -36,8 +36,9 @@
       /* ---- the shop (S1 hook, S4 the mirror, S9 the chair): ONE drawing, the camera (#shopcam) frames it ---- */
       #sc-shop { z-index: 1; background: #C4683F; }
       #shopcam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
-      /* S4: Mirza's back in the foreground (frame coordinates), soft focus, its own parallax */
-      #fg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 300px 1750px; visibility: hidden; }
+      /* v4: depth of field — the scene behind a floating phone is blurred on this UNtransformed wrapper (so the blur radius is in
+         frame pixels, whatever the camera's scale), slightly darker + desaturated so the sharp phone pops */
+      .focus { position: absolute; inset: 0; transform-origin: 540px 860px; }
       /* ---- Mirza's room (S2 the chat, S3 the turn) ---- */
       #sc-room { z-index: 2; background: #EFE4CF; visibility: hidden; }
       #roomcam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
@@ -50,11 +51,12 @@
       #sc-stage { z-index: 3; background: #C9D6C3; visibility: hidden; }
       #stagecam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
 
-      /* ---- the phone (one phone for the whole film) + the hand that holds it ---- */
+      /* ---- the phone (one phone for the whole film); v4: no hand — in the story shots it floats in the centre ---- */
       #rig { position: absolute; left: 540px; top: 960px; width: 0; height: 0; z-index: 10; visibility: hidden; }
       #rig .host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; }
-      #rig svg.hand { position: absolute; left: 0; top: 0; overflow: visible; }
-      #hand-front { z-index: 50; }
+      /* the soft shadow a floating phone casts on the blurred scene behind it (story shots only) */
+      #fshadow { position: absolute; left: -176px; top: -390px; width: 352px; height: 800px; border-radius: 64px; background: rgba(24, 14, 8, 0.5);
+        filter: blur(34px); transform: translate(16px, 52px); opacity: 0; }
       /* a softer phone shadow than iphone.js's default (that one is made for dark grounds; on the light stage it smudged) */
       #rig .iph-rim { box-shadow: 0 0 0 .75px #8b8b90, inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 0 2.5px #1a1a1c, 0 46px 90px rgba(38, 46, 36, .32), 0 14px 30px rgba(0, 0, 0, .28); }
       #shadow { position: absolute; left: 540px; top: 1600px; width: 0; height: 0; z-index: 4; visibility: hidden; }
@@ -135,20 +137,18 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="36.326" data-width="1080" data-height="1920">
-      <section class="scene" id="sc-shop"><div id="shopcam"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
-        <div id="fg"><svg id="fg-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></section>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.1" data-width="1080" data-height="1920">
+      <section class="scene" id="sc-shop"><div class="focus" id="shopfocus"><div id="shopcam"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div></section>
       <section class="scene" id="sc-room">
-        <div id="roomcam"><svg id="room-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+        <div class="focus" id="roomfocus"><div id="roomcam"><svg id="room-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
         <div id="veil"></div><div id="turnword"><div id="tw-word"></div><div id="tw-bar"></div></div>
       </section>
       <section class="scene" id="sc-stage"><div id="stagecam"><svg id="stage-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></section>
       <div id="shadow"><svg id="shadow-svg" width="1" height="1" style="position:absolute;left:0;top:0;overflow:visible"></svg></div>
 
       <div id="rig">
-        <svg class="hand" id="hand-back" width="1" height="1"></svg>
+        <div id="fshadow"></div>
         <div class="host" id="ph-host"></div>
-        <svg class="hand" id="hand-front" width="1" height="1"></svg>
       </div>
 
       <div id="caps"></div>
@@ -165,7 +165,7 @@
       </section>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="36.326" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="38.1" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 

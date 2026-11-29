@@ -185,6 +185,8 @@ Scribe, which was spot on. It costs a few cents a run.
 - One continuous smooth move. Stepped or "wait, then jump" motion reads as lag.
 - Shorten a scene by cutting actions, not by speeding them up.
 - Effects dissolve, they never vanish in one frame. Never two copies of a character on screen.
+- Phones in story shots float in the centre with no hand (kako-radi round 4: drawn hands kept reading wrong): full phone with
+  margin, a soft shadow, the scene behind it blurred (CSS blur on an untransformed wrapper; rack focus as the phone comes forward).
 - No leftover frames: after a cut, nothing from the old scene shows for even one frame; no double exposures. Hands hold the phone with fingers OVER the frame. A character's face parts move as one with the head. An object that grows/moves keeps the same render the whole way (no look switch). Check every frame (frame diff) before a render goes to review.
 
 **Sound**

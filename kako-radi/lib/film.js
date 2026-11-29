@@ -1,7 +1,7 @@
 /* "Kako radi" — the whole film on ONE paused root timeline ("main"). Every time comes from timing.js (config.cues).
 
    S1 the shop (frame 0: Kenan mid-cut, the shop phone buzzing on the counter, nobody picks up)
-   S2 Mirza's phone in his right hand: the chat with the shop, his question "Viđeno", no reply
+   S2 Mirza's phone, floating in the centre over his (out of focus) room: the chat with the shop, his question "Viđeno", no reply
    S3 the turn: the chat dissolves, the phone glides out, "Chairo" builds, a thin bar draws under it
    S4 the shop mirror: the printed QR card (a REAL QR, lib/qr.js); his phone rises, the in-app scanner reads it →
       "Je li ovo tvoj salon?" → Pridruži se → Početna ("Dobro došli u salon …"); the camera pushes into the phone
@@ -211,26 +211,11 @@
       let k = kenanBody("kn9", kx, ky, 1.0);
       k += arm([[912, 636], [930, 880], [940, 1110]], 0, K, 44);
       k += withSmile(face("kn9", KENAN, kx, ky, 1.0), "kn9");
-      // round 2: his right arm rests on Mirza's shoulder from the start: the mustard sleeve (rolled to the elbow, the same as his
-      // other arm) down to the elbow, the forearm back up across, an OPEN hand lying on the shoulder, fingers draped over it
-      {
-        const S = [560, 650], E = [626, 856], W = [508, 748];
-        const nx = (W[1] - E[1]), ny = -(W[0] - E[0]), nl = Math.hypot(nx, ny), ux = nx / nl, uy = ny / nl; // forearm normal
-        const fa = `M${E[0] + ux * 25} ${E[1] + uy * 25} L${W[0] + ux * 17} ${W[1] + uy * 17} L${W[0] - ux * 17} ${W[1] - uy * 17} L${E[0] - ux * 25} ${E[1] - uy * 25} Z`;
-        k += `<g id="kn9-arm"><path d="M${S[0]} ${S[1]} L${E[0]} ${E[1]}" stroke="#B98A2E" stroke-width="66" stroke-linecap="round"/>
-          <path d="M${S[0] + 8} ${S[1] + 10} L${E[0] + 6} ${E[1] - 6}" stroke="#000" stroke-opacity=".1" stroke-width="10" stroke-linecap="round"/>
-          <path d="${fa}" fill="${K[1]}"/><circle cx="${E[0]}" cy="${E[1]}" r="25" fill="${K[1]}"/>
-          <path d="M${E[0] - ux * 8} ${E[1] - uy * 8} L${W[0] - ux * 6} ${W[1] - uy * 6}" stroke="${K[0]}" stroke-width="13" stroke-opacity=".5" stroke-linecap="round"/>
-          <path d="M${lerp(S[0], E[0], 0.84) - 30} ${lerp(S[1], E[1], 0.84) + 8} L${lerp(S[0], E[0], 0.84) + 30} ${lerp(S[1], E[1], 0.84) - 8}" stroke="#8E6A22" stroke-width="16" stroke-linecap="round"/>
-          <g transform="translate(${W[0]} ${W[1]}) rotate(18)">
-            <path d="M14 -18 C-6 -24 -30 -22 -46 -14 C-56 -8 -58 6 -50 14 C-36 22 -8 22 14 16 Z" fill="${K[1]}"/>
-            ${[[-12, 7.5, 34], [-4, 8, 40], [5, 7.5, 38], [13, 6.5, 30]].map(([oy, r, L], j) => `<path d="M-40 ${oy - 6} C${-40 - L * 0.55} ${oy - 7} ${-40 - L} ${oy - 1} ${-40 - L * 0.95} ${oy + 10}" stroke="${K[1]}" stroke-width="${2 * r}" fill="none" stroke-linecap="round"/>
-              <path d="M${-40 - L * 0.5} ${oy - 7} C${-40 - L * 0.8} ${oy - 6} ${-40 - L * 0.98} ${oy - 1} ${-40 - L * 0.95} ${oy + 6}" stroke="${K[0]}" stroke-width="${r * 0.8}" fill="none" stroke-linecap="round" opacity=".7"/>
-              <path d="M${-40 - L * 0.42} ${oy - 7 - r * 0.6} q2 ${r * 1.1} 0 ${r * 1.5}" stroke="#000" stroke-opacity=".14" stroke-width="2" fill="none"/>`).join("")}
-            <path d="M6 -16 C-4 -28 -18 -32 -26 -28" stroke="${K[1]}" stroke-width="15" fill="none" stroke-linecap="round"/>
-            <path d="M-10 -21 C-14 -16 -14 -10 -10 -6" stroke="#000" stroke-opacity=".12" stroke-width="2" fill="none"/></g></g>`;
-      }
-      s += `<g id="g-s9"><g id="g-mirza">${m}</g><g id="g-ken9">${k}</g></g>`;
+      /* v4: no hand on Mirza's shoulder (round 2–3's sleeve floated off the body and the hand read as a clump). Kenan stands
+         just behind the chair, to Mirza's left, both arms down along his sides (hands below the counter, like his other arm);
+         Mirza sits in front of him, so Kenan's right arm passes behind Mirza's shoulder. */
+      k = k.replace(arm([[912, 636], [930, 880], [940, 1110]], 0, K, 44), arm([[912, 636], [930, 880], [940, 1110]], 0, K, 44) + arm([[548, 640], [532, 880], [526, 1110]], 0, K, 44));
+      s += `<g id="g-s9"><g id="g-ken9">${k}</g><g id="g-mirza">${m}</g></g>`;
     }
     // the reception counter in the foreground (wood), the shop's phone standing on it
     s += `<rect x="-200" y="${COUNTER}" width="1480" height="40" fill="#C49A6C"/><rect x="-200" y="${COUNTER}" width="1480" height="7" fill="#fff" opacity=".22"/>
@@ -238,8 +223,9 @@
       ${Array.from({ length: 60 }, (_, i) => `<rect x="${-200 + i * 26}" y="${COUNTER + 56}" width="13" height="900" fill="#000" opacity=".09"/><rect x="${-200 + i * 26 + 13}" y="${COUNTER + 56}" width="3" height="900" fill="#fff" opacity=".08"/>`).join("")}`;
     // (round 2: the brass strip low on the counter is gone: it read as a light seam across the hook frame)
     // a cup and a comb on the counter (they don't move)
-    s += `<rect x="120" y="${COUNTER - 70}" width="70" height="74" rx="10" fill="#F2EFE6"/><path d="M190 ${COUNTER - 54} C216 ${COUNTER - 54} 216 ${COUNTER - 20} 190 ${COUNTER - 20}" stroke="#F2EFE6" stroke-width="10" fill="none"/>
-      <rect x="250" y="${COUNTER - 14}" width="130" height="14" rx="4" fill="#2A2A2A"/>`;
+    // v4: moved right (+100): at x 120 only the cup's handle was in the hook / closing frames, a cropped "P" at the left edge
+    s += `<rect x="220" y="${COUNTER - 70}" width="70" height="74" rx="10" fill="#F2EFE6"/><path d="M290 ${COUNTER - 54} C316 ${COUNTER - 54} 316 ${COUNTER - 20} 290 ${COUNTER - 20}" stroke="#F2EFE6" stroke-width="10" fill="none"/>
+      <rect x="340" y="${COUNTER - 14}" width="130" height="14" rx="4" fill="#2A2A2A"/>`;
     const P = PH0;
     // round 2: palm-sized next to Kenan (round 1 read as a tablet), a silver rim + a lit call screen so it reads on the apron
     const mx = P.x + P.w / 2;
@@ -257,25 +243,7 @@
     $("#shop-svg").innerHTML = s;
   }
 
-  /* ================= S4 foreground: Mirza seen from behind (round 2: so we know who is at the mirror) =================
-     Frame coordinates, lower left: the back of his head (quiff, skin-faded nape), ears, neck, the navy hood lying on his back,
-     the shoulders; his right shoulder (viewer's right) runs off towards the raised arm that holds the phone. Soft focus. */
-  {
-    const [sl, sd] = MIRZA.skin, [hl, hd] = MIRZA.hairColor, [nl, nd] = NAVY;
-    $("#fg-svg").innerHTML = `<defs><filter id="fg-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2"/></filter>
-        <linearGradient id="fg-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hl}"/><stop offset=".55" stop-color="${hd}"/><stop offset=".9" stop-color="${hd}"/><stop offset="1" stop-color="${hd}" stop-opacity=".35"/></linearGradient>
-        <linearGradient id="fg-hood" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="${nl}"/><stop offset="1" stop-color="${nd}"/></linearGradient></defs>
-      <g filter="url(#fg-blur)">
-        <path d="M-200 1920 L-200 1850 C-120 1790 40 1760 170 1764 C220 1766 250 1778 270 1790 L400 1790 C430 1772 520 1754 640 1760 C780 1768 900 1800 1100 1880 L1100 1920 Z" fill="url(#fg-hood)"/>
-        <path d="M150 1790 C190 1740 260 1724 335 1726 C410 1724 480 1742 520 1790 C470 1830 400 1846 335 1846 C270 1846 200 1832 150 1790 Z" fill="${nd}"/>
-        <path d="M188 1792 C230 1760 280 1752 335 1752 C390 1752 440 1760 482 1792" stroke="#000" stroke-opacity=".25" stroke-width="10" fill="none"/>
-        <rect x="282" y="1660" width="106" height="120" rx="40" fill="${sd}"/>
-        <ellipse cx="206" cy="1612" rx="20" ry="34" fill="${sd}"/><ellipse cx="464" cy="1612" rx="20" ry="34" fill="${sd}"/>
-        <ellipse cx="335" cy="1580" rx="132" ry="150" fill="${sd}"/>
-        <path d="M200 1610 C186 1500 226 1426 300 1408 C362 1394 432 1410 464 1462 C484 1500 482 1570 470 1626 C460 1680 430 1712 400 1722 C380 1704 290 1704 270 1722 C238 1710 208 1672 200 1610 Z" fill="url(#fg-hair)"/>
-        <path d="M232 1650 C250 1690 290 1708 335 1708 C380 1708 420 1690 438 1650" stroke="#000" stroke-opacity=".18" stroke-width="8" fill="none"/>
-        <path d="M228 1500 C262 1452 318 1430 380 1440 M246 1540 C286 1490 350 1472 420 1488" stroke="${hl}" stroke-opacity=".5" stroke-width="7" fill="none" stroke-linecap="round"/></g>`;
-  }
+  /* (v4: no hands and no Mirza-from-behind in the phone shots: the phone floats in the centre over a blurred scene) */
 
   /* ================= S2 / S3: Mirza's room (cream paper wall, a night window, a lamp, the sofa) ================= */
   {
@@ -385,53 +353,6 @@
   const pYes = P("#j-yes"), pZak = P("#dz-zakazi"), pKenan = P("#dz-kenan"), pKname = P("#dz-kname"), pN1 = P("#dz-n1"), pN2 = P("#dz-n2"), pBook = P("#dz-zak"), pTab = P("#dz-tab-termini");
   const pNf = P("#nf"), pDan = P("#dz-dan"), pPom = P("#dz-pomjeri"), pOtk = P("#dz-otkazi"), pSband = P("#dz-sband"), pTband = P("#dz-tband");
 
-  /* ---------------- the hand: Mirza's RIGHT hand (navy hoodie cuff) ----------------
-     Seen over his shoulder: the palm behind the phone, the forearm going down to the bottom RIGHT, the thumb up the RIGHT edge
-     (tip on the bezel), four fingertips curled over the LEFT edge — drawn OVER the frame (#hand-front is above the phone).
-     The geometry is poziv's left hand (lib/film.js there), mirrored (scale −1 1) about the phone's centre line. */
-  {
-    const [sl, sd] = MIRZA.skin, [nl, nd] = NAVY;
-    const W = { x: -110, y: 510 }, D = { x: -0.62, y: 0.785 }, N = { x: 0.785, y: 0.62 };
-    const pt = (k, n = 0) => `${(W.x + D.x * k + N.x * n).toFixed(1)} ${(W.y + D.y * k + N.y * n).toFixed(1)}`;
-    $("#hand-back").innerHTML = `<defs><linearGradient id="hb-sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sl}"/><stop offset="1" stop-color="${sd}"/></linearGradient>
-        <clipPath id="hb-palm"><path id="hb-palm-p" d="M-196 540 C-232 512 -264 474 -272 424 C-278 380 -268 350 -244 330 C-200 270 -120 160 -20 96 C60 52 140 40 206 60 L214 360 C186 402 120 470 60 530 C20 568 -20 590 -60 598 C-120 606 -168 576 -196 540 Z"/></clipPath></defs>
-      <g transform="scale(-1 1) translate(0 395) scale(0.9) translate(0 -420)">
-      <path d="M${pt(-30)} L${pt(90)}" stroke="${sd}" stroke-width="170" fill="none" stroke-linecap="round"/>
-      <path d="M${pt(80, -126)} L${pt(1500, -126)} L${pt(1500, 126)} L${pt(80, 126)} Z" fill="${nl}"/>
-      <path d="M${pt(100, 100)} L${pt(1500, 100)}" stroke="#000" stroke-opacity=".16" stroke-width="24" fill="none"/>
-      <path d="M${pt(80, -126)} L${pt(140, -126)} L${pt(140, 126)} L${pt(80, 126)} Z" fill="${nd}"/>
-      ${[-96, -64, -32, 0, 32, 64, 96].map((n) => `<path d="M${pt(84, n)} L${pt(136, n)}" stroke="#000" stroke-opacity=".18" stroke-width="5"/>`).join("")}
-      <use href="#hb-palm-p" fill="url(#hb-sk)"/>
-      <g clip-path="url(#hb-palm)"><path d="M-300 446 L260 446" stroke="#000" stroke-opacity=".16" stroke-width="34"/></g></g>`;
-    /* round 2: tapered fingers (thick at the knuckle, narrower rounded tips), a nail on each tip, two knuckle creases,
-       the thumb tapers to a nail too; ~13 % smaller than round 1. Coordinates are pre-mirror (the group is scale(−1 1)):
-       x = +195 is the phone's LEFT edge after mirroring, fingertips rest just over it (x ≈ 182) — always OVER the frame. */
-    const taper = (pts, ws) => { // outline of a limb along a polyline, width ws[i] at pts[i], round tip at the end
-      const n = pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return [-dy / l, dx / l]; });
-      const L = pts.map((p, i) => [p[0] + n[i][0] * ws[i] / 2, p[1] + n[i][1] * ws[i] / 2]), R = pts.map((p, i) => [p[0] - n[i][0] * ws[i] / 2, p[1] - n[i][1] * ws[i] / 2]);
-      const f = (q) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`, k = pts.length - 1, r = ws[k] / 2;
-      return `M${f(L[0])} ${L.slice(1).map((q) => `L${f(q)}`).join(" ")} A${r} ${r} 0 0 1 ${f(R[k])} ${R.slice(0, k).reverse().map((q) => `L${f(q)}`).join(" ")} Z`;
-    };
-    const F = [[150, 52, 60], [208, 54, 63], [264, 50, 59], [314, 42, 51]]; // [centre y, thickness, visible length]
-    const finger = ([y, h, len], i) => {
-      const xt = 183 + i * 1.5, xb = xt + len;
-      return `<path d="${taper([[xb + 6, y + 1], [xt + h * 0.5, y], [xt + h * 0.42, y]], [h, h * 0.8, h * 0.78])}" fill="url(#hf-sk)" stroke="${sd}" stroke-opacity=".55" stroke-width="2"/>
-        <rect x="${(xt + 3).toFixed(1)}" y="${(y - h * 0.25).toFixed(1)}" width="${(h * 0.44).toFixed(1)}" height="${(h * 0.5).toFixed(1)}" rx="${(h * 0.22).toFixed(1)}" fill="#F7DFCF" stroke="#C9967A" stroke-opacity=".55" stroke-width="1.6"/>
-        <path d="M${(xt + 5).toFixed(1)} ${(y - h * 0.16).toFixed(1)} q-1 ${(h * 0.14).toFixed(1)} 1 ${(h * 0.26).toFixed(1)}" stroke="#fff" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <path d="M${(xt + len * 0.6).toFixed(1)} ${(y - h * 0.2).toFixed(1)} q-3 ${(h * 0.2).toFixed(1)} 0 ${(h * 0.4).toFixed(1)}" stroke="#8A5A44" stroke-opacity=".22" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-    };
-    const TH = [[-250, 532], [-243, 424], [-217, 344]];
-    $("#hand-front").innerHTML = `<defs><linearGradient id="hf-sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${sl}"/><stop offset=".72" stop-color="${sl}"/><stop offset="1" stop-color="${sd}"/></linearGradient>
-        <linearGradient id="hf-th" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${sd}"/><stop offset=".4" stop-color="${sl}"/><stop offset="1" stop-color="${sl}"/></linearGradient></defs>
-      <g transform="scale(-1 1)">
-      <path d="${taper(TH, [60, 50, 42])}" fill="url(#hf-th)"/>
-      <ellipse cx="-221" cy="352" rx="13" ry="16" transform="rotate(24 -221 352)" fill="#F7DFCF" stroke="#C9967A" stroke-opacity=".55" stroke-width="1.6"/>
-      <path d="M-266 420 C-256 412 -242 412 -228 420" stroke="#8A5A44" stroke-opacity=".3" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M-276 510 C-280 476 -278 444 -270 420" stroke="#000" stroke-opacity=".1" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M${236} ${F[0][0] - 18} C${262} ${F[0][0] - 10} ${266} ${F[3][0] + 6} ${236} ${F[3][0] + 22} L${226} ${F[3][0] + 22} L${226} ${F[0][0] - 18} Z" fill="${sd}"/>
-      ${F.map(finger).join("")}</g>`;
-  }
-
   /* ---------------- taps, swipes, stripes ---------------- */
   function tap(p, t) {
     tl.set(touch, { x: p.x, y: p.y }, t - 0.26);
@@ -502,31 +423,33 @@
   }
 
   /* ================= camera + scene windows ================= */
-  // the phone's framings (rig = phone centre; #rig sits at 540, 960). HAND: story framing, phone up, the subtitle below the hand.
-  // round 2: the phone top sits ≥ ~160 px from the frame top (round 1: ~90), the phone ~5 % bigger, the chat type ~20 % bigger
-  const HAND = { x: 0, y: -272, scale: 1.2, rotation: -2.2, rotationY: 0 }, HAND2 = { x: 0, y: -280, scale: 1.23, rotation: -1.8, rotationY: 0 };
-  const HAND4 = { x: 0, y: -272, scale: 1.2, rotation: -2.2, rotationY: 0 }, HAND4b = { x: 0, y: -284, scale: 1.24, rotation: -1.8, rotationY: 0 };
+  // the phone's framings (rig = phone centre; #rig sits at 540, 960).
+  /* v4: no hand. In the story shots the phone FLOATS in the centre of the frame (full phone with margin: top ≈ 380, bottom ≈ 1330,
+     the subtitle box below it at y 1396), a slight 3D turn, a soft shadow behind it, the scene behind it out of focus. */
+  const FLOAT = { x: 0, y: -104, scale: 1.1, rotation: -1.2, rotationY: -5 }, FLOAT2 = { x: 0, y: -112, scale: 1.14, rotation: -0.6, rotationY: -3 };
+  const FLOAT4 = { x: 0, y: -104, scale: 1.1, rotation: 1.0, rotationY: 5 }, FLOAT4b = { x: 0, y: -112, scale: 1.14, rotation: 0.4, rotationY: 3 };
+  // depth of field on the scene behind the phone (the .focus wrappers): sharp → out of focus, a touch darker and less saturated
+  const SHARP = { filter: "blur(0px) brightness(1) saturate(1)" }, SOFT = { filter: "blur(18px) brightness(0.84) saturate(0.78)" };
   /* the app stage (round 2): framings keep the phone TOP at a fixed margin (never pushed against the frame top), the scale says how
      close we are; taps and the bottom menu stay at y ≤ ~1340 (round 1 had them at 1450–1500, under the Reels caption gradient). */
   const TOP = 118;
   const stageF = (pt, s, ry = 0) => ({ x: pt ? clamp(-(pt.x - 195) * s * 0.3, -70, 70) : 0, y: TOP + 422 * s - 960, scale: s, rotation: 0, rotationY: ry });
   const ST0 = stageF(null, 1.5);
-  gsap.set("#rig", Object.assign({ transformPerspective: 2400 }, HAND, { y: 1400 }));
+  gsap.set("#rig", Object.assign({ transformPerspective: 2400 }, FLOAT, { y: 1400 }));
+  gsap.set(["#shopfocus", "#roomfocus"], SHARP);
   gsap.set("#shopcam", { x: 0, y: 0, scale: 1 });
 
   // scenes
   show("#sc-shop", null, c.cutMsg); show("#sc-shop", c.mirror, c.stage); show("#sc-shop", c.shop2, c.endIn);
   show("#sc-room", c.cutMsg, c.mirror);
   // the app stage DISSOLVES in behind the phone during the push (round 1: a hard background cut under a continuous phone)
-  /* round 3: the app stage SLIDES UP over the shop behind the phone (an opaque wipe, ≈ 12 frames) — only after Mirza's hand has
-     left the frame. No crossfade: nothing in the film is ever seen through something else (round 2 dissolved the hand + the shop). */
+  /* the app stage SLIDES UP over the (blurred) shop behind the phone — an opaque wipe, never a crossfade. v4: there is no hand to
+     wait for, so the wipe runs DURING the camera's push into the phone, in step with it (one continuous eased move). */
   const STG = c.stage - c.stageIn;
   show(["#sc-stage", "#shadow"], STG, c.shop2);
   move("#sc-stage", { y: 1920 }, { y: 0 }, STG, c.stageIn, "power3.inOut");
   show("#rig", c.cutMsg, c.shop2);
-  show(["#hand-back", "#hand-front"], null, c.stage);
   show("#sc-end", c.endIn);
-  show("#fg", c.mirror, c.stage);
   // who is in the shop when: S1 Kenan mid-cut on a client · S4 Mirza (his back, foreground) at the mirror · S9 Mirza + Kenan
   show("#g-s1", null, c.cutMsg); gsap.set("#g-s9", { autoAlpha: 0 }); show("#g-s9", c.shop2);
   tl.set("#sp-call", { opacity: 0 }, c.cutMsg);
@@ -557,14 +480,19 @@
   show("#L-chat", c.cutMsg, c.mirror);
   tl.set(ph.status, { filter: "invert(1)" }, c.cutMsg); tl.set(ph.status, { filter: "none" }, c.mirror);
   tl.set("#tm-a", { opacity: 1 }, c.cutMsg); tl.set("#tm-b", { opacity: 0 }, c.cutMsg); tl.set("#tm-a", { opacity: 0 }, c.mirror); tl.set("#tm-b", { opacity: 1 }, c.mirror);
-  tl.set("#rig", HAND, c.cutMsg);
-  move("#rig", HAND, HAND2, c.cutMsg, c.turn - c.cutMsg, "sine.inOut");
+  // v4: the cut lands on the phone floating in front of his room; the room racks out of focus (0.55 s) as the phone drifts closer
+  tl.set("#rig", FLOAT, c.cutMsg);
+  move("#rig", FLOAT, FLOAT2, c.cutMsg, c.turn - c.cutMsg, "sine.inOut");
+  move("#roomfocus", SHARP, SOFT, c.cutMsg + 0.08, 0.55, "power2.inOut");
+  move("#fshadow", { opacity: 0 }, { opacity: 1 }, c.cutMsg + 0.08, 0.55, "power2.inOut");
   move("#roomcam", { scale: 1 }, { scale: 1.08 }, c.cutMsg, c.mirror - c.cutMsg, "sine.inOut");
   fadeIn("#seen", c.seen, 0.3, 6);
   // v02: the question and "Viđeno" dissolve (no more waiting for an answer); 0.3 s later the phone glides down and away in ONE
   // accelerating move that ends on the frame it has left the picture (the whoosh peaks there: cues.whoosh)
   tl.to(["#bb", "#seen"], { opacity: 0, scale: 0.96, duration: 0.5, ease: "power2.inOut" }, c.dissolve);
-  tl.fromTo("#rig", HAND2, { y: 1530, rotation: 5, duration: c.turnD, ease: "power2.in", immediateRender: false }, c.turn);
+  tl.fromTo("#rig", FLOAT2, { y: 1560, rotation: 5, duration: c.turnD, ease: "power2.in", immediateRender: false }, c.turn);
+  // (the room stays soft while the veil fades it to plain paper: nothing is sharpened on its way out)
+  tl.set("#fshadow", { opacity: 0 }, c.mirror);
 
   /* ---- S3: "Chairo" builds on plain cream (the room has faded out completely first), the bar draws under it ---- */
   {
@@ -582,19 +510,20 @@
     const M0 = frame(CARD, { x: 540, y: 600 }, 2.3), M1 = frame(CARD, { x: 540, y: 588 }, 2.42), M2 = frame(CARD, { x: 540, y: 520 }, 2.9);
     move("#shopcam", M0, M1, c.mirror, c.push - c.mirror, "sine.inOut");
     move("#shopcam", M1, M2, c.push, c.pushD, "power2.inOut");
-    move("#fg", { x: 0, y: 0, scale: 1 }, { x: -30, y: 18, scale: 1.03 }, c.mirror, c.push - c.mirror, "sine.inOut");
-    move("#fg", { x: -30, y: 18, scale: 1.03 }, { x: -160, y: 900, scale: 1.25 }, c.push, c.handOut, "power2.in"); // foreground parallax: out of frame with the hand
     show("#L-scan", c.mirror, c.homeIn + 0.45);
-    // the phone rises in front of the mirror (in his hand), the scanner already open — AFTER "Prvi put?" has left the screen
-    const UP = Object.assign({}, HAND4, { y: 1500, rotation: 3 });
+    // the phone rises into the centre of the frame, the scanner already open — AFTER "Prvi put?" has left the screen. As it comes
+    // up, the mirror racks out of focus behind it (the card in the mirror goes soft; the phone's viewfinder shows it sharp)
+    const UP = Object.assign({}, FLOAT4, { y: 1500, rotation: 3 });
     tl.set("#rig", UP, c.mirror);
-    move("#rig", UP, HAND4, c.phoneUp, c.phoneUpD, "power3.out");
-    move("#rig", HAND4, HAND4b, c.phoneUp + c.phoneUpD, c.push - c.phoneUp - c.phoneUpD, "sine.inOut"); // a slight push-in while the sheet is up
+    move("#rig", UP, FLOAT4, c.phoneUp, c.phoneUpD, "power3.out");
+    move("#rig", FLOAT4, FLOAT4b, c.phoneUp + c.phoneUpD, c.push - c.phoneUp - c.phoneUpD, "sine.inOut"); // a slight push-in while the sheet is up
+    move("#shopfocus", SHARP, SOFT, c.phoneUp + 0.05, 0.7, "power2.inOut");
+    move("#fshadow", { opacity: 0 }, { opacity: 1 }, c.phoneUp + 0.05, 0.7, "power2.inOut");
     // the viewfinder is LIVE: what it shows is tied to the phone's height (the card comes down into it as the phone settles,
     // then it sways with the hand and steadies as the code is read). It stays dark (the camera starting) until the phone covers
     // the printed card, so two cards are never on screen at once.
     const camS = 2.36; // ≈ the S4 camera scale (world px → frame px)
-    const dY = (t) => (UP.y - HAND4.y) * Math.pow(1 - clamp((t - c.phoneUp) / c.phoneUpD, 0, 1), 3);
+    const dY = (t) => (UP.y - FLOAT4.y) * Math.pow(1 - clamp((t - c.phoneUp) / c.phoneUpD, 0, 1), 3);
     const t0 = c.phoneUp, t1 = c.scanLock;
     bake("#vf", t0, t1, (t) => { const k = clamp((t1 - t) / (t1 - t0), 0, 1); return { x: 12 * Math.sin((t - t0) * 3.1) * k, y: -dY(t) / camS * VZ + 9 * Math.sin((t - t0) * 2.3 + 0.6) * k }; });
     gsap.set("#vf", { opacity: 0 });
@@ -608,12 +537,11 @@
     tl.to("#j-yes", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.join);
     // joined: Početna opens with the app's welcome on the hero card
     push("#L-scan", "#L-home", c.homeIn); show("#L-home", null, c.frIn + 0.45);
-    // the push: the camera pushes into the phone (it lands on the stage framing) and the hand lets go, sliding out of frame
-    // (≈ 13 frames) before the background has finished dissolving to the stage
-    move("#rig", HAND4b, ST0, c.push, c.pushD, "power2.inOut");
-    // round 3: the hand stays fully OPAQUE: it lets go and slides down along his forearm, out of the frame (≈ 12 frames); the stage
-    // starts its wipe only once it is gone (cues.handOut < stage − stageIn)
-    tl.fromTo(["#hand-back", "#hand-front"], { x: 0, y: 0, rotation: 0 }, { x: 300, y: 1250, rotation: 8, duration: c.handOut, ease: "power2.in", immediateRender: false }, c.push);
+    // the push: the camera pushes into the phone (it lands on the stage framing); the stage wipes up behind it in the same move,
+    // the floating shadow hands over to the stage's floor shadow
+    move("#rig", FLOAT4b, ST0, c.push, c.pushD, "power2.inOut");
+    move("#fshadow", { opacity: 1 }, { opacity: 0 }, STG, c.stageIn, "power2.inOut");
+    tl.set("#shopfocus", SHARP, c.stage); // the shop is hidden from here; S9 comes back to it in focus
   }
 
   /* ---- S5–S8: the app stage — ONE baked camera: a slow eased push-in on the active area of every beat ---- */
@@ -631,14 +559,20 @@
       [c.tmIn + 0.04, 0.85, stageF(midY(pPom, pOtk), 1.92, -1.5)],                   // Termini: in on Pomjeri / Upute / Otkaži (≥ 0.8 s: never a jump)
     ];
     const ease = gsap.parseEase("sine.inOut"), keys = ["x", "y", "scale", "rotationY"];
+    /* v4: between two moves the camera never stops dead (the audit found 0.6 s still holds on the lock screen and at the end of
+       Termini): it keeps creeping in at 1.2 % of scale per second (phone top fixed), and the next move starts from there */
+    const CREEP = 0.012;
     const pose = (t) => {
       let cur = ST0;
-      for (const [a, d, to] of SEG) {
+      for (let i = 0; i < SEG.length; i++) {
+        const [a, d, to] = SEG[i];
         if (t <= a) break;
         const u = ease(clamp((t - a) / d, 0, 1)), nxt = {};
         keys.forEach((k) => { nxt[k] = lerp(cur[k], to[k], u); });
         cur = Object.assign({}, cur, nxt);
         if (t < a + d) break;
+        const until = i + 1 < SEG.length ? SEG[i + 1][0] : c.shop2, dt = Math.min(t, until) - (a + d);
+        if (dt > 0) { const s2 = cur.scale * (1 + CREEP * dt); cur = Object.assign({}, cur, { x: cur.x * s2 / cur.scale, y: TOP + 422 * s2 - 960, scale: s2 }); }
       }
       return cur;
     };
@@ -705,11 +639,16 @@
   push("#L-vr", "#L-zak", c.zakIn); show("#L-zak", null, c.sleep + 0.3);
   tl.fromTo("#dz-check", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, c.check);
   {
+    /* v4: Sarah says "Zakazano!" as the check pops: the "Zakazano" label comes up to full white and the stripe runs over IT on the
+       spoken word, then over the headline (the day + time), then over Dan. (Round 3's Vrijeme stripe is gone: 17:30 is in the headline.) */
+    const zl = [...$("#L-zak").querySelectorAll("div")].find((d) => d.textContent.trim() === "Zakazano");
     const head = [...$("#L-zak").querySelectorAll("div")].find((d) => d.textContent.trim().startsWith("Vidimo se") && d.children.length <= 3);
+    zl.style.display = "inline-block"; zl.style.alignSelf = "flex-start"; zl.style.fontWeight = "600";
+    tl.fromTo(zl, { opacity: 0.6 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, c.zlStripe - 0.1);
+    stripe(zl, c.zlStripe, 0.35, { hold: 0.3 });
     stripe(head, c.zhStripe, 0.5, { hold: 0.2 });
   }
-  stripe("#dz-dan", c.danStripe, 0.45, { hold: 0.12 });
-  stripe("#dz-vrijeme", c.vrStripe, 0.45, { hold: 0.22 }); // gone before the screen sleeps
+  stripe("#dz-dan", c.danStripe, 0.45, { hold: 0.2 }); // gone before the screen sleeps
 
   /* ---- v07: the screen sleeps → lock screen, Thursday 18:00 → the reminder ---- */
   move("#black", { opacity: 0 }, { opacity: 1 }, c.sleep, 0.2, "power1.in");
@@ -778,7 +717,7 @@
     const host = $("#caps");
     /* round 2: (1) the first chunk is up from frame 0 (the thumbnail carries the line); (2) a chunk never crosses a hard cut: its
        fade has FINISHED one frame before the cut; (3) y per scene: in the hook it sits over the people (the ringing phone is lower,
-       on the counter), wherever the hand-held phone is in the shot it sits below the hand (y 1392, above the 420 px Reels band) */
+       on the counter), wherever the floating phone is in the shot it sits below it (y 1396, above the 420 px Reels band) */
     const CUTS = [c.cutMsg, c.mirror, c.shop2, c.endIn], F = 1 / 30;
     T.caps.forEach(([a, b, text], i) => {
       const w = document.createElement("div");

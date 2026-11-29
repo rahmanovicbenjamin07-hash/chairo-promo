@@ -75,12 +75,20 @@ SHOTS (by voice line):
        chairo.app. No voice on the end card.
 
 SOUND:
-Voice: free stand-in edge-tts `bs-BA-GoranNeural` (male, the shop speaking), rate tuned so the film lands ~35 s;
-the user may record the final voice later (README §4 C). "Chairo" is spoken "Čero", spelled Chairo in subtitles.
+Voice (round 4): ElevenLabs Eleven v3, voice "Sarah" (sharp, professional), one prompt per sentence with emotion tags
+(`snimak/tts/prompts.json`), one file per line (README §4 C), natural speed (no tempo change). Light clean-up only: high-pass
+80 Hz + a mild 2:1 compressor; every take level-matched to −19 LUFS; short fades, cuts in silence. The picture is timed from
+her words (gaps + cues in config.js). "Chairo" is spoken "Čero", spelled Chairo in subtitles; "QR" prompted "ku-er".
+(Rounds 1–3: edge-tts stand-in `bs-BA-GoranNeural`.)
 Music: energetic, ~108 BPM, PERCUSSION ONLY synthesized in tools/build.mjs (kick, claps, shaker, knuckle knocks,
 finger snaps, scissor snips) — no bass, no melody, no instruments (the user has asked before for no melodic music).
 Builds at the turn and at Zakazano, never drops out at a cut, ducked under the voice. One sound per story beat:
 buzz (v01), whoosh (v02), taps, payoff on Zakazano, notification (v07). Master −14 LUFS, ≤ −1 dBTP.
+Voice ≥ 10 dB over the music under every line (measured per line, `assets/audio/levels.json`).
+
+LOOK (round 4): no hands. Wherever the phone is held (messenger, QR scan, join) it floats centred in the frame, full phone
+with margin, a soft shadow behind it, the scene behind it out of focus (CSS blur on the scene's focus wrapper, rack focus as
+the phone comes forward); the phone's own camera view shows the QR card sharp.
 
 BANNED:
 WhatsApp/Viber/iMessage marks (generic messenger only) · logo in a corner · titles above the phone during the app demo ·
@@ -107,3 +115,9 @@ v03 QR in the scanner → 9.4 · v03 confirm sheet → 10.3 · v03 welcome (Poč
 v05 picks → 16.1 (Kenan) / 18.4 (Fade + brada) / 20.9 (Pet 11., 17:30, sentence full) · v06 Zakazano stripes → 22.2 (headline) / 23.0 (Dan) ·
 v07 reminder → 25.9 · v08 Termini tab → 28.8 · Pomjeri / Otkaži stripes → 29.2 / 30.1 · v09 Mirza in the chair → 31.6 / 32.3 ·
 end card fully drawn → 35.5.
+
+QA — real seconds (build 4, 2026-11-29, film 37.88 s, voice Sarah; frames in snaps/v4/at-*.png, contact sheet snaps/v4/contact-sheet-1.jpg):
+frame 0 → 0 · v01 floating messenger (room in soft focus) → 2.9 · v02 Chairo lands on "Čero" → 7.6 · v03 QR on the mirror (sharp) → 8.6 ·
+v03 QR in the viewfinder (mirror soft) → 10.3 · v03 confirm sheet → 11.5 · push + stage wipe → 13.4 · v04 stripe on Zakaži termin → 15.4 ·
+v05 picks → 17.3 (Kenan) / 18.9 (Fade + brada) / 20.9 (Pet 11., 17:30) · v06b "Zakazano!" stripe → 23.4 (label) / 24.2 (headline) ·
+v07 reminder → 26.9 · v08 Pomjeri / Otkaži → 30.2 / 31.6 · v09 Mirza in the chair → 33.8 · end card fully drawn → 36.5.

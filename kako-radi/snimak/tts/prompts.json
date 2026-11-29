@@ -1,0 +1,76 @@
+{
+  "_note": "One prompt per SENTENCE (ElevenLabs Eleven v3, voice Sarah). [tags] set the emotion of that one sentence and are not spoken. 'say' = how it is spelled for the voice; lines map to config.js vo[] ids. Run: node tools/eleven-lines.mjs",
+  "voice": "EXAVITQu4vr4xnSDxMaL",
+  "model": "eleven_v3",
+  "language": "bs",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0,
+    "use_speaker_boost": true
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "id": "s01",
+      "for": "v01",
+      "prompt": "[warmly] [confident] Ne moraš nas više zvati, ni čekati da odgovorimo na poruku."
+    },
+    {
+      "id": "s02",
+      "for": "v02",
+      "prompt": "[excited] Termine kod nas sad zakazuješ preko aplikacije Čero."
+    },
+    {
+      "id": "s03",
+      "for": "v03a",
+      "prompt": "[playful] [curious] Prvi put?"
+    },
+    {
+      "id": "s04",
+      "for": "v03b",
+      "prompt": "[confident] Skeniraj ku-er kod u salonu i odmah si kod nas. [exhales]"
+    },
+    {
+      "id": "s05",
+      "for": "v04",
+      "prompt": "[clear] [professional] Na Početnoj dodirni Zakaži termin."
+    },
+    {
+      "id": "s06",
+      "for": "v05",
+      "prompt": "[upbeat] Odaberi frizera... uslugu... dan i vrijeme."
+    },
+    {
+      "id": "s07",
+      "for": "v06a",
+      "prompt": "[satisfied] I to je to."
+    },
+    {
+      "id": "s08",
+      "for": "v06b",
+      "prompt": "[excited] Zakazano!"
+    },
+    {
+      "id": "s09",
+      "for": "v07",
+      "prompt": "[reassuring] Uveče prije termina stiže ti podsjetnik. [exhales]"
+    },
+    {
+      "id": "s10",
+      "for": "v08a",
+      "prompt": "[playful] Ne stižeš?"
+    },
+    {
+      "id": "s11",
+      "for": "v08b",
+      "prompt": "[calm] [professional] U Terminima ga pomjeriš ili otkažeš. [exhales]"
+    },
+    {
+      "id": "s12",
+      "for": "v09",
+      "prompt": "[warmly] [cheerful] Vidimo se u stolici."
+    }
+  ],
+  "_tail": "s04/s09/s11 end with [exhales]: without a sound after the last word, v3 stopped inside the final s/š/k in every take; the exhale is cut off by the word times"
+}

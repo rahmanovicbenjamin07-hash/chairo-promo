@@ -3,6 +3,109 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 4 · 2026-11-29 · renders/v4.mp4 → renders/kako-radi-v4-final.mp4
+
+**Your notes** (round 3 → 4, translated, in your priority order):
+1. "Focus primarily on narration, I want it to sound clean and in pace with the video." ElevenLabs **Sarah**, "sharp and
+   professional", one prompt per sentence with emotion tags (takes made by the orchestrator: `snimak/tts/`).
+2. "Your rendering of hands holding a mobile isn't quite right. Make the mobile phone the centre of the video, remove the hands,
+   and make the background behind the mobile blurry so the phone is in focus."
+3. Hunt other bugs and problems.
+
+**Changed: narration (Sarah, Eleven v3)**
+- `voice: { provider: "recording", … }`, one file per line; every `vo[]` line names its take in `file` (`say` = what Sarah says;
+  subtitles still "Chairo" and "QR"). Natural speed: no tempo change.
+- **Clean-up, light only:** high-pass 80 Hz (12 dB/oct) + a mild 2:1 compressor (threshold −22 dB, soft knee) on every take;
+  no EQ. Every take is then **level-matched by loudness** (EBU R128, measured over exactly the stretch the film uses) to −19 LUFS
+  (build.mjs; round 3 matched raw RMS). Gains applied: s01 +2.0 · s02 +1.0 · s03 +0.9 · s04 +1.7 · s05 +2.0 · s06 +1.2 ·
+  **s07 +3.6** · s08 +0.2 · s09-t3 +2.0 · s10 +0.4 · s11 +1.5 · s12 +0.5 dB (after the compressor; s07 was the quiet one).
+- **Takes checked sample by sample** (envelopes at every head, tail and pause) and cut around their problems:
+  - s03 "Prvi put?": a breath after "put?" (0.82–0.98 s) → `to: 0.78`.
+  - s05 "Na Početnoj…": the take opens with a **stray 0.5 s sound before "Na"** (0.10–0.58 s, loud; Scribe left it out) → `from: 0.85`.
+  - s04 ("…kod nas") and s11 ("…otkažeš"): **all three takes stop mid-fricative** (the file ends while the "s" / "š" still sounds,
+    ≈ −20 dB on the last frame). Nothing better to pick, so both get a 70 ms fade-out (`fade: [0.008, 0.07]`): the hiss dies away
+    instead of stopping.
+  - s09: the pick (take 1) **stops in the middle of the final "k"** of "podsjetnik" → switched to **take 3** (`s09-t3.mp3`), whose
+    "k" decays (word-perfect too).
+  - s08 "Zakazano!": a click on the last millisecond of the file (−11 dBFS) → `to: 1.22`. s01/s02/s10/s12: `to` before the end-of-file blips.
+- **v05 = one take (s06) cut at Sarah's own pauses** (`from`/`to` 1.45 / 2.37 s, both cuts in −70…−80 dB silence, no breath in either
+  pause): v05a "Odaberi frizera," · v05b "uslugu," · v05c "dan i vrijeme." share ONE gain (re-levelling each piece would flatten her
+  falling list intonation; per piece −17.7 / −19.2 / −19.9 LUFS). Her pauses (0.34 / 0.25 s of silence) become 0.6 / 0.7 s so each pick
+  has its screen moment (tap Kenan → Nastavi → the service drum → Nastavi → the day + time drums).
+- **v06 split:** v06a "I to je to." (s07) over the full sentence on 3/3 → the tap on "Zakaži · 20 KM" as it ends → Zakazano slides in →
+  the check pops 0.08 s before v06b **"Zakazano!"** (s08); the chime + the music's biggest section land with the word; the "Zakazano"
+  label comes up to white and **the stripe runs over it on the spoken word**, then over the headline (day + time), then over Dan.
+  The Vrijeme stripe is gone (17:30 is in the headline); the chime 1.7 → 1.15 (it sits under the word now).
+- **Clicks:** every line edge measured on the voice stem: ≤ −43 dB within ±3 ms of every start / end, the fades reach zero.
+- **Pace (cues + gaps retuned to her words):** v01 0.15 · v02 0.25 · v03a 0.35 · v03b 0.4 · v04 0.9 · v05a 0.45 · v05b 0.6 · v05c 0.7 ·
+  v06a 0.5 · v06b 0.5 · v07 0.7 · v08a 0.7 · v08b 0.35 · v09 0.7 s; endHold 0.4. The stripe on "Zakaži termin" starts 0.05 s before the
+  word, the taps land on "frizera" / after "termin", the drums roll on "uslugu" / "dan" / "vrijeme", the Pomjeri / Otkaži stripes 0.18 s
+  before each word, "Chairo" now **builds from "aplikacije" and lands as she says "Čero"** (round 3 timing left ~0.6 s of empty cream
+  with only the subtitle), the reminder is on screen 1.6 s before the unlock (was 1.4).
+- Sound under the voice: the hook's room tone + clipper −4 dB and the buzz 0.42 → 0.3 (effects sat only 3.4 dB under the first line).
+
+**Changed: no hands, the phone floats in focus**
+- Mirza's hand, sleeve and forearm and his back in the foreground are **gone** (the drawing code too). In the messenger (2.0–6.2 s) and
+  the QR scan / join (8.9–13.8 s) the phone **floats centred**: full phone, top ≈ 380 px, bottom ≈ 1330–1345 px, a slight 3D turn
+  (3–5°), a soft blurred shadow behind it (`#fshadow`); the subtitle box sits below it (y 1396).
+- **Depth of field:** the scene sits in an untransformed `.focus` wrapper (`#roomfocus`, `#shopfocus`) that gets
+  `blur(18px) brightness(.84) saturate(.78)`, so the blur is in frame pixels whatever the camera's scale, and the world drawing is far
+  larger than the frame (no soft edges). **Rack focus:** the room goes soft over 0.55 s right after the cut to the messenger; the mirror
+  goes soft over 0.7 s as the phone rises in front of it. The QR card on the mirror is blurred; the phone's viewfinder (an SVG `<use>` of
+  the same world, outside the wrapper) shows it **sharp and framed**.
+- **Mirror → app:** no hand to wait for, so the camera's push into the phone (0.8 s, power2.inOut) and the stage's opaque wipe up
+  (0.7 s, in step with it) are ONE move; the floating shadow hands over to the stage's floor shadow. No crossfade, no ghosting.
+- **Closing shot:** Kenan's hand on Mirza's shoulder (the sleeve floated off his body, the hand read as a clump) is gone. Kenan stands
+  just behind the chair, both arms down along his sides (hands below the counter); Mirza is drawn in front of him.
+
+**Bugs found and fixed (own pass: frames at fps 4 + ±3-frame strips at every cut / transition + full-res stills + a per-frame diff audit)**
+1. The closing shop shot came back **blurred** (the shop's focus wrapper stayed soft after S4) → reset to sharp when the shop is hidden.
+2. "i odmah si kod nas." stayed up **during the push** into the app → its subtitle now ends on `push` (`capEnd`).
+3. A **half-cropped coffee cup** (only its handle, like a stray "P") at the left edge of the hook and closing frames → cup + comb moved
+   100 px right, fully in frame.
+4. **Static holds** (audit: 0.6 s with zero change on the lock screen before the unlock, 0.66 s on Termini before the cut) → the stage
+   camera keeps creeping in (1.2 % / s, phone top fixed) between its moves.
+5. ~0.6 s of **plain cream with only a subtitle** before "Chairo" built (Sarah's v02 is longer than Goran's) → the build starts on
+   "aplikacije", the subtitle ends 0.3 s after "Čero" is spoken, the big word then holds alone ≈ 0.5 s.
+6. Audio problems in the takes (above): stray sound in s05, breath in s03, end click in s08, truncated "k" in s09 (take swapped),
+   truncated fricatives in s04 / s11 (faded).
+7. Effects too close to the voice in the hook (−22.4 LUFS under v01) and under "Zakazano!" → buzz / room tone / clipper / chime lowered
+   (now −25.4 / −25.8 LUFS under those lines).
+
+**Measured**
+- length **37.880 s** (1137 frames; round 3: 36.33 s; brief ≤ 40, ideally 35–37: kept 0.9 s over the ideal rather than speed Sarah up)
+- final **−14.1 LUFS, true peak −1.7 dBTP** (AAC), LRA 2.1 LU; stems: voice −19.5 · music −18.8 · fx −28.1 LUFS
+- **per line, after matching** (voice / music under it / margin / fx under it, LUFS): v01 −19.0 / −33.1 / **+14.1** / −25.4 ·
+  v02 −19.0 / −32.7 / **+13.7** / −25.5 · v03a −19.0 / −34.1 / **+15.1** / — · v03b −19.0 / −32.1 / **+13.1** / −30.3 ·
+  v04 −19.0 / −32.3 / **+13.3** / −32.8 · v05a −17.7 / −31.4 / **+13.7** / −28.2 · v05b −19.2 / −31.3 / **+12.1** / −40.8 ·
+  v05c −19.9 / −32.8 / **+12.9** / −40.8 · v06a −19.0 / −31.8 / **+12.8** / — · v06b −19.0 / −31.6 / **+12.6** / −25.8 ·
+  v07 −19.0 / −32.0 / **+13.0** / −27.1 · v08a −19.0 / −33.0 / **+14.0** / — · v08b −19.0 / −32.7 / **+13.7** / −29.0 ·
+  v09 −19.0 / −31.2 / **+12.2** / — → **voice over music 12.1–15.1 dB** (≥ 10 everywhere). Every build writes this to `assets/audio/levels.json`.
+- `npm run check`: **0 errors** (40 safe-zone warnings of the same kinds as round 3: the checker's platform bands are taller than the
+  brief's 420 px, plus text that is mid-slide at the sampled instant; 3 contrast + 1 type-floor flags on the printed QR card)
+- **frame audit** of the delivery file (all 1137 frames, 180×320, d(i−1,i) / d(i,i+1) / d(i−1,i+1)): **no 1-frame spikes**, **no still
+  stretch ≥ 0.5 s**. Hard changes only at the 4 cuts (2.00 hook → messenger, 8.20 Chairo → mirror, 32.60 Termini → shop, 35.00 → end card);
+  the rest is motion (the phone rising 9.1, the push + wipe 13.33–13.43, the 1/3 push 16.33–16.47, the lock slide 28.40–28.60).
+- contact sheet (24 frames): `snaps/v4/contact-sheet-1.jpg`; key frames `snaps/v4/at-*.png` (0, 2.9, 6, 7.6, 8.6, 10.3, 11.5, 13.4,
+  15.4, 17.3, 18.9, 20.9, 23.4, 24.2, 26.9, 30.2, 31.6, 33.8, 36.5 s) + the evenly spaced `frame-*.png`.
+
+**Not verified: I can't hear.** Everything above is measured, not listened to:
+- whether Sarah sounds "sharp and professional" in Bosnian: stress, "Čero", "ku-er" → "QR", the tags' effect;
+- the v05 seams (in −70 dB silence, so they should be inaudible) and whether the stretched list pauses (0.6 / 0.7 s) sound natural;
+- the 70 ms fades on the cut-off "s" of "nas" and "š" of "otkažeš" (they should read as the sound dying away; listen at 12.8 s and 32.3 s);
+- whether the 2:1 compressor is audible at all (it should not be), and "I to je to." (+3.6 dB) next to "Zakazano!";
+- the chime under "Zakazano!" (23.2 s): the effects measure 6.8 dB under the voice over that line; listen that it doesn't mask the word;
+- what the stray 0.5 s sound at the start of s05 was (cut, never heard).
+Also not re-done: scanning the QR off the screen with a real phone (the code is unchanged).
+
+**Weakest shot now:** the mirror → app push (12.98–13.78 s). It is one move, but the stage comes up as a straight-edged sage panel
+over the blurred shop: clean, but plain. Next: blur the incoming stage too and pull it into focus as it lands (a rack focus instead of
+a wipe). Runner-up: Kenan's left forearm in the closing shot hangs like a thin straight pole at the right edge.
+
+**Edit points:** voice → `config.js voice` (`af`, `lufs`) and per line `file / from / to / fade / gap`; blur strength → film.js `SOFT`;
+floating framings → film.js `FLOAT / FLOAT2 / FLOAT4 / FLOAT4b`; rack-focus timing → the `move("#roomfocus" …)` / `move("#shopfocus" …)`
+lines; the push + wipe → `cues.push / pushD / stageIn`; the hold creep → film.js `CREEP`.
+
 ## Round 3 · 2026-11-29 · renders/v3.mp4 → renders/kako-radi-v3-final.mp4
 
 **Your notes**:
@@ -308,3 +411,13 @@ Runner-up: the end of the app part feels like a lot of taps in a row (16–22 s)
 - camera framings → `lib/film.js` (HAND, ST0, S1–S5; shop: `frame()` calls in S1 / S4 / S9)
 - known limit for another shop: the board's own shop logo in the app header (the Brko Barber moustache mark) and the board's
   portraits stay; only the name and address are swapped.
+
+---
+
+## Round 4b · 2026-11-29 · clean line endings (orchestrator)
+- **Problem:** in every take of s04 ("…kod nas"), s11 ("…otkažeš") and s09 ("…podsjetnik") Eleven v3 stopped the file inside the last consonant (last 50 ms at −22 / −29 / −24 dB). Round 4 hid it with a 70 ms fade.
+- **Fix:** regenerated those three sentences with a trailing `[exhales]` tag, so the word finishes and decays before the file ends (tails now −78 / −71 / −63 dB). Each line is cut with `to` just after the last word, before the exhale (s04 3.42, s09 2.86, s11 3.02 s). The fade overrides are gone. The old takes are kept in `snimak/tts/round1/`.
+- **Picker:** `tools/eleven-lines.mjs` now also checks diacritics ("Cero" ≠ "Čero"), the end-of-sentence melody (statement vs question) and whether a take ends cleanly.
+- **Measured:** every line −19.0 LUFS before the mix; voice over music 12.3–15.1 dB; mix −14.1 LUFS, −1.4 dBFS sample peak (final.mjs). Length 38.1 s. `npm run check`: 0 errors. Hard cuts only at 2.0, 8.2, 32.83 and 35.2 s (the intended ones).
+- **Not verified:** the narration is checked by speech-to-text and level measurements only; nobody has listened yet.
+- **Final:** `renders/kako-radi-v5-final.mp4`

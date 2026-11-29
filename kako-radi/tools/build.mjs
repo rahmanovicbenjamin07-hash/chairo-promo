@@ -9,7 +9,8 @@
    3. audio   mixes assets/audio/mix.wav = voice + music (ducked under the voice) + effects, at −15 LUFS,
               and writes the stems vo.wav / music.wav / fx.wav next to it;
    4. html    writes the film length and the one audio clip into index.html. */
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -139,6 +140,7 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
      PREVIOUS line's take (same file): it starts exactly where that line's audio ends (gap ignored), no fades at the seam and
      one shared level, so the two read as one uninterrupted take (set the previous line's to + tail: 0 at a pause). */
   const thr = 10 ** (-50 / 20);
+  const decodeCache = {};
   let prevLine = null;
   for (const line of Z.vo) {
     const file = line.file ?? Z.voice.lines.replaceAll("{id}", line.id);
@@ -146,7 +148,11 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
     if (!existsSync(P(file))) throw new Error(`${line.id}: missing ${file}`);
     if (!existsSync(P(wfile))) throw new Error(`${line.id}: missing ${wfile} (node tools/transcribe.mjs ${file})`);
     const vt = Z.voice.tempo, tempo = line.tempo ?? (typeof vt === "object" ? vt[line.who] : vt) ?? 1;
-    const audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
+    // v4 (kako-radi): voice.af = a light, transparent clean-up chain run on every take before it is cut (high-pass + a mild
+    // compressor); decoded once per file + tempo, so lines cut from the same take share one decode
+    const af = [Z.voice.af, tempo !== 1 ? `atempo=${tempo}` : null].filter(Boolean).join(",") || null;
+    const dk = `${file}|${af}`;
+    const audio = (decodeCache[dk] ??= decode(P(file), af));
     const loud = (i) => Math.abs(audio.L[i]) > thr || Math.abs(audio.R[i]) > thr;
     // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
     let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;
@@ -161,8 +167,10 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
     const start = pj ? pj.endExact : t;
     t = start + (trim1 - trim0);
     if (pj) pj.fadeOut = 0;
+    // line.fade = [in, out] seconds overrides the default fades (e.g. a take that ends mid-fricative gets a longer fade-out)
+    const fd = line.fade || [];
     lines[line.id] = { id: line.id, start: r3(start), end: r3(t), endExact: t, text: x.text, times: x.times.map((v) => r3(start + Math.max(0, v - trim0))),
-      trim0, trim1, audio, fadeIn: pj ? 0 : Math.max(0.003, Math.min(0.008, head)), fadeOut: 0.05, joinOf: pj ? pj.id : null };
+      trim0, trim1, audio, src: dk, fadeIn: pj ? 0 : fd[0] ?? Math.max(0.003, Math.min(0.008, head)), fadeOut: fd[1] ?? 0.05, joinOf: pj ? pj.id : null };
     prevLine = line;
     process.stdout.write(`${line.id.padEnd(5)} ${(line.who || "").padEnd(6)} file ${trim0.toFixed(3)}–${trim1.toFixed(3)} (speech ${(i0 / SR).toFixed(3)}–${((i1 + 1) / SR).toFixed(3)}, words ${x.s0.toFixed(2)}–${x.e1.toFixed(2)}) → film ${start.toFixed(2)}–${t.toFixed(2)}${tempo !== 1 ? ` ×${tempo}` : ""}  ${x.text}\n`);
   }
@@ -283,18 +291,45 @@ const [voL, voR] = buf(), [fxL, fxR] = buf(), [muL, muR] = buf(), [rvL, rvR] = b
 const F1 = 1 / 30; // a sound lands one frame after its picture
 const TAU0 = Math.PI * 2;
 
-// ---- voice: each line trimmed, levelled to the same speech RMS, 10 ms fades ----
+// ---- voice: each line trimmed, levelled, short fades ----
+/* v4 (kako-radi): lines are matched by LOUDNESS (EBU R128 integrated LUFS, ffmpeg ebur128), not by raw RMS. A level group is
+   one source take (lines cut from the same file share ONE gain, so a take split into v05a/b/c keeps its own dynamics) or a
+   join group; its loudness is measured over exactly the stretches the film uses, then it is gained to voice.lufs (default −19). */
 const TARGET_RMS = 10 ** (-19 / 20);
+const VO_LUFS = Z.voice.lufs ?? null;
 const voActive = new Uint8Array(Math.ceil(N / 480) + 1); // 10 ms blocks with speech (for ducking)
 // joined lines (line.join) share one level (measured over the whole group) and sit sample-exact after each other
-const grp = (ln) => (ln.joinOf ? grp(lines[ln.joinOf]) : ln.id), gss = {}, gcnt = {}, endAt = {};
+const grp = (ln) => (ln.joinOf ? grp(lines[ln.joinOf]) : ln.src ?? ln.id), gss = {}, gcnt = {}, endAt = {}, gainOf = {};
+function wavOf(file, Lc, Rc, n) {
+  const pcm = Buffer.alloc(44 + n * 4);
+  for (let i = 0; i < n; i++) { pcm.writeInt16LE(Math.round(Math.max(-1, Math.min(1, Lc[i])) * 32767), 44 + i * 4); pcm.writeInt16LE(Math.round(Math.max(-1, Math.min(1, Rc[i])) * 32767), 46 + i * 4); }
+  pcm.write("RIFF", 0); pcm.writeUInt32LE(36 + n * 4, 4); pcm.write("WAVE", 8); pcm.write("fmt ", 12); pcm.writeUInt32LE(16, 16); pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(2, 22);
+  pcm.writeUInt32LE(SR, 24); pcm.writeUInt32LE(SR * 4, 28); pcm.writeUInt16LE(4, 32); pcm.writeUInt16LE(16, 34); pcm.write("data", 36); pcm.writeUInt32LE(n * 4, 40);
+  writeFileSync(file, pcm);
+}
+const ebur = (file, af) => { const txt = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-af", `${af ? af + "," : ""}ebur128=peak=true`, "-f", "null", "-"]).stderr.toString().split("Summary:").pop(); return Number(/I:\s+(-?[\d.]+) LUFS/.exec(txt)?.[1]); };
+if (VO_LUFS != null) {
+  const groups = {};
+  for (const ln of Object.values(lines)) (groups[grp(ln)] ??= []).push(ln);
+  for (const [G, lns] of Object.entries(groups)) {
+    const n = lns.reduce((s, ln) => s + idx(ln.trim1) - idx(ln.trim0), 0), Lc = new Float32Array(n), Rc = new Float32Array(n);
+    let o = 0;
+    for (const ln of lns) { const a = ln.audio; for (let i = idx(ln.trim0); i < idx(ln.trim1); i++, o++) { Lc[o] = a.L[i]; Rc[o] = a.R[i]; } }
+    const tmp = path.join(tmpdir(), `kako-radi-level-${process.pid}.wav`);
+    wavOf(tmp, Lc, Rc, n);
+    const I = ebur(tmp);
+    rmSync(tmp, { force: true });
+    gainOf[G] = Number.isFinite(I) ? 10 ** ((VO_LUFS - I) / 20) : 1;
+    process.stdout.write(`level ${lns.map((l) => l.id).join("+").padEnd(16)} ${I.toFixed(1)} LUFS → ${(20 * Math.log10(gainOf[G])).toFixed(1)} dB\n`);
+  }
+}
 for (const ln of Object.values(lines)) {
   const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), G = grp(ln);
   for (let i = i0; i < i1; i++) { const v = (a.L[i] + a.R[i]) / 2; if (Math.abs(v) > 0.02) { gss[G] = (gss[G] || 0) + v * v; gcnt[G] = (gcnt[G] || 0) + 1; } }
 }
 for (const ln of Object.values(lines)) {
   const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), n = i1 - i0, G = grp(ln);
-  const g = gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1;
+  const g = gainOf[G] ?? (gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1);
   const o = ln.joinOf ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01), fo = idx(ln.fadeOut ?? 0.01);
   endAt[ln.id] = o + n;
   for (let k = 0; k < n && o + k < N; k++) {
@@ -496,6 +531,20 @@ for (let pass = 0; pass < 3; pass++) {
   wav(P("assets/audio/mix.wav"), outL, outR);
   m = sum(lufsOf(P("assets/audio/mix.wav")));
   if (Math.abs(m.I - LUFS) < 0.15 && m.peak <= TP) break;
+}
+
+/* v4 (kako-radi): per-line levels, measured on the stems: the voice line's loudness, the music under it and the effects under it
+   (LUFS over the line's span) → assets/audio/levels.json + the console. "vo − music" is the margin the voice has over the music. */
+{
+  const rows = [];
+  for (const ln of Object.values(lines)) {
+    const at = `atrim=start=${ln.start}:end=${ln.end}`;
+    const v = ebur(P("assets/audio/vo.wav"), at), mu = ebur(P("assets/audio/music.wav"), at), fx = ebur(P("assets/audio/fx.wav"), at);
+    rows.push({ id: ln.id, start: ln.start, end: ln.end, vo: v, music: mu, fx, margin: Math.round((v - mu) * 10) / 10, overFx: Math.round((v - fx) * 10) / 10 });
+  }
+  writeFileSync(P("assets/audio/levels.json"), JSON.stringify(rows, null, 1));
+  console.log("per line (LUFS): " + rows.map((r) => `${r.id} vo ${r.vo.toFixed(1)} / music ${r.music.toFixed(1)} (+${r.margin}) / fx ${Number.isFinite(r.fx) ? r.fx.toFixed(1) : "—"}`).join("\n                 "));
+  console.log(`voice over music: min ${Math.min(...rows.map((r) => r.margin)).toFixed(1)} dB · max ${Math.max(...rows.map((r) => r.margin)).toFixed(1)} dB`);
 }
 
 /* ======================= 4. index.html ======================= */

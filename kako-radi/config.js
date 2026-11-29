@@ -18,34 +18,42 @@ window.Z = {
   qr: { url: "https://chairo.app" }, // the printed QR on the mirror encodes this (node tools/qr.mjs → lib/qr.js)
 
   /* ---------- 1. the voice ----------
-     Draft: free edge-tts stand-in, male (the shop speaking to its clients). Final: README §4 C (a recording). */
-  voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+10%" },
+     v4: ElevenLabs Eleven v3, voice "Sarah", ONE prompt per sentence with emotion tags (snimak/tts/prompts.json, made by
+     tools/eleven-lines.mjs: 3 takes each, sNN.mp3 = the pick, sNN-tN.mp3 = the takes; word times by Scribe in sNN.json).
+     Layout: README §4 C "one file per line" — every vo line names its take in `file`; `from` / `to` (seconds in the take) cut
+     away a stray sound, a breath or the end click; `fade: [in, out]` (s). voice.af = the light clean-up every take gets (high-pass
+     80 Hz + a mild 2:1 compressor, nothing else); voice.lufs = every take is level-matched to this loudness before the mix.
+     Draft stand-in (old): { provider: "edge", id: "bs-BA-GoranNeural", rate: "+10%" } */
+  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", af: "highpass=f=80:poles=2,acompressor=threshold=-22dB:ratio=2:attack=12:release=160:knee=6", lufs: -19 },
 
   /* ---------- 2. the script (also kept readable in NARACIJA.md) ----------
-     id / say ("|" splits subtitle chunks, not spoken) / gap (silence BEFORE the line) / cap (subtitle text) / noCap
-     v03 and v08 are split at the "?" (no word changes): edge-tts leaves a fixed ~1.3 s pause after a question; split, the gap
-     is ours. v05 is split at its commas so each pick gets its own moment on screen (clarity over speed). */
+     id / say (what Sarah says; "|" splits subtitle chunks, not spoken) / gap (silence BEFORE the line) / cap (subtitle text) / noCap
+     v05 is ONE take (s06) cut at Sarah's own pauses into v05a/b/c, so each pick gets its moment on screen (the cuts sit in
+     −70 dB silence; one shared level). v06 is two takes: "I to je to." (s07) + "Zakazano!" (s08, the payoff on the Zakazano screen). */
   vo: [
     // ---- story: the shop speaks (subtitled) ----
-    { id: "v01", gap: 0.3, say: "Ne moraš nas više zvati, | ni čekati da odgovorimo | na poruku." },
-    { id: "v02", gap: 0.2, say: "Termine kod nas sad zakazuješ | preko aplikacije Čero.", cap: "Termine kod nas sad zakazuješ | preko aplikacije Chairo.", capEnd: "chairoLand" },
-    { id: "v03a", gap: 0.35, say: "Prvi put?", capEnd: "phoneUp" }, // the box is gone before his phone comes up
-    { id: "v03b", gap: 0.45, say: "Skeniraj ku-er kod u salonu | i odmah si kod nas.", cap: "Skeniraj QR kod u salonu | i odmah si kod nas.", capStart: "phoneSet" },
+    { id: "v01", gap: 0.15, file: "snimak/tts/s01.mp3", to: 4.05, say: "Ne moraš nas više zvati, | ni čekati da odgovorimo | na poruku." },
+    { id: "v02", gap: 0.25, file: "snimak/tts/s02.mp3", to: 3.62, say: "Termine kod nas sad zakazuješ | preko aplikacije Čero.", cap: "Termine kod nas sad zakazuješ | preko aplikacije Chairo.", capEnd: "chairoLand" },
+    { id: "v03a", gap: 0.35, file: "snimak/tts/s03.mp3", from: 0.15, to: 0.78, say: "Prvi put?", capEnd: "phoneUp" }, // to: cuts the breath after "put?" (0.82–0.98)
+    // s04/s09/s11 were regenerated with a trailing [exhales] (round 4b): the old takes stopped inside the final s/š/k.
+    // The words now decay naturally; `to` ends each line before the exhale (last word ends s04 3.20, s09 2.54, s11 2.90 s).
+    { id: "v03b", gap: 0.4, file: "snimak/tts/s04.mp3", to: 3.42, say: "Skeniraj QR kod u salonu | i odmah si kod nas.", capStart: "phoneSet", capEnd: "push" }, // the box is gone when the camera pushes in
     // ---- the app: no subtitles, the app does the talking ----
-    // gap = the push into the phone + the cut to the stage + Početna's header first
-    { id: "v04", gap: 1.2, say: "Na Početnoj dodirni Zakaži termin.", noCap: true },
-    { id: "v05a", gap: 0.55, say: "Odaberi frizera,", noCap: true },
-    { id: "v05b", gap: 1.0, say: "uslugu,", noCap: true },      // gap = tap Kenan → Nastavi → step 2 header
-    { id: "v05c", gap: 1.0, say: "dan i vrijeme.", noCap: true }, // gap = the drum rolls to Fade + brada → Nastavi → step 3 header
-    { id: "v06", gap: 0.6, say: "I to je to. Zakazano.", noCap: true }, // gap = the full sentence "Kenan, fade + brada, u petak u 17:30" reads
-    { id: "v07", gap: 1.05, say: "Uveče prije termina stiže ti podsjetnik.", noCap: true }, // gap = stripes over Zakazano, Dan, Vrijeme (Zakazano stays up ≈ 2.3 s)
-    { id: "v08a", gap: 0.4, say: "Ne stižeš?", noCap: true },  // gap = the reminder reads (the unlock starts with this line)
-    { id: "v08b", gap: 0.5, say: "U Terminima ga pomjeriš ili otkažeš.", noCap: true },
+    // s05 opens with a stray 0.5 s sound before "Na" (0.10–0.58): from 0.85 skips it. gap = the push into the phone, Početna's header
+    { id: "v04", gap: 0.9, file: "snimak/tts/s05.mp3", from: 0.85, fade: [0.008, 0.04], say: "Na Početnoj dodirni Zakaži termin.", noCap: true },
+    { id: "v05a", gap: 0.45, file: "snimak/tts/s06.mp3", to: 1.45, say: "Odaberi frizera,", noCap: true },
+    { id: "v05b", gap: 0.6, file: "snimak/tts/s06.mp3", from: 1.45, to: 2.37, say: "uslugu,", noCap: true },      // gap = tap Kenan → Nastavi → step 2 header
+    { id: "v05c", gap: 0.7, file: "snimak/tts/s06.mp3", from: 2.37, to: 3.9, say: "dan i vrijeme.", noCap: true }, // gap = the drum rolls → Nastavi → step 3 header
+    { id: "v06a", gap: 0.5, file: "snimak/tts/s07.mp3", to: 1.0, say: "I to je to.", noCap: true },  // gap = the full sentence "Kenan, fade + brada, u petak u 17:30" reads
+    { id: "v06b", gap: 0.5, file: "snimak/tts/s08.mp3", to: 1.22, say: "Zakazano!", noCap: true },   // gap = the tap on Zakaži · 20 KM → Zakazano slides in → the check pops
+    { id: "v07", gap: 0.7, file: "snimak/tts/s09.mp3", to: 2.86, say: "Uveče prije termina stiže ti podsjetnik.", noCap: true }, // gap = stripes over Zakazano, Dan, Vrijeme
+    { id: "v08a", gap: 0.7, file: "snimak/tts/s10.mp3", to: 0.95, say: "Ne stižeš?", noCap: true },  // gap = the reminder reads (the unlock starts with this line)
+    { id: "v08b", gap: 0.35, file: "snimak/tts/s11.mp3", to: 3.02, say: "U Terminima ga pomjeriš ili otkažeš.", noCap: true },
     // ---- back in the shop ----
-    { id: "v09", gap: 0.85, say: "Vidimo se u stolici." },     // gap = the stripes rest, the cut back to the shop
+    { id: "v09", gap: 0.7, file: "snimak/tts/s12.mp3", to: 1.64, say: "Vidimo se u stolici." },     // gap = the stripes rest, the cut back to the shop
   ],
   maxLength: 42,   // an explainer of the whole journey (SPEC: ~35 s, hard max 42)
-  endHold: 0.45,   // after "stolici." before the end card
+  endHold: 0.4,    // after "stolici." before the end card
   endSeconds: 2.9, // end card: the chair draws, "Chairo", two lines, chairo.app (the full groove under it, one hit as the draw completes)
 
   /* ---------- 3. music: percussion only (tools/build.mjs → "music"), 108 BPM, ducked to a fixed floor under the voice ---------- */
@@ -63,49 +71,49 @@ window.Z = {
     c.cutMsg = L.w("v01", "ni") - 0.12;            // cut: Mirza's phone, the chat with the shop
     c.seen = L.w("v01", "odgovorimo") - 0.05;      // "Viđeno" under his bubble, no reply
     // 2. turn: the chat empties, the phone glides out in ONE eased move, the room fades to plain paper, "Chairo" builds
-    c.dissolve = L.s("v02") + 0.05;                // the bubble + "Viđeno" dissolve
+    c.dissolve = L.s("v02") + 0.3;                 // the bubble + "Viđeno" dissolve (v4: Sarah's v02 is longer, so the turn starts later)
     c.turn = c.dissolve + 0.3;                     // the phone starts its glide down (accelerating, power2.in)
     c.turnD = 1.2;
     c.whoosh = c.turn + c.turnD - 0.04;            // the whoosh PEAKS on the glide's fastest frame (the phone leaving the frame)
-    c.chairo = L.w("v02", "Čero") - 0.42;          // "Chairo" builds letter by letter (the room is plain cream by now)
-    c.chairoLand = c.chairo + 0.78;                // the last letter has landed: the subtitle "preko aplikacije Chairo." ends here
+    // v4: "Chairo" builds from "aplikacije" so its last letter lands as Sarah says "Čero" (no empty cream frame before it)
+    c.chairo = L.w("v02", "aplikacije") - 0.05;    // "Chairo" builds letter by letter (the room is plain cream by now)
+    c.chairoLand = Math.max(c.chairo + 0.78, L.w("v02", "Čero") + 0.3); // the word is up AND spoken: the subtitle ends, the big word holds alone
     c.bar = c.chairo + 0.42;                       // the thin bar draws under the letters
     c.build1 = L.w("v02", "Čero");                 // music: claps + four on the floor from here
     // 3. the mirror: scan → "Je li ovo tvoj salon?" → Pridruži se → Početna
     c.mirror = L.s("v03a") - 0.1;                  // hard cut to the shop mirror with the QR card
-    c.phoneUp = L.e("v03a") + 0.02;                // Mirza's phone rises (after "Prvi put?" has gone), the scanner open
-    c.phoneUpD = 0.6;
+    c.phoneUp = L.e("v03a") + 0.02;                // the phone rises into the centre of the frame (after "Prvi put?" has gone), the scanner open
+    c.phoneUpD = 0.6;                              // v4: no hand — the phone floats; the mirror racks out of focus behind it as it comes up
     c.phoneSet = c.phoneUp + 0.45;                 // ≈ settled (< 30 px to go): the next subtitle may come up
     c.scanLock = L.w("v03b", "kod") - 0.02;        // the QR is read (the frame pulses, haptic) and the confirm sheet comes up
     c.sheet = c.scanLock;
     c.join = L.w("v03b", "nas") - 0.1;             // tap "Pridruži se: <shop>" (the sheet has been readable ≥ 1.5 s)
     c.homeIn = c.join + 0.28;                      // Početna: "Dobro došli u salon <shop>"
-    c.push = L.e("v03b") + 0.2;                    // the camera pushes into the phone, the hand lets go and slides out
-    c.pushD = 0.85;
-    c.stage = c.push + c.pushD;                    // the app stage has slid up over the shop behind the phone
-    c.handOut = 0.4;                               // the hand lets go and slides out of frame in 0.4 s (opaque, 12 frames)
-    c.stageIn = 0.4;                               // then the stage wipes up from the bottom (opaque, 12 frames) — after the hand is gone
+    c.push = L.e("v03b") + 0.15;                   // the camera pushes into the phone (ONE eased move, 0.8 s)
+    c.pushD = 0.8;
+    c.stage = c.push + c.pushD;                    // the app stage has slid up over the (blurred) shop behind the phone
+    c.stageIn = 0.7;                               // v4: no hand to wait for — the stage wipes up DURING the push, in step with it
     // 4. Početna → Zakaži termin
     c.zStripe = L.w("v04", "Zakaži") - 0.05;       // the stripe runs on the spoken words "Zakaži termin"
     c.tapZ = L.w("v04", "termin") + 0.36;
     c.frIn = c.tapZ + 0.18;                        // 1/3 Frizer slides in
     // 5. the picks
     c.tapKenan = L.w("v05a", "frizera") - 0.02;
-    c.n1 = c.tapKenan + 0.5;                       // Nastavi
+    c.n1 = c.tapKenan + 0.45;                      // Nastavi
     c.usIn = c.n1 + 0.14;                          // 2/3 Usluga
     c.swipeS = L.w("v05b", "uslugu") - 0.12;       // the drum rolls Fade → Fade + brada
-    c.n2 = c.swipeS + 0.85;
+    c.n2 = c.swipeS + 0.72;                        // the roll (0.55 s) has landed + its tick
     c.vrIn = c.n2 + 0.14;                          // 3/3 Vrijeme
     c.swipeD = L.w("v05c", "dan") - 0.12;          // day drum: Danas → Pet 11.
     c.swipeT = L.w("v05c", "vrijeme") - 0.08;      // time drum: 15:30 → 17:30
-    // 6. Zakazano (the payoff)
-    c.tapBook = L.s("v06") - 0.05;                 // "Zakaži · 20 KM" on "I to je to" (haptic only: the payoff sound is the chime)
-    c.zakIn = c.tapBook + 0.24;
-    c.check = c.zakIn + 0.15;                      // the check pops
-    c.build2 = c.check + 0.2;                      // chime + the music's biggest section land on the same frame
-    c.zhStripe = L.w("v06", "Zakazano") + 0.08;    // stripe over "Zakazano" / the headline on the spoken word (the screen has settled)
-    c.danStripe = c.zhStripe + 0.72;               // then Dan, then Vrijeme
-    c.vrStripe = c.danStripe + 0.58;
+    // 6. Zakazano (the payoff): "I to je to." over the full sentence → tap → Zakazano slides in → the check pops → "Zakazano!"
+    c.tapBook = L.e("v06a") - 0.08;                // "Zakaži · 20 KM" as "I to je to." ends (haptic only: the payoff sound is the chime)
+    c.zakIn = c.tapBook + 0.2;
+    c.check = L.s("v06b") - 0.08;                  // the check pops as Sarah starts "Zakazano!"
+    c.build2 = c.check + 0.12;                     // chime + the music's biggest section land on the same frame, under the word
+    c.zlStripe = L.w("v06b", "Zakazano") + 0.02;   // v4: stripe over the "Zakazano" label ON the spoken word
+    c.zhStripe = c.zlStripe + 0.5;                 // then the headline "Vidimo se u petak u 17:30."
+    c.danStripe = c.zhStripe + 0.62;               // then Dan
     // 7. the reminder the evening before
     c.sleep = L.s("v07") + 0.3;                    // the screen sleeps → lock screen, Thursday 18:00
     c.notif = L.w("v07", "podsjetnik") - 0.4;      // "Sutra imaš termin" drops in
@@ -141,15 +149,16 @@ window.Z = {
   sfx: [
     ["whoosh", "whoosh-short.mp3", 0, 0.38, 0.161],   // v02: the phone glides out (peak on its fastest frame)
     ["scanLock", "haptic.wav", 0, 0.32, 0.002],       // v03: the QR is read
-    ["build2", "chime.mp3", 0, 1.7, 0.416],           // v06: the payoff (+10 dB on round 1), on the same frame as the music accent
+    ["build2", "chime.mp3", 0, 1.15, 0.416],          // v06: the payoff, on the same frame as the music accent (v4: 1.7 → 1.15, it sits under "Zakazano!")
     ["notif", "notification.mp3", 0.1, 0.42, 0.227],  // v07: the reminder
   ],
   // looping room tone under a stretch: [file, from cue, to cue, volume]
-  ambience: [["shop-ambience.mp3", "hookIn", "cutMsg", 0.55], ["clipper.mp3", "hookIn", "cutMsg", 1.3],
+  // v4: the hook's room tone + clipper −4 dB (they sat only 3.4 dB under the first line)
+  ambience: [["shop-ambience.mp3", "hookIn", "cutMsg", 0.36], ["clipper.mp3", "hookIn", "cutMsg", 0.82],
     ["shop-ambience.mp3", "mirror", "stage", 0.4], ["shop-ambience.mp3", "shop2", "endIn", 0.45],
     ["shop-ambience.mp3", "endIn", "filmEnd", 0.3]], // the room stays (quietly) under the logo: no holes between the hits
   // one sound repeated at a list of cue times: [cue array name, file, volume, peak]
-  sfxLists: [["buzzes", "buzz-1.59.wav", 0.42, 0.046], ["taps", "click-soft.mp3", 0.62, 0.051], ["taps", "haptic.wav", 0.4, 0.002],
+  sfxLists: [["buzzes", "buzz-1.59.wav", 0.3, 0.046], ["taps", "click-soft.mp3", 0.62, 0.051], ["taps", "haptic.wav", 0.4, 0.002],
     ["haptics", "haptic.wav", 0.5, 0.002], ["ticks", "tick.wav", 0.7, 0.001]],
 
   /* ---------- 6. look + copy ---------- */
