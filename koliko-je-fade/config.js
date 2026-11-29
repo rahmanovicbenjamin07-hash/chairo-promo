@@ -9,21 +9,38 @@
 
    See README.md → "Voiceover" for the three voice modes. */
 window.Z = {
-  /* ---------- 1. the voice: edge-tts stand-in (animatic), one narrator ---------- */
+  /* ---------- 1. the voices: edge-tts stand-ins (animatic) — narrator + six client voices that talk over each other ----------
+     Client lines are placed with `at` (absolute start, s) so they OVERLAP (build.mjs v2: `at`, negative `gap`, per-line `pan` / `vol`,
+     voice `pitch`). They get denser: starts 0.75 → 0.4 s apart. The narrator cuts through on v02. */
   voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+8%" },
-  voices: { nar: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+8%" } },
+  voices: {
+    nar: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+8%" },
+    goran: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+12%" },
+    srecko: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+16%" },
+    nicholas: { provider: "edge", id: "sr-RS-NicholasNeural", rate: "+14%" },
+    gabrijela: { provider: "edge", id: "hr-HR-GabrijelaNeural", rate: "+14%" },
+    goranLow: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+20%", pitch: "-9Hz" },
+    sreckoHi: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+22%", pitch: "+7Hz" },
+    sophie: { provider: "edge", id: "sr-RS-SophieNeural", rate: "+20%" },
+  },
 
   /* ---------- 2. the script (readable copy in NARACIJA.md) ---------- */
   vo: [
-    { id: "v01", who: "nar", gap: 0, say: "Koliko je fade? Koliko brada?", noCap: true }, // the hook box IS the line (word by word)
-    { id: "v02", who: "nar", gap: 0.3, say: "Deseti put danas." },
-    { id: "v03", who: "nar", gap: 0.55, say: "U Chairu je cijena već tu, uz svaku uslugu.", noCap: true },
-    { id: "v04", who: "nar", gap: 0.35, say: "Klijent vidi, zakaže, dođe.", noCap: true },
-    { id: "v05", who: "nar", gap: 2.2, say: "Ti samo šišaš." },
-    { id: "v06", who: "nar", gap: 1.1, say: "Hoćeš li je za svoj salon?", noCap: true },
-    { id: "v07", who: "nar", gap: 0.2, say: "Napiši frizer u komentar… | i dobij je besplatno!", noCap: true },
+    { id: "q1", who: "goran", at: 0.05, pan: -0.25, say: "Koliko je fade?", noCap: true },
+    { id: "q2", who: "srecko", at: 0.8, pan: 0.45, vol: 0.92, say: "Koliko je brada?", noCap: true },
+    { id: "q3", who: "nicholas", at: 1.45, pan: -0.6, vol: 0.9, say: "A skin fade?", noCap: true },
+    { id: "q4", who: "gabrijela", at: 1.95, pan: 0.6, vol: 0.88, say: "Koliko košta šišanje?", noCap: true },
+    { id: "q5", who: "goranLow", at: 2.4, pan: -0.35, vol: 0.9, say: "Fade i brada, koliko?", noCap: true },
+    { id: "q6", who: "sreckoHi", at: 2.8, pan: 0.3, vol: 0.92, say: "Brate, koliko je fade?", noCap: true },
+    { id: "q7", who: "sophie", at: 3.15, pan: -0.5, vol: 0.85, say: "Koliko je fade?", noCap: true },
+    { id: "v02", who: "nar", gap: -0.05, say: "Deseti put danas." },  // cuts through the pile-up: hard release
+    { id: "v03", who: "nar", gap: 1.0, say: "U Chairu je cijena već tu, uz svaku uslugu.", noCap: true },
+    { id: "v04", who: "nar", gap: 1.0, say: "Klijent vidi, zakaže, dođe.", noCap: true },
+    { id: "v05", who: "nar", gap: 1.5, say: "Ti samo šišaš." },
+    { id: "v06", who: "nar", gap: 1.0, say: "Hoćeš li je za svoj salon?", noCap: true },
+    { id: "v07", who: "nar", gap: 0.2, say: "Pošalji nam frizer u di-em… | i dobij je besplatno!", noCap: true },
   ],
-  maxLength: 40,
+  maxLength: 36,
   endHold: 1.4,
   endSeconds: 3.45,
 

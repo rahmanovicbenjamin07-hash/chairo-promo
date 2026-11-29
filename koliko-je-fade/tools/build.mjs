@@ -44,7 +44,7 @@ for (const line of Z.voice.provider === "recording" ? [] : Z.vo) {
   process.stdout.write(`speaking ${line.id} (${line.who || "voice"} · ${V.id}): ${text}\n`);
   if (V.provider === "edge") {
     const py = process.env.PYTHON || "python3";
-    const r = spawnSync(py, [P("tools/tts.py"), V.id, V.rate || "+0%", mf, jf, text], { encoding: "utf8" });
+    const r = spawnSync(py, [P("tools/tts.py"), V.id, V.rate || "+0%", mf, jf, text, V.pitch || "+0Hz"], { encoding: "utf8" });
     if (r.status !== 0) throw new Error(`${line.id}: edge-tts failed (pip3 install edge-tts?)\n${r.stderr}`);
     const j = JSON.parse(readFileSync(jf, "utf8"));
     writeFileSync(jf, JSON.stringify({ hash, text, alignment: j.alignment }));
@@ -228,7 +228,8 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   const first = chars.findIndex((c) => c.trim() !== "");
   let last = chars.length - 1; while (last > 0 && chars[last].trim() === "") last--;
   const trim0 = Math.max(0, st[first] - 0.06), trim1 = Math.min(audio.dur, en[last] + 0.22);
-  t += line.gap ?? 0.3;
+  // v2: line.at = absolute start (s); else gap after the previous line's end (negative gap = overlap)
+  if (Number.isFinite(line.at)) t = line.at; else t += line.gap ?? 0.3;
   const start = t;
   t = start + (trim1 - trim0);
   // the cache is keyed on the clean text, the times index into the same string
@@ -290,14 +291,22 @@ for (const ln of Object.values(lines)) {
   const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), G = grp(ln);
   for (let i = i0; i < i1; i++) { const v = (a.L[i] + a.R[i]) / 2; if (Math.abs(v) > 0.02) { gss[G] = (gss[G] || 0) + v * v; gcnt[G] = (gcnt[G] || 0) + 1; } }
 }
+/* v2 (koliko-je-fade): line.vol (gain, default 1) and line.pan (−1 left … +1 right, constant power) per line, so overlapping
+   client voices sit in different places. Lines overlap with a negative gap (start = previous end + gap). */
+for (const line of Z.vo) {
+  const ln = lines[line.id]; if (!ln) continue;
+  const v = line.vol ?? 1, pn = Math.max(-1, Math.min(1, line.pan ?? 0));
+  ln.gl = v * (pn ? Math.cos((pn + 1) * Math.PI / 4) * Math.SQRT2 : 1); ln.gr = v * (pn ? Math.sin((pn + 1) * Math.PI / 4) * Math.SQRT2 : 1);
+}
 for (const ln of Object.values(lines)) {
+  ln.gl ??= 1; ln.gr ??= 1;
   const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), n = i1 - i0, G = grp(ln);
   const g = gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1;
   const o = ln.joinOf ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01), fo = idx(ln.fadeOut ?? 0.01);
   endAt[ln.id] = o + n;
   for (let k = 0; k < n && o + k < N; k++) {
     const env = Math.min(1, fi ? k / fi : 1, fo ? (n - k) / fo : 1);
-    voL[o + k] += a.L[i0 + k] * g * env; voR[o + k] += a.R[i0 + k] * g * env;
+    voL[o + k] += a.L[i0 + k] * g * env * ln.gl; voR[o + k] += a.R[i0 + k] * g * env * ln.gr;
   }
   for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) voActive[b] = 1;
 }

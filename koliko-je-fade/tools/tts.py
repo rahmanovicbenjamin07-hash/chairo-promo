@@ -1,6 +1,6 @@
 """Speak one line with a free Microsoft neural voice (edge-tts) and save word timing.
 
-    python3 tools/tts.py <voice> <rate> <out.mp3> <out.json> <text>
+    python3 tools/tts.py <voice> <rate> <out.mp3> <out.json> <text> [pitch]
 
 Writes the mp3 and a JSON with the same "alignment" shape the ElevenLabs
 /with-timestamps endpoint returns (characters + start/end seconds per character),
@@ -15,9 +15,9 @@ import sys
 import edge_tts
 
 
-async def speak(voice, rate, mp3, text):
+async def speak(voice, rate, mp3, text, pitch="+0Hz"):
     words = []
-    comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     with open(mp3, "wb") as f:
         async for ch in comm.stream():
             if ch["type"] == "audio":
@@ -50,7 +50,8 @@ def align(text, words):
 
 def main():
     voice, rate, mp3, js, text = sys.argv[1:6]
-    words = asyncio.run(speak(voice, rate, mp3, text))
+    pitch = sys.argv[6] if len(sys.argv) > 6 else "+0Hz"  # optional, e.g. "-8Hz" (several client voices from few speakers)
+    words = asyncio.run(speak(voice, rate, mp3, text, pitch))
     if not words:
         raise SystemExit("no word timing came back")
     with open(js, "w", encoding="utf-8") as f:
