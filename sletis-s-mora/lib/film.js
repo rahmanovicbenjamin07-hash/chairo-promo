@@ -130,7 +130,9 @@
     s += `${capsule(422, 1090, 338, 1218, 66, sl)}${capsule(338, 1218, 398, 1010, 56, sl)}
       ${capsule(658, 1090, 744, 1170, 66, sl)}${capsule(744, 1170, 652, 944, 54, sl)}`;
     // head group: face (frown + a talking mouth), phone at the right ear, hand over the forehead — all rotate together
-    const talk = `<ellipse id="ks-mo" cx="0" cy="68" rx="15" ry="11" fill="#5A2A22" opacity="0"/>`;
+    // v3: the talking mouth sits ON the frown (local head coords) and only opens/closes with scaleY about its own centre (0, 68);
+    // it lives inside the head group, so it moves as one with the head (v2 bug: svgOrigin was in scene coords → the mouth jumped to the chest)
+    const talk = `<ellipse id="ks-mo" cx="0" cy="68" rx="13" ry="8" fill="#5A2A22" opacity="0"/>`;
     const face = faceX(Object.assign({ id: "ks", cx, cy: hy, s: 1.15, mouth: "frown", neck: 120 }, KEN), talk);
     // v2 hands. RIGHT hand (viewer's left) holds the phone at the right ear: palm on the cheek side, the four fingers curl round the
     // phone's back toward the face (tips point right, index on top, pinky shortest), forearm down-left to the elbow.
@@ -146,7 +148,7 @@
     s += `<g id="ks-hg">${face}${phoneEar}${handFh}</g>`;
     $("#s-svg").innerHTML = s;
     gsap.set("#ks-hg", { svgOrigin: "540 1060" });
-    gsap.set("#ks-mo", { svgOrigin: "540 1005", scaleY: 0.2, transformOrigin: "50% 0%" });
+    gsap.set("#ks-mo", { svgOrigin: "0 68", scaleY: 0.3 });
   }
 
   /* ---------- the towel phone: lock screen with Novi termin pushes (+ a generic incoming call for the hook) ---------- */
@@ -187,41 +189,79 @@
     }).join("");
   }
 
-  /* ---------- M (v2): black ground, one card per client: bust + their own phone held up (screen to us), "Zakaži" → "Zakazano" ----------
-     Hands: the LEFT hand holds the phone (viewer's right of the body): palm behind the phone, thumb over the viewer-left edge,
-     fingertips over the viewer-right edge, forearm coming up from below; the upper arm leaves the card at the bottom (elbow out of frame). */
-  function cardArt(id, o) {
-    const [sl, sd] = o.skin, x = 250, y = 210, w = 200;
-    let s = `<path d="M${x - w} 560 C${x - w - 6} ${y + 250} ${x - 110} ${y + 150} ${x} ${y + 142} C${x + 110} ${y + 150} ${x + w + 6} ${y + 250} ${x + w} 560 Z" fill="${o.shirt}"/>
-      <path d="M${x + 90} ${y + 170} C${x + 150} ${y + 230} ${x + 190} ${y + 300} ${x + w} 560 L${x + w + 30} 560 L${x + 120} ${y + 152} Z" fill="#000" opacity=".1"/>`;
-    // left upper arm (sleeve) from the shoulder down and out of the card
-    s += capsule(x + 168, y + 200, x + 280, 600, 92, o.shirt) + capsule(x + 168, y + 200, x + 280, 600, 92, "#000", 'stroke-opacity=".08"');
-    s += `<g id="${id}-bob">${People.face(Object.assign({ id, cx: x, cy: y, s: 1.08, mouth: "smile", neck: 128 }, o))}</g>`;
-    // forearm up to the wrist under the phone + the palm behind the phone (shows at its right edge)
-    s += capsule(610, 620, 690, 470, 78, sd) + capsule(610, 620, 690, 470, 78, "#000", 'stroke-opacity=".06"');
-    s += `<path d="M640 470 C640 420 700 372 790 364 L850 362 C884 372 892 470 862 500 L700 508 C664 508 640 492 640 470 Z" fill="${sd}"/>`;
+  /* ---------- M (v3): FULL-SCREEN client scenes (owner, round 2: v1's whole-scene feel, v2's cards were too small).
+     Each client is one solid 1080x1920 illustrated scene (café / bus / home) that pushes in from the right over the previous one
+     in one eased move; the client shows us their phone, taps "Zakaži", "Zakazano" pops. #0b0b0b shows only under the first move.
+     Hands: both hands hold the phone at its sides, screen to us: palms + fingers behind the phone (hidden), thumbs on the front bezel
+     pointing up-in, forearms foreshortened toward us from elbows at the body's sides (right hand = viewer's left, mirrored). ---------- */
+  const PNX = 330, PNY = 880, PNW = 420, PNH = 860;   // the client's phone in panel coords
+  function panelBody(id, o) {
+    const [sl, sd] = o.skin, x = 540, y = 470, S = 2.0;
+    let s = `<path d="M110 1920 C100 1020 230 730 540 705 C850 730 980 1020 970 1920 Z" fill="${o.shirt}"/>`;
+    s += People.face(Object.assign({ id, cx: x, cy: y, s: S, mouth: "smile", neck: 128 }, o));
+    s += `<path d="M452 712 Q540 760 628 712" stroke="#000" stroke-opacity=".14" stroke-width="10" fill="none" stroke-linecap="round"/>`;
     return s;
   }
-  const fingers = (o) => {
+  // arms + palms (behind the phone), drawn per side; k = 1 viewer-left (his right hand), -1 mirrored about x 540
+  function panelArms(o) {
     const [sl, sd] = o.skin;
-    // thumb over the left bezel (pointing up-right), four fingertips over the right bezel (pointing left), knuckle lines
-    let s = capsule(606, 540, 590, 470, 32, sl) + `<path d="M586 488 l4 -14" stroke="#000" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>`;
-    // fingertips: short, curled over the right bezel (tips 12–16 px onto the glass), shading line between each
-    [356, 392, 428, 462].forEach((yy, i) => { const L = [46, 50, 48, 40][i]; s += capsule(858, yy + 4, 858 - L, yy, 31, sl) + `<path d="M${846 - L} ${yy + 15} H858" stroke="#000" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>`; });
-    return s;
-  };
+    const side = `${capsule(228, 880, 200, 1330, 118, o.shirt)}${capsule(244, 900, 222, 1320, 30, "#000", 'stroke-opacity=".08"')}
+      ${capsule(200, 1336, 304, 1340, 96, sd)}${capsule(210, 1356, 304, 1356, 40, "#000", 'stroke-opacity=".06"')}
+      <ellipse cx="342" cy="1330" rx="58" ry="84" fill="${sd}"/>`;
+    return side + `<g transform="translate(1080 0) scale(-1 1)">${side}</g>`;
+  }
+  // the two thumbs over the front bezel (drawn above the phone)
+  function panelThumbs(o) {
+    const [sl] = o.skin;
+    const th = `${capsule(324, 1384, 368, 1300, 40, sl)}<path d="M352 1316 l9 -10" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+      <path d="M332 1356 q10 4 18 0" stroke="#000" stroke-opacity=".16" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    return th + `<g transform="translate(1080 0) scale(-1 1)">${th}</g>`;
+  }
+  const SCENE_BG = [
+    // 0 · café: warm wall, a big window on the city, a pendant lamp; the table + cup come in front of him (see TABLE)
+    () => { let s = `<rect width="1080" height="1920" fill="#E8D4AE"/>`;
+      for (let x = 0; x < 1080; x += 120) s += `<rect x="${x}" y="0" width="60" height="1920" fill="#fff" opacity=".07"/>`;
+      s += `<rect x="690" y="110" width="360" height="560" rx="12" fill="#7A5236"/><rect x="710" y="130" width="320" height="520" fill="#CFE3EA"/><rect x="862" y="130" width="16" height="520" fill="#7A5236"/>
+        <path d="M710 650 L710 500 L770 500 L770 650 M790 650 L790 420 L850 420 L850 650 M890 650 L890 470 L960 470 L960 650 M980 650 L980 540 L1030 540 L1030 650" fill="#9DB3A0"/>
+        <path d="M740 220 L820 180 M740 300 L850 240" stroke="#fff" stroke-opacity=".5" stroke-width="12" stroke-linecap="round"/>
+        <path d="M150 0 V180" stroke="#2A2A2A" stroke-width="6"/><path d="M70 270 C70 210 110 180 150 180 C190 180 230 210 230 270 Z" fill="#141414"/><ellipse cx="150" cy="272" rx="44" ry="14" fill="#FFE7A8"/>
+        <rect x="30" y="760" width="190" height="18" rx="6" fill="#7A5236"/><path d="M60 760 C60 700 80 680 100 680 L150 680 C170 680 190 700 190 760 Z" fill="#6E8F58"/>`;
+      return s; },
+    // 1 · bus: two windows on the city, a yellow pole, hand straps, the seat backs
+    () => { let s = `<rect width="1080" height="1920" fill="#C9D4DC"/><rect x="0" y="0" width="1080" height="90" fill="#9FB0BC"/>`;
+      s += `<rect x="20" y="170" width="480" height="620" rx="26" fill="#9FC2D3"/><rect x="580" y="170" width="480" height="620" rx="26" fill="#9FC2D3"/>
+        <path d="M40 790 L40 560 L130 560 L130 790 M150 790 L150 430 L260 430 L260 790 M280 790 L280 600 L370 600 L370 790 M390 790 L390 500 L480 500 L480 790 M600 790 L600 520 L700 520 L700 790 M720 790 L720 380 L830 380 L830 790 M850 790 L850 580 L960 580 L960 790 M970 790 L970 470 L1040 470 L1040 790" fill="#7C98A8"/>
+        <path d="M60 260 L180 210 M620 260 L740 210" stroke="#fff" stroke-opacity=".45" stroke-width="12" stroke-linecap="round"/>
+        <rect x="0" y="90" width="1080" height="14" fill="#7E8C96"/>${[150, 400, 680, 930].map((x) => `<path d="M${x} 104 V200" stroke="#3A3F44" stroke-width="6"/><rect x="${x - 26}" y="196" width="52" height="64" rx="22" fill="none" stroke="#3A3F44" stroke-width="10"/>`).join("")}
+        <rect x="944" y="0" width="30" height="1920" fill="#E8B93A"/><rect x="944" y="0" width="9" height="1920" fill="#fff" opacity=".3"/>
+        <rect x="0" y="1500" width="1080" height="420" fill="#4A5560"/><rect x="0" y="1500" width="1080" height="14" fill="#fff" opacity=".12"/>`;
+      return s; },
+    // 2 · home: the couch behind him, a framed picture, a floor lamp, a plant
+    () => { let s = `<rect width="1080" height="1920" fill="#EBDDBD"/>`;
+      s += `<rect x="90" y="170" width="300" height="230" rx="8" fill="#7A5236"/><rect x="110" y="190" width="260" height="190" fill="#DCE6D6"/><path d="M110 340 C170 270 220 285 270 320 C305 290 340 280 370 296 L370 380 L110 380 Z" fill="#AFC4A3"/>
+        <path d="M930 140 V700" stroke="#2A2A2A" stroke-width="10"/><path d="M850 140 L1010 140 L970 40 L890 40 Z" fill="#E8C46A"/><ellipse cx="930" cy="720" rx="70" ry="16" fill="#2A2A2A"/>
+        <path d="M0 960 C0 880 60 850 140 850 L940 850 C1020 850 1080 880 1080 960 L1080 1920 L0 1920 Z" fill="#B86A4B"/>
+        <path d="M0 960 C0 880 60 850 140 850 L940 850 C1020 850 1080 880 1080 960" stroke="#fff" stroke-opacity=".12" stroke-width="12" fill="none"/>
+        <rect x="0" y="1560" width="1080" height="360" fill="#A65D41"/><rect x="0" y="1560" width="1080" height="14" fill="#fff" opacity=".12"/>
+        <rect x="30" y="1000" width="140" height="160" rx="40" fill="#E9C46A" transform="rotate(-8 100 1080)"/>`;
+      return s; },
+  ];
+  // the café table sits in front of Mirza's body (behind the arms + phone)
+  const TABLE = `<rect x="0" y="1590" width="1080" height="330" fill="#9A6B45"/><rect x="0" y="1590" width="1080" height="18" fill="#fff" opacity=".18"/>
+    <ellipse cx="900" cy="1630" rx="110" ry="24" fill="#F5EEDD"/><path d="M836 1540 h128 l-14 76 h-100 Z" fill="#fff"/><path d="M836 1540 h128 l-4 16 h-120 Z" fill="#6A4A33"/><path d="M962 1556 q44 8 0 40" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>`;
   {
     const LOOK = [
       { skin: ["#EBC7A8", "#C99B7A"], hair: "crop", hairColor: ["#3A2B22", "#1A120D"], iris: "#3E2C20", beard: true, shirt: "#6F8461" },
       { skin: ["#E3BE9E", "#BF9373"], hair: "quiff", hairColor: ["#6B4A32", "#3A2616"], iris: "#4A3426", beard: false, shirt: "#B25C48" },
       { skin: ["#D9B79A", "#B58D6E"], hair: "curly", hairColor: ["#3B2A20", "#1C130E"], iris: "#3E2C20", beard: false, shirt: "#7C93A8" },
     ];
-    const ckSvg = `<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+    const ckSvg = `<svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
     Z.cards.forEach(([name, svc, when], i) => {
       const id = ["mz", "ad", "dn"][i], o = LOOK[i], [day, time] = when.split(" · ");
-      const phone = `<div class="cph" id="cph${i}" style="left:570px;top:24px;width:260px;height:476px"><span class="isl"></span><div class="scr">
-        <div class="done" id="done${i}"><span class="ck" id="ck${i}">${ckSvg}</span><div class="a">Zakazano</div><div class="b">${svc}</div><div class="c">${day}</div><div class="d">${time}</div></div></div></div>`;
-      $(`#m${i}`).innerHTML = `<svg width="980" height="510" viewBox="0 0 980 510">${cardArt(id, o)}</svg>${phone}<svg width="980" height="510" viewBox="0 0 980 510" style="pointer-events:none">${fingers(o)}</svg>`;
+      const phone = `<div class="fph" id="cph${i}"><span class="isl"></span><div class="scr">
+        <div class="pick" id="cpk${i}"><div class="h">Brko Barber</div><div class="sv">${svc}</div><div class="dy">${day}</div><div class="tm">${time}</div><div class="go" id="go${i}"><span class="rp" id="rp${i}"></span><span class="gl">Zakaži</span></div></div>
+        <div class="done" id="done${i}" data-layout-allow-overlap><span class="ck" id="ck${i}">${ckSvg}</span><div class="a">Zakazano</div><div class="b">${svc}</div><div class="c">${day}</div><div class="d">${time}</div></div></div></div>`;
+      $(`#m${i}`).innerHTML = `<svg width="1080" height="1920" viewBox="0 0 1080 1920">${SCENE_BG[i]()}${panelBody(id, o)}${i === 0 ? TABLE : ""}${panelArms(o)}</svg>${phone}<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="pointer-events:none">${panelThumbs(o)}</svg>`;
     });
   }
 
@@ -387,7 +427,7 @@
     });
     // Kenan: talking mouth, head jitter, sweat
     tl.fromTo("#ks-mo", { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, c.stress);
-    tl.fromTo("#ks-mo", { scaleY: 0.2 }, { scaleY: 1, duration: 0.16, repeat: Math.floor((c.splitIn - c.stress) / 0.16) - 1, yoyo: true, ease: "sine.inOut", immediateRender: false }, c.stress);
+    tl.fromTo("#ks-mo", { scaleY: 0.3, svgOrigin: "0 68" }, { scaleY: 1, svgOrigin: "0 68", duration: 0.16, repeat: Math.floor((c.splitIn - c.stress) / 0.16) - 1, yoyo: true, ease: "sine.inOut", immediateRender: false }, c.stress);
     tl.fromTo("#ks-hg", { rotation: -2.2 }, { rotation: 2.2, duration: 0.22, repeat: Math.floor((c.splitIn - c.stress) / 0.22) - 1, yoyo: true, ease: "sine.inOut", immediateRender: false }, c.stress);
     tl.fromTo("#ks-sweat", { y: 0, opacity: 1 }, { y: 18, opacity: 0.35, duration: 0.7, repeat: 9, yoyo: true, ease: "sine.inOut", immediateRender: false }, c.stress);
     // the day passes: sunset
@@ -443,13 +483,24 @@
   /* ---- 3. black: clients slide in one by one, each books on their own phone; then Kenan asleep ---- */
   {
     tl.fromTo("#M", { autoAlpha: 0 }, { autoAlpha: 1, duration: c.diveD, ease: "power1.in", immediateRender: false }, c.dive);
+    // v3: each client scene is a solid full-frame panel that pushes in from the right over the previous one (one eased move);
+    // the previous scene drifts left under it (parallax), so the frame is always covered; black only under the first move
+    const PD = c.panelD;
     c.cards.forEach((t, i) => {
-      const dir = i % 2 ? 1 : -1, id = ["mz", "ad", "dn"][i], tk = c.ticks[i];
-      gsap.set(`#m${i}`, { x: 1100 * dir });
-      tl.fromTo(`#m${i}`, { x: 1100 * dir }, { x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, t);
-      tl.fromTo(`#done${i}`, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, tk);
-      tl.fromTo(`#ck${i}`, { scale: 0.4 }, { scale: 1, duration: 0.42, ease: "back.out(2)", immediateRender: false }, tk);
-      tl.fromTo(`#${id}-bob`, { y: 0 }, { y: 6, duration: 0.45, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, t);
+      const id = ["mz", "ad", "dn"][i], tk = c.ticks[i], tp = c.taps[i];
+      gsap.set(`#m${i}`, { x: 1080 });
+      tl.fromTo(`#m${i}`, { x: 1080 }, { x: 0, duration: PD, ease: "power3.inOut", immediateRender: false }, t);
+      if (i) tl.fromTo(`#m${i - 1}`, { x: 0 }, { x: -320, duration: PD, ease: "power3.inOut", immediateRender: false }, t);
+      // tap: the button presses + a ripple, then "Zakazano" pops over the booking screen
+      tl.fromTo(`#go${i}`, { scale: 1 }, { scale: 0.93, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.inOut", immediateRender: false }, tp);
+      tl.fromTo(`#rp${i}`, { opacity: 0.55, scale: 0.2 }, { opacity: 0, scale: 2.6, duration: 0.36, ease: "power2.out", immediateRender: false }, tp);
+      // "Zakazano" covers the booking screen in 2 frames (no crossfade / ghosting), then settles
+      tl.fromTo(`#done${i}`, { opacity: 0 }, { opacity: 1, duration: 0, immediateRender: false }, tk);
+      tl.fromTo(`#done${i}`, { y: 30 }, { y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, tk);
+      tl.fromTo(`#cpk${i}`, { opacity: 1 }, { opacity: 0, duration: 0, immediateRender: false }, tk); // the booking screen is gone once "Zakazano" covers it
+      tl.fromTo(`#ck${i}`, { scale: 0.4 }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, tk);
+      // life: the head tilts a touch about the neck (the whole head group, face parts move with it)
+      tl.fromTo(`#${id}-head`, { rotation: -1.5, svgOrigin: "540 720" }, { rotation: 1.5, svgOrigin: "540 720", duration: 0.5, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, t);
     });
     // back to the beach, wide: the black wipes up, Kenan is asleep and the phone lights up unanswered on the towel
     const s0 = c.sleep - 0.05;

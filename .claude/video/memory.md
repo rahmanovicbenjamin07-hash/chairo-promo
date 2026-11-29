@@ -19,6 +19,8 @@ If this file conflicts with the playbook's reference files, this file wins.
 - Stepped / "wait then jump" motion, sped-up characters, effects vanishing in one frame, two copies of a character on screen.
 
 - 2026-11-29: held, solid full-row highlight bands — the band is always a light white pass left → right that just points at the text, never a held fill — koliko-je-fade v4.
+- 2026-11-29: a film that is just hook → app → CTA ("made only to show the CTA") — it needs a real middle: the cost of the problem, the client-side payoff in the story, a calm after; length can grow (~40 s) — koliko-je-fade v5.
+- 2026-11-29: dead pauses between narrator lines in the app section — keep the voice one continuous thought — koliko-je-fade v5.
 - 2026-11-29: highlight bands with hard rectangular corners over rounded buttons/pills — the band must follow the element's radius (clip to it) and have soft edges — koliko-je-fade v3.
 - 2026-11-29: things attached to a head (sweat drops, hair, glasses, brows) staying fixed on screen while the head moves — parent them to the head group — koliko-je-fade v3.
 - 2026-11-29: long dead gaps around the payoff line (before/after "Ti samo šišaš") — koliko-je-fade v3.
@@ -32,6 +34,7 @@ If this file conflicts with the playbook's reference files, this file wins.
 ## Keep doing (user likes)
 <!-- YYYY-MM-DD: what — context -->
 - 2026-11-29: hooks open with FRIZER as the first word ("FRIZER NA MORU. / A KLIJENTI OPET ZOVU.") so barbers self-identify in the first second; big type slams in in sync with the voice — sletis-s-mora.
+- 2026-11-29: full-screen illustrated scenes for client moments (each client in their own place, scene pushes in over the last after they book) beat small cards on black — sletis-s-mora v3.
 - 2026-11-29: stress hooks with several client voices asking over each other (overlapping lines, building urgency) — koliko-je-fade.
 - 2026-11-29: CTA always ends with floating pills of people who sent the message/comment (the poziv/komentar stream) as social proof — koliko-je-fade.
 - 2026-11-29: CTA can also be the DM version: "Pošalji nam FRIZER u DM i dobij je besplatno!" (koliko-je-fade; owner asked for it).
@@ -48,6 +51,7 @@ If this file conflicts with the playbook's reference files, this file wins.
 
 ## Standing preferences
 - 2026-11-29: audience is barbers/shop owners, not clients. Every marketing video shows a benefit for the barber (time, money, calm, full chairs). Client-side features only as seen through the barber's win. Idea rounds: ~90 % barber-side, hook speaks to the barber.
+- 2026-11-29: Telegram delivery: re-encode every render (`-vf scale=1080:1920,setsar=1 -pix_fmt yuv420p -movflags +faststart`, AAC 192k) and send it as video + file; owner saw v2 stretched in Telegram.
 - B-roll is made by the user. Never generate it unless asked.
 - Polish and fluid motion over speed.
 - Free tools first. Higgsfield only when the user asks.

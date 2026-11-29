@@ -69,25 +69,29 @@
       .bub.msg { width: 450px; }
       .bub.msg .who { font-size: 22px; font-weight: 600; color: rgba(20,20,20,.62); margin: 0 0 6px 18px; }
       .bub.msg .tx { padding: 18px 26px 20px; border-radius: 34px 34px 34px 8px; background: #F2F2F7; color: #141414; font-size: 33px; font-weight: 500; line-height: 1.18; letter-spacing: -.5px; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
-      /* v2 montage: black ground, one card per client (bust + their own phone, held up, screen to us) */
-      .card { position: absolute; left: 50px; width: 980px; height: 510px; border-radius: 48px; overflow: hidden; background: #1A1A1A;
-        box-shadow: inset 0 0 0 2px rgba(242,239,230,.06); }
-      .card > svg { position: absolute; left: 0; top: 0; overflow: visible; }
-      .cph { position: absolute; left: 560px; top: 46px; width: 270px; height: 540px; border-radius: 44px; background: #050505;
-        box-shadow: 0 0 0 3px #3a3a3e, 0 24px 50px rgba(0,0,0,.5); overflow: hidden; }
-      .cph .isl { position: absolute; left: 50%; top: 12px; width: 82px; height: 24px; margin-left: -41px; border-radius: 12px; background: #000; z-index: 3; }
-      .cph .scr { position: absolute; inset: 7px; border-radius: 38px; overflow: hidden; background: linear-gradient(180deg, #1d1d1d, #0b0b0b); color: #F2EFE6;
+      /* v3 montage: full-screen client scenes (1080x1920 panels) pushing in one over the other; #0b0b0b only under the first move */
+      .pan { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; box-shadow: -40px 0 70px rgba(0,0,0,.28); }
+      .pan > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .fph { position: absolute; left: 330px; top: 880px; width: 420px; height: 860px; border-radius: 66px; background: #050505;
+        box-shadow: 0 0 0 5px #3a3a3e, 0 40px 80px rgba(0,0,0,.35); overflow: hidden; }
+      .fph .isl { position: absolute; left: 50%; top: 22px; width: 124px; height: 36px; margin-left: -62px; border-radius: 18px; background: #000; z-index: 3; }
+      .fph .scr { position: absolute; inset: 12px; border-radius: 56px; overflow: hidden; background: linear-gradient(180deg, #1d1d1d, #0b0b0b); color: #F2EFE6;
         font-family: "Plus Jakarta Sans", sans-serif; }
-      .cph .pick, .cph .done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
-      .cph .pick .h { margin-top: 64px; font-size: 26px; font-weight: 700; opacity: .7; }
-      .cph .pick .tm { margin-top: 22px; padding: 16px 0; width: 196px; text-align: center; border-radius: 22px; background: #F2EFE6; color: #141414; font-size: 44px; font-weight: 800; letter-spacing: -1px; }
-      .cph .pick .go { margin-top: 30px; padding: 16px 0; width: 196px; text-align: center; border-radius: 22px; background: #515151; font-size: 30px; font-weight: 800; }
-      .cph .done { opacity: 0; }
-      .cph .done .ck { margin-top: 56px; width: 96px; height: 96px; border-radius: 50%; background: #F2EFE6; display: flex; align-items: center; justify-content: center; }
-      .cph .done .a { margin-top: 18px; font-size: 41px; font-weight: 800; letter-spacing: -1.2px; }
-      .cph .done .b { margin-top: 12px; font-size: 30px; font-weight: 700; opacity: .85; }
-      .cph .done .c { margin-top: 6px; font-size: 28px; font-weight: 600; opacity: .7; white-space: nowrap; }
-      .cph .done .d { margin-top: 2px; font-size: 36px; font-weight: 800; letter-spacing: -.8px; }
+      .fph .pick, .fph .done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+      .fph .pick .h { margin-top: 120px; font-size: 30px; font-weight: 700; opacity: .6; }
+      .fph .pick .sv { margin-top: 44px; font-size: 48px; font-weight: 800; letter-spacing: -1.2px; }
+      .fph .pick .dy { margin-top: 8px; font-size: 36px; font-weight: 600; opacity: .75; }
+      .fph .pick .tm { margin-top: 34px; width: 290px; padding: 20px 0; text-align: center; border-radius: 32px; background: #F2EFE6; color: #141414; font-size: 80px; font-weight: 800; letter-spacing: -2px; }
+      .fph .pick .go { position: absolute; left: 38px; right: 38px; bottom: 96px; height: 116px; border-radius: 38px; background: #515151; overflow: hidden;
+        display: flex; align-items: center; justify-content: center; }
+      .fph .pick .gl { position: relative; font-size: 48px; font-weight: 800; letter-spacing: -1px; }
+      .fph .pick .rp { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: #F2EFE6; opacity: 0; }
+      .fph .done { opacity: 0; background: linear-gradient(180deg, #1d1d1d, #0b0b0b); }
+      .fph .done .ck { margin-top: 150px; width: 160px; height: 160px; border-radius: 50%; background: #F2EFE6; display: flex; align-items: center; justify-content: center; }
+      .fph .done .a { margin-top: 36px; font-size: 58px; font-weight: 800; letter-spacing: -1.6px; }
+      .fph .done .b { margin-top: 18px; font-size: 46px; font-weight: 700; opacity: .9; }
+      .fph .done .c { margin-top: 10px; font-size: 38px; font-weight: 600; opacity: .7; white-space: nowrap; }
+      .fph .done .d { margin-top: 6px; font-size: 72px; font-weight: 800; letter-spacing: -1.5px; }
       .callpill { display: inline-block; padding: 1px 9px; border-radius: 12px; background: #34C759; color: #fff; }
       .wave { position: absolute; top: -6px; bottom: -6px; left: 0; width: 140px; z-index: -1; border-radius: 14px; opacity: 0; pointer-events: none;
         background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0)); }
@@ -135,11 +139,11 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="31.783" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.894" data-width="1080" data-height="1920">
       <div id="R" class="cont"><div id="Rs" class="sc"><svg id="r-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
         <div id="rphone"><div class="tilt" id="rtowel"><div id="towel"></div></div><div class="tilt" id="rpshadow"><div id="rpsh"></div></div><div class="tilt" id="rptilt"><div class="host" id="rph-host"></div></div></div><div id="rfloat"></div></div></div>
       <div id="S" class="cont"><div id="Ss" class="sc"><svg id="s-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="s-bub"></div></div></div>
-      <div id="M" class="cont"><div class="card" id="m0" style="top:160px"></div><div class="card" id="m1" style="top:695px"></div><div class="card" id="m2" style="top:1230px"></div></div>
+      <div id="M" class="cont"><div class="pan" id="m0"></div><div class="pan" id="m1"></div><div class="pan" id="m2"></div></div>
       <div id="SH" class="cont"><svg id="sh-svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg></div>
       <div id="RP" class="cont"><div id="rpwrap"><div id="rp-host"></div></div></div>
       <div id="seam"></div>
@@ -170,7 +174,7 @@
       </div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="31.783" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="32.894" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 

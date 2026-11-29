@@ -26,14 +26,14 @@ OBJECTS:
 - `ks` stressed Kenan: sitting on the lounger, phone at right ear, left hand on forehead, frown + talking mouth, sweat. Head, phone and hand rotate together.
 - `rphone` the phone LYING FLAT on the striped towel (towel + phone in a CSS 3D tilt, seen from above at an angle, screen up): screen off on frame 0, lights up with a generic incoming call on punch 2, then lock screen with stacking "Novi termin" pushes; `ff0/ff1` big readable copies floating above it in the split frame; top-down (tilt → 0) for the push stack.
 - `bb0..bb4` generic call cards (name only) and generic messenger bubbles around ks (not WhatsApp/Viber).
-- `m0..m2` client cards on black `#0b0b0b`: Mirza, Adnan, Dino (flat busts), each holds up their own phone (left hand, thumb + fingertips over the frame), screen shows "Zakazano" + service + day + time.
+- `m0..m2` (v3) FULL-SCREEN client scenes, 1080×1920 each: Mirza in a café (window, lamp, table + cup), Adnan on the bus (windows, straps, yellow pole), Dino at home on the couch (picture, floor lamp). Each shows us their phone with both hands (thumbs on the front bezel, palms + fingers behind), screen "Brko Barber · service · day · time · Zakaži" → tap → "Zakazano" + service + day + time. `#0b0b0b` only under the first push-in.
 - `kn` Kenan in the shop (poziv-level shop: arch mirror + counter, barber chair, open door with "BRKO BARBER" sign, barber pole, shelf, poster, plant, pendant lamps, plank floor), tanned, shades on his head; walks in toward the camera with a front walk cycle. `RP` Raspored (dizajn.html markup): week strip Pon 19–Sub 24, 8 booked rows, "8 termina · 129 KM".
 - Hook type (two punches), subtitle box, FRIZER CTA (pill, big 3D FRIZER, chip, comment stream), brand close.
 
 MOTION:
 - Cuts on voice beats, never before a beat has finished; wipes (clip-path) between worlds. Hook → pile-up = one camera move: push into the lifting phone (0.36 s) → match cut on the phone → pull out from the phone at stressed Kenan's ear (0.5 s). Split frame = R slides in from above, S compresses below in one 0.55 s move. Top half grows to full frame while the camera cranes over the towel (1.0 s). Pushes → dive into the dark screen → black cards.
 - Everything eased (no linear/stepped), nothing static: waves, clouds, umbrella, breathing, phone buzz, bobbing clients.
-- Pushes land one per cue ("Novi termin." "I opet." "I opet."); older cards slide down; the device bumps (frame, not content). Client cards slide in from alternating sides (0.5 s, ~0.48 s apart), the check + "Zakazano" pop 0.36 s after each lands.
+- Pushes land one per cue ("Novi termin." "I opet." "I opet."); older cards slide down; the device bumps (frame, not content). Client scenes (v3) push in from the right one over the other (0.44 s, power3.inOut, ~0.65 s apart; the previous drifts 320 px left under it); tap ripple on "Zakaži" right after each lands, "Zakazano" covers the screen at once (no crossfade), the last holds ~0.6 s before the wipe to the beach.
 - Raspored: header first, rows land, white stripe cascades down the rows, week chips flip.
 
 SHOTS (by voice line):
@@ -59,5 +59,5 @@ House list (memory.md): titles over the phone in the app part, WhatsApp/Viber lo
 Film-specific (owner, Round 1): a phone standing upright on the towel; hook type that differs from the voice; a cut before the current beat finishes; "Novi termin" said 3×; labels on the split frame; a front-facing figure sliding without a walk.
 
 QA:
-0 hook frame · 1.3 / 2.1 punch 2 · 3.0–3.4 match move · 4.5 pile-up · 6.5 sunset · 9.3 split · 10.8 floats · 12.3 / 13.9 pushes · 14.6 dive · 15.0 / 15.6 / 16.3 cards · 17.3 asleep · 18.8–19.85 walk · 21.2 Raspored · 25 FRIZER · 30 brand.
-Check every cut for 1-frame leftovers; hands (phone at ear, forehead hand, card hands: thumb + fingertips over the frame).
+0 hook frame · 1.3 / 2.1 punch 2 · 3.0–3.4 match move · 4.5 pile-up · 6.5 sunset · 9.3 split · 10.8 floats · 12.3 / 13.9 pushes · 14.6 dive · 15.1 / 15.8 / 16.4 client scenes · 17.6 asleep · 18.8–19.85 walk · 21.2 Raspored · 25 FRIZER · 30 brand.
+Check every cut for 1-frame leftovers; hands (phone at ear, forehead hand, client scenes: two thumbs on the front bezel).

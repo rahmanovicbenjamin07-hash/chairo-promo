@@ -1,7 +1,7 @@
 # Chairo — "Sletiš s mora" · narration
 
 Script as built (config.js → vo[] is the machine copy; keep identical). Stand-in voices: edge-tts (NAR Vesna, clients Goran/Srećko/Nicholas/Gabrijela/Goran-low, overlapping with `at`).
-Length (v2): voice 0.00–26.30 s, FRIZER card, brand close at 28.33 s, **film 31.78 s**.
+Length (v3): voice 0.00–26.66 s, FRIZER card, brand close at 28.89 s, **film 32.34 s** (v3: +0.35 s pause after "Klijenti zakažu sami." for the three full-screen client scenes).
 
 | # | id | Who | Scene | Text (exactly as spoken) | Starts | Subtitle? |
 |---|----|-----|-------|--------------------------|--------|-----------|
@@ -18,12 +18,12 @@ Length (v2): voice 0.00–26.30 s, FRIZER card, brand close at 28.33 s, **film 3
 | 10 | v04a | NAR | top takes the frame, camera cranes over the towel phone (top-down), push 3 | Novi termin. | 11.43 | no (app) |
 | 11 | v04b | NAR | push 4, the stack grows | I opet. | 12.56 | no (app) |
 | 12 | v04c | NAR | push 5, then the dive into the dark screen | I opet. | 13.72 | no (app) |
-| 13 | v05a | NAR | black: three clients slide in one by one, each phone shows "Zakazano" | Klijenti zakažu sami. | 14.88 | no (the cards say it) |
-| 14 | v05b | NAR | Kenan asleep under a hat, phone lights up unanswered on the towel | Ti ne podigneš ni slušalicu. | 16.79 | yes (lower, on the sand) |
-| 15 | v06a | NAR | the shop: Kenan walks in through the door toward us, tanned, shades on his head | Vratiš se odmoran. | 18.64 | yes |
-| 16 | v06b | NAR | full Raspored, week strip flips Pon–Sub, all full | A sedmica već puna. | 20.11 | no (app) |
-| 17 | v07 | NAR | CTA | Hoćeš li je za svoj salon? | 21.87 | no |
-| 18 | v08 | NAR | FRIZER pill → big FRIZER → comment stream | Napiši frizer u komentar… i dobij je besplatno! | 23.70 | no |
+| 13 | v05a | NAR | three FULL-SCREEN client scenes (Mirza in a café, Adnan on the bus, Dino on his couch) push in one over the other; each taps "Zakaži" → "Zakazano" | Klijenti zakažu sami. | 14.88 | no (the cards say it) |
+| 14 | v05b | NAR | Kenan asleep under a hat, phone lights up unanswered on the towel | Ti ne podigneš ni slušalicu. | 17.14 | yes (lower, on the sand) |
+| 15 | v06a | NAR | the shop: Kenan walks in through the door toward us, tanned, shades on his head | Vratiš se odmoran. | 18.99 | yes |
+| 16 | v06b | NAR | full Raspored, week strip flips Pon–Sub, all full | A sedmica već puna. | 20.46 | no (app) |
+| 17 | v07 | NAR | CTA | Hoćeš li je za svoj salon? | 22.22 | no |
+| 18 | v08 | NAR | FRIZER pill → big FRIZER → comment stream | Napiši frizer u komentar… i dobij je besplatno! | 24.05 | no |
 | — | — | — | LAST: chair draws, "Chairo", two lines, chairo.app (brand at 28.33 s) | *Termini idu i kad ti odmaraš. / Chairo zakazuje za tebe.* | — | — |
 
 Hook, v04, v05, v06 are split into short lines (one cue per beat). On-screen hook type is the spoken words, word for word.

@@ -32,7 +32,7 @@ window.Z = {
     { id: "v04b", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
     { id: "v04c", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
     { id: "v05a", who: "nar", gap: 0.12, say: "Klijenti zakažu sami.", noCap: true },
-    { id: "v05b", who: "nar", gap: 0.4, say: "Ti ne podigneš ni slušalicu.", capY: 1400, capAt: "capSleep" },
+    { id: "v05b", who: "nar", gap: 1.65, say: "Ti ne podigneš ni slušalicu.", capY: 1400, capAt: "capSleep" },
     { id: "v06a", who: "nar", gap: 0.08, say: "Vratiš se odmoran.", capAt: "capShop" },
     { id: "v06b", who: "nar", gap: 0.22, say: "A sedmica već puna.", noCap: true },
     { id: "v07", who: "nar", gap: 0.3, say: "Hoćeš li je za svoj salon?", noCap: true },
@@ -69,9 +69,13 @@ window.Z = {
     c.pushes = ["v04a", "v04b", "v04c"].map((id) => L.s(id) + 0.04);
     // 5. into the phone's dark screen → black: clients slide in one by one, each phone flips to "Zakazano"
     c.dive = L.e("v04c") - 0.42; c.diveD = 0.42;
-    c.cards = [L.s("v05a") - 0.12, L.w("v05a", "zakažu") - 0.06, L.w("v05a", "sami") - 0.02];
-    c.ticks = c.cards.map((t) => t + 0.36);
+    // v3: three FULL-SCREEN client scenes push in one over the other: the first right as the dive lands, the last holds ~0.5 s on "Zakazano"
+    // before the wipe to the beach (v05b gap 0.4 → 0.75 s gives each scene ~0.7 s; voice lines themselves unchanged)
     c.sleep = L.s("v05b") - 0.12;
+    c.panelD = 0.44;
+    { const a = c.dive + c.diveD - 0.12, b = c.sleep - 1.05; c.cards = [a, (a + b) / 2, b]; }
+    c.taps = c.cards.map((t) => t + c.panelD + 0.02);
+    c.ticks = c.taps.map((t) => t + 0.07);
     c.hat = c.sleep + 0.45;
     c.zzz = [c.hat + 0.35, c.hat + 1.15];
     c.capSleep = c.sleep + 0.32; // the subtitle waits until the black has wiped off (never over the cards)
