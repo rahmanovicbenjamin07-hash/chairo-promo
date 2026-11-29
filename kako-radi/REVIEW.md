@@ -3,6 +3,147 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 5 · 2026-11-29 · renders/v6.mp4 → renders/kako-radi-v6-final.mp4 (= the Barbershop Stefan version)
+
+**Your notes** (round 4 → 5, translated):
+1. "There isn't a web booking feature right now. We'll change it to a code, so every barbershop has its own code." → the QR part
+   of the join scene becomes the app's real code flow; no QR anywhere in the film.
+2. Every shop gets its own version (name + code); the real names + codes came from the admin panel (coordinator, mid-round).
+3. "We need to mention the barbershop name": visually for now (a sign in the shop + the app screens), the narration later.
+4. End scene = a collaboration "{shop} × Chairo".
+5. Not now (left untouched on purpose): the narration / voice files and words, the captions, the opening speed.
+
+**Changed: the join flow = the shop's CODE** (bsaas-app join-shop.tsx → FormField → ShopConfirmDrawer; strings verbatim from
+auth.ts joinShop / confirmShop, home.ts yourShop, common.ts "Nastavi")
+- The mirror card is a **code card**: "Kod salona" + the code big (Plus Jakarta Sans 800, tracked 0.06 em, auto-fitted to the card)
+  + a thin rule + the chair mark "Zakaži preko Chairo". It is **sharp and readable ≈ 1.25 s** (8.19 → 9.42 s; v03b gap 0.4 → 0.75 and the phone rises 0.25 s before the line, so
+  the first caption chunk still gets its 1.5 s), then racks out of focus as the phone comes up (as before).
+- The phone comes up on **"Pronađi svoj salon"** / "Unesi kod svog salona ili skeniraj QR kod u salonu." / the **"Kod salona"** field
+  (focused: cream hairline, caret, placeholder "npr. FADEKING") / "Nemaš kod? Pitaj svog frizera, nalazi se u profilu salona." /
+  **Nastavi** (dimmed until the first letter) / a dark **iOS keyboard** (capitals: the field is autoCapitalize "characters").
+- The code is **typed letter by letter** over "…QR kod u salonu": the key lights + its iOS pop-up, the letter lands in the field on
+  the same frame, **one soft key click per letter** (key-press.mp3, peak 72 ms, decayed to −50 dB before the next key: never
+  stacked; ≤ 0.16 s apart; a short code starts a little later so the typing sits in the middle of the phrase). The caret is solid
+  while typing and blinks softly otherwise (baked per frame).
+- Tap **Nastavi** (≈ "odmah") → the keyboard drops as **"Tvoj salon / Je li ovo tvoj salon?"** comes up (shop row, the message,
+  "Pridruži se: {shop}" / "Nije moj salon"), readable 1.25 s → tap **Pridruži se** right after "nas" → Početna "Dobro došli u salon
+  {shop}" (the round-4 Početna / booking flow unchanged) → the push into the phone.
+- **Hidden on purpose:** the app's "ili" divider + "Skeniraj QR kod" card + camera, and the "Imaš kod za poziv?" friend-invite row
+  (the code is the one way in). The scanner, its live viewfinder and the scan haptic are gone; `lib/qr.js` and `tools/qr.mjs` are
+  deleted (still in git history).
+- **Enlarged for the frame (not app-true sizes):** the typed code 17 → 30 px, the field label 12 → 13 px. The phone comes up closer
+  than in round 4 (1.26, creeping to 1.3; top ≈ 288, bottom ≈ 1385, the subtitle box at 1396 below it) so the code reads.
+- Timing: v04 gap 0.9 → 1.5 (typing + Nastavi + the sheet take longer than a scan) → with the card hold the film is **0.95 s longer: 39.05 s**.
+- **The voice still says "Skeniraj QR kod u salonu i odmah si kod nas."** and the caption still shows it (left as asked). The typing is
+  timed to "…QR kod u salonu", Nastavi to "odmah", the join tap to the end of "nas". **This line must be re-recorded**; suggestion:
+  **"Prvi put? Unesi naš kod u aplikaciju i odmah si kod nas."** (or keep the "Prvi put?" take and record "Unesi naš kod u aplikaciju
+  | i odmah si kod nas."). The captions go when the new narration comes; the cues (`c.keys` from "QR" … "salonu", `c.tapNext` from
+  "odmah") then move to the new words in config.js.
+
+**Changed: one version per shop** (config.js `shops` + the `SHOP` env var)
+- `shops: { stefan, still, eman, kila, beli, harun, zile }` with `name` + `code` exactly as given (Frizerski Salon “STILL” keeps its
+  curly quotes), plus two internal test entries `brko` (the old demo, code FADEKING = the app's own placeholder example) and `_long`
+  (27-character name + 10-character code). `defaultShop: "stefan"`.
+- `address` is optional and **not set for any real shop** (unknown). Without it, like the app: the home "<address> / Upute do salona"
+  row is removed (home.tsx renders it only `if (address)`), "Gdje" on Zakazano shows the shop's name (booking-flow-modal.tsx:
+  `businessAddress ?? businessName`), the messenger header shows the name alone, the sheet's shop row has no second line.
+  "Ferhadija 12" now exists only on the `brko` test entry.
+- `tools/build.mjs` reads `SHOP` (default `defaultShop`), checks the code is a real shop code (4–20 letters / digits / dashes, warns
+  over 10) and writes the choice into timing.js (`window.Z.shop`). Every place that shows the shop reads it: the wall sign, the code
+  card, the messenger (name + initials), the join field, sheet and button, the app header, the welcome chip, "Gdje", the end card.
+- The board's invented **"BRKO · EST 2019" badge** in the app header is replaced (every version) by the app's no-photo shop mark
+  (shop-photo.tsx: a black tile with the cream StoreIcon); it would have said BRKO in every other shop's film.
+- **Auto-fit:** `lib/fit.js` = glyph advance widths of the local fonts, measured once in headless Chrome (`tools/font-widths.cjs`;
+  checked against the browser: 0 glyph mismatches, whole strings within 0.4 %), 4 % margin. Nothing is measured in the page (the
+  timeline is built before the web fonts load). Fitted: the sign (one line ≤ 50 px, else two balanced lines), the code card, the typed
+  code, the messenger name, the header name, the welcome chip, the sheet's name + "Pridruži se: …", "Gdje", the end-card wordmark
+  (two lines when one line would be < 84 px), line 1, "Kod salona: {code}".
+
+**Changed: the shop's name on the wall** — a dark-green painted lettering board with a brass inlay, hung on two wires over the
+mirror (it overlaps the top of the brass arch a little, mounted in front of it), the name in cream capitals. Seen in the hook
+(frame 0 = the thumbnail) and the closing shot. To keep it whole at the top of the frame, the hook's push ends 62 px lower (phone
+point y 1378 → 1440; same duration and ease: the opening speed is unchanged); the code card moved right (x 262 → 345), so the hook's
+last frames no longer crop it.
+
+**Changed: the end card = a collaboration** ("{shop} × Chairo", 2.9 s as before)
+- The shop's name as a wordmark (Plus Jakarta Sans 800 capitals, tracked 0.05 em; two lines for every real name), a "×", the chair
+  logo + "Chairo". The wordmark comes **down**, the Chairo mark comes **up** (the chair drawing itself stroke by stroke on the way),
+  both accelerate into each other (power2.in) and **lock on one frame** (endIn + 0.64 s): the × snaps in (scale 0.2 → 1, a quarter
+  turn, back.out), both marks recoil 9 px and settle, and the music's one accent hit (kick + clap + snip) lands on that frame
+  (`cues.drawn = cues.lock`): one sound, no extra effect.
+- Then "Termine sad zakazuješ / preko Chairo" (two lines), **"Kod salona: {code}"** (the code biggest: 800, tracked), chairo.app small.
+  Each closing line is up ≥ 2 s.
+- Language note: the app itself declines the name ("više nije na Chairu"), so the strict genitive would be **"preko Chaira"**; the
+  card says "preko Chairo" as you wrote it. It is one word in config.js (`endCard.lines`, `mirrorCard.foot`) if you prefer "Chaira".
+
+**Measured** (the Stefan master; SHOP=stefan)
+- length **39.05 s** (1172 frames; round 4b: 38.1 s): +0.2 s v03b gap (the card), +0.6 s v04 gap (typing + Nastavi + the sheet). Under the 42 s max.
+- key moments: code card sharp 8.19 → 9.42 s (then the rack focus) · phone up 9.42 → 10.02 · keys **10.50 / 10.66 / 10.82 / 10.98**
+  (MICA, on "QR kod u salonu") · Nastavi 11.49 · sheet 11.69 · Pridruži se 12.94 · Početna 13.22 · push 13.66 → stage 14.46 ·
+  closing shop 33.77 · end card 36.15 · **lock 36.79** (the × + the music hit) · end 39.05.
+- final (`renders/kako-radi-v6-final.mp4`): **−14.1 LUFS, true peak −1.8 dBTP** (final.mjs).
+- per line (voice / music / margin / fx, LUFS): v01 −19.0 / −33.1 / +14.1 / −25.4 · v02 −19.0 / −32.7 / +13.7 / −25.5 ·
+  v03a −19.0 / −34.1 / +15.1 / — · **v03b −19.0 / −32.3 / +13.3 / −31.7** (the key clicks sit 12.7 dB under the voice) ·
+  v04 +13.4 · v05a +14.8 · v05b +12.5 · v05c +12.6 · v06a +14.3 · v06b +12.8 · v07 +13.4 · v08a +12.3 · v08b +13.1 · v09 +13.0
+  → **voice over music 12.3–15.1 dB**. The key clicks measured on the fx stem: four separate peaks (−37 dB / 20 ms) at
+  10.52 / 10.68 / 10.84 / 11.00 s, back to the room tone (−56…−63) between them: nothing stacks.
+- `npm run check`: **0 errors**. Warnings: 45 safe-zone flags (same kinds as round 4: the checker's platform bands), 3 contrast flags
+  on the code card's text measured where the dark phone covers it (false positives), 1 type floor ("Zakaži preko Chairo" printed on
+  the card, 17 px: texture), 1 z-index lint (the stripe). The first check run also flagged "Skeniraj QR kod u salonu" 1.41 s (< 1.5) and
+  the closing lines 1.8–1.9 s (< 2): fixed (v03b gap 0.55 → 0.75 + the phone rises 0.25 s before the line; the lock at endIn + 0.64,
+  the lines right after it); the final check has no "line unread".
+- **frame audit** of the delivery file (all 1172 frames, 180×320, d(i−1,i) / d(i,i+1) / d(i−1,i+1)): **no 1-frame spikes, no still
+  stretch ≥ 0.5 s**. Hard changes only at the 4 cuts (2.00, 8.20, 33.80, 36.17 s); the rest is motion (the phone rising 9.53–9.67, the
+  push 14.00–14.07, the 1/3 push 17.03–17.17, the lock slide 29.57–29.73).
+- ±3-frame strips (`snaps/v6/strips/strip-f<frame>.jpg`): the cut to the mirror (246), the first key (316), Nastavi → sheet (351),
+  Pridruži se → Početna (388), the cut back to the shop (1014), the cut to the end card (1085), the lock (1104). No leftovers, no
+  double exposures; the keyboard and the sheet move opaque; the key pop-up is on / off like iOS (a 1-frame fade on it showed a ghost
+  letter over the row above in the first render: fixed, re-rendered).
+- contact sheet: `snaps/v6/contact-sheet-1.jpg` (+ `-2`); full frames `snaps/v6/at-*.png`; per shop `snaps/shops/<id>.jpg`,
+  all 7 stacked in `snaps/shops/all-shops.jpg`.
+- **Long-name test** (`_long`: "Barbershop Gentlemen's Club" + "GENTLEMAN1", snapshot only, not shipped: `snaps/shops/_long.jpg`):
+  everything fits: the sign on two lines, the card's code at 23 px world, the typed code, the messenger / header / chip / sheet /
+  button / "Gdje" fitted, the end card wordmark on two lines, "Kod salona: GENTLEMAN1" on one line. "Frizerski Salon “STILL”"
+  (the longest real name) fits the same way, curly quotes rendered.
+- The first draft render of this round (before the pop-up / caption-clearance / × fixes) is kept as `renders/old/v6-draft1.mp4`
+  (+ `-final`); nothing older was overwritten.
+
+**Not verified: I can't hear.** The key clicks are measured, not listened to (key-press.mp3 at 0.34: do they read as soft phone keys
+over the room tone?). The narration is unchanged from round 4b and still talks about the QR (see above). The film was not watched
+on a phone; the per-shop versions other than Stefan were checked in 7 stills each, not rendered.
+
+**Weakest shot now:** the join scene's *words vs picture* (9.4–13.7 s): the picture types the shop's code while Sarah says "Skeniraj
+QR kod u salonu" and the caption repeats it. It is the one place where the film contradicts itself until the line is re-recorded.
+Visually the weakest is the end of the typing for 4-letter codes: the four keys take 0.48 s and then the screen waits ≈ 0.5 s for
+"odmah" before Nastavi (the cue follows the old line). Runner-up (unchanged): the plain mirror → app wipe at 13.66–14.46 s.
+
+**Edit points:** shops → `config.js shops` / `defaultShop`; copy → `config.js app.join`, `mirrorCard`, `endCard`; typing → `cues.keys`
+(window "QR" … "salonu"), `cues.tapNext`, `cues.sheet`, `cues.join`; sounds → `sfxLists` "keys"; the sign → film.js `SIGN` /
+`shopSign()`; the code card → `CARD` / `codeCard()`; the phone in the join scene → film.js `FLOATR` / `FLOATT`; the end lockup →
+film.js end-card block (`XC`, `XH`, `GAP`, `TRAVEL`) + `cues.lock`; fitting → `lib/fit.js` (regenerate with `tools/font-widths.cjs`
+if the fonts change).
+
+**How to add a shop and render it**
+1. config.js → `shops`: add `myshop: { name: "Barbershop X", code: "XCODE" }` (add `address: "…"` only if the shop gave one).
+2. One shop: `SHOP=myshop npm run build` (PowerShell: `$env:SHOP="myshop"; npm run build`) → `npm run check` →
+   `npm run render -- -o renders/kako-radi-myshop.mp4` → `node tools/final.mjs renders/kako-radi-myshop.mp4`
+   → `renders/kako-radi-myshop-final.mp4`.
+3. All shipped shops in one go: `npm run shops` (= `node tools/render-shops.mjs`) → `renders/kako-radi-<id>-final.mp4` per shop;
+   `node tools/render-shops.mjs still harun` does only those. An existing file is first moved to `renders/old/<name>-<date>.mp4`
+   (never overwritten). At the end the project is rebuilt for `defaultShop`.
+4. Check the names without rendering: `npm run shops:snap` → `snaps/shops/<id>.jpg` (7 frames per shop: the sign, the messenger, the
+   typed code, the sheet, Početna, "Gdje", the end card).
+Test entries (`brko`, `_long`, any id starting with "_") are never rendered by `npm run shops`.
+
+**Pending from you**
+- **New narration** for v03b (the code instead of the QR; suggestion above) and, as planned, the shop's name in the voice; then the
+  **captions go** and the cues move to the new words.
+- **Faster opening** (not touched).
+- Real **addresses**, only if you want "Upute do salona" / "Gdje" to show one (nothing is invented meanwhile).
+- "preko Chairo" vs "preko Chaira" (end line + the mirror card).
+- Per-shop renders: only the Stefan master is rendered this round (as asked); `npm run shops` is ready and was tested with `--snap`
+  for all 7 shops + the 2 test entries.
+
 ## Round 4 · 2026-11-29 · renders/v4.mp4 → renders/kako-radi-v4-final.mp4
 
 **Your notes** (round 3 → 4, translated, in your priority order):

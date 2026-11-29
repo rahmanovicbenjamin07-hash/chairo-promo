@@ -6,13 +6,16 @@
 GOAL:
 A barbershop posts this on its own Instagram to tell its community: "you don't have to call us or wait for a reply
 any more, you book us in the app". The viewer FEELS the small relief of not phoning a busy shop, LEARNS the whole
-client journey in Chairo (join with the shop's QR or code → Zakaži termin → barber, service, day, time → Zakazano →
+client journey in Chairo (join with the shop's own CODE → Zakaži termin → barber, service, day, time → Zakazano →
 reminder the evening before → move or cancel in Termini), and leaves with: "Vidimo se u stolici."
 
 AUDIENCE:
 The shop's CLIENTS (not barbers): men 16–45 in BiH who follow their barbershop on Instagram, scrolling Reels,
 sound often off → Bosnian subtitles on the story part. The film is spoken BY THE SHOP ("kod nas", "naš kod").
-It must work for any shop: shop name / address come from `config.js` (demo shop "Brko Barber", Ferhadija 12).
+Round 5: EVERY SHOP GETS ITS OWN VERSION. `config.js → shops` holds one entry per barbershop (name + join code from the
+admin panel; address optional and never invented); `SHOP=<id> npm run build` picks one, `node tools/render-shops.mjs` renders
+them all (`renders/kako-radi-<id>-final.mp4`). Master v6 = `stefan` (Barbershop Stefan, code MICA). There is NO web booking and
+NO QR in the film: clients join with the shop's code.
 
 OUTPUT:
 HyperFrames, 1080 × 1920 portrait, 30 fps, target ~35 s, hard max 42 s (`maxLength: 42`; an explainer of the whole
@@ -39,14 +42,18 @@ dotted stage): design these scenes fresh.
 
 OBJECTS:
 - shop: terracotta wall, tiles, barber chair (empty, then Mirza in it), big brass mirror, counter with the shop
-  phone, a small printed QR card stuck on the mirror ("Zakaži preko Chairo" + QR that really encodes
-  https://chairo.app — viewers may scan it).
+  phone, a small printed CODE card stuck on the mirror ("Kod salona" + the shop's code big, Plus Jakarta Sans 800 tracked,
+  auto-fitted + a small chair mark "Zakaži preko Chairo"), and (round 5) the SHOP SIGN over the mirror: a dark-green painted
+  lettering board with a brass inlay, the shop's name in cream capitals (auto-fitted; two lines when long), hung on two wires.
 - phoneShop: the shop's phone on the counter, ringing / buzzing (generic call screen "Dolazni poziv", no brand).
 - phoneMirza: Mirza's phone. Screens, all with REAL copy (bsaas-app i18n, see SHOTS):
-  messenger (generic "Poruke" look) → camera/QR scan → join confirm → welcome → Početna → booking flow →
+  messenger (generic "Poruke" look) → "Pronađi svoj salon" with the code typed into "Kod salona" (iOS keyboard) → join confirm →
+  welcome → Početna → booking flow →
   Zakazano → lock screen with reminder → Termini tab with the booking card.
 - turn: the word "Chairo" with a thin bar BELOW the letters (not a highlighter).
-- endCard: chair logo, "Chairo", two lines, chairo.app.
+- endCard (round 5): a COLLABORATION lockup on the dark card: the shop's name as a wordmark (capitals, 800, tracked; two lines when
+  long) · "×" · the chair logo (draws itself) + "Chairo"; then "Termine sad zakazuješ preko Chairo", "Kod salona: {code}" (the code
+  is the call to action: biggest, 800, tracked), chairo.app small.
 
 MOTION:
 One continuous smooth move per shot, eased (never linear, never stepped). Hard cut or a physical transition
@@ -59,20 +66,28 @@ SHOTS (by voice line):
        buzzes, unanswered. Cut/glide to Mirza's phone: messenger chat "Brko Barber", his bubble
        "Imaš li slobodno sutra?" · "Viđeno", no reply.  ·  VO + subtitle, phone buzz
   v02  turn: the messenger dissolves; "Chairo" builds, thin bar draws under it.  ·  VO, one soft whoosh
-  v03  the mirror: QR card on the mirror; Mirza's phone camera frames it → join confirm
-       "Tvoj poziv vodi u" Brko Barber, "Pridruži se" (tap) → "Dobro došli u salon Brko Barber" /
-       "Sve je spremno za tvoj prvi termin."  ·  VO, tap
+  v03  (round 5) the mirror: the code card, sharp, readable ≈ 1.3 s ("Prvi put?") → the phone rises (the mirror racks out of
+       focus) on "Pronađi svoj salon" / "Unesi kod svog salona ili skeniraj QR kod u salonu." / field "Kod salona" (focused,
+       placeholder "npr. FADEKING") / "Nemaš kod? Pitaj svog frizera, nalazi se u profilu salona." / Nastavi / iOS keyboard. The
+       code is TYPED letter by letter over "…QR kod u salonu" (key lights + its pop-up, one soft key click per letter) →
+       Nastavi (tap) → the keyboard drops as "Tvoj salon / Je li ovo tvoj salon?" comes up (shop row, message, "Pridruži se:
+       {shop}" / "Nije moj salon") → tap Pridruži se (≈ on "nas") → Početna "Dobro došli u salon {shop}" → push into the phone.
+       The app's "ili / Skeniraj QR kod" card, the camera and the friend-invite row are left out (the code is the one way in).
+       ·  VO (still "Skeniraj QR kod…": to be re-recorded), key clicks, 2 taps
   v04  Početna: "Ćao Mirza", "Tvoj salon" Brko Barber card, stripe on "Zakaži termin", tap.
   v05  booking flow (use `lib/screens.js` flow; add a service step only if it matches the design board / app):
        barber Kenan → usluga → dan → vrijeme → "Zakaži".  ·  a tap sound per pick
-  v06  "Zakazano" (service, price in KM, Dan / Vrijeme, Plaćanje "U salonu", Gdje "Ferhadija 12",
+  v06  "Zakazano" (service, price in KM, Dan / Vrijeme, Plaćanje "U salonu", Gdje = the address, or the shop's name without one,
        "Dodaj u kalendar", "Gotovo"); stripe over Dan / Vrijeme.  ·  payoff sound (big, clean)
   v07  lock screen, evening: notification "Sutra imaš termin" · "Fade · Kenan, sutra u 17:00"
        (copy.ts booking_reminder, kind evening — match the service/time to the booking shown in v05/v06).
   v08  Termini tab → the booking card → stripe over "Pomjeri" and "Otkaži".  ·  tap
-  v09  back in the shop, same mirror: Mirza sits down in Kenan's chair, Kenan smiles.  ·  VO "Vidimo se u stolici."
-  end  dark end card: the chair draws itself, "Chairo", lines "Brko Barber · Ferhadija 12" / "Zakaži za par sekundi",
-       chairo.app. No voice on the end card.
+  v09  back in the shop, same mirror (the sign with the shop's name above it): Mirza in Kenan's chair, Kenan smiles.
+       ·  VO "Vidimo se u stolici."
+  end  (round 5) "{shop} × Chairo": the shop's wordmark comes DOWN, the Chairo mark comes UP with the chair drawing itself,
+       both accelerate into each other and LOCK on one frame: the × snaps in (scale + quarter turn), both marks recoil a few px,
+       the music's one accent hit lands there. Then "Termine sad zakazuješ preko Chairo", "Kod salona: {code}", chairo.app.
+       2.9 s as before. No voice on the end card.
 
 SOUND:
 Voice (round 4): ElevenLabs Eleven v3, voice "Sarah" (sharp, professional), one prompt per sentence with emotion tags
@@ -88,12 +103,13 @@ Voice ≥ 10 dB over the music under every line (measured per line, `assets/audi
 
 LOOK (round 4): no hands. Wherever the phone is held (messenger, QR scan, join) it floats centred in the frame, full phone
 with margin, a soft shadow behind it, the scene behind it out of focus (CSS blur on the scene's focus wrapper, rack focus as
-the phone comes forward); the phone's own camera view shows the QR card sharp.
+the phone comes forward). (Round 5: no camera view any more; the code card is read sharp before the phone comes up.)
 
 BANNED:
 WhatsApp/Viber/iMessage marks (generic messenger only) · logo in a corner · titles above the phone during the app demo ·
 text that moves while it is being read · running labels · stacked sound effects · invented app features, copy, prices
-or codes (no fake 6-character shop code on screen) · red circles · melodic/instrumental music · glow, decorative
+or codes (round 5: only the shop's REAL code from config.shops; FADEKING = the app's own placeholder, test entry only;
+no QR, no web booking, no invented address) · red circles · melodic/instrumental music · glow, decorative
 gradients, pill chips · wrong hands (left fingers on a right forearm), phone frame drawn over the fingers ·
 1-frame leftovers / double exposures between scenes · a zoomed phone pushed against the top edge.
 
@@ -121,3 +137,10 @@ frame 0 → 0 · v01 floating messenger (room in soft focus) → 2.9 · v02 Chai
 v03 QR in the viewfinder (mirror soft) → 10.3 · v03 confirm sheet → 11.5 · push + stage wipe → 13.4 · v04 stripe on Zakaži termin → 15.4 ·
 v05 picks → 17.3 (Kenan) / 18.9 (Fade + brada) / 20.9 (Pet 11., 17:30) · v06b "Zakazano!" stripe → 23.4 (label) / 24.2 (headline) ·
 v07 reminder → 26.9 · v08 Pomjeri / Otkaži → 30.2 / 31.6 · v09 Mirza in the chair → 33.8 · end card fully drawn → 36.5.
+
+QA — real seconds (build 5, 2026-11-29, film 39.05 s, shop stefan "Barbershop Stefan" / MICA; frames in snaps/v6/, contact sheet
+snaps/v6/contact-sheet-1.jpg, per shop snaps/shops/<id>.jpg):
+frame 0 (sign + code card) → 0 · v01 messenger → 2.9 · v02 Chairo → 7.6 · v03 code card on the mirror (sharp) → 8.2–9.4 ·
+v03 typing MICA → 10.50 / 10.66 / 10.82 / 10.98 · Nastavi → 11.49 · confirm sheet → 11.7–12.9 · Pridruži se → 12.94 · Početna →
+13.22 · push → 13.66–14.46 · v04 stripe on Zakaži termin → 15.8 · v06b Zakazano → 24.0 · v07 reminder → 27.0 · v08 Pomjeri / Otkaži →
+31.5 / 32.6 · v09 closing shot with the sign → 33.8 · end card → 36.15, lock "{shop} × Chairo" → 36.79, end → 39.05.

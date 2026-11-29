@@ -95,10 +95,22 @@
       .dk .jc { position: absolute; left: 18px; right: 18px; top: 136px; border-radius: 24px; padding: 14px; }
       .dk .row { display: flex; align-items: center; gap: 12px; }
       .dk .ic { width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; flex: none; }
-      .dk .cam { position: relative; margin-top: 14px; width: 100%; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: #000; }
-      .dk .cam svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-      .dk .cn { position: absolute; width: 34px; height: 34px; border: 4px solid #F2EFE6; }
-      .dk .cap2 { margin-top: 10px; text-align: center; font-size: 12px; opacity: 0.6; }
+      /* round 5: "Pronađi svoj salon" with the shop's code typed into "Kod salona" (join-shop.tsx: AuthLayout + FormField; the QR card
+         and the invite row are left out). The field is focused (cream hairline), the keyboard is up. */
+      .dk .jintro { position: absolute; left: 18px; right: 18px; top: 116px; font-size: 14px; line-height: 20px; color: rgba(242, 239, 230, 0.62); }
+      .dk .jfield { position: absolute; left: 18px; right: 18px; top: 170px; border-radius: 20px; background: rgba(255, 255, 255, 0.07); border: 1px solid #F2EFE6; padding: 10px 16px 12px; }
+      .dk .jlab { font-size: 13px; color: rgba(242, 239, 230, 0.6); }
+      .dk .jval { position: relative; margin-top: 3px; height: 38px; display: flex; align-items: center; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; color: #F2EFE6; }
+      #jph { position: absolute; left: 4px; top: 0; bottom: 0; display: flex; align-items: center; color: rgba(242, 239, 230, 0.3); letter-spacing: 0; }
+      #caret { display: inline-block; width: 2.5px; height: 33px; margin-left: 1px; border-radius: 1.5px; background: #F2EFE6; }
+      .dk .jnote { position: absolute; left: 19px; right: 19px; top: 266px; display: flex; gap: 10px; font-size: 13px; line-height: 19px; color: rgba(242, 239, 230, 0.7); }
+      #j-next { position: absolute; left: 18px; right: 18px; top: 489px; width: auto; background: #515151; color: #fff; }
+      #kb { position: absolute; left: 0; right: 0; bottom: 0; height: 291px; background: #2B2B2D; box-shadow: 0 -0.5px 0 rgba(255, 255, 255, 0.12); }
+      #kb .k { position: absolute; height: 42px; border-radius: 6px; background: #5B5B5E; color: #fff; font-family: "Inter", system-ui, sans-serif; font-size: 22px; font-weight: 400;
+        display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); }
+      #kb .k.fn { background: #3C3C3F; font-size: 16px; }
+      #kb .kpop { position: absolute; height: 62px; border-radius: 10px; background: #8C8C91; color: #fff; font-family: "Inter", system-ui, sans-serif; font-size: 34px;
+        display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); visibility: hidden; opacity: 0; z-index: 2; }
       #sheet-dim { position: absolute; inset: 0; background: #000; opacity: 0; }
       #sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 470px; border-radius: 30px 30px 0 0; background: #1B1B1C; box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.1);
         padding: 12px 18px 0; font-family: "Inter", system-ui, sans-serif; color: #F2EFE6; }
@@ -127,17 +139,25 @@
 
       /* ---- end card (house standard: dark, the chair draws itself) ---- */
       #sc-end { z-index: 60; background: #141414; color: #F2EFE6; visibility: hidden; }
-      #e-wrap { position: absolute; left: 0; right: 0; top: 430px; display: flex; flex-direction: column; align-items: center; }
-      #e-logo { width: 290px; height: 260px; }
-      #e-word { font-weight: 800; font-size: 104px; letter-spacing: -4px; margin-top: 40px; opacity: 0; }
-      .e-line { font-weight: 700; letter-spacing: -1.8px; line-height: 1.15; opacity: 0; white-space: nowrap; }
-      #e-l0 { margin-top: 70px; font-size: 50px; color: rgba(242, 239, 230, 0.8); }
-      #e-l1 { margin-top: 10px; font-size: 64px; }
-      #e-url { font-weight: 600; font-size: 42px; letter-spacing: -0.5px; margin-top: 52px; color: rgba(242, 239, 230, 0.6); opacity: 0; }
+      /* round 5: a collaboration lockup "{shop} × Chairo" (positions set in film.js: the shop's name may take two lines) */
+      #e-wrap { position: absolute; inset: 0; transform-origin: 540px 760px; }
+      #e-shop, #e-brand, .e-line, #e-url { position: absolute; left: 0; right: 0; text-align: center; }
+      #e-shop { font-weight: 800; line-height: 1.02; text-transform: uppercase; color: #F2EFE6; opacity: 0; }
+      #e-shop div { white-space: nowrap; }
+      #e-x { position: absolute; left: 515px; width: 50px; height: 50px; opacity: 0; }
+      #e-brand { display: flex; align-items: center; justify-content: center; gap: 30px; height: 134px; opacity: 0; }
+      #e-logo { width: 150px; height: 134px; flex: none; }
+      #e-word { font-weight: 800; font-size: 118px; letter-spacing: -5px; line-height: 1; margin-top: -6px; }
+      .e-line { font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; opacity: 0; white-space: nowrap; }
+      #e-l0 { color: rgba(242, 239, 230, 0.8); }
+      #e-l1 { color: #F2EFE6; }
+      #e-l1 .lab { color: rgba(242, 239, 230, 0.72); }
+      #e-l1 .code { font-weight: 800; letter-spacing: 0.06em; }
+      #e-url { font-weight: 600; font-size: 40px; letter-spacing: -0.5px; color: rgba(242, 239, 230, 0.6); opacity: 0; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="38.1" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.05" data-width="1080" data-height="1920">
       <section class="scene" id="sc-shop"><div class="focus" id="shopfocus"><div id="shopcam"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div></section>
       <section class="scene" id="sc-room">
         <div class="focus" id="roomfocus"><div id="roomcam"><svg id="room-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
@@ -155,17 +175,19 @@
 
       <section class="scene" id="sc-end">
         <div id="e-wrap">
-          <svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:relative">
+          <div id="e-shop"></div>
+          <svg id="e-x" viewBox="0 0 50 50" aria-hidden="true"><path d="M10 10 L40 40 M40 10 L10 40" stroke="#F2EFE6" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/></svg>
+          <div id="e-brand"><svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:relative">
             <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
             <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
             <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" />
-          </svg>
-          <div id="e-word"></div><div class="e-line" id="e-l0"></div><div class="e-line" id="e-l1"></div><div id="e-url"></div>
+          </svg><div id="e-word"></div></div>
+          <div class="e-line" id="e-l0"></div><div class="e-line" id="e-l1"></div><div id="e-url"></div>
         </div>
       </section>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="38.1" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="39.05" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 
@@ -173,7 +195,7 @@
     <script src="timing.js"></script>
     <script src="lib/iphone.js"></script>
     <script src="lib/people.js"></script>
-    <script src="lib/qr.js"></script>
+    <script src="lib/fit.js"></script>
     <script src="lib/dz.js"></script>
     <script src="lib/film.js"></script>
   </body>

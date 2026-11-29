@@ -79,6 +79,7 @@ Use these directly; don't search for them again. Paths are relative to the repo 
 - Footage: `chairo-307/` (`full.html`, `lockscreen.html`, `footage-cut.html`, `angry-client.html`), `video2/` (clips in `config.js`).
 - Other: `character-360/`, `setup-cinematic/`, `power-up/`.
 
+- 2026-11-29 (user): there is NO web booking yet. Clients join a shop with the shop's own CODE (auth.ts joinShop: "Pronađi svoj salon" → "Kod salona" → "Je li ovo tvoj salon?" → "Pridruži se: {{shop}}"). Don't show QR/web booking in client-facing films. Shop-facing films are personalized per shop (name + code, end card "{shop} × Chairo" collaboration); real shop names/codes come from the user.
 **App truth** — see `_template/README.md` §6. Key: booking → "Zakazano"; barber push "Novi termin" / `Mirza: Fade, pet 23.10. u 17:00`; "Termin pomjeren"; no banner while app is open; "Nova rezervacija" only in the design file. Names: barber Kenan; clients Mirza, Senad, Adnan, Edin, Tarik, Dino, Faruk, Haris, Emir; "Brko Barber", Ferhadija 12; prices in KM. CTA `chairo.app`.
 - Barber books a caller (in `dizajn.html`, Raspored): free row "Slobodno · 30 min" → "Zakaži" / "Zakaži klijentu" → "Kome zakazuješ?" (Iz aplikacije · Gost · "Ime ili broj telefona" · Nedavni klijenti) → row shows "Senad · Klasično · gost · 12 KM". Film: `poziv/`.
 

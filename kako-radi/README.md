@@ -199,6 +199,10 @@ Scribe, which was spot on. It costs a few cents a run.
 - Ink `#141414`, deep `#0b0b0b`, cream `#F2EFE6`, accent `#515151`. Plus Jakarta Sans 600–800, tight tracking.
 - End card: dark, the chair logo draws itself stroke by stroke, "Chairo", two short lines, `chairo.app`.
 - Generic messenger only (no WhatsApp/Viber/iMessage look). No logo in a corner. No emoji in titles.
+- Films a shop posts are made **per shop** (kako-radi round 5): the shop's name + its join CODE from the admin panel live in
+  `config.js → shops` and are swapped everywhere (a sign in the shop, app screens, the end card "{shop} × Chairo"); a shop with no
+  logo file gets its name as a wordmark. Never invent an address. There is **no web booking and no QR**: clients join with the code.
+  Names and codes are auto-fitted (measured glyph widths, `lib/fit.js`), never measured in the page (fonts load after the timeline is built).
 
 ---
 

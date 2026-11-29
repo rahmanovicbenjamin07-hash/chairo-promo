@@ -7,15 +7,37 @@
    build.mjs measures every spoken word, then calls cues(L) below, so a cue like "the finger taps when he says
    'zakaži'" is written as L.w("v04", "Zakaži"). Change a line, rebuild, and the picture follows.
 
-   ANOTHER SHOP: change `shop` (name + address) below and run `npm run build` + render. The name and address are swapped
-   into every app screen, the messenger, the mirror card, the confirm sheet and the end card. The voice never says the name.
+   EVERY SHOP GETS ITS OWN VERSION (round 5): `shops` below holds one entry per barbershop (name + its join code, address
+   optional). The selected shop's name is on the wall sign, in every app screen, the messenger, the confirm sheet and the
+   "{shop} × Chairo" end card; its code is typed into "Kod salona", printed on the mirror card and given on the end card.
+     SHOP=stefan npm run build          → build one shop (default: defaultShop), then npm run render / npm run final
+     node tools/render-shops.mjs        → build + render + final every shop → renders/kako-radi-<id>-final.mp4
+     node tools/render-shops.mjs still  → only the shops named
+   Ids starting with "_" (and `brko`) are internal test entries: render-shops never ships them.
+   The voice never says the name (yet).
 
    See README.md → "Voiceover" for the three voice modes. */
 window.Z = {
-  /* ---------- 0. the shop (swap these two lines for any barbershop) ---------- */
-  shop: { name: "Brko Barber", address: "Ferhadija 12" },
+  /* ---------- 0. the shops ----------
+     name: as the shop writes it (curly quotes etc. are fine: Plus Jakarta / Inter carry them) · code: the shop's join code from
+     the admin panel (4–20 letters, digits or dashes; the film's layout is tested up to 10) · address: OPTIONAL — only when the
+     shop has given it. Without an address the app hides the "Upute do salona" row and "Gdje" shows the shop name (the app's own
+     fallback, booking-flow-modal.tsx: businessAddress ?? businessName); nothing invents one. */
+  shops: {
+    stefan: { name: "Barbershop Stefan", code: "MICA" },
+    still: { name: "Frizerski Salon “STILL”", code: "STILL" },
+    eman: { name: "Barbershop Eman", code: "EMAN" },
+    kila: { name: "Barbershop Kila", code: "LAZAR" },
+    beli: { name: "Barbershop Beli", code: "BELI" },
+    harun: { name: "Barbershop Harun", code: "HARUN" },
+    zile: { name: "Barbershop Zile", code: "ZILE" },
+    // ---- internal test entries (never rendered by tools/render-shops.mjs) ----
+    brko: { name: "Brko Barber", address: "Ferhadija 12", code: "FADEKING", test: true }, // the demo shop; FADEKING = the app's own placeholder example (auth.ts codePlaceholder)
+    _long: { name: "Barbershop Gentlemen's Club", code: "GENTLEMAN1", test: true },        // fit test: a 27-character name + a 10-character code
+  },
+  defaultShop: "stefan",
+  shop: null,        // the selected shop: timing.js sets it (SHOP=<id> at build time)
   client: "Mirza",   // the client in the film (Početna greets "Ćao Mirza")
-  qr: { url: "https://chairo.app" }, // the printed QR on the mirror encodes this (node tools/qr.mjs → lib/qr.js)
 
   /* ---------- 1. the voice ----------
      v4: ElevenLabs Eleven v3, voice "Sarah", ONE prompt per sentence with emotion tags (snimak/tts/prompts.json, made by
@@ -37,10 +59,14 @@ window.Z = {
     { id: "v03a", gap: 0.35, file: "snimak/tts/s03.mp3", from: 0.15, to: 0.78, say: "Prvi put?", capEnd: "phoneUp" }, // to: cuts the breath after "put?" (0.82–0.98)
     // s04/s09/s11 were regenerated with a trailing [exhales] (round 4b): the old takes stopped inside the final s/š/k.
     // The words now decay naturally; `to` ends each line before the exhale (last word ends s04 3.20, s09 2.54, s11 2.90 s).
-    { id: "v03b", gap: 0.4, file: "snimak/tts/s04.mp3", to: 3.42, say: "Skeniraj QR kod u salonu | i odmah si kod nas.", capStart: "phoneSet", capEnd: "push" }, // the box is gone when the camera pushes in
+    // round 5: gap 0.4 → 0.75 so the code card on the mirror is readable before the phone comes up (≈ 1.25 s sharp) AND the first
+    // subtitle chunk still gets its 1.5 s (it waits for the phone to settle).
+    // NOTE: the words still say "Skeniraj QR kod" (the user re-records this line later); the picture now TYPES the shop's code.
+    { id: "v03b", gap: 0.75, file: "snimak/tts/s04.mp3", to: 3.42, say: "Skeniraj QR kod u salonu | i odmah si kod nas.", capStart: "phoneSet", capEnd: "push" }, // the box is gone when the camera pushes in
     // ---- the app: no subtitles, the app does the talking ----
-    // s05 opens with a stray 0.5 s sound before "Na" (0.10–0.58): from 0.85 skips it. gap = the push into the phone, Početna's header
-    { id: "v04", gap: 0.9, file: "snimak/tts/s05.mp3", from: 0.85, fade: [0.008, 0.04], say: "Na Početnoj dodirni Zakaži termin.", noCap: true },
+    // s05 opens with a stray 0.5 s sound before "Na" (0.10–0.58): from 0.85 skips it. gap = the confirm sheet → Pridruži se → the
+    // push into the phone (round 5: 0.9 → 1.5: typing the code + "Nastavi" takes longer than a scan; the sheet stays readable 1.25 s)
+    { id: "v04", gap: 1.5, file: "snimak/tts/s05.mp3", from: 0.85, fade: [0.008, 0.04], say: "Na Početnoj dodirni Zakaži termin.", noCap: true },
     { id: "v05a", gap: 0.45, file: "snimak/tts/s06.mp3", to: 1.45, say: "Odaberi frizera,", noCap: true },
     { id: "v05b", gap: 0.6, file: "snimak/tts/s06.mp3", from: 1.45, to: 2.37, say: "uslugu,", noCap: true },      // gap = tap Kenan → Nastavi → step 2 header
     { id: "v05c", gap: 0.7, file: "snimak/tts/s06.mp3", from: 2.37, to: 3.9, say: "dan i vrijeme.", noCap: true }, // gap = the drum rolls → Nastavi → step 3 header
@@ -80,16 +106,24 @@ window.Z = {
     c.chairoLand = Math.max(c.chairo + 0.78, L.w("v02", "Čero") + 0.3); // the word is up AND spoken: the subtitle ends, the big word holds alone
     c.bar = c.chairo + 0.42;                       // the thin bar draws under the letters
     c.build1 = L.w("v02", "Čero");                 // music: claps + four on the floor from here
-    // 3. the mirror: scan → "Je li ovo tvoj salon?" → Pridruži se → Početna
-    c.mirror = L.s("v03a") - 0.1;                  // hard cut to the shop mirror with the QR card
-    c.phoneUp = L.e("v03a") + 0.02;                // the phone rises into the centre of the frame (after "Prvi put?" has gone), the scanner open
-    c.phoneUpD = 0.6;                              // v4: no hand — the phone floats; the mirror racks out of focus behind it as it comes up
+    // 3. the mirror (round 5: the shop's CODE, no QR): the code card on the mirror → "Pronađi svoj salon", the code typed into
+    //    "Kod salona" letter by letter → Nastavi → "Je li ovo tvoj salon?" → Pridruži se → Početna
+    c.mirror = L.s("v03a") - 0.1;                  // hard cut to the shop mirror with the code card (sharp, readable ≈ 1.3 s)
+    c.phoneUp = L.s("v03b") - 0.25;                // the phone rises into the centre of the frame (after "Prvi put?" has gone), the join screen open
+    c.phoneUpD = 0.6;                              // the phone floats; the mirror racks out of focus behind it as it comes up
     c.phoneSet = c.phoneUp + 0.45;                 // ≈ settled (< 30 px to go): the next subtitle may come up
-    c.scanLock = L.w("v03b", "kod") - 0.02;        // the QR is read (the frame pulses, haptic) and the confirm sheet comes up
-    c.sheet = c.scanLock;
-    c.join = L.w("v03b", "nas") - 0.1;             // tap "Pridruži se: <shop>" (the sheet has been readable ≥ 1.5 s)
+    {
+      // one key per letter, spread over "…QR kod u salonu" (the line still says "Skeniraj QR kod u salonu"), ≤ 0.16 s apart
+      const code = String(window.Z.shop.code), n = code.length;
+      const a = L.w("v03b", "QR") - 0.04, b = L.w("v03b", "salonu") + 0.42;
+      const step = n > 1 ? Math.min(0.16, (b - a) / (n - 1)) : 0, a0 = a + Math.max(0, (b - a) - step * (n - 1)) * 0.4; // a short code starts a little later
+      c.keys = Array.from({ length: n }, (_, i) => a0 + i * step);
+    }
+    c.tapNext = Math.max(c.keys[c.keys.length - 1] + 0.3, L.w("v03b", "odmah") - 0.3); // "Nastavi"
+    c.sheet = c.tapNext + 0.2;                     // the keyboard goes down, "Je li ovo tvoj salon?" comes up
+    c.join = c.sheet + 1.25;                       // tap "Pridruži se: <shop>" (the sheet has been readable 1.25 s, ≈ on "nas")
     c.homeIn = c.join + 0.28;                      // Početna: "Dobro došli u salon <shop>"
-    c.push = L.e("v03b") + 0.15;                   // the camera pushes into the phone (ONE eased move, 0.8 s)
+    c.push = c.join + 0.72;                        // the camera pushes into the phone (ONE eased move, 0.8 s)
     c.pushD = 0.8;
     c.stage = c.push + c.pushD;                    // the app stage has slid up over the (blurred) shop behind the phone
     c.stageIn = 0.7;                               // v4: no hand to wait for — the stage wipes up DURING the push, in step with it
@@ -130,14 +164,16 @@ window.Z = {
     // end card
     c.endIn = L.e("v09") + L.endHold;
     c.filmEnd = c.endIn + window.Z.endSeconds;
-    c.logoDraw = c.endIn + 0.1;
-    c.drawn = c.logoDraw + 0.9;                    // the chair is fully drawn: one clean hit in the music
-    c.endWord = c.endIn + 0.5;                     // the lines arrive while the chair draws, so each is up ≥ 2 s (closing lines)
-    c.endLines = c.endIn + 0.66;
-    c.endLine2 = c.endIn + 0.78;
-    c.endUrl = c.endIn + 0.8;
-    // one tap sound per tap (click + haptic), one soft click per drum landing
-    c.taps = [c.join, c.tapZ, c.tapKenan, c.n1, c.n2, c.tapTab];
+    // round 5: the collaboration lockup "{shop} × Chairo" — the shop's wordmark comes down, the Chairo mark (the chair drawing
+    // itself) comes up, they LOCK on one frame: the × snaps in between them with the music's one clean hit (cues.drawn)
+    c.logoDraw = c.endIn + 0.04;
+    c.lock = c.endIn + 0.64;
+    c.drawn = c.lock;                              // the chair is fully drawn as the marks lock: one clean hit in the music
+    c.endLines = c.lock + 0.04;                    // "Termine sad zakazuješ preko Chairo" (each closing line is up ≥ 2 s: checker)
+    c.endLine2 = c.lock + 0.1;                     // "Kod salona: <code>"
+    c.endUrl = c.lock + 0.14;                      // chairo.app
+    // one tap sound per tap (click + haptic), one soft key click per typed letter, one soft click per drum landing
+    c.taps = [c.tapNext, c.join, c.tapZ, c.tapKenan, c.n1, c.n2, c.tapTab];
     c.haptics = [c.tapBook];
     c.ticks = [c.swipeS + 0.42, c.swipeD + 0.46, c.swipeT + 0.46];
     return c;
@@ -148,7 +184,6 @@ window.Z = {
      The peak is placed one frame after its picture. One sound per story beat; never stack. */
   sfx: [
     ["whoosh", "whoosh-short.mp3", 0, 0.38, 0.161],   // v02: the phone glides out (peak on its fastest frame)
-    ["scanLock", "haptic.wav", 0, 0.32, 0.002],       // v03: the QR is read
     ["build2", "chime.mp3", 0, 1.15, 0.416],          // v06: the payoff, on the same frame as the music accent (v4: 1.7 → 1.15, it sits under "Zakazano!")
     ["notif", "notification.mp3", 0.1, 0.42, 0.227],  // v07: the reminder
   ],
@@ -158,7 +193,9 @@ window.Z = {
     ["shop-ambience.mp3", "mirror", "stage", 0.4], ["shop-ambience.mp3", "shop2", "endIn", 0.45],
     ["shop-ambience.mp3", "endIn", "filmEnd", 0.3]], // the room stays (quietly) under the logo: no holes between the hits
   // one sound repeated at a list of cue times: [cue array name, file, volume, peak]
-  sfxLists: [["buzzes", "buzz-1.59.wav", 0.3, 0.046], ["taps", "click-soft.mp3", 0.62, 0.051], ["taps", "haptic.wav", 0.4, 0.002],
+  // round 5: "keys" = one soft key click per typed letter of the code (key-press.mp3 peaks at 0.072 s and has decayed to −50 dB
+  // before the next key, so the clicks never stack)
+  sfxLists: [["keys", "key-press.mp3", 0.34, 0.072], ["buzzes", "buzz-1.59.wav", 0.3, 0.046],["taps", "click-soft.mp3", 0.62, 0.051], ["taps", "haptic.wav", 0.4, 0.002],
     ["haptics", "haptic.wav", 0.5, 0.002], ["ticks", "tick.wav", 0.7, 0.001]],
 
   /* ---------- 6. look + copy ---------- */
@@ -169,8 +206,10 @@ window.Z = {
   // real app copy (bsaas-app i18n) — see SPEC "SHOTS" and REVIEW.md for the source of each string
   app: {
     clockMsg: "21:14", clock: "12:07", lockDate: "Četvrtak, 10. decembar", lockTime: "18:00", clockAfter: "18:01",
-    // auth.ts joinShop / qr / confirmShop + home.ts yourShop (the real in-app QR flow: QrScanner → ShopConfirmDrawer)
-    join: { title: "Pronađi svoj salon", scan: "Zatvori kameru", scanHint: "Na pultu ili ogledalu u salonu", hint: "Usmjeri kameru prema QR kodu u salonu.",
+    // round 5: the shop's CODE (auth.ts joinShop / confirmShop + home.ts yourShop + common.ts continue; join-shop.tsx → FormField →
+    // ShopConfirmDrawer). The app's "ili / Skeniraj QR kod" card and the friend-invite row are left out on purpose: the code is the one way in.
+    join: { title: "Pronađi svoj salon", intro: "Unesi kod svog salona ili skeniraj QR kod u salonu.", codeLabel: "Kod salona",
+      placeholder: "npr. FADEKING", noCode: "Nemaš kod? Pitaj svog frizera, nalazi se u profilu salona.", next: "Nastavi",
       label: "Tvoj salon", confirm: "Je li ovo tvoj salon?", message: "Termine ćeš zakazivati samo u ovom salonu. Kasnije ga možeš promijeniti na Profilu.",
       yes: "Pridruži se: {shop}", no: "Nije moj salon" },
     // send-push/copy.ts booking_reminder, kind evening (sent 18:00 shop time the day before): title + "<service> · <barber>, sutra u <time>"
@@ -184,8 +223,11 @@ window.Z = {
     days: ["Danas", "Sutra", "Pet 11.", "Sub 12.", "Pon 14."], // "Danas" = srijeda 9. decembar 2026
     times: ["15:30", "16:30", "17:30", "18:00", "18:30"], // the first slot matches Početna "danas u 15:30" / Kenan "danas od 15:30"
   },
-  mirrorCard: { lines: ["Zakaži preko", "Chairo"] },
-  endCard: { word: "Chairo", lines: ["{shop} · {address}", "Zakaži za par sekundi"], url: "chairo.app", drawDuration: 0.9, drawStagger: 0.07 },
+  // the printed card on the mirror: "Kod salona" + the code (big) + "Zakaži preko Chairo" (round 5: no QR anywhere)
+  mirrorCard: { label: "Kod salona", foot: "Zakaži preko Chairo" },
+  // end card = a collaboration lockup: "{shop}" wordmark × the Chairo chair + "Chairo", then two lines + chairo.app
+  // (the app itself declines the name — "na Chairu" — so "preko Chaira" would be the strict genitive; kept as the user wrote it)
+  endCard: { word: "Chairo", lines: ["Termine sad zakazuješ preko Chairo", "Kod salona: {code}"], url: "chairo.app", drawDuration: 0.6, drawStagger: 0.05 },
 
   // lib/screens.js reads window.CHAIRO when it loads (kept for the template; this film uses lib/dz.js, lifted from dizajn.html)
   booking: { appFont: "Plus Jakarta Sans", statusTime: "12:07", barbers: [], days: [], timesPick: [], done: { rows: [] } },
