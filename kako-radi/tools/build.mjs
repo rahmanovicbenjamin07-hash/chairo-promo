@@ -30,6 +30,17 @@ if (!Z.shops || !Z.shops[SHOP_ID]) throw new Error(`SHOP=${SHOP_ID}: no such sho
 Z.shop = { id: SHOP_ID, ...Z.shops[SHOP_ID], code: String(Z.shops[SHOP_ID].code).toUpperCase() };
 if (!/^[A-Z0-9-]{4,20}$/.test(Z.shop.code)) throw new Error(`${SHOP_ID}: code "${Z.shop.code}" is not a shop code (4–20 letters, digits or dashes)`);
 if (Z.shop.code.length > 10) console.warn(`⚠ ${SHOP_ID}: code "${Z.shop.code}" is longer than the 10 characters the layout was tested with: check the snapshots`);
+/* round 9 (v10): the shop's own recorded lines. A vo line with `shop: true` takes its file from Z.shop.voice.file and its
+   say / from / to / gap / fade (anything) from Z.shop.voice[<line id>], so every shop's build cuts ITS file with ITS words. */
+if (Z.vo.some((l) => l.shop)) {
+  let sv = Z.shop.voice;
+  if (!sv && Z.shop.test) { sv = Z.shops[Z.defaultShop].voice; console.warn(`⚠ ${SHOP_ID} (test entry) has no recording: using ${Z.defaultShop}'s voice lines`); }
+  if (!sv || !sv.file) throw new Error(`${SHOP_ID}: config.shops.${SHOP_ID}.voice.file is missing (the shop's recorded lines)`);
+  Z.shop.voice = sv;
+  // any other line may take a per-shop override too (e.g. v04: { gap } so the Zakaži stripe still lands on his word)
+  Z.vo = Z.vo.map((l) => (l.shop ? { ...l, file: sv.file, ...(sv[l.id] || {}) } : sv[l.id] ? { ...l, ...sv[l.id] } : l));
+  for (const l of Z.vo) if (l.shop && !l.say) throw new Error(`${SHOP_ID}: no say for ${l.id} in shops.${SHOP_ID}.voice`);
+}
 console.log(`shop: ${SHOP_ID} · ${Z.shop.name} · ${Z.shop.code}${Z.shop.address ? ` · ${Z.shop.address}` : ""}${Z.shop.test ? " (TEST entry)" : ""}`);
 const SR = 48000;
 const r3 = (v) => Math.round(v * 1000) / 1000;
@@ -87,9 +98,10 @@ const fold = (ch) => ch.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").r
    per-letter times (on the recording's clock) and its first/last spoken word. Edit distance (Needleman–Wunsch), so a
    transcriber that splits, merges or mishears words ("Zam si" for "Zamisli") still lands every script word on the right
    moment. A line whose letters mostly don't match stops the build. */
-function alignTake(vlines, wordsFile, label) {
+function alignTake(vlines, wordsFile, label, win) {
   const wj = JSON.parse(readFileSync(P(wordsFile), "utf8"));
-  const words = (Array.isArray(wj) ? wj : wj.words).filter((w) => !w.type || w.type === "word");
+  // win = [from, to] (s): only the words whose middle lies inside the line's cut (a file that holds several lines, round 9)
+  const words = (Array.isArray(wj) ? wj : wj.words).filter((w) => (!w.type || w.type === "word") && (!win || ((w.start + w.end) / 2 >= win[0] && (w.start + w.end) / 2 <= win[1])));
   // transcript letters, each with a time spread across its word
   const tc = [];
   words.forEach((w, wi) => {
@@ -147,7 +159,7 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   /* v9: line.file = this line's own take (instead of the {id} pattern). line.join = true: the line is the next stretch of the
      PREVIOUS line's take (same file): it starts exactly where that line's audio ends (gap ignored), no fades at the seam and
      one shared level, so the two read as one uninterrupted take (set the previous line's to + tail: 0 at a pause). */
-  const thr = 10 ** (-50 / 20);
+  const thr = 10 ** ((Z.voice.gate ?? -50) / 20); // voice.gate (dBFS peak): where the trim inside from / to finds the speech
   const decodeCache = {};
   let prevLine = null;
   for (const line of Z.vo) {
@@ -165,12 +177,14 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
     // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
     let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;
     let i1 = Math.min(audio.n, Math.round(((line.to ?? Infinity) / tempo) * SR)) - 1; while (i1 > i0 && !loud(i1)) i1--;
-    const [x0] = alignTake([line], wfile, file);
+    const [x0] = alignTake([line], wfile, file, [line.from ?? 0, line.to ?? Infinity]);
     const x = { ...x0, s0: x0.s0 / tempo, e1: x0.e1 / tempo, times: x0.times.map((v) => v / tempo) };
     const head = line.head ?? 0.015, tail = line.tail ?? 0.06;
     const pj = line.join ? lines[prevLine?.id] : null;
     if (line.join && (!pj || (prevLine.file ?? "") !== (line.file ?? ""))) throw new Error(`${line.id}: join needs the previous line on the same file`);
-    const trim0 = pj ? pj.trim1 : Math.max(0, i0 / SR - head), trim1 = Math.min(audio.dur, (i1 + 1) / SR + tail);
+    // round 9: from / to are hard cut points (chosen in the silences between words): the head / tail never reach past them
+    const lo = (line.from ?? 0) / tempo, hi = (line.to ?? Infinity) / tempo;
+    const trim0 = pj ? pj.trim1 : Math.max(0, lo, i0 / SR - head), trim1 = Math.min(audio.dur, hi, (i1 + 1) / SR + tail);
     t += pj ? 0 : (line.gap ?? 0.3);
     const start = pj ? pj.endExact : t;
     t = start + (trim1 - trim0);
@@ -250,15 +264,27 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   // the cache is keyed on the clean text, the times index into the same string
   lines[line.id] = { id: line.id, start: r3(start), end: r3(t), text: meta.text, times: st.map((x) => r3(start + x - trim0)), trim0, trim1, audio };
 }
+function wordAt(id, word) {
+  const ln = lines[id]; if (!ln) throw new Error(`no vo line "${id}"`);
+  if (typeof word === "number") {
+    const ws = [...ln.text.matchAll(/[\p{L}\p{N}]+/gu)], m = ws[word < 0 ? ws.length + word : word];
+    if (!m) throw new Error(`${id} has no word #${word}: ${ln.text}`);
+    return [ln, m.index, m[0].length];
+  }
+  const i = ln.text.indexOf(word);
+  if (i < 0) throw new Error(`cue word "${word}" is not in ${id}: ${ln.text}`);
+  return [ln, i, word.length];
+}
 const L = {
   endHold: Z.endHold,
   s: (id) => { if (!lines[id]) throw new Error(`no vo line "${id}"`); return lines[id].start; },
   e: (id) => { if (!lines[id]) throw new Error(`no vo line "${id}"`); return lines[id].end; },
-  w: (id, word) => {
-    const ln = lines[id]; if (!ln) throw new Error(`no vo line "${id}"`);
-    const i = ln.text.indexOf(word);
-    if (i < 0) throw new Error(`cue word "${word}" is not in ${id}: ${ln.text}`);
-    return ln.times[i];
+  // word: a string (its first occurrence) or a number (the n-th word, 0-based; negative counts from the end: −1 = the last word)
+  w: (id, word) => { const [ln, i] = wordAt(id, word); return ln.times[i]; },
+  // round 9: the moment that word ENDS (≈ its last letter + one letter's length), e.g. the code is typed as he finishes saying it
+  we: (id, word) => {
+    const [ln, i, len] = wordAt(id, word), a = ln.times[i], z = ln.times[i + len - 1];
+    return len > 1 ? z + (z - a) / (len - 1) : (ln.times[i + 1] ?? ln.end);
   },
 };
 const cues = Z.cues(L);
@@ -270,7 +296,7 @@ if (Z.maxLength && TOTAL > Z.maxLength) throw new Error(`film is ${TOTAL} s, ove
 // subtitles: one chunk per "|" part, from its first spoken letter to the next chunk
 const caps = [];
 Z.vo.forEach((line, li) => {
-  if (line.noCap) return;
+  if (line.noCap || Z.captions === false) return; // round 9: config captions: false = no subtitles at all
   const ln = lines[line.id], parts = line.say.split("|").map((s) => s.trim());
   const shown = (line.cap || line.say).split("|").map((s) => s.trim());
   const next = Z.vo[li + 1] ? lines[Z.vo[li + 1].id].start : TOTAL;
@@ -304,8 +330,9 @@ const TAU0 = Math.PI * 2;
    one source take (lines cut from the same file share ONE gain, so a take split into v05a/b/c keeps its own dynamics) or a
    join group; its loudness is measured over exactly the stretches the film uses, then it is gained to voice.lufs (default −19). */
 const TARGET_RMS = 10 ** (-19 / 20);
-const VO_LUFS = Z.voice.lufs ?? null;
+const VO_LUFS = Z.voice.lufs ?? null, lineGain = {};
 const voActive = new Uint8Array(Math.ceil(N / 480) + 1); // 10 ms blocks with speech (for ducking)
+const voDuck = new Float32Array(Math.ceil(N / 480) + 1).fill(1); // round 9: line.duck (dB, negative) pulls the music further down under that line
 // joined lines (line.join) share one level (measured over the whole group) and sit sample-exact after each other
 const grp = (ln) => (ln.joinOf ? grp(lines[ln.joinOf]) : ln.src ?? ln.id), gss = {}, gcnt = {}, endAt = {}, gainOf = {};
 function wavOf(file, Lc, Rc, n) {
@@ -329,6 +356,22 @@ if (VO_LUFS != null) {
     rmSync(tmp, { force: true });
     gainOf[G] = Number.isFinite(I) ? 10 ** ((VO_LUFS - I) / 20) : 1;
     process.stdout.write(`level ${lns.map((l) => l.id).join("+").padEnd(16)} ${I.toFixed(1)} LUFS → ${(20 * Math.log10(gainOf[G])).toFixed(1)} dB\n`);
+    /* round 9: voice.match = "line": on top of the file's gain, every line ≥ 0.45 s is matched to voice.lufs on its own (a phone take
+       drifts a little from line to line); the correction is capped at ±voice.matchMax dB (default 3) so his intonation survives.
+       Lines shorter than 0.45 s (too short for an R128 reading) keep the file's gain. */
+    if (Z.voice.match === "line") for (const ln of lns) {
+      if (ln.trim1 - ln.trim0 < 0.45) continue;
+      const j0 = idx(ln.trim0), n1 = idx(ln.trim1) - j0, L1 = new Float32Array(n1), R1 = new Float32Array(n1);
+      for (let k = 0; k < n1; k++) { L1[k] = ln.audio.L[j0 + k] * gainOf[G]; R1[k] = ln.audio.R[j0 + k] * gainOf[G]; }
+      const tmp1 = path.join(tmpdir(), `kako-radi-line-${process.pid}.wav`);
+      wavOf(tmp1, L1, R1, n1);
+      const I1 = ebur(tmp1);
+      rmSync(tmp1, { force: true });
+      if (!Number.isFinite(I1)) continue;
+      const mx = Z.voice.matchMax ?? 3, dB = Math.max(-mx, Math.min(mx, VO_LUFS - I1));
+      lineGain[ln.id] = gainOf[G] * 10 ** (dB / 20);
+      process.stdout.write(`      ${ln.id.padEnd(5)} ${I1.toFixed(1)} LUFS → ${dB >= 0 ? "+" : ""}${dB.toFixed(1)} dB\n`);
+    }
   }
 }
 for (const ln of Object.values(lines)) {
@@ -337,14 +380,15 @@ for (const ln of Object.values(lines)) {
 }
 for (const ln of Object.values(lines)) {
   const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), n = i1 - i0, G = grp(ln);
-  const g = gainOf[G] ?? (gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1);
+  const g = lineGain[ln.id] ?? gainOf[G] ?? (gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1);
   const o = ln.joinOf ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01), fo = idx(ln.fadeOut ?? 0.01);
   endAt[ln.id] = o + n;
   for (let k = 0; k < n && o + k < N; k++) {
     const env = Math.min(1, fi ? k / fi : 1, fo ? (n - k) / fo : 1);
     voL[o + k] += a.L[i0 + k] * g * env; voR[o + k] += a.R[i0 + k] * g * env;
   }
-  for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) voActive[b] = 1;
+  const dk = Z.vo.find((v) => v.id === ln.id)?.duck ?? 0;
+  for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) { voActive[b] = 1; voDuck[b] = Math.min(voDuck[b], 10 ** (dk / 20)); }
 }
 
 // (kako-radi: no synthesized sfx; every effect is a real file from assets/sfx)
@@ -486,7 +530,7 @@ if (M.synth) { reverb(rvL, muL, 0); reverb(rvR, muR, 23); }
   let g = 1; const aA = 1 - Math.exp(-1 / (0.07 * SR)), aR = 1 - Math.exp(-1 / (0.35 * SR));
   const look = idx(0.16);
   for (let i = 0; i < N; i++) {
-    const k = Math.floor((i + look) / B), tgt = voActive[k] ? Math.min(1, floor / rms[Math.min(nb - 1, k)]) : 1;
+    const k = Math.floor((i + look) / B), tgt = voActive[k] ? Math.min(1, floor * voDuck[k] / rms[Math.min(nb - 1, k)]) : 1;
     g += (tgt - g) * (tgt < g ? aA : aR);
     muL[i] *= g; muR[i] *= g;
   }
@@ -546,7 +590,7 @@ for (let pass = 0; pass < 3; pass++) {
 {
   const rows = [];
   for (const ln of Object.values(lines)) {
-    const at = `atrim=start=${ln.start}:end=${ln.end}`;
+    const pad = Math.max(0, (0.45 - (ln.end - ln.start)) / 2), at = `atrim=start=${Math.max(0, ln.start - pad)}:end=${ln.end + pad}`; // a line < 0.45 s: a 0.45 s window centred on it
     const v = ebur(P("assets/audio/vo.wav"), at), mu = ebur(P("assets/audio/music.wav"), at), fx = ebur(P("assets/audio/fx.wav"), at);
     rows.push({ id: ln.id, start: ln.start, end: ln.end, vo: v, music: mu, fx, margin: Math.round((v - mu) * 10) / 10, overFx: Math.round((v - fx) * 10) / 10 });
   }

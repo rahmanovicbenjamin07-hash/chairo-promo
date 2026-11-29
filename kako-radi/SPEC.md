@@ -69,11 +69,11 @@ SHOTS (by voice line):
   v03  (round 5) the mirror: the code card, sharp, readable ≈ 1.3 s ("Prvi put?") → the phone rises (the mirror racks out of
        focus) on "Pronađi svoj salon" / "Unesi kod svog salona ili skeniraj QR kod u salonu." / field "Kod salona" (focused,
        placeholder "npr. FADEKING") / "Nemaš kod? Pitaj svog frizera, nalazi se u profilu salona." / Nastavi / iOS keyboard. The
-       code is TYPED letter by letter over "…QR kod u salonu" (key lights + its pop-up, one soft key click per letter) →
+       code is TYPED letter by letter, the last letter as he finishes saying the code (key lights + pop-up, one soft key click each) →
        Nastavi (tap) → the keyboard drops as "Tvoj salon / Je li ovo tvoj salon?" comes up (shop row, message, "Pridruži se:
        {shop}" / "Nije moj salon") → tap Pridruži se (≈ on "nas") → Početna "Dobro došli u salon {shop}" → push into the phone.
        The app's "ili / Skeniraj QR kod" card, the camera and the friend-invite row are left out (the code is the one way in).
-       ·  VO (still "Skeniraj QR kod…": to be re-recorded), key clicks, 2 taps
+       ·  VO "Prvi put? Unesi naš kod {KOD} i odmah si kod nas.", key clicks, 2 taps
   v04  Početna: "Ćao Mirza", "Tvoj salon" Brko Barber card, stripe on "Zakaži termin", tap.
   v05  booking flow (use `lib/screens.js` flow; add a service step only if it matches the design board / app):
        barber Kenan → usluga → dan → vrijeme → "Zakaži".  ·  a tap sound per pick
@@ -90,11 +90,12 @@ SHOTS (by voice line):
        2.9 s as before. No voice on the end card.
 
 SOUND:
-Voice (round 4): ElevenLabs Eleven v3, voice "Sarah" (sharp, professional), one prompt per sentence with emotion tags
-(`snimak/tts/prompts.json`), one file per line (README §4 C), natural speed (no tempo change). Light clean-up only: high-pass
-80 Hz + a mild 2:1 compressor; every take level-matched to −19 LUFS; short fades, cuts in silence. The picture is timed from
-her words (gaps + cues in config.js). "Chairo" is spoken "Čero", spelled Chairo in subtitles; "QR" prompted "ku-er".
-(Rounds 1–3: edge-tts stand-in `bs-BA-GoranNeural`.)
+Voice (round 9): the user's own voice (native Bosnian, phone recordings, `snimak/ja/`, see NARACIJA.md): r01 = the shared lines,
+r02–r08 = one file per shop (v02 + v03). One file per line style (README §4 C): each line cut at the silences (from / to), tempo 1.0.
+Light clean-up only: high-pass 80 Hz, mild FFT de-noise, mild 2:1 compressor; level-matched to −19 LUFS (per file, then per line,
+±3 dB cap); short fades, no breaths or lip clicks. The picture is timed from his words (gaps + cues in config.js). He says the app
+"Čairo" (r04: "Čero"). No subtitles (config `captions: false`).
+(Rounds 1–3: edge-tts stand-in; rounds 4–8: an ElevenLabs stand-in, files kept in snimak/tts/, not used.)
 Music: energetic, ~108 BPM, PERCUSSION ONLY synthesized in tools/build.mjs (kick, claps, shaker, knuckle knocks,
 finger snaps, scissor snips) — no bass, no melody, no instruments (the user has asked before for no melodic music).
 Builds at the turn and at Zakazano, never drops out at a cut, ducked under the voice. One sound per story beat:

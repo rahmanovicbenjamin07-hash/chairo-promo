@@ -1,39 +1,48 @@
 # Chairo — "Kako radi" · narration
 
-<!-- The script, readable. config.js → vo[] is the machine copy: keep them identical. -->
+<!-- The script, readable. config.js → vo[] (+ shops[id].voice) is the machine copy: keep them identical. -->
 
-Spoken BY THE SHOP to its clients ("kod nas"). Film: 37.9 s (≈ 34.6 s of voice + gaps, 0.4 s hold, 2.9 s silent end card; max 42 s).
+Spoken BY THE SHOP to its clients ("kod nas"). Film (round 9, v10): 28.7–29.7 s depending on the shop (Stefan 29.17 s), max 32 s.
+No subtitles (`captions: false` in config.js; `true` brings them back).
 
-**Voice (round 4): ElevenLabs Eleven v3, voice "Sarah"** (sharp, professional), **one prompt per sentence** with emotion tags,
-3 takes each (`snimak/tts/prompts.json`, generator `tools/eleven-lines.mjs`; don't re-run it, it costs credits). `sNN.mp3` = the pick,
-`sNN-tN.mp3` = the takes, word times by ElevenLabs Scribe in the `.json` next to each file (all 12 transcribe word-perfect).
-Light clean-up only: high-pass 80 Hz + a mild 2:1 compressor, then every take is level-matched to −19 LUFS before the mix.
+**Voice (round 9): the user's own voice**, native Bosnian, phone recordings in `snimak/ja/`, word times by ElevenLabs Scribe in
+`rNN.json` next to each file. `r01.m4a` = every shared line, in order; `r02`–`r08` = one file per shop with its two sentences.
+Each line is cut out of its file at the silences between his words (`from` / `to`, seconds in the file), tempo 1.0 (his own pace).
+Light clean-up only: high-pass 80 Hz, mild FFT de-noise (afftdn 8 dB), mild 2:1 compressor; each file level-matched to −19 LUFS over
+the parts used, then each line ≥ 0.45 s matched on its own (±3 dB cap). (The old ElevenLabs takes in `snimak/tts/` are not used.)
 
-| # | id | take | prompt (tags not spoken) | Scene | Subtitle |
-|---|----|------|--------------------------|-------|----------|
-| 1 | v01 | s01 | [warmly] [confident] Ne moraš nas više zvati, ni čekati da odgovorimo na poruku. | the shop: the phone rings, nobody picks up → his unanswered message | yes (3 chunks) |
-| 2 | v02 | s02 | [excited] Termine kod nas sad zakazuješ preko aplikacije Čero. | turn: the chat dissolves, "Chairo" builds | yes (2 chunks), spelled "Chairo" |
-| 3 | v03a | s03 (to 0.78: no breath) | [playful] [curious] Prvi put? | the mirror with the QR card | yes |
-| 4 | v03b | s04 (70 ms fade on the final "s") | [confident] Skeniraj ku-er kod u salonu i odmah si kod nas. | scan → "Je li ovo tvoj salon?" → Pridruži se → Početna | yes, "QR" |
-| 5 | v04 | s05 (from 0.85: skips a stray sound) | [clear] [professional] Na Početnoj dodirni Zakaži termin. | Početna → Zakaži termin | no (the app talks) |
-| 6–8 | v05a / v05b / v05c | s06, ONE take cut at Sarah's own pauses (1.45 / 2.37 s, in −70 dB silence) | [upbeat] Odaberi frizera... uslugu... dan i vrijeme. | 1/3 Kenan · 2/3 Fade + brada · 3/3 Pet 11., 17:30 | no |
-| 9 | v06a | s07 | [satisfied] I to je to. | the full sentence on 3/3 → tap Zakaži · 20 KM | no |
-| 10 | v06b | s08 (to 1.22: no end click) | [excited] Zakazano! | Zakazano: the check pops, the stripe runs over "Zakazano" on the word | no |
-| 11 | v07 | **s09-t3** (take 1 stops mid-"k") | [reassuring] Uveče prije termina stiže ti podsjetnik. | lock screen, Četvrtak 10. decembar 18:00: "Sutra imaš termin" | no |
-| 12 | v08a | s10 | [playful] Ne stižeš? | the unlock | no |
-| 13 | v08b | s11 (70 ms fade on the final "š") | [calm] [professional] U Terminima ga pomjeriš ili otkažeš. | Termini → Pomjeri / Otkaži | no |
-| 14 | v09 | s12 | [warmly] [cheerful] Vidimo se u stolici. | the shop: Mirza in Kenan's chair | yes |
-| — | end | — | — | end card, no voice: Chairo · Brko Barber · Ferhadija 12 · Zakaži za par sekundi · chairo.app | — |
+| # | id | file · cut (s) | words | Scene |
+|---|----|----------------|-------|-------|
+| 1 | v01 | r01 0.05–3.30 | Ne moraš nas više zvati ni čekati odgovor na poruku. | the shop: the phone rings, nobody picks up → his unanswered message, "Viđeno" |
+| 2 | v02 | shop file | Termine kod **{SHOP}** sad zakazuješ u aplikaciji Čairo. | turn: the chat dissolves, the phone glides out as "Chairo" builds |
+| 3 | v03a | shop file | Prvi put? | the mirror with the code card |
+| 4 | v03b | shop file | Unesi naš kod **{KOD}** i odmah si kod nas. | the code typed (last letter as he finishes the code) → "Je li ovo tvoj salon?" → Pridruži se → Početna |
+| 5 | v04 | r01 3.54–5.36 (a lip click at 3.47 left out) | Dodirni Zakaži termin. | Početna → stripe + tap on "Zakaži termin" |
+| 6 | v05a | r01 5.52–6.71 | Odaberi frizera, | 1/3: tap Kenan on "frizera" |
+| 7 | v05b | r01 6.71–7.035 (a 0.1 s dip) | uslugu | 2/3: the service drum on "uslugu" |
+| 8 | v05c | r01 7.035–7.85 (no silence: cut on the u → i vowel change, 35 / 20 ms fades) | i vrijeme. | 3/3: day drum in the gap, time drum on "vrijeme" |
+| 9 | v06a | r01 7.88–8.85 | I to je to. | the full sentence → tap Zakaži · 20 KM |
+| 10 | v06b | r01 8.93–9.95 | Zakazano. | the check pops, the stripe runs over "Zakazano" on the word |
+| 11 | v07 | r01 10.06–12.15 | Uveče prije termina stiže podsjetnik. | lock screen 18:00, "Sutra imaš termin" on "podsjetnik" |
+| 12 | v08a | r01 12.25–13.08 (an inhale after it left out) | Ne stižeš? | tap the reminder → the app opens → the Termini tab |
+| 13 | v08b | r01 13.38–15.12 | Pomjeri ili otkaži u terminima. | Termini: stripes on "Pomjeri" / "otkaži" |
+| 14 | v09 | r01 15.465–17.08 (a lip click at 15.45 and a sound at 17.13 left out) | Vidimo se u stolici. | the shop: Mirza in Kenan's chair |
+| — | end | — | — | "{shop} × Chairo", Kod salona: {code}, chairo.app (2.7 s, no voice) |
 
-Wording: identical to the brief. Sarah's takes: s04 and s11 end mid-fricative in all three takes (the file stops while the "s" / "š"
-still sounds), so those two get a 70 ms fade-out instead of a hard stop.
+## Per shop (lines 2–3, `config.js → shops[id].voice`)
+| shop | file | v02 | v03a | v03b | v04 gap | he says |
+|------|------|-----|------|------|---------|---------|
+| stefan | r02 | 2.79–6.24 | 6.70–7.37 | 7.59–10.55 | 0.55 | "Barbershop Stefan", code "Mica" |
+| still | r03 | 1.34–5.31 | 5.65–6.35 | 6.49–9.47 | 0.55 | "frizerski salon Still", code "Still" |
+| eman | r04 | 0.59–4.13 | 4.53–5.19 | 5.555–8.14 | 0.57 | "Barbershop Eman", code "Eman", app **"Čero"** |
+| kila | r05 | 0.83–4.23 | 4.59–5.26 | 5.47–7.90 | 0.77 | "Barbershop Kila" (Scribe: "Kiva"), code "Lazar" |
+| beli | r06 | 0.76–4.23 | 4.43–5.05 | 5.28–7.82 | 0.59 | "Barbershop Beli **sada**", code "Beli" |
+| harun | r07 | 0.77–4.00 | 4.27–4.95 | 5.19–7.78 | 0.69 | "Barbershop Harun", code "Harun" |
+| zile | r08 | 0.83–4.17 | 4.43–5.10 | 5.36–7.94 | 0.65 | "Barbershop Zile", code "Zile" |
 
-Pronunciation: "Chairo" is read **"Čero"** (prompt + `say`), shown "Chairo" (`cap`). "QR" is prompted "ku-er"; Scribe hears "QR".
+The "put?" of every shop file is followed by an inhale; the v03a / v03b cuts leave it out. The app name: he says "Čairo" in six
+files and "Čero" in r04 (his choice, kept).
 
-## Another shop
-`config.js → shop: { name, address }`, then `npm run build` and render. The voice never says the shop's name.
-
-## Recording it yourself (alternative to Sarah)
-1. Quiet room (a wardrobe or a car works), phone 20 cm from your mouth, Voice Memos.
-2. One take, the whole script, top to bottom, ~0.5 s between lines. Don't stop on a mistake: start again.
-3. Save as `snimak/naracija.m4a`, then README → "Voiceover → C" (the picture re-times itself).
+## Re-recording a line
+Same phone, same room, half a second of silence around it. Put it in `snimak/ja/`, transcribe it (`node tools/transcribe.mjs <file>`),
+point the line's `file` / `from` / `to` at it, make `say` match what you said, `npm run build`. The picture re-times itself.

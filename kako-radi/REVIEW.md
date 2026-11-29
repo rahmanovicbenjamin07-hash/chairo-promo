@@ -3,6 +3,69 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 9 · 2026-11-29 · renders/v10.mp4 → renders/kako-radi-v10-final.mp4 (Barbershop Stefan master) + all 7 shops
+
+**Input:** replace the narration with the user's own voice, re-time the picture to it, remove the subtitles, and render every shop.
+
+**Voice source:** the user's phone recordings in `snimak/ja/`, with Scribe word times in the `rNN.json` files. `r01` holds every shared line.
+`r02`–`r08` each hold one shop's two sentences. Each line is cut from its file with `from` / `to`, in the silences between his words.
+Word alignment now only looks at the words inside a line's cut. **Tempo 1.0**: his own pace sets the length.
+- r01: v01 0.05–3.30 · v04 3.54–5.36 (a lip click at 3.47–3.50 is left out) · v05a 5.52–6.71 (a 0.1 s dip after "frizera") · v05b 6.71–7.035 ·
+  v05c 7.035–7.85 · v06a 7.88–8.85 · v06b 8.93–9.95 (his own pause before "Zakazano") · v07 10.06–12.15 · v08a 12.25–13.08 (the inhale
+  after it is left out) · v08b 13.38–15.12 · v09 15.465–17.08 (a lip click at 15.45 and a sound at 17.13 are left out).
+- **"uslugu i vrijeme" has no silence between the words.** v05b / v05c are cut on the u → i vowel change (7.035 s, found from the
+  1.8–3.2 kHz band), with a 35 ms fade-out and a 20 ms fade-in. There are no clicks: the sample step is under −59 dB. This is the one
+  cut that isn't in silence.
+- Shop files: every "Prvi put?" is followed by an inhale, and the v03a / v03b cuts leave it out. In r04 (eman), a 20 ms click before
+  "Unesi" is skipped (from 5.555). Every take matches the script; none needed a re-take. He says "Čairo" in six files and "Čero" in
+  r04. He says "sada" in r06 and "Still" / "Lazar" as the codes. Each shop's `say` is in `shops[id].voice`.
+- Clean-up: high-pass 80 Hz, `afftdn` 8 dB (the rooms sit at about −60 dBFS) and a 2:1 compressor, with no EQ. Each file is matched to
+  −19 LUFS over the parts used, then each line ≥ 0.45 s is matched on its own, capped at ±3 dB (r01 corrections ran from −1.3 to +1.1 dB).
+  Shop lines and shared lines come out at the same −19.0 LUFS.
+
+**Re-timed (all cue-based, config.js)**
+- The code is typed so that the **last letter lands as he finishes saying the code** (`L.we`, word 3 of v03b). Then Nastavi → the
+  sheet (≥ 0.8 s). The join → push → stage chain is laid out **back from "Zakaži"**: the stage lands ≥ 0.45 s before the stripe.
+  The gap before v04 is set per shop (0.55–0.77 s), so the stripe is on his word in all 7 shops (`zStripe − zWord = 0`).
+- The turn is timed back from "Chairo": the phone leaves the frame as the word starts to build. His v02 opens with the shop's name,
+  and timing the turn from the line start had left about 0.6 s of empty cream frame.
+- The picks land on "frizera", "uslugu" and "vrijeme". He no longer says "dan", so the day drum rolls in the gap before "i vrijeme" (v05c gap 1.15 s).
+- The check pops on "Zakazano." (v06b gap 0.3). The reminder drops in on "podsjetnik".
+- **Termini** opens in the gap after "Ne stižeš?", because "Pomjeri" now comes first. The stripes run on "Pomjeri" and "otkaži".
+- "Halo?" waits until the first "Viđeno" has fully read (his v01 is quicker). This fixed a gsap tween overlap.
+- Old cue words are gone ("odgovorimo", "aplikacije", "Čero", "QR", "salonu", "dan", "pomjeriš", "otkažeš"). New helpers: `L.w(id, n)`
+  for the n-th word (−1 = last) and `L.we` for a word's end.
+- **Captions off:** `captions: false` in the config; `true` brings them back. The end card went from 2.2 to 2.7 s, so each closing line reads ≥ 2 s.
+- Build: `shops[id].voice` and `shop: true` lines, `from` / `to` as hard bounds, `voice.gate`, `voice.match: "line"`, `line.duck`
+  (v05b −6 dB: a kick lands on that short word in some shops). `final.mjs` now re-encodes through an oversampled limiter if the AAC
+  goes over −1 dBTP (kila went from −1.9 to −0.6 dBTP on encode).
+
+**Measured**
+| shop | final | length | LUFS | true peak | voice over music (min) |
+|------|-------|--------|------|-----------|------------------------|
+| stefan (master) | kako-radi-v10-final.mp4 / kako-radi-stefan-final.mp4 | 29.20 s | −14.0 | −1.9 | 11.1 dB |
+| still | kako-radi-still-final.mp4 | 29.77 s | −14.1 | −1.5 | 12.0 dB |
+| eman | kako-radi-eman-final.mp4 | 28.93 s | −14.1 | −1.7 | 10.9 dB |
+| kila | kako-radi-kila-final.mp4 | 28.80 s | −14.3 | −2.4 (limiter −3.5 dBFS) | 10.7 dB |
+| beli | kako-radi-beli-final.mp4 | 28.77 s | −14.1 | −1.8 | 11.7 dB |
+| harun | kako-radi-harun-final.mp4 | 28.73 s | −14.1 | −1.7 | 11.9 dB |
+| zile | kako-radi-zile-final.mp4 | 28.80 s | −14.1 | −1.7 | 11.2 dB |
+
+- `npm run check`: **0 errors**. The end-card `line_unread` warnings are gone. The older layout / type-floor warnings are unchanged.
+- Frame audit (master, all frames): no stills ≥ 0.5 s. The only hard changes are the 4 cuts (1.60, 6.83, 24.50, 26.50 s). The phone
+  rise peaks at 23 per frame, as in v9.
+- Every line start and end in vo.wav is clean: first and last 5 ms ≤ −61 dB, no sample steps (except the v05b / v05c vowel cut above).
+- One frame per shop at the last typed letter (`snaps/v10/shops/code-typing.jpg`): the right sign, card and typed code in all 7.
+  Snapshots are in `snaps/v10/s/` and `snaps/v10/turn/`. Contact sheet: `snaps/v10/contact-sheet-1.jpg`.
+
+**Not verified:** **nobody has listened yet.** That includes the u → i cut, the denoise (no artefacts are expected at 8 dB, but none
+were heard), the per-line level matching and his voice against the 118 BPM groove. It hasn't been watched on a phone either.
+
+**Weakest moment:** "uslugu … i vrijeme". The cut is mid-flow, with a 1.15 s gap between the two halves. During the gap the screen
+pushes to 3/3 and the day drum rolls. On paper it reads like a natural listing pause; by ear it may sound clipped. If it does, the fix
+is to re-record "Odaberi frizera, uslugu, i vrijeme." with a small pause after "uslugu". Runner-up: the code card on the mirror is alone
+for only about 0.8 s ("Prvi put?") before the phone rises.
+
 ## Round 8 · 2026-11-29 · renders/v9.mp4 → renders/kako-radi-v9-final.mp4 (Barbershop Stefan master)
 
 **Your note:** "Everything is good, I like how the video looks, but you need to improve the pace. It needs to be MUCH faster."
