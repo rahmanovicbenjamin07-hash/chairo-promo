@@ -33,7 +33,7 @@ Read once, summarise for the subagents:
 ### 1. Brainstorm (opus)
 Give it only `context.md`. Ask for **15 pitches** (TEST: 5), numbered, each:
 `<who feels what> → <which real app feature fixes it> · hook: "<first line, Bosnian>" · format: <reference film>`.
-Rules for it: real features only (app truth), about 60 % barber-side and 40 % client-side, at least 5 different
+Rules for it: real features only (app truth), about 90 % barber-side (the audience is barbers; client-side features only as the barber's win), at least 5 different
 features and 4 different formats (phone-led, flat illustrated, 3D room, paper/beat grid, footage-led,
 comment-bait CTA). Nothing from Never do, nothing that repeats an existing film or a dropped card.
 

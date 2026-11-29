@@ -18,6 +18,8 @@ If this file conflicts with the playbook's reference files, this file wins.
 - Earlier SPECs: dark empty void, glow, decorative gradients, pill chips, everything fading up at once, text moving while read, logo in a corner, emoji in titles, fake HUD, WhatsApp/Viber/iMessage look.
 - Stepped / "wait then jump" motion, sped-up characters, effects vanishing in one frame, two copies of a character on screen.
 
+- 2026-11-29: client-targeted videos (hook aimed at someone who books haircuts, benefit for the client) — marketing films are for BARBERS. See Standing preferences.
+
 ## Keep doing (user likes)
 <!-- YYYY-MM-DD: what — context -->
 - 2026-11-28: energetic music by default (poziv v2: 108 BPM, kick + claps + shaker, 8th-note bass, lifts on beats, biggest at CTA, duck voice ~−11 dB) — "right now".
@@ -32,6 +34,7 @@ If this file conflicts with the playbook's reference files, this file wins.
 - Variants side by side (`-b`, `-c` folders or branches), never overwriting.
 
 ## Standing preferences
+- 2026-11-29: audience is barbers/shop owners, not clients. Every marketing video shows a benefit for the barber (time, money, calm, full chairs). Client-side features only as seen through the barber's win. Idea rounds: ~90 % barber-side, hook speaks to the barber.
 - B-roll is made by the user. Never generate it unless asked.
 - Polish and fluid motion over speed.
 - Free tools first. Higgsfield only when the user asks.
