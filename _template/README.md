@@ -177,7 +177,9 @@ Scribe, which was spot on. It costs a few cents a run.
 - Put text where the eye already is (on or right next to the action), never parked at the top of the frame.
 - During an app demo **the app does the talking**: no titles or subtitles above the phone. Steer the eye *on the screen*:
   the header shows first (so you know which screen it is), then a **white stripe** passes over the key text
-  (the text keeps its colour). No red circles.
+  (the text keeps its colour). No red circles. The stripe is a bright, soft-edged, slightly skewed white band (~40–60 %)
+  that sweeps ACROSS and leaves, drawn behind the text: never a band resting on the row (it reads as a grey selection box),
+  never a ring around a filled button (sweep inside the button, behind its label, a little lighter).
 - No running labels and no closing slogans on top of the action. Text never moves while it's being read.
 - Subtitles: solid dark box just below the centre, in the safe zone, only on the problem/story part.
 

@@ -3,6 +3,135 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 7 · 2026-11-29 · renders/v8.mp4 → renders/kako-radi-v8-final.mp4 (Barbershop Stefan master)
+
+**Input:** the orchestrator's review of v7 (3 fixes). Not touched: the narration audio and words, the captions, the opening speed,
+no ElevenLabs.
+
+**Changed**
+1. **No chair in the mirror / typing shots (8.2–14.5 s).** Scaled to 0.58 it read as a toy. `#chair` is hidden from `c.mirror` and
+   back (full size) at `c.stage`, so the hook and S9 keep it. To fill the mirror's lower part, the glass now reflects the room
+   behind the camera: the same brass rail + tile wainscot, smaller and washed out (opacity ≈ .22–.5). The rail is at y 922, the tiles
+   below it. This is also in S1 / S9, where the people cover it. The card leads a calm, light frame.
+2. **Phone framing while typing:** `FLOATR` / `FLOATT` 1.26 / 1.3 → **1.18 / 1.21**, centre y 836 → 860. The phone now runs from about
+   y 336 to 1384, the code field sits at about y 590 (level with the card) and the keyboard at about 900–1190. The rise is now **one
+   baked move**: an out-ease 1 − (1 − u)^2.5 over 0.72 s plus the sine creep added on top, so there is no settle-and-restart at the
+   join. The camera pull-back is 0.85 → 1.0 s and starts 0.07 s earlier, which makes it a little calmer. `phoneSet` and the caption
+   are unchanged.
+3. **Notification → app (29.29–29.86 s):** the card keeps its frosted look and presses to 0.97 (0.1 s). The tap dot fades out at the
+   press (`tap(p, t, out, outD)`). The app's real screen, scaled to the card's width (0.949) and cropped to the card's rect,
+   dissolves over the card in 2 frames. Then it grows to full screen in one power3.out move (0.42 s): scale 0.949 → 1 about the
+   card's centre, crop → the full screen, corners 24 → 55 px. Its content (the face, 17:30) is there from the first frame, so there
+   is no dark slab and no dot left on the wallpaper.
+
+**Measured**
+- final: **39.07 s** (1172 frames), **−14.1 LUFS, true peak −1.2 dBTP** (same as v7). `npm run check`: **0 errors**.
+- Frame audit of the delivery file (all frames, 180×320): **no 1-frame spikes, no still ≥ 0.5 s**. Hard changes happen only at the
+  4 cuts. The 9.47–10.2 rise + pull-back is one smooth bell (peak 18.6 per frame, v7 13–20). 29.33–29.87 is the app opening
+  (peak 17.1, one bell).
+- Snapshots: `snaps/v8/sA–sE.jpg` (8.6 / 9.5–9.9 / 10.9–13.5 / 29.3–29.85); contact sheet `snaps/v8/contact-sheet-1.jpg`
+  (24 frames of the final, including 29.45 = the app inside the card).
+- Per-shop fit (`npm run shops:snap`, the 7 shops, `snaps/shops/<id>.jpg`, stacked in `snaps/shops/all-shops-v8.jpg`): every name fits the
+  wall sign and the end-card plate, every code fits the card, the typed field and "Kod salona: …"; the smaller typing phone keeps
+  the code readable beside the card for all 7. The project was rebuilt for `stefan` afterwards.
+
+**Not verified:** not heard (the audio is unchanged) and not watched on a phone. During the rise the phone briefly crosses the
+card's lower corner (9.7–9.8 s, in motion).
+
+**Weakest shot now:** the words vs the picture in the join scene ("Skeniraj QR kod" over a typed code) until that line is
+re-recorded. Visually, the 9.5–10.1 s rise + pull-back is still the busiest move in the film, though now smoother.
+
+## Round 6 · 2026-11-29 · renders/v7.mp4 → renders/kako-radi-v7-final.mp4 (Barbershop Stefan master)
+
+**Input:** `handoffs/critique-6.md` (11 ranked fixes from the orchestrator). Not touched, as asked: the narration audio and its
+words, the captions, the opening speed. No ElevenLabs call. Kept on purpose (critique): "Dobro došli u salon…" and "Fade, brade".
+
+**Changed (ranked as in the critique)**
+1. **Stripes** (Zakazano label, the headline, Dan, the reminder, Pomjeri / Otkaži): `stripe()` rewritten. A bright, soft-edged
+   white band (55 % peak, gradient edges, skewX −18°, 70–120 px wide) **sweeps across the row and leaves** (sine.inOut, 0.38–0.7 s);
+   nothing rests on the text any more. It is drawn **behind** the text (z −1 in an isolated element), so the text keeps its full
+   colour. Rows with no fill of their own (the label, the headline, Dan) get the band in a clip 26 / 12 px bigger than the row with
+   a soft mask on all four sides (a passing sheen, not a box the size of the text); filled pills / the notification keep it inside
+   their own rounded shape. The round-5 0.6 → 1 brighten on "Zakazano" stays (the label is never washed out).
+2. **"Zakaži termin":** the outline ring and the grey bar are gone (the old "behind" clip mode is deleted). The same sweep runs
+   **inside the button, behind its label**, lighter (42 %) so the white label keeps its contrast while it passes.
+3. **Mirror 8.2–9.5 s:** the chair stands further back in this scene (scaled 0.58 from its base, S4 only; full size again in S9
+   where Mirza covers it): only the headrest + the top of the back show in the bottom ≈ 25 % of the frame, under "Prvi put?";
+   mirror glass + the card lead. The shop phone is no longer on the counter after the hook (it peeked out beside his phone).
+4. **Code legibility while typing:** as the phone rises, the camera eases back and left (scale 2.36 → 1.55, 0.85 s, the same move
+   as the phone's rise) so the **code card sits left of the phone at the height of the "Kod salona" field**, only slightly soft
+   (blur 2.5 px, was 18) and readable for the whole typing; the phone floats right of centre (x +150) — no copy of the card.
+   The full rack focus (18 px) now happens in the push. **Nastavi's tap dot** sits right of the label (+92 px), the label reads.
+5. **End card = two brands meeting:** the shop's mark is now **its green sign plate with the brass inlay** (the same drawing as the
+   wall sign, shared `plate()`, ×1.9), the name in cream capitals (two lines when one line would be < 56 px). The **× is 108 px**
+   (was 72) and **bolder** (11.7 px stroke at full cream, was 8.6 px at 70 %). The cluster is **centred** (≈ 645–1485, centre ≈ 1065;
+   nothing below 1500). Hierarchy: lockup → **"Kod salona: MICA"** (code 68 px 800, label 41 px; it fades in first, right after
+   the lock) → the slogan **"Termine sad zakazuješ u aplikaciji Chairo"** (one line, ≤ 40 px) → chairo.app (34 px).
+   The mirror card's foot is now just the brand: the chair mark + **"Chairo"** (800, 16 px); "Zakaži u aplikaciji Chairo" does not fit
+   the 196 px card at a readable size.
+6. **"Viđeno":** the string was already "Viđeno" (U+0111, rendered by Inter latin-ext); at the old phone size the đ's bar was
+   1 px and read as "Videno". With the push-in (item 10) + 21 → 22 px it is ≈ 35 px on screen; the bar is clearly visible
+   (zoom still `snaps/v7/z/`).
+7. **26.37–26.43 status bar:** the whole status bar now fades out with the screen (0.2 s) and back in with the lock screen.
+8. **29.3–29.9 reminder → app:** a **tap on the notification** (dot + soft click + haptic: `cues.tapNf` in `taps`), the card
+   presses (0.97) and **the app opens out of it**: Početna with the booking grows from the notification's rectangle to the full
+   screen (clip-path, 0.5 s power3.inOut, opaque, over the lock screen), its content fades + settles in (0.92 → 1); the lock clock
+   fades as it goes. The wallpaper slide-up is gone.
+9. **14.1 s mirror → app:** no wipe. The stage **cross-blurs** in over the blurred shop (fades up at the shop's 18 px blur, then
+   comes into focus at the stage start), and its wall / floor line **rides on the shop's horizon** (the counter's top edge): the
+   push now lands the counter edge on y 1322, and the stage's line is moved by the same eased amount (power2.inOut, 0.8 s), so it is
+   one continuous line, no jump. The floor shadow fades up with the stage.
+10. **Messenger 2.0–6.0 s:** pushed in: the phone is 56 → 58.5 % of the frame width (scale 1.56 → 1.62, top 198 → 180, whole phone
+    in frame); bubbles are bottom-anchored like a real messenger. A **second bubble "Halo?"** arrives at 3.32 s ("…poruku"), the
+    first one moves up, "Viđeno" leaves it and comes back under "Halo?" at 3.82 s (both seen, no reply). The glide-out ends lower
+    (y 1740) so the bigger phone clears the frame. The subtitle box sits over the phone's empty input bar.
+11. **Turn 6.0–8.2 s:** the **chair mark draws itself** (stroke by stroke, 0.6 s, the end card's mark) above "Chairo", landing
+    with the letters; the lockup (mark + word + the thin bar, kept) is **centred** in the frame and **pushes in continuously**
+    (scale 0.95 → 1.05, linear, until the cut).
+
+**House rule** (README §5 + `_template/README.md`): the white stripe sweeps across and leaves, behind the text; never a resting
+band, never a ring around a filled button.
+
+**Measured** (the Stefan master; SHOP=stefan)
+- length **39.05 s** (1172 frames), unchanged; no cue that the voice drives moved. New cues (config.js): `halo` (v01 "poruku" −0.22 =
+  3.32 s), `seen2` (3.82), `turnLogo` (6.39), `tapNf` (29.29), `openApp` (29.39); `taps` has the notification tap.
+- final (`renders/kako-radi-v7-final.mp4`): **−14.1 LUFS, true peak −1.2 dBTP** (round 5: −1.8; the extra tap click). Voice over
+  music still **12.3–15.1 dB** per line; v08a's fx stem now −28.6 LUFS (the notification tap under "Ne stižeš?").
+- `npm run check`: **0 errors**. Warnings: 55 safe-zone flags (the checker's platform bands; +10 vs round 5 from the bigger
+  messenger phone, the card beside the phone at x ≈ 30–340 and the end card's new positions — everything is above y 1500),
+  `negative_z_index` (the stripe, by design), `first_frame_empty` (frame 0 is the shop: the thumbnail, by design),
+  `text_below_floor` (the shop phone's "Dolazni poziv", texture). The sign's top text is cropped ≈ 6 px at the frame top while he
+  types (soft background, info level).
+- **frame audit** of the delivery file (all 1172 frames, 180×320): **no 1-frame spikes, no still stretch ≥ 0.5 s**. Hard changes
+  only at the 4 cuts (2.00, 8.20, 33.80, 36.17 s); the rest is continuous motion: 9.50–9.93 (the phone rises while the camera
+  eases back to put the card beside it: the busiest move in the film, 13–20 per frame, no step), 13.93–14.13 (the push + the
+  cross-blur), 17.03–17.17 (the 1/3 push), 29.63–29.67 (the app opening out of the notification).
+- ±3-frame strips (`snaps/v7/strips/strip-f<frame>.jpg`): "Halo?" arrives (100), the phone up + reframe (286), the cross-blur (420),
+  the screen sleeps (791: the status bar goes dark with it), the tap → the app opens (883, 889).
+- contact sheet: `snaps/v7/contact-sheet-1.jpg` (24 frames of the final file); working stills `snaps/v7/a … e`, zooms `snaps/v7/z*`.
+- The first render of this round is kept as `renders/old/v7-draft1.mp4` (+ `renders/old/kako-radi-v7-draft1-final.mp4`): its audit
+  found "Viđeno" fading over the rising "Halo?" for 3 frames and the app's content showing for 2 frames inside the notification
+  before its fade. Fixed ("Viđeno" leaves before "Halo?" rises; the window is opaque before the content fades in), re-rendered.
+- **Per-shop fit** (`node tools/render-shops.mjs --snap` for the 7 shops + `_long`, no renders; `snaps/shops/<id>.jpg`, all stacked
+  in `snaps/shops/all-shops-v7.jpg`): every name fits the wall sign and the new end-card plate. Two-line plates: Barbershop
+  Stefan / Eman / Harun, **Frizerski Salon “STILL”** (FRIZERSKI / SALON “STILL”, curly quotes rendered) and the 27-character test
+  name; one-line plates: Barbershop Kila / Beli / Zile. Codes STILL / LAZAR / HARUN / GENTLEMAN1 fit "Kod salona: …" on one line,
+  the card and the typed field. The project was rebuilt for `stefan` afterwards.
+
+**Not verified: I can't hear.** The new tap on the notification is measured, not listened to. The narration still says "Skeniraj
+QR kod u salonu" over the typed code (unchanged, as asked). Not watched on a phone.
+
+**Weakest shot now:** words vs picture in the join scene (9.4–13.7 s) is still the one contradiction until the line is
+re-recorded. Visually: the reframe at 9.5–9.9 s (the phone rises while the camera pulls back 2.36 → 1.55 to park the card beside
+it: smooth but busy) and, in the typing shot, the smaller chair beside the cup reads a little toy-like. Runner-up: the Zakazano
+label's sweep is small (the label is 70 px wide), so it is the least visible of the stripes.
+
+**Edit points (new):** messenger → `config.js chat.out2` + cues `halo` / `seen2`, film.js `FLOAT` / `FLOAT2`; turn lockup →
+`#tw-logo` (index.html) + cue `turnLogo`; join scene camera → film.js S4 block (`MB`, `MB2`, `MP`, `HZ`, `MID`), the chair's scale
+there; the stage cross-blur → `#stagefocus`; stripes → `stripe(sel, t, d, { pad, alpha })`; notification → app → cues `tapNf` /
+`openApp`; end card → film.js end-card block (`PW`, `PK`, `XH`, `stack`), the shared sign drawing → `plate()` / `signLayout()`.
+
+
 ## Round 5 · 2026-11-29 · renders/v6.mp4 → renders/kako-radi-v6-final.mp4 (= the Barbershop Stefan version)
 
 **Your notes** (round 4 → 5, translated):

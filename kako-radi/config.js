@@ -96,6 +96,9 @@ window.Z = {
     c.buzzes = [0.02];                             // one long buzz (buzz-1.59.wav) under the hook shot: nobody picks up
     c.cutMsg = L.w("v01", "ni") - 0.12;            // cut: Mirza's phone, the chat with the shop
     c.seen = L.w("v01", "odgovorimo") - 0.05;      // "Viđeno" under his bubble, no reply
+    // round 6: a second unanswered bubble ("Halo?") a moment later, also "Viđeno": the frustration
+    c.halo = L.w("v01", "poruku") - 0.22;          // "Halo?" slides in under the first bubble (the first one moves up)
+    c.seen2 = c.halo + 0.5;                        // … and is "Viđeno" too
     // 2. turn: the chat empties, the phone glides out in ONE eased move, the room fades to plain paper, "Chairo" builds
     c.dissolve = L.s("v02") + 0.3;                 // the bubble + "Viđeno" dissolve (v4: Sarah's v02 is longer, so the turn starts later)
     c.turn = c.dissolve + 0.3;                     // the phone starts its glide down (accelerating, power2.in)
@@ -105,6 +108,7 @@ window.Z = {
     c.chairo = L.w("v02", "aplikacije") - 0.05;    // "Chairo" builds letter by letter (the room is plain cream by now)
     c.chairoLand = Math.max(c.chairo + 0.78, L.w("v02", "Čero") + 0.3); // the word is up AND spoken: the subtitle ends, the big word holds alone
     c.bar = c.chairo + 0.42;                       // the thin bar draws under the letters
+    c.turnLogo = c.chairo - 0.08;                  // round 6: the chair mark draws itself above the word (the end card's mark)
     c.build1 = L.w("v02", "Čero");                 // music: claps + four on the floor from here
     // 3. the mirror (round 5: the shop's CODE, no QR): the code card on the mirror → "Pronađi svoj salon", the code typed into
     //    "Kod salona" letter by letter → Nastavi → "Je li ovo tvoj salon?" → Pridruži se → Početna
@@ -153,7 +157,9 @@ window.Z = {
     c.notif = L.w("v07", "podsjetnik") - 0.4;      // "Sutra imaš termin" drops in
     c.nStripe = c.notif + 0.55;                    // stripe over the reminder text
     // 8. move or cancel
-    c.unlock = L.s("v08a");                        // clock + reminder fade, the lock screen slides up → Početna with the booking
+    c.unlock = L.s("v08a");                        // round 6: he taps the reminder → the app opens out of the notification (Početna with the booking)
+    c.tapNf = c.unlock + 0.06;                     // the tap on the notification (dot + soft click)
+    c.openApp = c.tapNf + 0.1;                     // the app grows out of the notification
     c.tapTab = L.w("v08b", "Terminima") - 0.08;    // the calendar tab in the bottom menu
     c.tmIn = c.tapTab + 0.16;                      // Termini (the card stays where it is, the header slides)
     c.pStripe = L.w("v08b", "pomjeriš") - 0.18;
@@ -173,7 +179,7 @@ window.Z = {
     c.endLine2 = c.lock + 0.1;                     // "Kod salona: <code>"
     c.endUrl = c.lock + 0.14;                      // chairo.app
     // one tap sound per tap (click + haptic), one soft key click per typed letter, one soft click per drum landing
-    c.taps = [c.tapNext, c.join, c.tapZ, c.tapKenan, c.n1, c.n2, c.tapTab];
+    c.taps = [c.tapNext, c.join, c.tapZ, c.tapKenan, c.n1, c.n2, c.tapNf, c.tapTab];
     c.haptics = [c.tapBook];
     c.ticks = [c.swipeS + 0.42, c.swipeD + 0.46, c.swipeT + 0.46];
     return c;
@@ -202,7 +208,7 @@ window.Z = {
   colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", warm: "#AFC4A3",
     terracotta: "#C4683F", tile: "#2E7A6C", brass: "#C9A15A", sage: "#C9D6C3", stage: "#E9E3D3" },
   // the generic messenger (v01): not WhatsApp / Viber / iMessage
-  chat: { out: "Imaš li slobodno sutra?", at: "21:14", seen: "Viđeno" },
+  chat: { out: "Imaš li slobodno sutra?", out2: "Halo?", at: "21:14", at2: "21:14", seen: "Viđeno" },
   // real app copy (bsaas-app i18n) — see SPEC "SHOTS" and REVIEW.md for the source of each string
   app: {
     clockMsg: "21:14", clock: "12:07", lockDate: "Četvrtak, 10. decembar", lockTime: "18:00", clockAfter: "18:01",
@@ -223,11 +229,12 @@ window.Z = {
     days: ["Danas", "Sutra", "Pet 11.", "Sub 12.", "Pon 14."], // "Danas" = srijeda 9. decembar 2026
     times: ["15:30", "16:30", "17:30", "18:00", "18:30"], // the first slot matches Početna "danas u 15:30" / Kenan "danas od 15:30"
   },
-  // the printed card on the mirror: "Kod salona" + the code (big) + "Zakaži preko Chairo" (round 5: no QR anywhere)
-  mirrorCard: { label: "Kod salona", foot: "Zakaži preko Chairo" },
+  // the printed card on the mirror: "Kod salona" + the code (big) + the chair mark + "Chairo" (round 5: no QR anywhere;
+  // round 6: "Zakaži preko Chairo" → just the brand: "preko Chairo" is ungrammatical and "u aplikaciji Chairo" does not fit the card)
+  mirrorCard: { label: "Kod salona", foot: "Chairo" },
   // end card = a collaboration lockup: "{shop}" wordmark × the Chairo chair + "Chairo", then two lines + chairo.app
-  // (the app itself declines the name — "na Chairu" — so "preko Chaira" would be the strict genitive; kept as the user wrote it)
-  endCard: { word: "Chairo", lines: ["Termine sad zakazuješ preko Chairo", "Kod salona: {code}"], url: "chairo.app", drawDuration: 0.6, drawStagger: 0.05 },
+  // round 6: "Termine sad zakazuješ u aplikaciji Chairo" (never declines the name; "preko Chairo" was ungrammatical)
+  endCard: { word: "Chairo", lines: ["Termine sad zakazuješ u aplikaciji Chairo", "Kod salona: {code}"], url: "chairo.app", drawDuration: 0.6, drawStagger: 0.05 },
 
   // lib/screens.js reads window.CHAIRO when it loads (kept for the template; this film uses lib/dz.js, lifted from dizajn.html)
   booking: { appFont: "Plus Jakarta Sans", statusTime: "12:07", barbers: [], days: [], timesPick: [], done: { rows: [] } },

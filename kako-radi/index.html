@@ -43,12 +43,15 @@
       #sc-room { z-index: 2; background: #EFE4CF; visibility: hidden; }
       #roomcam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
       #veil { position: absolute; inset: 0; background: #EFE4CF; opacity: 0; }
-      #turnword { position: absolute; left: 0; right: 0; top: 560px; display: flex; flex-direction: column; align-items: center; }
+      /* round 6: the turn lockup = the chair mark (draws itself) above "Chairo" + the bar, centred in the frame, slowly pushing in */
+      #turnword { position: absolute; left: 0; right: 0; top: 0; height: 1920px; padding-bottom: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; transform-origin: 540px 885px; }
+      #tw-logo { position: relative; width: 220px; height: 196px; margin-bottom: 40px; overflow: visible; }
+      #e-shop svg { position: relative; }
       #tw-word { font-weight: 800; font-size: 236px; letter-spacing: -11px; line-height: 1; color: #141414; white-space: nowrap; }
       #tw-word .l { display: inline-block; opacity: 0; }
       #tw-bar { width: 640px; height: 14px; margin-top: 34px; border-radius: 7px; background: #C4683F; transform-origin: 0 50%; transform: scaleX(0); }
       /* ---- the app stage (S5–S8) ---- */
-      #sc-stage { z-index: 3; background: #C9D6C3; visibility: hidden; }
+      #sc-stage { z-index: 3; visibility: hidden; } /* round 6: no section fill — the stage cross-blurs in over the shop (#stagefocus) */
       #stagecam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
 
       /* ---- the phone (one phone for the whole film); v4: no hand — in the story shots it floats in the centre ---- */
@@ -64,10 +67,10 @@
       .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
       .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 43;
         background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
-      /* the white stripe: a soft-edged white band BEHIND the text (z −1 inside an isolated element), the text keeps its colour */
-      /* the white stripe (round 2): crisp — a solid 52 % white band with a 6 px soft rim, behind the text (z −1), the text keeps its colour */
-      .wave { position: absolute; top: -2px; bottom: -2px; left: 0; width: 140px; z-index: -1; border-radius: 10px; opacity: 0; pointer-events: none;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.52) 6px, rgba(255, 255, 255, 0.52) calc(100% - 6px), rgba(255, 255, 255, 0)); }
+      /* the white stripe (round 6): a bright, soft-edged, slightly skewed white band that PASSES across the row (never rests on it),
+         drawn BEHIND the text (z −1 inside the isolated row), so the text keeps its full colour */
+      .wave { position: absolute; top: -12px; bottom: -12px; left: 0; z-index: -1; opacity: 0; pointer-events: none; transform: skewX(-18deg);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, var(--wo, 0.55)) 38%, rgba(255, 255, 255, var(--wo, 0.55)) 62%, rgba(255, 255, 255, 0)); }
 
       /* generic messenger (not WhatsApp / Viber / iMessage): cream, coral bubbles, big type */
       .ch { position: absolute; inset: 0; background: #ECEAE6; color: #111; font-family: "Inter", system-ui, sans-serif; }
@@ -79,10 +82,11 @@
       .ch .st { position: absolute; left: 102px; top: 88px; font-size: 13px; color: rgba(0, 0, 0, 0.45); }
       .ch .day { position: absolute; left: 0; right: 0; top: 150px; text-align: center; }
       .ch .day span { display: inline-block; padding: 5px 12px; border-radius: 10px; background: rgba(0, 0, 0, 0.06); font-size: 13px; font-weight: 600; color: rgba(0, 0, 0, 0.5); }
-      .ch .bb { position: absolute; right: 14px; top: 500px; max-width: 320px; padding: 15px 20px 13px; border-radius: 28px; border-bottom-right-radius: 7px; background: #FF5A36; color: #fff;
+      /* round 6: bottom-anchored like a real messenger; the 2nd bubble ("Halo?") pushes the first one up */
+      .ch .bb { position: absolute; right: 14px; bottom: 161px; max-width: 320px; padding: 15px 20px 13px; border-radius: 28px; border-bottom-right-radius: 7px; background: #FF5A36; color: #fff;
         font-size: 30px; line-height: 1.2; letter-spacing: -0.5px; font-weight: 500; transform-origin: 100% 100%; }
       .ch .bb .tm { display: block; text-align: right; font-size: 12px; opacity: 0.75; margin-top: 4px; }
-      .ch .seen { position: absolute; right: 18px; top: 646px; font-size: 21px; font-weight: 700; letter-spacing: -0.2px; color: #3E3B36; opacity: 0; }
+      .ch .seen { position: absolute; right: 18px; bottom: 124px; font-size: 22px; font-weight: 700; letter-spacing: -0.2px; color: #3E3B36; opacity: 0; }
       .ch .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: #F8F7F4; display: flex; align-items: flex-start; gap: 10px; padding: 14px 14px 0; }
       .ch .fld { flex: 1; height: 44px; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); display: flex; align-items: center;
         padding: 0 16px; font-size: 17px; color: rgba(0, 0, 0, 0.32); }
@@ -140,11 +144,10 @@
       /* ---- end card (house standard: dark, the chair draws itself) ---- */
       #sc-end { z-index: 60; background: #141414; color: #F2EFE6; visibility: hidden; }
       /* round 5: a collaboration lockup "{shop} × Chairo" (positions set in film.js: the shop's name may take two lines) */
-      #e-wrap { position: absolute; inset: 0; transform-origin: 540px 760px; }
+      #e-wrap { position: absolute; inset: 0; transform-origin: 540px 1050px; }
       #e-shop, #e-brand, .e-line, #e-url { position: absolute; left: 0; right: 0; text-align: center; }
-      #e-shop { font-weight: 800; line-height: 1.02; text-transform: uppercase; color: #F2EFE6; opacity: 0; }
-      #e-shop div { white-space: nowrap; }
-      #e-x { position: absolute; left: 515px; width: 50px; height: 50px; opacity: 0; }
+      #e-shop { opacity: 0; display: flex; justify-content: center; } /* round 6: the shop's green sign plate (the one over the mirror) */
+      #e-x { position: absolute; left: 486px; width: 108px; height: 108px; opacity: 0; }
       #e-brand { display: flex; align-items: center; justify-content: center; gap: 30px; height: 134px; opacity: 0; }
       #e-logo { width: 150px; height: 134px; flex: none; }
       #e-word { font-weight: 800; font-size: 118px; letter-spacing: -5px; line-height: 1; margin-top: -6px; }
@@ -161,9 +164,9 @@
       <section class="scene" id="sc-shop"><div class="focus" id="shopfocus"><div id="shopcam"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div></section>
       <section class="scene" id="sc-room">
         <div class="focus" id="roomfocus"><div id="roomcam"><svg id="room-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
-        <div id="veil"></div><div id="turnword"><div id="tw-word"></div><div id="tw-bar"></div></div>
+        <div id="veil"></div><div id="turnword"><svg id="tw-logo" viewBox="232 262 560 500" fill="none" stroke="#141414" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><div id="tw-word"></div><div id="tw-bar"></div></div>
       </section>
-      <section class="scene" id="sc-stage"><div id="stagecam"><svg id="stage-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></section>
+      <section class="scene" id="sc-stage"><div class="focus" id="stagefocus"><div id="stagecam"><svg id="stage-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div></section>
       <div id="shadow"><svg id="shadow-svg" width="1" height="1" style="position:absolute;left:0;top:0;overflow:visible"></svg></div>
 
       <div id="rig">
@@ -176,7 +179,7 @@
       <section class="scene" id="sc-end">
         <div id="e-wrap">
           <div id="e-shop"></div>
-          <svg id="e-x" viewBox="0 0 50 50" aria-hidden="true"><path d="M10 10 L40 40 M40 10 L10 40" stroke="#F2EFE6" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/></svg>
+          <svg id="e-x" viewBox="0 0 50 50" aria-hidden="true"><path d="M9 9 L41 41 M41 9 L9 41" stroke="#F2EFE6" stroke-width="5.4" stroke-linecap="round"/></svg>
           <div id="e-brand"><svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:relative">
             <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
             <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />

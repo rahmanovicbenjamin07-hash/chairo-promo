@@ -9,7 +9,7 @@
       Zakazano → lock screen, the reminder the evening before → Termini: Pomjeri / Otkaži
    S9 back in the shop, the same mirror: Mirza sits down in Kenan's chair, Kenan smiles
    end card (round 5): a collaboration lockup "{shop} × Chairo" (the two marks meet and lock, the chair draws itself), then
-      "Termine sad zakazuješ preko Chairo", "Kod salona: {code}", chairo.app
+      "Kod salona: {code}", "Termine sad zakazuješ u aplikaciji Chairo", chairo.app (round 6: the shop's sign plate × the mark)
 
    Seek-safe (HyperFrames renders frames out of order): no Math.random / Date.now, no setTimeout, no callbacks that depend
    on the previous frame. Anything computed per frame is baked into keyframes (bake()). The phone root moves with GSAP only. */
@@ -108,7 +108,8 @@
     const W2 = CARD.w / 2, H2 = CARD.h / 2, M = Z.mirrorCard, LS = 0.06;
     const fs = fit(CODE, "Plus Jakarta Sans|800", 40, CARD.w - 26, LS);
     const logo = [...document.querySelectorAll("#e-logo path")].map((p) => `<path d="${p.getAttribute("d")}"/>`).join("");
-    const footW = Fit.w(M.foot, "Plus Jakarta Sans|700", 12.5, -0.2), lx = -(footW + 19) / 2;
+    // round 6: the foot is the brand itself (the chair mark + "Chairo"), no verb ("preko Chairo" was ungrammatical)
+    const footW = Fit.w(M.foot, "Plus Jakarta Sans|800", 16, -0.4), lx = -(footW + 23) / 2;
     return `<g id="codecard" transform="translate(${CARD.x} ${CARD.y}) rotate(${CARD.rot})">
       <rect x="${-W2 + 2}" y="${-H2 + 4}" width="${CARD.w}" height="${CARD.h}" rx="8" fill="#000" opacity=".16"/>
       <rect x="${-W2}" y="${-H2}" width="${CARD.w}" height="${CARD.h}" rx="8" fill="#FBF8F1"/>
@@ -117,26 +118,36 @@
       <text x="0" y="-35" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="15" fill="#141414" fill-opacity=".62" letter-spacing="-0.2">${esc(M.label)}</text>
       <text x="${(fs * LS) / 2}" y="${(10 + fs * 0.36).toFixed(1)}" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="${fs}" fill="#141414" letter-spacing="${(fs * LS).toFixed(2)}">${esc(CODE)}</text>
       <path d="M${-W2 + 16} 38 H${W2 - 16}" stroke="#141414" stroke-opacity=".14" stroke-width="1.5"/>
-      <svg x="${lx}" y="47" width="15" height="13.4" viewBox="232 262 560 500" fill="none" stroke="#141414" stroke-width="60" stroke-linecap="round" stroke-linejoin="round">${logo}</svg>
-      <text x="${lx + 19}" y="58" font-family="Plus Jakarta Sans" font-weight="700" font-size="12.5" fill="#141414" letter-spacing="-0.2">${esc(M.foot)}</text></g>`;
+      <svg x="${lx}" y="46" width="18" height="16" viewBox="232 262 560 500" fill="none" stroke="#141414" stroke-width="58" stroke-linecap="round" stroke-linejoin="round">${logo}</svg>
+      <text x="${lx + 23}" y="60" font-family="Plus Jakarta Sans" font-weight="800" font-size="16" fill="#141414" letter-spacing="-0.4">${esc(M.foot)}</text></g>`;
   }
   /* the shop's sign over the mirror (round 5: "show the barbershop's name"): a painted wooden lettering board, the name in cream
      capitals (auto-fitted; a long name goes on two lines), a thin brass inlay. Seen in the hook and the closing shot. */
   const SIGN = { x: 520, y: 104, w: 440, h: 92 };
-  function shopSign() {
-    const { x, y, w, h } = SIGN, name = SHOP.name.toUpperCase(), F = "Plus Jakarta Sans|800", LS = 0.07, inner = w - 56;
-    let lines = [name], fs = fit(name, F, 50, inner, LS);
-    if (fs < 34 && /\s/.test(name.trim())) { lines = Fit.split(name); fs = Math.min(...lines.map((l) => fit(l, F, 34, inner, LS))); }
+  /* round 6: the sign plate is the shop's MARK (the wall sign and the end card's lockup use the same drawing): dark green, a
+     brass inlay, the name in cream capitals. k = scale (the wall sign = 1). lines/fs: the name's layout (signLayout). */
+  const SIGN_F = "Plus Jakarta Sans|800", SIGN_LS = 0.07;
+  function signLayout(inner, maxOne, minOne, maxTwo) {
+    const name = SHOP.name.toUpperCase();
+    let lines = [name], fs = fit(name, SIGN_F, maxOne, inner, SIGN_LS);
+    if (fs < minOne && /\s/.test(name.trim())) { lines = Fit.split(name); fs = Math.min(...lines.map((l) => fit(l, SIGN_F, maxTwo, inner, SIGN_LS))); }
+    return { lines, fs };
+  }
+  function plate(x, y, w, h, k, { lines, fs }) {
     const lh = fs * 1.04, y0 = y - (lines.length - 1) * lh / 2 + fs * 0.36;
-    const txt = lines.map((l, i) => `<text x="${x + (fs * LS) / 2}" y="${(y0 + i * lh).toFixed(1)}" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="${fs}" letter-spacing="${(fs * LS).toFixed(2)}" fill="#F3E9D2">${esc(l)}</text>`).join("");
+    const txt = lines.map((l, i) => `<text x="${x + (fs * SIGN_LS) / 2}" y="${(y0 + i * lh).toFixed(1)}" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="${fs}" letter-spacing="${(fs * SIGN_LS).toFixed(2)}" fill="#F3E9D2">${esc(l)}</text>`).join("");
+    return `<rect x="${x - w / 2 + 6 * k}" y="${y - h / 2 + 10 * k}" width="${w}" height="${h}" rx="${10 * k}" fill="#000" opacity=".18"/>
+      <rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${10 * k}" fill="#22302B"/>
+      <rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${6 * k}" rx="${3 * k}" fill="#fff" opacity=".1"/>
+      <rect x="${x - w / 2 + 9 * k}" y="${y - h / 2 + 9 * k}" width="${w - 18 * k}" height="${h - 18 * k}" rx="${6 * k}" fill="none" stroke="${Z.colors.brass}" stroke-width="${2.5 * k}" opacity=".9"/>
+      ${txt}`;
+  }
+  function shopSign() {
+    const { x, y, w, h } = SIGN;
     return `<g id="shopsign">
       <path d="M${x - w * 0.32} ${y - h / 2} L${x - w * 0.36} ${y - h / 2 - 40} M${x + w * 0.32} ${y - h / 2} L${x + w * 0.36} ${y - h / 2 - 40}" stroke="#3A2A1E" stroke-width="4" stroke-linecap="round"/>
       <circle cx="${x - w * 0.36}" cy="${y - h / 2 - 40}" r="6" fill="${Z.colors.brass}"/><circle cx="${x + w * 0.36}" cy="${y - h / 2 - 40}" r="6" fill="${Z.colors.brass}"/>
-      <rect x="${x - w / 2 + 6}" y="${y - h / 2 + 10}" width="${w}" height="${h}" rx="10" fill="#000" opacity=".18"/>
-      <rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="10" fill="#22302B"/>
-      <rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="6" rx="3" fill="#fff" opacity=".1"/>
-      <rect x="${x - w / 2 + 9}" y="${y - h / 2 + 9}" width="${w - 18}" height="${h - 18}" rx="6" fill="none" stroke="${Z.colors.brass}" stroke-width="2.5" opacity=".9"/>
-      ${txt}</g>`;
+      ${plate(x, y, w, h, 1, signLayout(w - 56, 50, 34, 34))}</g>`;
   }
 
   /* ================= S1 / S4 / S9: the shop (one drawing, flat illustration, fresh palette) ================= */
@@ -169,7 +180,13 @@
       <path d="M92 1140 V460 A308 308 0 0 1 708 460 V1140" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4"/>
       <path d="M108 1122 V460 A292 292 0 0 1 692 460 V1122 Z" fill="#9C7A3C"/>
       <g clip-path="url(#glass)"><rect x="100" y="150" width="600" height="980" fill="#C9D7D3"/>
-        <rect x="100" y="760" width="600" height="370" fill="#B9A397" opacity=".42"/><rect x="100" y="1010" width="600" height="120" fill="#5E8C84" opacity=".35"/>
+        <rect x="100" y="760" width="600" height="370" fill="#B9A397" opacity=".42"/>
+        ${(() => { /* round 7: the room behind the camera, reflected: the same brass rail + tile wainscot, smaller (further away) and
+           washed out by the glass — it fills the mirror's lower part now that the chair is not in the S4 frames */
+          let r = `<rect x="100" y="930" width="600" height="200" fill="#5E8C84" opacity=".34"/><rect x="100" y="922" width="600" height="9" fill="${C.brass}" opacity=".5"/>`;
+          for (let k = 0; k < 7; k++) { const y = 931 + k * 30; r += `<path d="M100 ${y} H700" stroke="#E9E1CF" stroke-opacity=".22" stroke-width="2"/>`;
+            for (let x = 100 + (k % 2) * 30; x < 700; x += 60) r += `<path d="M${x} ${y} V${y + 30}" stroke="#E9E1CF" stroke-opacity=".22" stroke-width="2"/>`; }
+          return r; })()}
         <path d="M150 760 L290 760 L640 240 L500 240 Z" fill="#fff" opacity=".2"/><path d="M330 760 L380 760 L700 290 L650 290 Z" fill="#fff" opacity=".14"/></g>
       <path d="M108 1122 V460 A292 292 0 0 1 692 460 V1122" fill="none" stroke="#7E5F2B" stroke-width="5"/>
       <rect x="60" y="1132" width="680" height="26" rx="6" fill="#9C7A3C"/><rect x="60" y="1132" width="680" height="6" rx="3" fill="#fff" opacity=".25"/>
@@ -293,8 +310,9 @@
 
   /* ================= S5–S8: the app stage (soft sage wall, cream floor) ================= */
   {
-    let g = `<rect x="-200" y="-200" width="1480" height="1530" fill="${Z.colors.sage}"/>`;
-    for (let x = -180; x < 1280; x += 90) g += `<rect x="${x}" y="-200" width="3" height="1530" fill="#000" opacity=".045"/>`;
+    // round 6: the wall reaches up to y −700: the stage rides up to 420 px lower during the push (its line follows the shop's horizon)
+    let g = `<rect x="-200" y="-700" width="1480" height="2030" fill="${Z.colors.sage}"/>`;
+    for (let x = -180; x < 1280; x += 90) g += `<rect x="${x}" y="-700" width="3" height="2030" fill="#000" opacity=".045"/>`;
     g += `<rect x="-200" y="1330" width="1480" height="800" fill="${Z.colors.stage}"/><rect x="-200" y="1322" width="1480" height="10" fill="#B7C4B0"/>`;
     $("#stage-svg").innerHTML = g;
     $("#shadow-svg").innerHTML = `<defs><filter id="sblur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="16"/></filter></defs><ellipse cx="0" cy="0" rx="290" ry="30" fill="#2A3326" opacity=".28" filter="url(#sblur)"/>`;
@@ -332,6 +350,7 @@
         <div class="av">${esc(nameAv)}</div><div class="nm" style="font-size:${fit(SHOP.name, "Inter|700", 20, 270, -0.015)}px${SHOP.address ? "" : ";top:73px"}">${esc(SHOP.name)}</div>${SHOP.address ? `<div class="st">${esc(SHOP.address)}</div>` : ""}</div>
       <div class="day"><span>Danas</span></div>
       <div class="bb" id="bb">${esc(Z.chat.out)}<span class="tm">${Z.chat.at}</span></div>
+      <div class="bb" id="bb2" style="opacity:0">${esc(Z.chat.out2)}<span class="tm">${Z.chat.at2}</span></div>
       <div class="seen" id="seen">${esc(Z.chat.seen)}</div>
       <div class="bar"><div class="fld">Poruka</div><div class="snd"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div></div>
@@ -402,11 +421,11 @@
   const pNf = P("#nf"), pDan = P("#dz-dan"), pPom = P("#dz-pomjeri"), pOtk = P("#dz-otkazi"), pSband = P("#dz-sband"), pTband = P("#dz-tband");
 
   /* ---------------- taps, swipes, stripes ---------------- */
-  function tap(p, t) {
+  function tap(p, t, out = 0.14, outD = 0.14) { // out / outD: when (after the press) and how fast the dot lifts off
     tl.set(touch, { x: p.x, y: p.y }, t - 0.26);
     tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, t - 0.26);
     tl.to(touch, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, t);
-    tl.to(touch, { opacity: 0, duration: 0.14, ease: "power1.in" }, t + 0.14);
+    tl.to(touch, { opacity: 0, duration: outD, ease: "power1.in" }, t + out);
   }
   function swipe(p, t, dy, d) { // a finger flick up the drum: the dot rides up with the roll, then lifts off
     tl.set(touch, { x: p.x, y: p.y }, t - 0.18);
@@ -422,29 +441,34 @@
     move(from, { x: 0 }, { x: -110 }, t, 0.42, "power3.out");
     $(to).style.boxShadow = "-12px 0 30px rgba(0,0,0,.45)";
   }
-  /* the white stripe (round 2, the house stripe): a CRISP white band (hard edges, only a 6 px soft rim) BEHIND the text, as tall
-     as the row, that sweeps in from the left over the WHOLE row and comes to rest on it (o.hold, ≈ 0.4 s), then dissolves.
-     The text keeps its colour. Round 1's 140 px soft gradient at 36 % read as a grey smear. */
+  /* the white stripe (round 6, the house stripe): a bright, soft-edged, slightly skewed white band (≈ 55 %) that PASSES across the
+     row from left to right and leaves on the right — it never rests on the text (round 5's resting band read as a grey selection
+     box). It is drawn BEHIND the text (z −1 inside the isolated, clipped row), so the text keeps its full colour. o.alpha: the band's
+     peak opacity (a filled button gets a lighter band so its white label keeps its contrast while the band passes). */
   let nWave = 0;
   function stripe(sel, t, d, o = {}) {
     const el = typeof sel === "string" ? $(sel) : sel, w = document.createElement("span");
     if (getComputedStyle(el).position === "static") el.style.position = "relative";
-    const Wd = el.offsetWidth, BW = Wd + 24;
+    const Wd = el.offsetWidth, Hd = el.offsetHeight, BW = clamp(Math.round(Hd * 1.6 + 40), 70, 120);
     w.className = "wave"; w.id = `wave${nWave++}`; w.style.width = `${BW}px`;
-    if (o.behind) {
-      /* a filled button (white type on #515151): a white band over it would leave white text on light grey. The band runs BEHIND
-         the button instead, 9 px taller each side, inside a clip the size of the row, so the whole key row is framed in white
-         and the button keeps its contrast */
+    if (o.alpha) w.style.setProperty("--wo", String(o.alpha));
+    const PADY = o.pad ? 12 : 0, PADX = o.pad ? 26 : 0;
+    if (o.pad) {
+      /* a row without its own fill (a label, the headline, a table row): the band runs in a clip a little BIGGER than the row
+         (soft top / bottom edges via a mask), behind the row's text — a sheen passing, not a box the size of the text */
       const P0 = el.offsetParent, clip = document.createElement("div");
-      if (getComputedStyle(P0).position === "static") P0.style.position = "relative";
-      clip.style.cssText = `position:absolute;left:${el.offsetLeft - 9}px;top:${el.offsetTop - 9}px;width:${Wd + 18}px;height:${el.offsetHeight + 18}px;overflow:hidden;border-radius:${(el.offsetHeight + 18) / 2}px;z-index:0;pointer-events:none`;
-      w.style.cssText = `width:${BW + 18}px;top:0;bottom:0;border-radius:0;z-index:0`;
-      clip.appendChild(w); P0.insertBefore(clip, el); el.style.zIndex = "1";
+      let ox = 0, oy = 0; for (let e = el; e && e !== P0; e = e.offsetParent) { ox += e.offsetLeft; oy += e.offsetTop; }
+      P0.style.isolation = "isolate"; if (getComputedStyle(P0).position === "static") P0.style.position = "relative";
+      clip.style.cssText = `position:absolute;left:${ox - PADX}px;top:${oy - PADY}px;width:${Wd + 2 * PADX}px;height:${Hd + 2 * PADY}px;overflow:hidden;z-index:-1;pointer-events:none;` +
+        (() => { const v = `linear-gradient(180deg,transparent,#000 ${PADY + 2}px,#000 calc(100% - ${PADY + 2}px),transparent)`, h = `linear-gradient(90deg,transparent,#000 ${PADX}px,#000 calc(100% - ${PADX}px),transparent)`;
+          return `-webkit-mask-image:${v},${h};-webkit-mask-composite:source-in;mask-image:${v},${h};mask-composite:intersect`; })();
+      w.style.top = "0px"; w.style.bottom = "0px";
+      clip.appendChild(w); P0.appendChild(clip);
     } else { el.style.isolation = "isolate"; el.style.overflow = "hidden"; el.appendChild(w); }
-    const hold = o.hold ?? 0.4;
-    tl.fromTo(w, { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power1.out", immediateRender: false }, t);
-    tl.fromTo(w, { x: -BW - 8 }, { x: -12, duration: d, ease: o.ease || "power2.out", immediateRender: false }, t);
-    tl.to(w, { opacity: 0, duration: 0.22, ease: "power1.in" }, t + d + hold);
+    const skew = (Hd + 24) * Math.tan(18 * Math.PI / 180) + PADX; // the skewed band's lean: start / end fully outside the row
+    tl.fromTo(w, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none", immediateRender: false }, t);
+    tl.fromTo(w, { x: -BW - skew - 4 }, { x: Wd + 2 * PADX + skew + 4, duration: d, ease: o.ease || "sine.inOut", immediateRender: false }, t);
+    tl.set(w, { opacity: 0 }, t + d + 0.01);
   }
 
   /* ---------------- the drums (board 2 · Usluga, 3 · Vrijeme): the same rows as the board, rolled ----------------
@@ -474,13 +498,20 @@
   // the phone's framings (rig = phone centre; #rig sits at 540, 960).
   /* v4: no hand. In the story shots the phone FLOATS in the centre of the frame (full phone with margin: top ≈ 380, bottom ≈ 1330,
      the subtitle box below it at y 1396), a slight 3D turn, a soft shadow behind it, the scene behind it out of focus. */
-  const FLOAT = { x: 0, y: -104, scale: 1.1, rotation: -1.2, rotationY: -5 }, FLOAT2 = { x: 0, y: -112, scale: 1.14, rotation: -0.6, rotationY: -3 };
+  /* round 6: the messenger is pushed in: the phone ≈ 58–60 % of the frame width (scale 1.56 → 1.62; top 198 → 180, the whole
+     phone in frame); the subtitle box (y 1396) sits over the phone's empty input bar, the bubbles end above it */
+  const FLOAT = { x: 0, y: -104, scale: 1.56, rotation: -1.2, rotationY: -5 }, FLOAT2 = { x: 0, y: -96, scale: 1.62, rotation: -0.6, rotationY: -3 };
   const FLOAT4 = { x: 0, y: -104, scale: 1.1, rotation: 1.0, rotationY: 5 }, FLOAT4b = { x: 0, y: -112, scale: 1.14, rotation: 0.4, rotationY: 3 };
   // round 5: the phone comes up closer than in the messenger (the typed code must read): 1.26, then creeps to 1.3 while he types
   // (top ≈ 288, bottom ≈ 1385: the subtitle box at 1396 stays clear of the turned phone's lower corner)
-  const FLOATR = { x: 0, y: -124, scale: 1.26, rotation: 1.0, rotationY: 4.5 }, FLOATT = { x: 0, y: -124, scale: 1.3, rotation: 0.3, rotationY: 2.5 };
+  // round 6: the phone comes up RIGHT of centre (x +150) so the code card stays readable beside it, left, at the field's height
+  // round 7: a little smaller and lower (1.26 → 1.18, creeping to 1.21; centre y 836 → 860): top ≈ 336, bottom ≈ 1384, the code field
+  // ≈ y 590 (beside the card), the keyboard ≈ 900–1190 around the frame centre
+  const FLOATR = { x: 150, y: -100, scale: 1.18, rotation: 1.0, rotationY: 4.5 }, FLOATT = { x: 150, y: -100, scale: 1.21, rotation: 0.3, rotationY: 2.5 };
   // depth of field on the scene behind the phone (the .focus wrappers): sharp → out of focus, a touch darker and less saturated
+  // (MID, round 6: the mirror while he types — only a little soft, so the card's code still reads next to the typed one)
   const SHARP = { filter: "blur(0px) brightness(1) saturate(1)" }, SOFT = { filter: "blur(18px) brightness(0.84) saturate(0.78)" };
+  const MID = { filter: "blur(2.5px) brightness(0.93) saturate(0.9)" };
   /* the app stage (round 2): framings keep the phone TOP at a fixed margin (never pushed against the frame top), the scale says how
      close we are; taps and the bottom menu stay at y ≤ ~1340 (round 1 had them at 1450–1500, under the Reels caption gradient). */
   const TOP = 118;
@@ -498,13 +529,17 @@
      wait for, so the wipe runs DURING the camera's push into the phone, in step with it (one continuous eased move). */
   const STG = c.stage - c.stageIn;
   show(["#sc-stage", "#shadow"], STG, c.shop2);
-  move("#sc-stage", { y: 1920 }, { y: 0 }, STG, c.stageIn, "power3.inOut");
+  /* round 6: no wipe (its top edge read as the wall line jumping up): the stage CROSS-BLURS in over the blurred shop — it fades up
+     already soft (the shop's blur), its wall/floor line riding on the shop's horizon (S4 block), then comes into focus */
+  gsap.set("#stagefocus", Object.assign({ opacity: 0 }, SOFT));
+  move("#stagefocus", { opacity: 0 }, { opacity: 1 }, STG, c.stageIn, "sine.inOut");
+  move("#stagefocus", SOFT, SHARP, c.stage - 0.15, 0.6, "power2.inOut");
   show("#rig", c.cutMsg, c.shop2);
   show("#sc-end", c.endIn);
   // who is in the shop when: S1 Kenan mid-cut on a client · S4 Mirza (his back, foreground) at the mirror · S9 Mirza + Kenan
   show("#g-s1", null, c.cutMsg); gsap.set("#g-s9", { autoAlpha: 0 }); show("#g-s9", c.shop2);
   tl.set("#sp-call", { opacity: 0 }, c.cutMsg);
-  show("#shopphone", null, c.shop2); // S9 is another day: the shop phone isn't on the counter
+  show("#shopphone", null, c.mirror); // round 6: only in the hook (S4 / S9 are other moments; in S4 it peeked out beside his phone)
 
   /* ---- S1: the hook (round 2: tighter — the counter is ≤ 20 % of the frame, Kenan + the client + the ringing phone fill it) ---- */
   {
@@ -539,10 +574,20 @@
   move("#fshadow", { opacity: 0 }, { opacity: 1 }, c.cutMsg + 0.08, 0.55, "power2.inOut");
   move("#roomcam", { scale: 1 }, { scale: 1.08 }, c.cutMsg, c.mirror - c.cutMsg, "sine.inOut");
   fadeIn("#seen", c.seen, 0.3, 6);
-  // v02: the question and "Viđeno" dissolve (no more waiting for an answer); 0.3 s later the phone glides down and away in ONE
+  /* round 6: a second unanswered bubble: "Halo?" rises in at the bottom, the first bubble moves up by its height (+ the gap),
+     "Viđeno" leaves the first one and comes back under "Halo?" (seen too, still no reply). Heights are fixed by the CSS
+     (Inter 30 px × 1.2 + the time line + padding = 82.4 px): nothing is measured before the fonts load. */
+  {
+    const H2 = 15 + 36 + 4 + 14.4 + 13, GAPB = 10;
+    tl.to("#seen", { opacity: 0, duration: 0.1, ease: "power1.in" }, c.halo - 0.12); // gone before "Halo?" rises over its spot
+    move("#bb", { y: 0 }, { y: -(H2 + GAPB) }, c.halo, 0.3, "power3.out");
+    tl.fromTo("#bb2", { opacity: 0, y: 12, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, c.halo);
+    tl.fromTo("#seen", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, c.seen2);
+  }
+  // v02: the bubbles and "Viđeno" dissolve (no more waiting for an answer); 0.3 s later the phone glides down and away in ONE
   // accelerating move that ends on the frame it has left the picture (the whoosh peaks there: cues.whoosh)
-  tl.to(["#bb", "#seen"], { opacity: 0, scale: 0.96, duration: 0.5, ease: "power2.inOut" }, c.dissolve);
-  tl.fromTo("#rig", FLOAT2, { y: 1560, rotation: 5, duration: c.turnD, ease: "power2.in", immediateRender: false }, c.turn);
+  tl.to(["#bb", "#bb2", "#seen"], { opacity: 0, scale: 0.96, duration: 0.5, ease: "power2.inOut" }, c.dissolve);
+  tl.fromTo("#rig", FLOAT2, { y: 1740, rotation: 5, duration: c.turnD, ease: "power2.in", immediateRender: false }, c.turn); // round 6: y 1740 (the bigger phone must clear the frame)
   // (the room stays soft while the veil fades it to plain paper: nothing is sharpened on its way out)
   tl.set("#fshadow", { opacity: 0 }, c.mirror);
 
@@ -553,23 +598,61 @@
     [...word].forEach((_, i) => tl.fromTo(`#tw${i}`, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, c.chairo + i * 0.055));
     tl.fromTo("#tw-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.inOut", immediateRender: false }, c.bar);
     move("#veil", { opacity: 0 }, { opacity: 1 }, c.turn + 0.3, c.chairo - 0.06 - (c.turn + 0.3), "sine.inOut");
-    move("#turnword", { scale: 0.97 }, { scale: 1.02 }, c.chairo, c.mirror - c.chairo, "sine.out");
+    /* round 6: the chair mark (the end card's mark) draws itself above the word, stroke by stroke, landing with the last letter;
+       the whole lockup pushes in slowly and continuously until the cut (no 2 s still) */
+    const tlogo = $("#tw-logo");
+    tlogo.innerHTML = [...document.querySelectorAll("#e-logo path")].map((p) => `<path d="${p.getAttribute("d")}"/>`).join("");
+    const tps = [...tlogo.querySelectorAll("path")], tlen = tps.map((p) => p.getTotalLength()), tmax = Math.max(...tlen);
+    tps.forEach((p, i) => {
+      const d = 0.62 * (0.55 + 0.45 * tlen[i] / tmax), ts = c.turnLogo + i * 0.05;
+      let u = 0; while (u < 1 && tlen[i] * gsap.parseEase("power3.inOut")(u) < 60) u += 0.005; // no loose round-cap dot
+      gsap.set(p, { strokeDasharray: `${tlen[i]} ${tlen[i] + 50}`, strokeDashoffset: tlen[i], opacity: 0 });
+      tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.07, ease: "none", immediateRender: false }, ts + u * d);
+      tl.to(p, { strokeDashoffset: 0, duration: d, ease: "power3.inOut" }, ts);
+    });
+    tl.fromTo(tlogo, { y: 30 }, { y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, c.turnLogo);
+    gsap.set("#turnword", { scale: 0.95 });
+    move("#turnword", { scale: 0.95 }, { scale: 1.05 }, c.turnLogo - 0.1, c.mirror - c.turnLogo + 0.1, "none");
   }
 
   /* ---- S4 (round 5): the code card on the mirror → the phone comes up on "Pronađi svoj salon" → the shop's code is TYPED into
      "Kod salona" → Nastavi → "Je li ovo tvoj salon?" → Pridruži se → Početna ---- */
   {
-    const M0 = frame(CARD, { x: 540, y: 600 }, 2.3), M1 = frame(CARD, { x: 540, y: 588 }, 2.42), M2 = frame(CARD, { x: 540, y: 520 }, 2.9);
-    move("#shopcam", M0, M1, c.mirror, c.push - c.mirror, "sine.inOut");
-    move("#shopcam", M1, M2, c.push, c.pushD, "power2.inOut");
+    /* round 6 camera: M0 → M1 the card, sharp, the frame light (round 7: no chair in these shots, the mirror's reflection fills it)
+       → MB as the phone comes up the camera eases back + left so the card sits LEFT of the phone at the code field's height, only a
+       little soft (MID), readable while the code is typed → MP the push: the camera moves in and down so the counter's top edge
+       (the shop's horizon) lands on the stage's wall/floor line (y 1322); the stage cross-blurs in on that same line. */
+    const M0 = frame(CARD, { x: 540, y: 600 }, 2.3), M1 = frame(CARD, { x: 540, y: 592 }, 2.36);
+    const MB = frame(CARD, { x: 200, y: 584 }, 1.55), MB2 = frame(CARD, { x: 200, y: 576 }, 1.6);
+    const HZ = 1322, MP = frame({ x: 600, y: COUNTER }, { x: 540, y: HZ }, 1.9);
+    move("#shopcam", M0, M1, c.mirror, c.phoneUp - c.mirror, "sine.inOut");
+    move("#shopcam", M1, MB, c.phoneUp - 0.12, 1.0, "power2.inOut"); // round 7: 0.85 → 1.0 s, a touch calmer
+    move("#shopcam", MB, MB2, c.phoneUp + 0.88, c.push - c.phoneUp - 0.88, "sine.inOut");
+    move("#shopcam", MB2, MP, c.push, c.pushD, "power2.inOut");
+    /* round 7: no chair in the mirror / typing shots (scaled down it read as a toy): the mirror glass, its reflected rail + tiles,
+       the counter edge and the card fill the frame; the chair is back (full size) for S9, where Mirza sits in it */
+    show("#chair", c.stage);
+    tl.set("#chair", { autoAlpha: 0 }, c.mirror);
+    // the stage's wall/floor line follows the shop's horizon during the push (same ease, same timing): one continuous line
+    const hz0 = MB2.y + COUNTER * MB2.scale - HZ;
+    gsap.set("#stagecam", { y: 0 });
+    tl.fromTo("#stagecam", { y: hz0 }, { y: 0, duration: c.pushD, ease: "power2.inOut", immediateRender: false }, c.push);
     show("#L-join", c.mirror, c.homeIn + 0.45);
     // the code card is sharp and readable first (≈ 1.3 s); then the phone rises into the centre of the frame (after "Prvi put?" has
     // left the screen) and the mirror racks out of focus behind it. The field is focused, the keyboard up (the app's FormField).
     const UP = Object.assign({}, FLOATR, { y: 1560, rotation: 3 });
     tl.set("#rig", UP, c.mirror);
-    move("#rig", UP, FLOATR, c.phoneUp, c.phoneUpD, "power3.out");
-    move("#rig", FLOATR, FLOATT, c.phoneUp + c.phoneUpD, c.push - c.phoneUp - c.phoneUpD, "sine.inOut"); // a slow push-in while he types
-    move("#shopfocus", SHARP, SOFT, c.phoneUp + 0.05, 0.7, "power2.inOut");
+    /* round 7: ONE continuous move, baked per frame: the rise (an out-ease, 1 − (1 − u)^2.5, a touch calmer than power3 over
+       phoneUpD + 0.12 s) plus the slow push-in while he types (sine.inOut over the whole window) added on top of it — no settle-and-
+       start-again at the join (round 6 chained two tweens there) */
+    {
+      const T0 = c.phoneUp, T1 = c.push, RD = c.phoneUpD + 0.12, keys = ["x", "y", "scale", "rotation", "rotationY"];
+      const rise = (u) => 1 - Math.pow(1 - clamp(u, 0, 1), 2.5), creep = (u) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(u, 0, 1));
+      bake("#rig", T0, T1, (t) => { const a = rise((t - T0) / RD), b = creep((t - T0) / (T1 - T0)), o = {};
+        keys.forEach((k) => { o[k] = UP[k] + (FLOATR[k] - UP[k]) * a + (FLOATT[k] - FLOATR[k]) * b; }); return o; }, 60);
+    }
+    move("#shopfocus", SHARP, MID, c.phoneUp + 0.05, 0.7, "power2.inOut");
+    move("#shopfocus", MID, SOFT, c.push, 0.6, "power2.inOut");
     move("#fshadow", { opacity: 0 }, { opacity: 1 }, c.phoneUp + 0.05, 0.7, "power2.inOut");
     // typing: one key per letter (c.keys), the key lights + its iOS pop-up, the letter lands in the field on the same frame
     const kb = $("#kb");
@@ -594,7 +677,7 @@
     // the caret: solid while typing, blinking (soft, ≈ 1 Hz) otherwise; baked per frame (seek-safe)
     bake("#caret", c.mirror, c.sheet + 0.45, (t) => { const last = [c.mirror, ...c.keys].filter((k) => k <= t + 1e-6).pop(), u = t - last; return { opacity: u < 0.45 ? 1 : clamp(0.5 + 3 * Math.cos(2 * Math.PI * (u - 0.45) / 1.05), 0, 1) }; }, 15);
     // Nastavi → the keyboard goes down as the confirm sheet comes up (it stays readable 1.25 s before the tap)
-    tap(pNext, c.tapNext);
+    tap({ x: pNext.x + 92, y: pNext.y + 4 }, c.tapNext); // round 6: right of the label, so "Nastavi" stays readable under the finger
     tl.to("#j-next", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.tapNext);
     move(["#kb", "#j-next"], { y: 0 }, { y: KB.h + 12 }, c.sheet - 0.04, 0.32, "power2.in");
     gsap.set("#sheet", { y: 470 });
@@ -648,7 +731,8 @@
     bake("#shadow", c.stage, c.shop2, (t) => { const p = pose(t); return { x: p.x, y: 960 + p.y + 422 * p.scale + 70 - 1600, scale: p.scale / 1.5, opacity: clamp(1.9 - p.scale * 0.6, 0.35, 1) }; });
     const shY = 960 + ST0.y + 422 * ST0.scale + 70 - 1600;
     gsap.set("#shadow", { x: 0, y: shY, scale: 1 });
-    move("#shadow", { y: shY + 1920 }, { y: shY }, STG, c.stageIn, "power3.inOut"); // the floor shadow comes up with the stage
+    // round 6: the floor shadow fades up with the stage, riding on the same line
+    tl.fromTo("#shadow", { opacity: 0 }, { opacity: 1, duration: c.stageIn, ease: "sine.inOut", immediateRender: false }, STG);
     move("#stagecam", { scale: 1, x: 0 }, { scale: 1.04, x: -20 }, c.stage, c.zakIn - c.stage, "sine.inOut");
     move("#stagecam", { scale: 1.04, x: -20 }, { scale: 1.08, x: 16 }, c.zakIn, c.shop2 - c.zakIn, "sine.inOut");
     // (round 2: no sage → tan colour change; one stage colour, the lock screen's wallpaper says "evening")
@@ -661,7 +745,7 @@
     $("#dz-homehero").appendChild(dim);
     move(dim, { opacity: 0 }, { opacity: 0.5 }, c.zStripe - 0.5, 0.5, "power1.inOut");
   }
-  stripe("#dz-zakazi", c.zStripe, 0.55, { hold: 0.4, behind: true });
+  stripe("#dz-zakazi", c.zStripe, 0.6, { alpha: 0.42 }); // round 6: the same sweep, inside the button behind its label (no ring)
   tap(pZak, c.tapZ);
   tl.to("#dz-zakazi", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.tapZ);
   push("#L-home", "#L-fr", c.frIn); show("#L-fr", null, c.usIn + 0.45);
@@ -712,26 +796,51 @@
     const head = [...$("#L-zak").querySelectorAll("div")].find((d) => d.textContent.trim().startsWith("Vidimo se") && d.children.length <= 3);
     zl.style.display = "inline-block"; zl.style.alignSelf = "flex-start"; zl.style.fontWeight = "600";
     tl.fromTo(zl, { opacity: 0.6 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, c.zlStripe - 0.1);
-    stripe(zl, c.zlStripe, 0.35, { hold: 0.3 });
-    stripe(head, c.zhStripe, 0.5, { hold: 0.2 });
+    stripe(zl, c.zlStripe, 0.38, { pad: true });
+    stripe(head, c.zhStripe, 0.6, { pad: true });
   }
-  stripe("#dz-dan", c.danStripe, 0.45, { hold: 0.2 }); // gone before the screen sleeps
+  stripe("#dz-dan", c.danStripe, 0.55, { pad: true }); // gone before the screen sleeps
 
   /* ---- v07: the screen sleeps → lock screen, Thursday 18:00 → the reminder ---- */
   move("#black", { opacity: 0 }, { opacity: 1 }, c.sleep, 0.2, "power1.in");
-  show("#L-lock", c.sleep + 0.2, c.unlock + 0.6);
+  show("#L-lock", c.sleep + 0.2, null); // (hidden once the app has opened over it: v08 block)
   move("#black", { opacity: 1 }, { opacity: 0 }, c.sleep + 0.25, 0.35, "power1.out");
   tl.set(ph.status.querySelector(".tm"), { opacity: 0 }, c.sleep + 0.2);
+  // round 6: the status bar sleeps with the screen (its icons stayed bright over the black) and wakes with the lock screen
+  move(ph.status, { opacity: 1 }, { opacity: 0 }, c.sleep, 0.2, "power1.in");
+  move(ph.status, { opacity: 0 }, { opacity: 1 }, c.sleep + 0.25, 0.35, "power1.out");
   gsap.set("#nf", { y: -40, opacity: 0 });
   move("#nf", { y: -40, opacity: 0 }, { y: 0, opacity: 1 }, c.notif, 0.45, "power3.out");
-  stripe("#nf-tx", c.nStripe, 0.6, { hold: 0.4 });
+  stripe("#nf", c.nStripe, 0.7); // round 6: across the whole notification
 
   /* ---- v08: unlock → Početna with the booking → the Termini tab → Pomjeri / Otkaži ---- */
-  // round 2: the lock clock + the reminder fade first, THEN the wallpaper slides up (round 1: "18:00" ran into the status bar's
-  // "18:01" and the notification slid under the Dynamic Island); the status-bar time comes back after the slide
-  tl.to(["#L-lock .ld", "#L-lock .lt", "#nf"], { opacity: 0, duration: 0.16, ease: "power1.in" }, c.unlock);
-  show("#L-booked", c.unlock + 0.12, c.tmIn + 0.15);
-  move("#L-lock", { y: 0 }, { y: -844 }, c.unlock + 0.12, 0.42, "power2.in");
+  /* round 6: he TAPS the reminder (dot + soft click, cues.taps) and the app opens OUT OF the notification: Početna with the booking
+     grows from the notification's rectangle to the full screen (an opaque, clipped window, like iOS), the lock clock fades as it
+     goes. (Round 5: the reminder just faded away and left the bare wallpaper before the lock screen slid up.) */
+  /* round 7: like iOS opening an app from a notification. The card keeps its own frosted look while it presses (0.97), the tap dot
+     fades out at the press; then the APP (its real screen, scaled down to the card's width) grows out of the card's rectangle to the
+     full screen in one eased move (0.42 s, after a 2-frame dissolve on the card): the window scales 0.949 → 1 about the card's centre while its crop opens from the card's
+     rect to the whole screen and its corners grow from the card's 24 px to the screen's 55 px. The app's content is there from the
+     first frame (it cross-dissolves over the card in 3 frames), so the card never turns into an empty dark slab (round 6). */
+  tap({ x: pNf.x + 138, y: pNf.y + 2 }, c.tapNf, 0.02, 0.1);
+  gsap.set("#nf", { transformOrigin: "50% 50%" });
+  tl.to("#nf", { scale: 0.97, duration: 0.1, ease: "power2.out" }, c.tapNf);
+  tl.to(["#L-lock .ld", "#L-lock .lt"], { opacity: 0, duration: 0.2, ease: "power1.in" }, c.tapNf);
+  {
+    const OD = 0.42, s0 = (pNf.w * 0.97) / 390, cx = pNf.x, cy = pNf.y, hh = (pNf.h * 0.97) / 2;
+    // in the window's own (unscaled) coordinates, the crop that lands exactly on the pressed card once scaled by s0 about (cx, cy)
+    const ct = cy - hh / s0, cb = 844 - (cy + hh / s0), cl = cx - (pNf.w * 0.97 / 2) / s0, cr = 390 - (cx + (pNf.w * 0.97 / 2) / s0);
+    const e = gsap.parseEase("power3.out"), T = c.openApp;
+    gsap.set("#L-booked", { transformOrigin: `${cx}px ${cy}px` });
+    show("#L-booked", T, c.tmIn + 0.15);
+    tl.set("#L-booked", { zIndex: 5 }, T); tl.set("#L-booked", { zIndex: 0 }, T + 0.05 + OD + 0.04); // over the lock screen while it grows
+    // the crop holds on the card for the 2-frame dissolve, then opens (power3.out: the quick launch + soft landing of iOS)
+    const TE = T + 0.05;
+    bake("#L-booked", T, TE + OD, (t) => { const u = e(clamp((t - TE) / OD, 0, 1)), k = (a, b) => a + (b - a) * u, sc = k(s0, 1);
+      return { scale: sc, clipPath: `inset(${k(ct, 0).toFixed(2)}px ${k(cr, 0).toFixed(2)}px ${k(cb, 0).toFixed(2)}px ${k(cl, 0).toFixed(2)}px round ${(k(24, 55) / sc).toFixed(2)}px)` }; }, 60);
+    tl.fromTo("#L-booked", { opacity: 0 }, { opacity: 1, duration: 0.067, ease: "none", immediateRender: false }, T); // a 2-frame dissolve from the card into the app
+    tl.set("#L-lock", { autoAlpha: 0 }, TE + OD);
+  }
   tl.set("#tm-b", { opacity: 0 }, c.unlock); tl.set("#tm-c", { opacity: 1 }, c.unlock);
   tl.fromTo(ph.status.querySelector(".tm"), { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, c.unlock + 0.56);
   tap(pTab, c.tapTab);
@@ -740,8 +849,8 @@
   show("#L-tm", c.tmIn + 0.15, null);
   tl.fromTo(HEAD_T, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, c.tmIn + 0.15);
   tl.fromTo("#dz-until", { opacity: 0 }, { opacity: 0.7, duration: 0.3, ease: "power1.out", immediateRender: false }, c.tmIn + 0.3);
-  stripe("#dz-pomjeri", c.pStripe, 0.45, { hold: 0.3 });
-  stripe("#dz-otkazi", c.oStripe, 0.45, { hold: 0.45 });
+  stripe("#dz-pomjeri", c.pStripe, 0.5);
+  stripe("#dz-otkazi", c.oStripe, 0.5);
 
   /* ---- S9: back in the shop, the same mirror (round 2: tighter, the counter ≤ 20 % of the frame) ---- */
   {
@@ -762,33 +871,38 @@
      way), both accelerate into each other and LOCK on one frame (c.lock): the × snaps in between them, both marks give a small
      recoil, and the music's one clean hit lands there (cues.drawn = cues.lock). Then the two lines + chairo.app. */
   {
-    const E = Z.endCard, FX = "Plus Jakarta Sans|800", LSS = 0.05, MAXW = 780;
-    // the shop's wordmark: one line if it reads big enough, else two balanced lines at one size
-    const NAME = SHOP.name.toUpperCase();
-    let nl = [NAME], nfs = fit(NAME, FX, 112, MAXW, LSS);
-    if (nfs < 84 && /\s/.test(NAME.trim())) { nl = Fit.split(NAME); nfs = Math.min(...nl.map((l) => fit(l, FX, 112, MAXW, LSS))); }
+    /* round 6 layout: the whole cluster is centred around y ≈ 1050 (≈ 640–1460, nothing below 1500). Hierarchy: the lockup
+       (the shop's sign plate × the Chairo mark) first, "Kod salona: <code>" second (the call to action), the slogan smaller,
+       chairo.app smallest. */
+    const E = Z.endCard, FX = "Plus Jakarta Sans|800", MAXW = 780, F7 = "Plus Jakarta Sans|700";
+    // the shop's mark = its green sign plate with the brass inlay (the one over the mirror), the name in cream capitals
+    const PW = 720, PK = 1.9, lay = signLayout(PW - 26 * PK - 50, 66, 56, 78);
+    const PH = Math.round(lay.lines.length * lay.fs * 1.04 + 64 + (lay.lines.length - 1) * 6);
     const shopEl = $("#e-shop");
-    shopEl.style.fontSize = `${nfs}px`; shopEl.style.letterSpacing = `${LSS}em`;
-    shopEl.innerHTML = nl.map((l) => `<div style="padding-left:${LSS}em">${esc(l)}</div>`).join("");
-    const XC = 690, XH = 72, GAP = 36, Hs = nl.length * nfs * 1.02;
-    const ex = $("#e-x"); ex.style.width = ex.style.height = `${XH}px`; ex.style.left = `${540 - XH / 2}px`;
-    shopEl.style.top = `${XC - XH / 2 - GAP - Hs}px`;
-    $("#e-x").style.top = `${XC - XH / 2}px`;
-    $("#e-brand").style.top = `${XC + XH / 2 + GAP - 8}px`;
-    $("#e-word").textContent = E.word;
-    // line 1: one line if it stays ≥ 52 px, else two lines at ≤ 56 px
-    const L0 = sub(E.lines[0]), F7 = "Plus Jakarta Sans|700";
-    let l0 = [L0], l0fs = fit(L0, F7, 56, MAXW, -0.03);
-    if (l0fs < 52) { l0 = Fit.split(L0); l0fs = Math.min(...l0.map((l) => fit(l, F7, 56, MAXW, -0.03))); }
-    const e0 = $("#e-l0"); e0.style.fontSize = `${l0fs}px`; e0.innerHTML = l0.map((l) => `<div>${esc(l)}</div>`).join("");
-    const y0 = XC + XH / 2 + GAP + 134 + 96; e0.style.top = `${y0}px`;
-    // line 2: "Kod salona: <code>" — the code is the call to action: bigger, heavier, tracked; the pair is fitted as one line
-    const [lab, codeTxt] = sub(E.lines[1]).split(/:\s*/), kL = 0.7;
+    shopEl.innerHTML = `<svg width="${PW + 20}" height="${PH + 24}" viewBox="${-PW / 2 - 4} ${-PH / 2 - 4} ${PW + 20} ${PH + 24}" aria-hidden="true" style="overflow:visible">${plate(0, 0, PW, PH, PK, lay)}</svg>`;
+    const XH = 108, GAP = 30, BH = 134;
+    // the slogan: one line if it stays ≥ 34 px, else two lines at ≤ 40 px
+    const L0 = sub(E.lines[0]);
+    let l0 = [L0], l0fs = fit(L0, F7, 40, MAXW, -0.03);
+    if (l0fs < 34) { l0 = Fit.split(L0); l0fs = Math.min(...l0.map((l) => fit(l, F7, 40, MAXW, -0.03))); }
+    // "Kod salona: <code>": the code biggest after the lockup (800, tracked); the pair fitted as one line
+    const [lab, codeTxt] = sub(E.lines[1]).split(/:\s*/), kL = 0.6;
     const wl = Fit.w(`${lab}: `, F7, 1, -0.03), wc = Fit.w(codeTxt, FX, 1, 0.06);
-    const cfs = Math.min(76, Math.floor((MAXW * 0.96) / (wl * kL + wc) * 2) / 2);
+    const cfs = Math.min(68, Math.floor((MAXW * 0.96) / (wl * kL + wc) * 2) / 2);
+    const H0 = l0.length * l0fs * 1.15, H1 = cfs * 1.15, HU = 40;
+    const stack = [PH + 24, GAP, XH, GAP, BH, 74, H1, 30, H0, 34, HU];
+    const total = stack.reduce((a, b) => a + b, 0);
+    let y = Math.round(Math.min(1050 - total / 2, 1490 - total));
+    const at = [];
+    for (const h of stack) { at.push(y); y += h; }
+    shopEl.style.top = `${at[0]}px`;
+    const ex = $("#e-x"); ex.style.top = `${at[2]}px`;
+    $("#e-brand").style.top = `${at[4] - 8}px`;
+    $("#e-word").textContent = E.word;
     const e1 = $("#e-l1"); e1.innerHTML = `<span class="lab" style="font-size:${(cfs * kL).toFixed(1)}px">${esc(lab)}: </span><span class="code" style="font-size:${cfs}px">${esc(codeTxt)}</span>`;
-    const y1 = y0 + l0.length * l0fs * 1.15 + 34; e1.style.top = `${y1}px`;
-    const eu = $("#e-url"); eu.textContent = E.url; eu.style.top = `${y1 + cfs * 1.15 + 40}px`;
+    e1.style.top = `${at[6]}px`;
+    const e0 = $("#e-l0"); e0.style.fontSize = `${l0fs}px`; e0.innerHTML = l0.map((l) => `<div>${esc(l)}</div>`).join(""); e0.style.top = `${at[8]}px`;
+    const eu = $("#e-url"); eu.textContent = E.url; eu.style.top = `${at[10]}px`; eu.style.fontSize = "34px";
     // the chair draws itself stroke by stroke while the Chairo mark travels up; the last stroke lands on the lock
     const strokes = [...document.querySelectorAll("#e-logo path")];
     const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);
@@ -813,8 +927,8 @@
     tl.fromTo("#e-x", { opacity: 0, scale: 0.2, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "back.out(2.6)", immediateRender: false }, c.lock);
     tl.to("#e-shop", { y: -9, duration: 0.1, ease: "power2.out" }, c.lock); tl.to("#e-shop", { y: 0, duration: 0.3, ease: "power2.inOut" }, c.lock + 0.1);
     tl.to("#e-brand", { y: 9, duration: 0.1, ease: "power2.out" }, c.lock); tl.to("#e-brand", { y: 0, duration: 0.3, ease: "power2.inOut" }, c.lock + 0.1);
-    fadeIn("#e-l0", c.endLines, 0.45, 28);
-    fadeIn("#e-l1", c.endLine2, 0.45, 28);
+    fadeIn("#e-l1", c.endLines, 0.45, 28); // the code (the call to action) first, under the lockup
+    fadeIn("#e-l0", c.endLine2, 0.45, 28);
     fadeIn("#e-url", c.endUrl, 0.45, 20);
     move("#e-wrap", { scale: 1 }, { scale: 1.035 }, c.endIn, TOTAL - c.endIn, "sine.inOut"); // the card never sits still
   }
