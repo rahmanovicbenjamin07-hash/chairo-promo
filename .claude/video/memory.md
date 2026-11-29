@@ -5,6 +5,8 @@ If this file conflicts with the playbook's reference files, this file wins.
 
 ## Never do (user dislikes)
 <!-- YYYY-MM-DD: what — context -->
+- 2026-11-29: ElevenLabs "Sarah" on Bosnian sounds like an English speaker speaking Croatian, and a tagged one-word line ("[excited] Zakazano!") came out dragged. Use a native BCS voice; keep single-word lines plain and short — kako-radi.
+- 2026-11-29: a slow-paced explainer (39 s) — "needs to be much faster"; aim ~28–30 s, tight gaps — kako-radi.
 - 2026-11-29: illustrated hands holding a phone ("isn't quite right"). Show the phone alone, centred, in focus, with the scene behind it blurred (depth of field) — kako-radi.
 - 2026-11-28: anatomically wrong hands (left-hand fingers on a right forearm, two right arms). Decide which hand holds what, then draw thumb, finger wrap and forearm direction to match, in every framing — poziv.
 - 2026-11-28: a zoomed-in phone pushed up against the top edge (header cut, action low) — the eye goes to the top and gets lost. Full phone in frame with margin, the active rows near the frame centre — poziv.
@@ -21,7 +23,7 @@ If this file conflicts with the playbook's reference files, this file wins.
 
 ## Keep doing (user likes)
 <!-- YYYY-MM-DD: what — context -->
-- 2026-11-29: narration = ElevenLabs Eleven v3, voice Sarah (EXAVITQu4vr4xnSDxMaL), "sharp and professional", language_code bs, stability 0.5; ONE prompt per SENTENCE with emotion tags ([excited], [playful], [warmly], [calm]…), 3 takes each, auto-picked by Scribe (word-exact incl. č/ć, right end intonation). Tool: `kako-radi/tools/eleven-lines.mjs` + `snimak/tts/prompts.json`. Key = Windows user env ELEVENLABS_API_KEY (TTS + STT allowed; no models/user read) — kako-radi.
+- 2026-11-29: narration via ElevenLabs Eleven v3 (voice Sarah was REJECTED later that day for her English accent; use a native BCS voice), language_code bs, stability 0.5; ONE prompt per SENTENCE with emotion tags ([excited], [playful], [warmly], [calm]…), 3 takes each, auto-picked by Scribe (word-exact incl. č/ć, right end intonation). Tool: `kako-radi/tools/eleven-lines.mjs` + `snimak/tts/prompts.json`. Key = Windows user env ELEVENLABS_API_KEY (TTS + STT allowed; no models/user read) — kako-radi.
 - 2026-11-28: energetic music by default (poziv v2: 108 BPM, kick + claps + shaker, 8th-note bass, lifts on beats, biggest at CTA, duck voice ~−11 dB) — "right now".
 - 2026-11-28: end on the comment-bait CTA "Hoćeš li je za svoj salon?" / "Napiši FRIZER u komentar i dobij je besplatno!" (poziv wording; komentar/ had "Hoćeš je besplatno za svoj salon?" / "Napiši FRIZER u komentar.") (FRIZER typed in a comment pill → big 3D FRIZER → comment stream; code in `komentar/lib/scenes.js` §10 + `komentar/index.html`). Films may run past 30 s for it — poziv.
 - 2026-11-28: CTA comes right after the payoff line, the logo draw closes the film (payoff → FRIZER CTA → logo). The yellow "besplatno za tvoj salon" chip in the CTA is OK (only exception to no pill chips) — poziv.

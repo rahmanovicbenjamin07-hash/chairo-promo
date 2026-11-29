@@ -421,9 +421,9 @@
   const pNf = P("#nf"), pDan = P("#dz-dan"), pPom = P("#dz-pomjeri"), pOtk = P("#dz-otkazi"), pSband = P("#dz-sband"), pTband = P("#dz-tband");
 
   /* ---------------- taps, swipes, stripes ---------------- */
-  function tap(p, t, out = 0.14, outD = 0.14) { // out / outD: when (after the press) and how fast the dot lifts off
-    tl.set(touch, { x: p.x, y: p.y }, t - 0.26);
-    tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, t - 0.26);
+  function tap(p, t, out = 0.1, outD = 0.1) { // out / outD: when (after the press) and how fast the dot lifts off
+    tl.set(touch, { x: p.x, y: p.y }, t - 0.2); // round 8: the finger lands 0.2 s before the press (was 0.26)
+    tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, t - 0.2);
     tl.to(touch, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, t);
     tl.to(touch, { opacity: 0, duration: outD, ease: "power1.in" }, t + out);
   }
@@ -437,8 +437,8 @@
   // Never a cross-fade between two screens: that reads as a double exposure.
   function push(from, to, t) {
     show(to, t, null);
-    move(to, { x: 390 }, { x: 0 }, t, 0.42, "power3.out");
-    move(from, { x: 0 }, { x: -110 }, t, 0.42, "power3.out");
+    move(to, { x: 390 }, { x: 0 }, t, 0.34, "power3.out"); // round 8: 0.42 → 0.34 s
+    move(from, { x: 0 }, { x: -110 }, t, 0.34, "power3.out");
     $(to).style.boxShadow = "-12px 0 30px rgba(0,0,0,.45)";
   }
   /* the white stripe (round 6, the house stripe): a bright, soft-edged, slightly skewed white band (≈ 55 %) that PASSES across the
@@ -533,7 +533,7 @@
      already soft (the shop's blur), its wall/floor line riding on the shop's horizon (S4 block), then comes into focus */
   gsap.set("#stagefocus", Object.assign({ opacity: 0 }, SOFT));
   move("#stagefocus", { opacity: 0 }, { opacity: 1 }, STG, c.stageIn, "sine.inOut");
-  move("#stagefocus", SOFT, SHARP, c.stage - 0.15, 0.6, "power2.inOut");
+  move("#stagefocus", SOFT, SHARP, c.stage - 0.12, 0.45, "power2.inOut");
   show("#rig", c.cutMsg, c.shop2);
   show("#sc-end", c.endIn);
   // who is in the shop when: S1 Kenan mid-cut on a client · S4 Mirza (his back, foreground) at the mirror · S9 Mirza + Kenan
@@ -570,8 +570,8 @@
   // v4: the cut lands on the phone floating in front of his room; the room racks out of focus (0.55 s) as the phone drifts closer
   tl.set("#rig", FLOAT, c.cutMsg);
   move("#rig", FLOAT, FLOAT2, c.cutMsg, c.turn - c.cutMsg, "sine.inOut");
-  move("#roomfocus", SHARP, SOFT, c.cutMsg + 0.08, 0.55, "power2.inOut");
-  move("#fshadow", { opacity: 0 }, { opacity: 1 }, c.cutMsg + 0.08, 0.55, "power2.inOut");
+  move("#roomfocus", SHARP, SOFT, c.cutMsg + 0.06, 0.45, "power2.inOut");
+  move("#fshadow", { opacity: 0 }, { opacity: 1 }, c.cutMsg + 0.06, 0.45, "power2.inOut");
   move("#roomcam", { scale: 1 }, { scale: 1.08 }, c.cutMsg, c.mirror - c.cutMsg, "sine.inOut");
   fadeIn("#seen", c.seen, 0.3, 6);
   /* round 6: a second unanswered bubble: "Halo?" rises in at the bottom, the first bubble moves up by its height (+ the gap),
@@ -586,7 +586,7 @@
   }
   // v02: the bubbles and "Viđeno" dissolve (no more waiting for an answer); 0.3 s later the phone glides down and away in ONE
   // accelerating move that ends on the frame it has left the picture (the whoosh peaks there: cues.whoosh)
-  tl.to(["#bb", "#bb2", "#seen"], { opacity: 0, scale: 0.96, duration: 0.5, ease: "power2.inOut" }, c.dissolve);
+  tl.to(["#bb", "#bb2", "#seen"], { opacity: 0, scale: 0.96, duration: 0.35, ease: "power2.inOut" }, c.dissolve);
   tl.fromTo("#rig", FLOAT2, { y: 1740, rotation: 5, duration: c.turnD, ease: "power2.in", immediateRender: false }, c.turn); // round 6: y 1740 (the bigger phone must clear the frame)
   // (the room stays soft while the veil fades it to plain paper: nothing is sharpened on its way out)
   tl.set("#fshadow", { opacity: 0 }, c.mirror);
@@ -595,8 +595,8 @@
   {
     const word = Z.endCard.word;
     $("#tw-word").innerHTML = [...word].map((ch, i) => `<span class="l" id="tw${i}">${ch}</span>`).join("");
-    [...word].forEach((_, i) => tl.fromTo(`#tw${i}`, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, c.chairo + i * 0.055));
-    tl.fromTo("#tw-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.inOut", immediateRender: false }, c.bar);
+    [...word].forEach((_, i) => tl.fromTo(`#tw${i}`, { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false }, c.chairo + i * 0.045));
+    tl.fromTo("#tw-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut", immediateRender: false }, c.bar);
     move("#veil", { opacity: 0 }, { opacity: 1 }, c.turn + 0.3, c.chairo - 0.06 - (c.turn + 0.3), "sine.inOut");
     /* round 6: the chair mark (the end card's mark) draws itself above the word, stroke by stroke, landing with the last letter;
        the whole lockup pushes in slowly and continuously until the cut (no 2 s still) */
@@ -604,13 +604,13 @@
     tlogo.innerHTML = [...document.querySelectorAll("#e-logo path")].map((p) => `<path d="${p.getAttribute("d")}"/>`).join("");
     const tps = [...tlogo.querySelectorAll("path")], tlen = tps.map((p) => p.getTotalLength()), tmax = Math.max(...tlen);
     tps.forEach((p, i) => {
-      const d = 0.62 * (0.55 + 0.45 * tlen[i] / tmax), ts = c.turnLogo + i * 0.05;
+      const d = 0.5 * (0.55 + 0.45 * tlen[i] / tmax), ts = c.turnLogo + i * 0.04;
       let u = 0; while (u < 1 && tlen[i] * gsap.parseEase("power3.inOut")(u) < 60) u += 0.005; // no loose round-cap dot
       gsap.set(p, { strokeDasharray: `${tlen[i]} ${tlen[i] + 50}`, strokeDashoffset: tlen[i], opacity: 0 });
       tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.07, ease: "none", immediateRender: false }, ts + u * d);
       tl.to(p, { strokeDashoffset: 0, duration: d, ease: "power3.inOut" }, ts);
     });
-    tl.fromTo(tlogo, { y: 30 }, { y: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, c.turnLogo);
+    tl.fromTo(tlogo, { y: 30 }, { y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, c.turnLogo);
     gsap.set("#turnword", { scale: 0.95 });
     move("#turnword", { scale: 0.95 }, { scale: 1.05 }, c.turnLogo - 0.1, c.mirror - c.turnLogo + 0.1, "none");
   }
@@ -626,8 +626,8 @@
     const MB = frame(CARD, { x: 200, y: 584 }, 1.55), MB2 = frame(CARD, { x: 200, y: 576 }, 1.6);
     const HZ = 1322, MP = frame({ x: 600, y: COUNTER }, { x: 540, y: HZ }, 1.9);
     move("#shopcam", M0, M1, c.mirror, c.phoneUp - c.mirror, "sine.inOut");
-    move("#shopcam", M1, MB, c.phoneUp - 0.12, 1.0, "power2.inOut"); // round 7: 0.85 → 1.0 s, a touch calmer
-    move("#shopcam", MB, MB2, c.phoneUp + 0.88, c.push - c.phoneUp - 0.88, "sine.inOut");
+    move("#shopcam", M1, MB, c.phoneUp - 0.1, 0.78, "power2.inOut"); // round 8: 1.0 → 0.78 s (the rise is 0.62 s)
+    move("#shopcam", MB, MB2, c.phoneUp + 0.68, c.push - c.phoneUp - 0.68, "sine.inOut");
     move("#shopcam", MB2, MP, c.push, c.pushD, "power2.inOut");
     /* round 7: no chair in the mirror / typing shots (scaled down it read as a toy): the mirror glass, its reflected rail + tiles,
        the counter edge and the card fill the frame; the chair is back (full size) for S9, where Mirza sits in it */
@@ -651,9 +651,9 @@
       bake("#rig", T0, T1, (t) => { const a = rise((t - T0) / RD), b = creep((t - T0) / (T1 - T0)), o = {};
         keys.forEach((k) => { o[k] = UP[k] + (FLOATR[k] - UP[k]) * a + (FLOATT[k] - FLOATR[k]) * b; }); return o; }, 60);
     }
-    move("#shopfocus", SHARP, MID, c.phoneUp + 0.05, 0.7, "power2.inOut");
-    move("#shopfocus", MID, SOFT, c.push, 0.6, "power2.inOut");
-    move("#fshadow", { opacity: 0 }, { opacity: 1 }, c.phoneUp + 0.05, 0.7, "power2.inOut");
+    move("#shopfocus", SHARP, MID, c.phoneUp + 0.04, 0.55, "power2.inOut");
+    move("#shopfocus", MID, SOFT, c.push, 0.5, "power2.inOut");
+    move("#fshadow", { opacity: 0 }, { opacity: 1 }, c.phoneUp + 0.04, 0.55, "power2.inOut");
     // typing: one key per letter (c.keys), the key lights + its iOS pop-up, the letter lands in the field on the same frame
     const kb = $("#kb");
     gsap.set("#j-next", { opacity: 0.4 });
@@ -679,10 +679,10 @@
     // Nastavi → the keyboard goes down as the confirm sheet comes up (it stays readable 1.25 s before the tap)
     tap({ x: pNext.x + 92, y: pNext.y + 4 }, c.tapNext); // round 6: right of the label, so "Nastavi" stays readable under the finger
     tl.to("#j-next", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.tapNext);
-    move(["#kb", "#j-next"], { y: 0 }, { y: KB.h + 12 }, c.sheet - 0.04, 0.32, "power2.in");
+    move(["#kb", "#j-next"], { y: 0 }, { y: KB.h + 12 }, c.sheet - 0.04, 0.26, "power2.in");
     gsap.set("#sheet", { y: 470 });
-    move("#sheet", { y: 470 }, { y: 0 }, c.sheet, 0.42, "power3.out");
-    move("#sheet-dim", { opacity: 0 }, { opacity: 0.55 }, c.sheet, 0.35, "power1.out");
+    move("#sheet", { y: 470 }, { y: 0 }, c.sheet, 0.34, "power3.out");
+    move("#sheet-dim", { opacity: 0 }, { opacity: 0.55 }, c.sheet, 0.28, "power1.out");
     tap(pYes, c.join);
     tl.to("#j-yes", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.join);
     // joined: Početna opens with the app's welcome on the hero card
@@ -700,13 +700,13 @@
     // [start, duration, framing]: each move starts where the last one ended (sine.inOut)
     const SEG = [
       [c.stage + 0.12, c.zStripe - c.stage - 0.1, stageF(pZak, 1.86, -2)],          // Početna: in on "Zakaži termin"
-      [c.frIn - 0.04, 0.78, stageF(midY(pKenan, pN1), 1.56, 2)],                     // 1/3: Kenan + Nastavi (tap ≤ y 1340)
-      [c.n1 + 0.2, c.n2 - c.n1 - 0.25, stageF(pSband, 1.6, -1.5)],                   // 2/3: the service drum
-      [c.n2 + 0.2, c.tapBook - c.n2 - 0.3, stageF(pTband, 1.6, 1.5)],                // 3/3: day + time drums, Zakaži · 20 KM
-      [c.zakIn + 0.06, 0.8, stageF(pDan, 2.02, -1)],                                 // Zakazano: in on the card
-      [c.sleep + 0.1, 0.85, stageF(pNf, 1.98, 1.5)],                                 // lock screen: in on the reminder
-      [c.unlock + 0.05, 0.6, stageF(null, 1.55, 0)],                                 // Početna with the booking: the menu in frame
-      [c.tmIn + 0.04, 0.85, stageF(midY(pPom, pOtk), 1.92, -1.5)],                   // Termini: in on Pomjeri / Upute / Otkaži (≥ 0.8 s: never a jump)
+      [c.frIn - 0.04, 0.6, stageF(midY(pKenan, pN1), 1.56, 2)],                      // 1/3: Kenan + Nastavi (tap ≤ y 1340)
+      [c.n1 + 0.12, c.n2 - c.n1 - 0.16, stageF(pSband, 1.6, -1.5)],                   // 2/3: the service drum
+      [c.n2 + 0.12, c.tapBook - c.n2 - 0.22, stageF(pTband, 1.6, 1.5)],                // 3/3: day + time drums, Zakaži · 20 KM
+      [c.zakIn + 0.04, 0.6, stageF(pDan, 2.02, -1)],                                  // Zakazano: in on the card
+      [c.sleep + 0.08, 0.65, stageF(pNf, 1.98, 1.5)],                                 // lock screen: in on the reminder
+      [c.unlock + 0.05, 0.5, stageF(null, 1.55, 0)],                                  // Početna with the booking: the menu in frame
+      [c.tmIn + 0.04, 0.68, stageF(midY(pPom, pOtk), 1.92, -1.5)],                   // Termini: in on Pomjeri / Upute / Otkaži (round 8: 0.85 → 0.68 s, one eased move)
     ];
     const ease = gsap.parseEase("sine.inOut"), keys = ["x", "y", "scale", "rotationY"];
     /* v4: between two moves the camera never stops dead (the audit found 0.6 s still holds on the lock screen and at the end of
@@ -743,9 +743,9 @@
     const dim = document.createElement("div");
     dim.style.cssText = "position:absolute;inset:0;background:#0b0b0b;opacity:0;z-index:5;pointer-events:none";
     $("#dz-homehero").appendChild(dim);
-    move(dim, { opacity: 0 }, { opacity: 0.5 }, c.zStripe - 0.5, 0.5, "power1.inOut");
+    move(dim, { opacity: 0 }, { opacity: 0.5 }, c.zStripe - 0.35, 0.35, "power1.inOut");
   }
-  stripe("#dz-zakazi", c.zStripe, 0.6, { alpha: 0.42 }); // round 6: the same sweep, inside the button behind its label (no ring)
+  stripe("#dz-zakazi", c.zStripe, 0.45, { alpha: 0.42 }); // round 6: the same sweep, inside the button behind its label (no ring)
   tap(pZak, c.tapZ);
   tl.to("#dz-zakazi", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.tapZ);
   push("#L-home", "#L-fr", c.frIn); show("#L-fr", null, c.usIn + 0.45);
@@ -758,14 +758,14 @@
   {
     const sv = A.services;
     const D = drum($("#dz-sdrum"), sv, { left: 34, right: 120, align: "left", fs: 32, ls: -1.4, sub: true, tops: [254, 279, 325, 379, 439, 485, 510] });
-    D.set(0); D.roll(0, 1, c.swipeS, 0.55);
+    D.set(0); D.roll(0, 1, c.swipeS, c.rollS);
     // the price on the right: the centred service's price
     const pr = (k, txt) => `<div id="dz-price${k}" style="position:absolute;right:36px;top:377px"><span class="t" style="font-size:24px;font-weight:700">${txt}</span></div>`;
     $("#dz-sdrum").insertAdjacentHTML("beforeend", pr(0, sv[0][1]) + pr(1, sv[1][1]));
     gsap.set("#dz-price1", { opacity: 0 });
-    tl.to("#dz-price0", { opacity: 0, duration: 0.2, ease: "power1.in" }, c.swipeS + 0.12);
-    tl.fromTo("#dz-price1", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, c.swipeS + 0.3);
-    swipe({ x: 160, y: pSband.y + 40 }, c.swipeS, 54, 0.55);
+    tl.to("#dz-price0", { opacity: 0, duration: 0.16, ease: "power1.in" }, c.swipeS + 0.09);
+    tl.fromTo("#dz-price1", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, c.swipeS + 0.23);
+    swipe({ x: 160, y: pSband.y + 40 }, c.swipeS, 54, c.rollS);
   }
   tap(pN2, c.n2);
   push("#L-us", "#L-vr", c.vrIn); show("#L-vr", null, c.zakIn + 0.45);
@@ -773,22 +773,22 @@
     const DD = drum($("#dz-ddrum"), A.days, { left: 32, right: 230, align: "left", fs: 24, ls: -1.1, tops: [345, 368, 409, 458, 512, 553, 580] });
     const TD = drum($("#dz-tdrum"), A.times, { left: 150, right: 34, align: "right", fs: 62, ls: -2.8, tops: [290, 323, 377, 439, 513, 568, 600] });
     DD.set(0); TD.set(0);
-    DD.roll(0, 2, c.swipeD, 0.6); TD.roll(0, 2, c.swipeT, 0.6);
+    DD.roll(0, 2, c.swipeD, c.rollD); TD.roll(0, 2, c.swipeT, c.rollD);
     const band = pTband;
-    swipe({ x: 90, y: band.y + 40 }, c.swipeD, 70, 0.6);
-    swipe({ x: 290, y: band.y + 40 }, c.swipeT, 70, 0.6);
+    swipe({ x: 90, y: band.y + 40 }, c.swipeD, 70, c.rollD);
+    swipe({ x: 290, y: band.y + 40 }, c.swipeT, 70, c.rollD);
     // the title sentence fills in as the picks are made: "Kenan, fade + brada," → "u petak" → "u 17:30"
     const cap = [...$("#L-vr").querySelectorAll("div")].find((d) => d.textContent.trim().startsWith("17:30 –"));
     gsap.set(["#dz-vday", "#dz-vat", cap], { opacity: 0 });
-    tl.fromTo("#dz-vday", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, c.swipeD + 0.4);
-    tl.fromTo(["#dz-vat", cap], { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, c.swipeT + 0.4);
+    tl.fromTo("#dz-vday", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, c.swipeD + 0.32);
+    tl.fromTo(["#dz-vat", cap], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, c.swipeT + 0.32);
   }
 
   /* ---- v06: Zakaži · 20 KM → Zakazano → stripes: the headline (on "Zakazano"), Dan, Vrijeme ---- */
   tap(pBook, c.tapBook);
   tl.to("#dz-zak", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.tapBook);
-  push("#L-vr", "#L-zak", c.zakIn); show("#L-zak", null, c.sleep + 0.3);
-  tl.fromTo("#dz-check", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, c.check);
+  push("#L-vr", "#L-zak", c.zakIn); show("#L-zak", null, c.sleep + 0.2);
+  tl.fromTo("#dz-check", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, c.check);
   {
     /* v4: Sarah says "Zakazano!" as the check pops: the "Zakazano" label comes up to full white and the stripe runs over IT on the
        spoken word, then over the headline (the day + time), then over Dan. (Round 3's Vrijeme stripe is gone: 17:30 is in the headline.) */
@@ -796,22 +796,22 @@
     const head = [...$("#L-zak").querySelectorAll("div")].find((d) => d.textContent.trim().startsWith("Vidimo se") && d.children.length <= 3);
     zl.style.display = "inline-block"; zl.style.alignSelf = "flex-start"; zl.style.fontWeight = "600";
     tl.fromTo(zl, { opacity: 0.6 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, c.zlStripe - 0.1);
-    stripe(zl, c.zlStripe, 0.38, { pad: true });
-    stripe(head, c.zhStripe, 0.6, { pad: true });
+    stripe(zl, c.zlStripe, 0.36, { pad: true });
+    stripe(head, c.zhStripe, 0.45, { pad: true });
   }
-  stripe("#dz-dan", c.danStripe, 0.55, { pad: true }); // gone before the screen sleeps
+  // (round 8: the Dan stripe is cut: the headline already says "u petak u 17:30")
 
   /* ---- v07: the screen sleeps → lock screen, Thursday 18:00 → the reminder ---- */
-  move("#black", { opacity: 0 }, { opacity: 1 }, c.sleep, 0.2, "power1.in");
-  show("#L-lock", c.sleep + 0.2, null); // (hidden once the app has opened over it: v08 block)
-  move("#black", { opacity: 1 }, { opacity: 0 }, c.sleep + 0.25, 0.35, "power1.out");
-  tl.set(ph.status.querySelector(".tm"), { opacity: 0 }, c.sleep + 0.2);
+  move("#black", { opacity: 0 }, { opacity: 1 }, c.sleep, 0.16, "power1.in"); // round 8: 0.2 / 0.05 / 0.35 → 0.16 / 0.03 / 0.28 s
+  show("#L-lock", c.sleep + 0.16, null); // (hidden once the app has opened over it: v08 block)
+  move("#black", { opacity: 1 }, { opacity: 0 }, c.sleep + 0.19, 0.28, "power1.out");
+  tl.set(ph.status.querySelector(".tm"), { opacity: 0 }, c.sleep + 0.16);
   // round 6: the status bar sleeps with the screen (its icons stayed bright over the black) and wakes with the lock screen
-  move(ph.status, { opacity: 1 }, { opacity: 0 }, c.sleep, 0.2, "power1.in");
-  move(ph.status, { opacity: 0 }, { opacity: 1 }, c.sleep + 0.25, 0.35, "power1.out");
+  move(ph.status, { opacity: 1 }, { opacity: 0 }, c.sleep, 0.16, "power1.in");
+  move(ph.status, { opacity: 0 }, { opacity: 1 }, c.sleep + 0.19, 0.28, "power1.out");
   gsap.set("#nf", { y: -40, opacity: 0 });
-  move("#nf", { y: -40, opacity: 0 }, { y: 0, opacity: 1 }, c.notif, 0.45, "power3.out");
-  stripe("#nf", c.nStripe, 0.7); // round 6: across the whole notification
+  move("#nf", { y: -40, opacity: 0 }, { y: 0, opacity: 1 }, c.notif, 0.36, "power3.out");
+  stripe("#nf", c.nStripe, 0.5); // round 6: across the whole notification
 
   /* ---- v08: unlock → Početna with the booking → the Termini tab → Pomjeri / Otkaži ---- */
   /* round 6: he TAPS the reminder (dot + soft click, cues.taps) and the app opens OUT OF the notification: Početna with the booking
@@ -827,7 +827,7 @@
   tl.to("#nf", { scale: 0.97, duration: 0.1, ease: "power2.out" }, c.tapNf);
   tl.to(["#L-lock .ld", "#L-lock .lt"], { opacity: 0, duration: 0.2, ease: "power1.in" }, c.tapNf);
   {
-    const OD = 0.42, s0 = (pNf.w * 0.97) / 390, cx = pNf.x, cy = pNf.y, hh = (pNf.h * 0.97) / 2;
+    const OD = 0.34, s0 = (pNf.w * 0.97) / 390, cx = pNf.x, cy = pNf.y, hh = (pNf.h * 0.97) / 2;
     // in the window's own (unscaled) coordinates, the crop that lands exactly on the pressed card once scaled by s0 about (cx, cy)
     const ct = cy - hh / s0, cb = 844 - (cy + hh / s0), cl = cx - (pNf.w * 0.97 / 2) / s0, cr = 390 - (cx + (pNf.w * 0.97 / 2) / s0);
     const e = gsap.parseEase("power3.out"), T = c.openApp;
@@ -842,15 +842,15 @@
     tl.set("#L-lock", { autoAlpha: 0 }, TE + OD);
   }
   tl.set("#tm-b", { opacity: 0 }, c.unlock); tl.set("#tm-c", { opacity: 1 }, c.unlock);
-  tl.fromTo(ph.status.querySelector(".tm"), { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, c.unlock + 0.56);
+  tl.fromTo(ph.status.querySelector(".tm"), { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, c.unlock + 0.46);
   tap(pTab, c.tapTab);
   // the tab switch: the hero card stays exactly where it is (aligned above), Početna's header slides out, Termini's slides in
   tl.to(HEAD_B, { opacity: 0, x: -24, duration: 0.15, ease: "power1.in" }, c.tmIn);
   show("#L-tm", c.tmIn + 0.15, null);
   tl.fromTo(HEAD_T, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, c.tmIn + 0.15);
   tl.fromTo("#dz-until", { opacity: 0 }, { opacity: 0.7, duration: 0.3, ease: "power1.out", immediateRender: false }, c.tmIn + 0.3);
-  stripe("#dz-pomjeri", c.pStripe, 0.5);
-  stripe("#dz-otkazi", c.oStripe, 0.5);
+  stripe("#dz-pomjeri", c.pStripe, 0.42);
+  stripe("#dz-otkazi", c.oStripe, 0.42);
 
   /* ---- S9: back in the shop, the same mirror (round 2: tighter, the counter ≤ 20 % of the frame) ---- */
   {
@@ -858,11 +858,11 @@
     move("#shopcam", V0, V1, c.shop2, c.endIn - c.shop2, "sine.inOut");
     // Mirza is already in the chair (round 1 dropped him in in 8 frames: a sped-up character); he looks up to Kenan, Kenan smiles
     gsap.set(".kn9-iris", { x: -5, y: 2 }); gsap.set(".mz9-iris", { x: 2, y: -1 });
-    tl.fromTo(".mz9-iris", { x: 2, y: -1 }, { x: 5, y: -3, duration: 0.5, ease: "sine.inOut", immediateRender: false }, c.shop2 + 0.5);
+    tl.fromTo(".mz9-iris", { x: 2, y: -1 }, { x: 5, y: -3, duration: 0.5, ease: "sine.inOut", immediateRender: false }, c.shop2 + 0.3);
     tl.fromTo("#kn9-ms", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power1.inOut", immediateRender: false }, c.smile);
     tl.fromTo("#kn9-mn", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.inOut", immediateRender: false }, c.smile);
     gsap.set("#kn9-eyes", { svgOrigin: "0 4" });
-    tl.fromTo("#kn9-eyes", { scaleY: 1 }, { scaleY: 0.1, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1, immediateRender: false }, c.shop2 + 0.9);
+    tl.fromTo("#kn9-eyes", { scaleY: 1 }, { scaleY: 0.1, duration: 0.07, ease: "power1.in", yoyo: true, repeat: 1, immediateRender: false }, c.shop2 + 0.7);
   }
 
   /* ================= end card (round 5): a collaboration lockup "{shop} × Chairo" =================
@@ -924,12 +924,12 @@
     tl.fromTo("#e-brand", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, c.endIn + 0.06);
     // the hit: the × snaps in (scale + a quarter turn), both marks recoil a few px and settle
     gsap.set("#e-x", { svgOrigin: "25 25" });
-    tl.fromTo("#e-x", { opacity: 0, scale: 0.2, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "back.out(2.6)", immediateRender: false }, c.lock);
+    tl.fromTo("#e-x", { opacity: 0, scale: 0.2, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.6)", immediateRender: false }, c.lock);
     tl.to("#e-shop", { y: -9, duration: 0.1, ease: "power2.out" }, c.lock); tl.to("#e-shop", { y: 0, duration: 0.3, ease: "power2.inOut" }, c.lock + 0.1);
     tl.to("#e-brand", { y: 9, duration: 0.1, ease: "power2.out" }, c.lock); tl.to("#e-brand", { y: 0, duration: 0.3, ease: "power2.inOut" }, c.lock + 0.1);
-    fadeIn("#e-l1", c.endLines, 0.45, 28); // the code (the call to action) first, under the lockup
-    fadeIn("#e-l0", c.endLine2, 0.45, 28);
-    fadeIn("#e-url", c.endUrl, 0.45, 20);
+    fadeIn("#e-l1", c.endLines, 0.35, 28); // the code (the call to action) first, under the lockup
+    fadeIn("#e-l0", c.endLine2, 0.35, 28);
+    fadeIn("#e-url", c.endUrl, 0.35, 20);
     move("#e-wrap", { scale: 1 }, { scale: 1.035 }, c.endIn, TOTAL - c.endIn, "sine.inOut"); // the card never sits still
   }
 

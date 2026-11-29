@@ -3,6 +3,49 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 8 · 2026-11-29 · renders/v9.mp4 → renders/kako-radi-v9-final.mp4 (Barbershop Stefan master)
+
+**Your note:** "Everything is good, I like how the video looks, but you need to improve the pace. It needs to be MUCH faster."
+
+**Length: 39.07 s → 30.03 s (−9.0 s, −23 %).** Story, screens and copy are unchanged. All timing still comes from cues (`L.w / L.s / L.e`),
+so a new voice will re-time the film on its own.
+
+**Cut or sped up**
+- **Voice:** `voice.tempo: 1.12` (ffmpeg atempo, pitch kept, the allowed maximum). The takes and words are unchanged. This saves about 3 s.
+- **Gaps** (`vo[]`): 8.2 s → 2.8 s in total. Most are now 0.1–0.25 s. The longest are v05c (0.3 s, the drum needs it) and v05b (0.25 s).
+  The old waits were replaced by shorter actions: v04 1.5 → 0.25, v03b 0.75 → 0.25, v07 / v08a / v09 0.7 → 0.1 / 0.22 / 0.22.
+- **Join scene:** the phone rises in 0.5 s (was 0.6) with the camera pull-back in 0.78 s (was 1.0). Typing is ≤ 0.12 s per key
+  (was 0.16). The confirm sheet is up for 0.8 s before the tap (was 1.25). The push into the phone now starts 0.45 s after
+  "Pridruži se" (was 0.72) and takes 0.6 s (was 0.8). The stage cross-blur takes 0.5 s (was 0.7).
+- **App:** screen pushes 0.42 → 0.34 s. Taps: the finger lands 0.2 s before the press (was 0.26). The drum rolls take 0.42 / 0.45 s
+  (were 0.55 / 0.6). The camera moves take 0.5–0.68 s (were 0.6–0.85). Each is still one sine.inOut move with the creep in
+  between. The Zakazano check pops in 0.4 s. Sweeps take 0.36–0.5 s.
+- **Action cut:** the **Dan stripe** on Zakazano is gone, because the headline already says "u petak u 17:30".
+- **Lock / notification:** the sleep goes 0.16 s to black and 0.28 s back. The reminder drops in 0.36 s. The app grows out of the
+  notification in 0.34 s (was 0.42).
+- **Turn:** the bubbles dissolve in 0.35 s and the glide-out takes 0.9 s (was 1.2). "Chairo" letters, the bar and the mark draw a little faster.
+- **End card:** 2.9 → 2.2 s, with endHold 0.4 → 0.2. The marks lock at +0.5 s (was +0.64) and the lines fade in over 0.35 s.
+- **Guards** (config): the service and day drums never roll before the pushed screen has landed (`usIn / vrIn + 0.3`). Two finger dots
+  never overlap (`n1`, `n2`, `swipeT` spacing).
+- **Music:** the same percussion kit at **118 BPM** (was 108) to drive the faster cut. Sections and accents are unchanged.
+
+**Measured**
+- final **30.03 s** (901 frames), **−14.1 LUFS, true peak −1.5 dBTP**. Voice over music per line is **11.2–14.4 dB** (v03a is the lowest).
+- `npm run check`: **0 errors**. New warnings are `line_unread` on two captions ("ni čekati da odgovorimo" 1.14 s, "Skeniraj QR kod u salonu" /
+  "i odmah si kod nas." 1.36–1.37 s) and on the end-card lines (1.5–1.6 s on screen, under the checker's 2 s for a closing line,
+  because the card is now 2.2 s). Each caption follows the spoken chunk. Re-chunking would push a line over 24 characters.
+- Frame audit (`kako-radi-v9-final.mp4`, all frames, 180×320): **no 1-frame spikes, no still ≥ 0.5 s, no move-stop-move**.
+  Hard changes happen only at the 4 cuts (1.77, 7.10, 26.00, 27.83 s). The busiest move is still the phone rise and pull-back
+  (8.1–8.3 s, peak 22.5 per frame, one bell; v8 18.6).
+- Snapshots: `snaps/v9/s/` (16 tightened moments). Contact sheet of the final: `snaps/v9/contact-sheet-1.jpg`.
+
+**Not verified:** not heard. The ×1.12 voice and the 118 BPM groove are measured only. Not watched on a phone. Other shops were not
+re-rendered (the orchestrator will do that after the new voice).
+
+**Weakest moment:** the join scene (7.1–11.6 s). The code card is alone for only about 0.75 s before the phone rises. The rise and
+pull-back is the busiest move and happens under a 1.36 s caption, and the words still say "Skeniraj QR kod". Runner-up: the end card,
+where "Kod salona: MICA" is readable for about 1.6 s.
+
 ## Round 7 · 2026-11-29 · renders/v8.mp4 → renders/kako-radi-v8-final.mp4 (Barbershop Stefan master)
 
 **Input:** the orchestrator's review of v7 (3 fixes). Not touched: the narration audio and words, the captions, the opening speed,
