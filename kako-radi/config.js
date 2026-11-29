@@ -79,7 +79,11 @@ window.Z = {
      de-noise (afftdn 8 dB, the rooms sit at ≈ −60 dBFS) and a mild 2:1 compressor, no EQ. voice.lufs = every file is level-matched
      to this loudness, measured over exactly the parts the film uses (the shop file to the same level as r01).
      tempo 1.0: his own pace is the reference. (The old ElevenLabs Sarah takes are kept on disk in snimak/tts/, not used.) */
-  voice: { provider: "recording", lines: "snimak/ja/{id}.m4a", af: "highpass=f=80:poles=2,afftdn=nr=8:nf=-58:tn=1,acompressor=threshold=-22dB:ratio=2:attack=12:release=160:knee=6", lufs: -19, match: "line", matchMax: 3, tempo: 1.0 },
+  voice: { provider: "recording", lines: "snimak/ja/{id}.m4a", af: "highpass=f=85:poles=2,afftdn=nr=12:nf=-55:tn=1,equalizer=f=120:t=q:w=1:g=1.5,equalizer=f=260:t=q:w=1.2:g=-2.5,equalizer=f=3500:t=q:w=1.4:g=2.5,highshelf=f=9000:g=2,deesser=i=0.45:m=0.5:f=0.55:s=o,acompressor=threshold=-24dB:ratio=3:attack=6:release=120:knee=4:makeup=2",
+    // round 11 (v12): "professional voice" pass on his own recording (free; the ElevenLabs credits ran out): warmth +1.5 dB @120,
+    // mud −2.5 dB @260, presence +2.5 dB @3.5k, air shelf +2 dB @9k, de-esser, 3:1 broadcast compressor. Was (v11): highpass 80,
+    // afftdn nr 8, 2:1 compressor, no EQ.
+    lufs: -19, match: "line", matchMax: 3, tempo: 1.0 },
   // round 9: the user asked for the subtitles to go once the new narration was in. false = none; true brings them back (each line's
   // say, "|" = chunks; noCap lines never get one). The story still reads without text: the "Viđeno" chat, the code card, the sign.
   captions: false,
