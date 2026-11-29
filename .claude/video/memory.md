@@ -18,6 +18,7 @@ If this file conflicts with the playbook's reference files, this file wins.
 - Earlier SPECs: dark empty void, glow, decorative gradients, pill chips, everything fading up at once, text moving while read, logo in a corner, emoji in titles, fake HUD, WhatsApp/Viber/iMessage look.
 - Stepped / "wait then jump" motion, sped-up characters, effects vanishing in one frame, two copies of a character on screen.
 
+- 2026-11-29: held, solid full-row highlight bands — the band is always a light white pass left → right that just points at the text, never a held fill — koliko-je-fade v4.
 - 2026-11-29: highlight bands with hard rectangular corners over rounded buttons/pills — the band must follow the element's radius (clip to it) and have soft edges — koliko-je-fade v3.
 - 2026-11-29: things attached to a head (sweat drops, hair, glasses, brows) staying fixed on screen while the head moves — parent them to the head group — koliko-je-fade v3.
 - 2026-11-29: long dead gaps around the payoff line (before/after "Ti samo šišaš") — koliko-je-fade v3.

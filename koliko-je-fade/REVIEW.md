@@ -3,6 +3,14 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 4 · 2026-11-29 · renders/v5-final.mp4
+
+**Your notes:** "Uz svaku uslugu" at ~0:11: the white highlight is too much; it should be like before, a white span passing left → right just to point at it, not a full held highlight (looked bad).
+
+**Changed:** the home-card band is back to a light 170 px pass, left → right in 0.8 s, clipped to the card radius (no held solid band). Nothing else touched.
+
+**Built / measured:** 28.96 s · −14.0 LUFS · −1.4 dBTP · check 0 errors.
+
 ## Round 3 · 2026-11-29 · owner notes on renders/v3.mp4
 
 **Your notes:**

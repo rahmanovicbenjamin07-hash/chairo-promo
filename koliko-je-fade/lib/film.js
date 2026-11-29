@@ -411,7 +411,7 @@
 
   /* ================= 4. the client's phone: what the client sees (home → service step → "Zakazano") ================= */
   const slideIn = (id, t, d) => tl.fromTo(id, { x: 390 }, { x: 0, duration: d || 0.42, ease: "power3.out", immediateRender: false }, t);
-  { const card = uslRow.parentElement, W = card.offsetWidth; stripe(uslRow, c.homeStripe, 0.45, { host: card, w: W * 1.15, from: -W * 0.6, to: W / 2, hold: c.punchOut - c.homeStripe - 0.3, ease: "power2.out", solid: true }); } // v4: the whole row, held, clipped to the card's 22 px radius
+  { const card = uslRow.parentElement; stripe(uslRow, c.homeStripe, 0.8, { host: card, w: 170 }); } // v5: a light pass left → right (owner: the held full-row band was too much), clipped to the card radius
   tap(touch2, pZakazi, c.tapZakazi, 0.4);
   tl.to("#dz-zakazi-btn", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.tapZakazi);
   slideIn("#L-svc", c.service);
