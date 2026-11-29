@@ -284,7 +284,7 @@ const TAU0 = Math.PI * 2;
 
 // ---- voice: each line trimmed, levelled to the same speech RMS, 10 ms fades ----
 const TARGET_RMS = 10 ** (-19 / 20);
-const voActive = new Uint8Array(Math.ceil(N / 480) + 1); // 10 ms blocks with speech (for ducking)
+const voActive = new Float32Array(Math.ceil(N / 480) + 1); // 10 ms blocks with speech: the deepest duck (dB) wanted there (0 = none)
 // joined lines (line.join) share one level (measured over the whole group) and sit sample-exact after each other
 const grp = (ln) => (ln.joinOf ? grp(lines[ln.joinOf]) : ln.id), gss = {}, gcnt = {}, endAt = {};
 for (const ln of Object.values(lines)) {
@@ -300,15 +300,21 @@ for (const line of Z.vo) {
 }
 for (const ln of Object.values(lines)) {
   ln.gl ??= 1; ln.gr ??= 1;
-  const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), n = i1 - i0, G = grp(ln);
+  const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), G = grp(ln);
+  let n = i1 - i0;
   const g = gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1;
-  const o = ln.joinOf ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01), fo = idx(ln.fadeOut ?? 0.01);
+  const o = ln.joinOf ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01);
+  let fo = idx(ln.fadeOut ?? 0.01);
+  // v3 (koliko-je-fade): line.cutAt = a cue name; the line is hard-faded there (60 ms), e.g. the client voices at the release
+  const cfg = Z.vo.find((v) => v.id === ln.id) || {};
+  if (cfg.cutAt && Number.isFinite(cues[cfg.cutAt])) { const cut = idx(cues[cfg.cutAt] + 0.06) - o; if (cut < n) { n = Math.max(1, cut); fo = idx(0.06); } }
   endAt[ln.id] = o + n;
   for (let k = 0; k < n && o + k < N; k++) {
     const env = Math.min(1, fi ? k / fi : 1, fo ? (n - k) / fo : 1);
     voL[o + k] += a.L[i0 + k] * g * env * ln.gl; voR[o + k] += a.R[i0 + k] * g * env * ln.gr;
   }
-  for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) voActive[b] = 1;
+  const dk = cfg.duck ?? -11; // v3: per-line music duck (dB), default −11
+  for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) voActive[b] = Math.min(voActive[b], dk);
 }
 
 // ---- the phone ring: a generic two-tone trill, synthesized here (no licence needed; not the iOS ringtone, not marimba) ----
@@ -340,20 +346,21 @@ for (const ln of Object.values(lines)) {
 
 // ---- effects ----
 const sfxCache = {};
-function place(file, at, vol, maxDur = Infinity, fadeOut = 0.05, bufL = fxL, bufR = fxR, loop = false) {
+function place(file, at, vol, maxDur = Infinity, fadeOut = 0.05, bufL = fxL, bufR = fxR, loop = false, rate = 1) {
   const a = (sfxCache[file] ??= decode(P(file.includes("/") ? file : `assets/sfx/${file}`)));
-  const o = idx(at), n = loop ? idx(maxDur) : Math.min(a.n, idx(maxDur)), fo = idx(fadeOut), fi = idx(loop ? 0.3 : 0.004);
+  const o = idx(at), n = loop ? idx(maxDur) : Math.min(Math.floor(a.n / rate), idx(maxDur)), fo = idx(fadeOut), fi = idx(loop ? 0.3 : 0.004);
   for (let k = 0; k < n; k++) {
     const i = o + k; if (i < 0) continue; if (i >= N) break;
-    const env = Math.min(1, k / fi, (n - k) / Math.max(1, fo)), s = k % a.n;
+    const env = Math.min(1, k / fi, (n - k) / Math.max(1, fo)), s = Math.floor(k * rate) % a.n; // v3: rate = playback-rate (pitch) jitter
     bufL[i] += a.L[s] * vol * env; bufR[i] += a.R[s] * vol * env;
   }
 }
 const cueT = (c) => { const v = typeof c === "number" ? c : cues[c]; if (!Number.isFinite(v)) throw new Error(`unknown cue "${c}"`); return v; };
 for (const [cue, file, off, vol, peak] of Z.sfx || []) place(file, cueT(cue) + off - peak + F1, vol);
-for (const [list, file, vol, peak] of Z.sfxLists || []) {
+for (const [list, file, vol, peak, jit = 0] of Z.sfxLists || []) {
   if (!Array.isArray(cues[list])) throw new Error(`sfxLists: cue "${list}" is not a list`);
-  cues[list].forEach((tt) => place(file, tt - peak + F1, vol));
+  // v3: optional ±jit playback-rate variation per hit (seeded pattern, so builds are identical)
+  cues[list].forEach((tt, i) => place(file, tt - peak + F1, vol, Infinity, 0.05, fxL, fxR, false, 1 + jit * [0, 0.8, -0.6, 0.4, -1, 0.6][i % 6]));
 }
 for (const [file, a, b, vol] of Z.ambience || []) place(file, cueT(a), vol, cueT(b) - cueT(a), 0.4, fxL, fxR, true);
 
@@ -438,7 +445,7 @@ if (M.synth) {
   for (let b = 0; c0 + b * B < TOTAL; b++) {
     const tt = c0 + b * B, bar = Math.floor(b / 4), pos = b % 4, [root, notes] = CH[bar % 4];
     if (tt >= rest0 - 0.02) break;                       // the brand close: resolved below
-    const L1 = tt >= lift1 - 0.05, L2 = tt >= lift2 - 0.05, cta = tt >= ctaT - B * 0.5;
+    const L1 = tt >= lift1 - 0.05, L2 = tt >= lift2 - 0.05, cta = tt >= Math.min(ctaT, M.bigAtRowIn ? lift2 : Infinity) - B * 0.5 || tt >= ctaT - B * 0.5; // v2 (koliko-je-fade): music.bigAtRowIn = the full groove from the payoff on
     // marimba: two 8ths per beat; from the lift an answer an octave up on the off-beat
     [0, SW].forEach((o, k) => marimba(tt + o * B, notes[PAT[(pos * 2 + k) % 8]], k ? 0.8 : 1, (k ? 0.25 : -0.2)));
     if (L1 && (pos === 1 || pos === 3)) marimba(tt + SW * B, notes[(pos + bar) % 4] + 12, cta ? 0.7 : 0.5, 0.4);
@@ -488,10 +495,10 @@ function reverb(inp, out, tweak) {
 if (M.synth) { reverb(rvL, muL, 0); reverb(rvR, muR, 23); }
 // duck the music under the voice (v2: −11 dB — the busier groove needs more room; 120 ms attack, 350 ms release)
 {
-  let g = 1; const down = 10 ** (-11 / 20), aA = 1 - Math.exp(-1 / (0.12 * SR)), aR = 1 - Math.exp(-1 / (0.35 * SR));
+  let g = 1; const aA = 1 - Math.exp(-1 / (0.12 * SR)), aR = 1 - Math.exp(-1 / (0.35 * SR));
   const look = idx(0.08);
   for (let i = 0; i < N; i++) {
-    const tgt = voActive[Math.floor((i + look) / 480)] ? down : 1;
+    const dk = voActive[Math.floor((i + look) / 480)], tgt = dk ? 10 ** (dk / 20) : 1;
     g += (tgt - g) * (tgt < g ? aA : aR);
     muL[i] *= g; muR[i] *= g;
   }

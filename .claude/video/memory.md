@@ -21,8 +21,12 @@ If this file conflicts with the playbook's reference files, this file wins.
 - 2026-11-29: bland, slow-paced, too-short cuts (koliko-je-fade v1, 25 s, one calm narrator, one move per beat) — keep energy up: faster cuts, more going on, escalation, ~30–35 s.
 - 2026-11-29: client-targeted videos (hook aimed at someone who books haircuts, benefit for the client) — marketing films are for BARBERS. See Standing preferences.
 
+- 2026-11-29: a big title that says something different from the voice — on-screen hook type must be the spoken words, word for word (sletis-s-mora).
+- 2026-11-29: a phone standing upright on a towel/flat surface; hard insta-cuts that start the next scene before the current one finishes; repeating the same line 3× ("Novi termin" ×3 → "Novi termin. I opet. I opet.") — sletis-s-mora v1.
+
 ## Keep doing (user likes)
 <!-- YYYY-MM-DD: what — context -->
+- 2026-11-29: hooks open with FRIZER as the first word ("FRIZER NA MORU. / A KLIJENTI OPET ZOVU.") so barbers self-identify in the first second; big type slams in in sync with the voice — sletis-s-mora.
 - 2026-11-29: stress hooks with several client voices asking over each other (overlapping lines, building urgency) — koliko-je-fade.
 - 2026-11-29: CTA can also be the DM version: "Pošalji nam FRIZER u DM i dobij je besplatno!" (koliko-je-fade; owner asked for it).
 - 2026-11-28: energetic music by default (poziv v2: 108 BPM, kick + claps + shaker, 8th-note bass, lifts on beats, biggest at CTA, duck voice ~−11 dB) — "right now".
