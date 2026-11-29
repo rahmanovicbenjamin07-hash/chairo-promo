@@ -12,14 +12,15 @@ window.Z = {
   /* ---------- 1. the voices: edge-tts stand-ins (animatic) — narrator + six client voices that talk over each other ----------
      Client lines are placed with `at` (absolute start, s) so they OVERLAP (build.mjs v2: `at`, negative `gap`, per-line `pan` / `vol`,
      voice `pitch`). They get denser: starts 0.75 → 0.4 s apart. The narrator cuts through on v02. */
-  voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+8%" },
+  voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+14%", pitch: "+3Hz" },
   voices: {
-    nar: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+8%" },
+    nar: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+14%", pitch: "+3Hz" },   // v4: livelier stand-in (was +8 %, flat)
+    kenan: { provider: "edge", id: "bs-BA-GoranNeural", rate: "-8%", pitch: "-14Hz" },  // v4: Kenan, tired and flat (owner records later, sighing)
     goran: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+12%" },
     srecko: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+16%" },
     nicholas: { provider: "edge", id: "sr-RS-NicholasNeural", rate: "+14%" },
     gabrijela: { provider: "edge", id: "hr-HR-GabrijelaNeural", rate: "+14%" },
-    goranLow: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+20%", pitch: "-9Hz" },
+    sreckoLow: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+20%", pitch: "-8Hz" },
     sreckoHi: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+22%", pitch: "+7Hz" },
     sophie: { provider: "edge", id: "sr-RS-SophieNeural", rate: "+20%" },
     nicholasHi: { provider: "edge", id: "sr-RS-NicholasNeural", rate: "+24%", pitch: "+6Hz" },
@@ -29,29 +30,31 @@ window.Z = {
 
   /* ---------- 2. the script (readable copy in NARACIJA.md) ---------- */
   vo: [
-    // v3: q1 and q2 are heard alone first (q2 starts as q1 ends), then the pile-up gets dense (never more than 4 at once);
-    // duck: −5 dB music duck under the client voices (texture, the beat keeps driving); cutAt: hard 60 ms fade at the release
+    // v4: q1 and q2 alone, then the pile-up (≤ 4 at once); KENAN answers flat in the middle ("Petnaest." — Fade 15 KM on his
+    // board), and straight away someone asks again; then the last two pile on and the narrator cuts through.
+    // duck: −5 dB music duck under the client voices; cutAt: hard 60 ms fade at the release
     { id: "q1", who: "goran", at: 0.0, pan: -0.25, duck: -5, cutAt: "release", say: "Koliko je fade?", noCap: true },
     { id: "q2", who: "srecko", at: 1.02, pan: 0.45, vol: 0.92, duck: -5, cutAt: "release", say: "Koliko je brada?", noCap: true },
-    { id: "q3", who: "nicholas", at: 1.75, pan: -0.6, vol: 0.9, duck: -5, cutAt: "release", say: "A skin fade?", noCap: true },
-    { id: "q4", who: "gabrijela", at: 2.3, pan: 0.6, vol: 0.88, duck: -5, cutAt: "release", say: "Koliko košta šišanje?", noCap: true },
-    { id: "q5", who: "goranLow", at: 2.85, pan: -0.35, vol: 0.9, duck: -5, cutAt: "release", say: "Fade i brada, koliko?", noCap: true },
-    { id: "q6", who: "sreckoHi", at: 3.35, pan: 0.3, vol: 0.92, duck: -5, cutAt: "release", say: "Brate, koliko je fade?", noCap: true },
-    { id: "q7", who: "sophie", at: 3.8, pan: -0.5, vol: 0.85, duck: -5, cutAt: "release", say: "Koliko je fade?", noCap: true },
-    { id: "q8", who: "nicholasHi", at: 4.25, pan: 0.65, vol: 0.85, duck: -5, cutAt: "release", say: "Koliko za klasično?", noCap: true },
-    { id: "q9", who: "goranHi", at: 4.55, pan: -0.7, vol: 0.85, duck: -5, cutAt: "release", say: "Cijena za bradu?", noCap: true },
-    { id: "q10", who: "gabrijelaHi", at: 4.75, pan: 0.2, vol: 0.9, duck: -5, cutAt: "release", say: "Koliko je fade?!", noCap: true },
-    { id: "v02", who: "nar", at: 5.6, vol: 1.25, say: "Deseti put danas." },  // cuts through the pile-up: hard release (louder than the chaos)
+    { id: "q3", who: "nicholas", at: 1.62, pan: -0.6, vol: 0.9, duck: -5, cutAt: "release", say: "A skin fade?", noCap: true },
+    { id: "q4", who: "gabrijela", at: 2.1, pan: 0.6, vol: 0.88, duck: -5, cutAt: "release", say: "Koliko košta šišanje?", noCap: true },
+    { id: "q5", who: "sreckoLow", at: 2.55, pan: -0.35, vol: 0.9, duck: -5, cutAt: "release", say: "Fade i brada, koliko?", noCap: true },
+    { id: "q6", who: "sreckoHi", at: 2.95, pan: 0.3, vol: 0.9, duck: -5, cutAt: "release", say: "Brate, koliko je fade?", noCap: true },
+    { id: "q7", who: "nicholasHi", at: 3.3, pan: 0.65, vol: 0.82, duck: -5, cutAt: "release", say: "Koliko za klasično?", noCap: true },
+    { id: "kenan", who: "kenan", at: 4.35, pan: -0.15, vol: 1.15, duck: -9, say: "Petnaest.", noCap: true },   // v4: Kenan's tired answer
+    { id: "q8", who: "sophie", gap: -0.2, pan: 0.5, vol: 0.92, duck: -5, cutAt: "release", say: "Koliko je fade?", noCap: true },  // …and again
+    { id: "q9", who: "goranHi", gap: -0.72, pan: -0.7, vol: 0.85, duck: -5, cutAt: "release", say: "Cijena za bradu?", noCap: true },
+    { id: "q10", who: "gabrijelaHi", gap: -0.78, pan: 0.2, vol: 0.9, duck: -5, cutAt: "release", say: "Koliko je fade?!", noCap: true },
+    { id: "v02", who: "nar", gap: -0.82, vol: 1.25, say: "Deseti put danas." },  // cuts through the pile-up: hard release (louder than the chaos)
     { id: "v03", who: "nar", gap: 0.12, say: "U Chairu je cijena već tu.", noCap: true },
     { id: "v03b", who: "nar", gap: 1.3, say: "Uz svaku uslugu.", noCap: true },   // v3: own line, lands on the client's price row (punch-in)
     { id: "v04", who: "nar", gap: 1.1, say: "Klijent vidi, zakaže, dođe.", noCap: true },
-    { id: "v05", who: "nar", gap: 2.3, duck: -4, say: "Ti samo šišaš." },
-    { id: "v06", who: "nar", gap: 1.2, say: "Hoćeš li je za svoj salon?", noCap: true },
+    { id: "v05", who: "nar", gap: 1.72, duck: -4, say: "Ti samo šišaš." },   // v4: tighter (was 2.3); tuned so "šišaš" sits on a beat
+    { id: "v06", who: "nar", gap: 0.46, say: "Hoćeš li je za svoj salon?", noCap: true },   // v4: tighter (was 1.2)
     { id: "v07", who: "nar", gap: 0.15, say: "Pošalji nam frizer u di-em… | i dobij je besplatno!", noCap: true },
   ],
   maxLength: 36,
   endHold: 1.6,
-  endSeconds: 3.2,
+  endSeconds: 3.4,
 
   /* ---------- 3. music ----------
      false                                  voice + sound effects only
@@ -67,7 +70,9 @@ window.Z = {
     // 1. HOOK: client voices pile up; each spoken question pops its bubble; DMs stack on Kenan's lock screen and buzz
     c.hookIn = 0; c.musicIn = 0;
     c.qs = Q.map((id, i) => (i ? L.s(id) + 0.05 : 0));     // v3: the hero bubble is already on screen at frame 0
-    c.dms = [0, 1.2, 1.95, 2.55, 3.1, 3.55, 3.95, 4.3, 4.6, 4.9];   // v3: one DM already on the lock screen at frame 0
+    // v4: one DM already on the lock screen at frame 0; the last three land with the voices that ask again after Kenan's answer
+    c.dms = [0, 1.15, 1.8, 2.3, 2.75, 3.15, 3.6, L.s("q8") + 0.1, L.s("q9") + 0.1, L.s("q10") + 0.1];
+    c.kenan = L.s("kenan"); c.kenanEnd = L.e("kenan");   // v4: Kenan answers (mouth moves, his bubble, head still for a moment)
     c.dmsBuzz = c.dms.filter((_, i) => i % 2 === 0 && i);  // a haptic on every second DM only (no machine-gun)
     c.release = snap(L.s("v02") - 0.04, 0);   // the narrator cuts through on the beat: shake stops, client voices cut, clipper stops
     c.capV02 = L.s("v02");
@@ -92,17 +97,17 @@ window.Z = {
     c.done = c.tapNastavi + 0.2;
     c.doneStripe = Math.max(c.done + 0.4, L.w("v04", "dođe") - 0.1);
     // 4. whip back to Kenan's phone: "Novi termin" lands on his lock screen, the camera pushes onto it
-    c.whipBack = c.doneStripe + 0.55;
+    c.whipBack = c.doneStripe + 0.45;   // v4: tighter (was +0.55)
     c.notif = c.whipBack + c.whipD - 0.05;
-    c.notifStripe = c.notif + 0.45;
+    c.notifStripe = c.notif + 0.4;
     // 5. pull back to the shop on a downbeat: the phone goes down out of frame, calm, music lifts big
-    c.pullBack = snap(c.notifStripe + 0.75, c.notifStripe + 0.6);
-    c.pullD = 1.0;
-    c.capV05 = Math.max(c.pullBack + c.pullD - 0.15, L.s("v05") - 0.05);
+    c.pullBack = snap(c.notifStripe + 0.45, c.notifStripe + 0.35);   // v4: tighter (was +0.75)
+    c.pullD = 0.7;
+    c.capV05 = Math.max(c.pullBack + 0.3, L.s("v05") - 0.05);   // v4: the line starts on the pull-back
     c.snip = L.w("v05", "šišaš");             // a clean clipper pass on the word
     c.rowIn = c.pullBack;                     // music: the big lift lands with the pull-back (beat)
     // 6. CTA (DMs) straight after the payoff, crossfaded
-    c.cta = snap(L.e("v05") + 0.9, L.e("v05") + 0.7);   // the payoff gets ~1 s to land (clipper pass, smile, music lift)
+    c.cta = snap(L.e("v05") + 0.3, L.e("v05") + 0.2);   // v4: the payoff lands, then straight into the CTA (was +0.9: dead gap)
     c.free = c.cta + 0.3;   // the kicker flips in once the dark ground is down (no shop showing through)
     c.panel = Math.max(c.free + 0.9, L.s("v07") - 0.35);
     c.keysAt = L.w("v07", "frizer") - 0.05;
@@ -110,7 +115,7 @@ window.Z = {
     c.post = Math.max(L.w("v07", "di-em") + 0.05, c.keys[5] + 0.3);   // send: FRIZER lands in the thread
     c.final = c.post + 0.65;
     c.chip = Math.max(L.w("v07", "besplatno") - 0.05, c.final + 0.45);
-    c.brand = snap(Math.max(L.e("v07") + 0.9, c.chip + 1.5), L.e("v07") + 0.6);
+    c.brand = snap(Math.max(L.e("v07") + 2.6, c.chip + 2.6), L.e("v07") + 2.4);   // v4: the FRIZER pills get ~2 s of their own
     c.endLogo = c.brand; c.logoDraw = c.brand - 0.2; c.endWord = c.brand + 0.4; c.endLines = c.brand + 0.8; c.endLine2 = c.brand + 0.95; c.endUrl = c.brand + 1.1;
     return c;
   },
@@ -138,12 +143,13 @@ window.Z = {
   // Mirza Fade + brada 20 KM, Senad Klasično 12 KM, Dino Fade + brada 20 KM — all from dizajn.html)
   // v3: only four land (one per row, ans set), the other six dissolve during the push
   bubbles: [["Koliko je fade?", "Adnan"], ["Koliko je brada?", "Mirza"], ["A skin fade?"], ["Koliko košta šišanje?", "Senad"],
-    ["Fade i brada, koliko?", "Dino"], ["Brate, koliko je fade?"], ["Koliko je fade?"], ["Koliko za klasično?"],
+    ["Fade i brada, koliko?", "Dino"], ["Brate, koliko je fade?"], ["Koliko za klasično?"], ["Koliko je fade?"],
     ["Cijena za bradu?"], ["Koliko je fade?!"]],
   // customer DMs stacking on Kenan's lock screen during the hook (customer speech, not app copy)
   dms: [["Adnan", "Koliko je fade?"], ["Edin", "Brate, koliko brada?"], ["Tarik", "Cijena za skin fade?"], ["Haris", "Koliko šišanje?"],
     ["Faruk", "Fade + brada koliko?"], ["Emir", "Imaš li danas? Koliko fade?"], ["Senad", "Koliko je klasično?"], ["Dino", "Koliko je fade i brada?"],
     ["Mirza", "Koliko je fade??"], ["Edin", "???"]],
+  kenanSays: "Petnaest.",   // v4: Kenan's own answer bubble (his board: Fade 15 KM)
   app: { clock: "12:10" },   // v3: Raspored "SAD" sits at 12:00, client home "Prvi slobodan: danas u 15:30",
   push: { title: "Novi termin", body: "Dino: Fade + brada, pet 9.10. u 17:30" },
   endCard: { word: "Chairo", lines: ["Cijena uz svaku uslugu.", "Ti samo šišaš."], url: "chairo.app", drawDuration: 1.0, drawStagger: 0.07 },

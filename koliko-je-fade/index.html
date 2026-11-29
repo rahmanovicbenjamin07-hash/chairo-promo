@@ -57,8 +57,10 @@
       .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
       .callpill-unused { display: inline-block; padding: 1px 9px; border-radius: 12px; background: #34C759; color: #fff; }
       /* v3: a soft-edged white band BEHIND the text (z −1 inside an isolated card): full row height, the text keeps its colour */
-      .wave { position: absolute; top: -6px; bottom: -6px; left: 0; width: 140px; z-index: -1; border-radius: 14px; opacity: 0; pointer-events: none;
-        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0)); }
+      /* v4: the band fills its rounded host (overflow hidden + radius, set in film.js stripe()), feathered top/bottom by a mask */
+      .wave { position: absolute; top: 0; bottom: 0; left: 0; width: 140px; z-index: -1; border-radius: 999px; opacity: 0; pointer-events: none;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0));
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%); }
       .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 43;
         background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
       /* question bubbles: generic speech bubbles (no messenger look) */
@@ -68,6 +70,7 @@
       .bub.dk { background: #141414; color: #F2EFE6; }
       .bub.hero { max-width: 720px; font-size: 84px; letter-spacing: -3px; padding: 26px 46px 32px; border-radius: 56px; white-space: nowrap; }
       .bub::after { content: ""; position: absolute; left: 44px; bottom: -16px; width: 30px; height: 30px; background: inherit; border-radius: 0 0 0 26px; transform: skewX(-24deg) rotate(0deg); z-index: -1; }
+      .bub.kn { background: #B98A2E; color: #141414; font-size: 50px; padding: 18px 34px 22px; } /* v4: Kenan's own answer (his shirt colour) */
       .bub.r::after { left: auto; right: 44px; transform: skewX(24deg); border-radius: 0 0 26px 0; }
       /* subtitles: solid dark box on the cape */
       #caps { position: absolute; left: 0; right: 0; top: 650px; height: 200px; z-index: 62; } /* v7: above the rising sveska (z 61) too; no caps during the CTA */
@@ -92,12 +95,13 @@
       /* CTA: copied from komentar/index.html */
       .av { border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #141414; }
       #cta { position: absolute; inset: 0; z-index: 62; perspective: 1600px; perspective-origin: 540px 950px; visibility: hidden; color: #F2EFE6; }
-      #stream { position: absolute; inset: 0; z-index: 0; opacity: 1; perspective: 1400px; perspective-origin: 540px 1600px; }
+      #stream { position: absolute; inset: 0; z-index: 0; opacity: 1; isolation: isolate; } /* v4: flat (2D) so the pills always sort BEHIND the big FRIZER */
       .cm { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 16px; padding: 16px 26px 16px 16px; border-radius: 36px; background: rgba(255, 255, 255, 0.1);
         box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12); white-space: nowrap; opacity: 0; }
-      .cm .av { width: 76px; height: 76px; font-size: 34px; }
-      .cm .n { font-size: 30px; font-weight: 600; color: rgba(242, 239, 230, 0.7); line-height: 1.1; }
-      .cm .w { font-size: 44px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
+      /* v4: small floating pills (komentar/poziv stream): people who DMed FRIZER */
+      .cm .av { width: 58px; height: 58px; font-size: 26px; }
+      .cm .n { font-size: 22px; font-weight: 600; color: rgba(242, 239, 230, 0.6); line-height: 1.1; }
+      .cm .w { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
       #dmp { position: absolute; z-index: 2; left: 50px; top: 500px; width: 980px; height: 880px; border-radius: 60px; background: #1E1E20;
         box-shadow: 0 0 0 2px rgba(242, 239, 230, 0.12), 0 30px 70px rgba(0, 0, 0, 0.45); opacity: 0; }
       #dmp .hd { position: absolute; left: 0; right: 0; top: 0; height: 170px; display: flex; align-items: center; gap: 24px; padding: 0 34px; border-bottom: 2px solid rgba(242, 239, 230, 0.08); }
@@ -119,7 +123,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="28.756" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28.956" data-width="1080" data-height="1920">
       <div id="cam">
         <div id="shop"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
         <div id="rig"><div id="rigw">
@@ -169,7 +173,7 @@
       </div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="28.756" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="28.956" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 

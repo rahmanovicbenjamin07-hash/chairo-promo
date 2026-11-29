@@ -3,6 +3,51 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 3 · 2026-11-29 · owner notes on renders/v3.mp4
+
+**Your notes:**
+- CTA end: floating pills of people who sent us a message, like before (poziv/komentar stream).
+- Music is boring.
+- Video still arrives as a stretched square in Telegram (bot sends no width/height; fixed in the bot's telegram_io.py, needs a bot restart).
+- Sweat drops, hair etc. must move with the head, never stay fixed on screen.
+- Highlights over in-app buttons too sharp: at 0:10 a rectangle band on a rounded button.
+- "Fade + brada" name not centred in its pill.
+- Gap before and after "Ti samo šišaš" weirdly long.
+- Still feels like something is missing / off (maybe the voice).
+
+**Changed:** (v4 → `renders/v4.mp4`, delivery `renders/v4-final.mp4`, 28.97 s)
+- CTA: the komentar/poziv stream is back. 24 small pills (avatar + handle + "FRIZER") float up through the whole frame from the send to the logo, at different depths, drifting sideways, behind the big FRIZER. A pill crossing the copy block drops to 18 % while it is behind the words. They clear as the chair draws. The brand close moved ≈ 1.7 s later so the pills get ≈ 2 s on their own.
+- Music (`tools/build.mjs`): a real arrangement at 108 BPM in F instead of one loop. There is a 2-bar pluck hook (marimba + saw pick), a pumping bass, off-beat stabs, toms, a crash and open hats. Bar map below.
+- Head-parenting: Kenan's sweat drop now lives inside `#kn-head`, with the hair, brows, eyes, mouth and neck. The head shake carries all of them. Mirza's head doesn't move, only his eyes.
+- Highlight bands: each band lives in a rounded host (`overflow: hidden` + radius; rows with no radius of their own get 16 px). Top and bottom are feathered with a mask and the ends with the gradient. "Usluge i cijene" (the 0:10 one) is clipped to its card's 22 px radius. The Raspored price pulse now grows leftwards (origin right) so it stays inside its rounded row.
+- "Fade + brada": the name + "45 min" block and the "20 KM" price are optically centred on the card's centre line (cap top → sub-line baseline).
+- Gaps: v04 → v05 is 1.72 s (was 2.3), filled by the whip back, "Novi termin" and the pull-back. v05 → v06 is 0.46 s (was 1.2). The CTA starts 0.3 s after "šišaš." "šišaš" lands on beat 31 (17.225 s = 31.00 beats).
+- Hook: Kenan's tired "Petnaest." (stand-in Goran −8 %, −14 Hz) at 4.35 s gets a mustard bubble over his reflection. His head holds still and his mouth moves on the syllables, with a half-blink. q8 "Koliko je fade?" asks again 0.2 s before he finishes, then q9 and q10 pile on. The last three DMs land with them. The client voices before him are tighter (1.62 → 3.3 s). Narrator stand-in livelier: Vesna +14 %, +3 Hz.
+
+**Built / measured:**
+- 28.97 s · −14.0 LUFS · true peak −1.4 dBTP · `npm run check` 0 errors. Warnings: lock-screen DM cards and Raspored rows in the bottom safe zone; "Cijena za bradu?" / "Koliko je fade?!" bubbles 0.67 / 0.37 s (they are pile-up texture).
+- 1080×1920 H.264 + AAC 48 kHz stereo, 16.8 MB, moov first. v4 was rendered from the current files (hyperframes render revision = the current hashes of config.js, film.js, timing.js, index.html and mix.wav).
+- Frame-diff audit over 869 frames: 0 one-frame flashes, 0 near-black frames. The big frame-to-frame changes are all continuous moves: release 6.10, push 7.5–8.0, whip 10.1–10.6, punch-out 12.2–12.4, whip back 15.1–15.3, notification 15.5, pull-back 16.8–17.1, CTA 18.5.
+- Contact sheet of the hook at 8 fps (2.5–6.5 s, mirror crop): the sweat drop, hair and brows move with the shaking head; the head is still during "Petnaest.".
+- Full-res crops of every band (answers 8.4 / 8.95, "Usluge i cijene" 11.0 / 11.6, Fade + brada 13.35, Zakazano 14.75, Novi termin 15.95): every band is inside its element's radius, with no hard corners.
+- Music bar map (108 BPM, beat 0.556 s, bar 2.22 s):
+
+  | Section | Beats | Time | What plays |
+  |---|---|---|---|
+  | H · hook / pile-up | 0–10 | 0–6.11 s | Dm–Bb–A, kick 1+3 → four on the floor from beat 4, light claps, 16th shaker, pumping bass, stabs whose filter opens across the hook, the motif teased low, snare build (8ths → 16ths) into the release |
+  | K · break | 11–12 | 6.11–7.22 s | "Deseti put danas.": drums out, Bb pad + held bass + 8th shaker, C–E pickup |
+  | G · groove | 13–29 | 7.22–16.67 s | Drops on the push: F–Dm–Bb–C, four on the floor, claps, open hats, bass riff, hook lead. Tom fills 9.6–10.15 (whip in) and 14.7–15.26 (whip back). Snare roll on beats 28–29 into the payoff |
+  | P · payoff | 30–32 | 16.67–18.33 s | Crash, lead doubled an octave up, keys, snare under the claps, busier bass |
+  | C · CTA | 33–45 | 18.33–25.56 s | Crash; same size plus bells answering the hook |
+  | E · end | 46+ | 25.56 s → end | Resolves on F: kick + crash, marimba roll, bells with the logo, pad + bass to the end |
+
+- Music stem (after the voice duck), integrated per section: H −25.2 · K −33.1 · G −28.3 / −25.7 / −21.1 (under v03/v04 it sits at −30…−33 momentary, −21…−23 between lines) · P −22.2 (loudest groove, ducked only −4 dB) · C −23.4 (−18…−20 after v07 ends) · E −22.7 LUFS. It never drops to silence at a cut: the lowest momentary reading after 0.5 s is −35 LUFS, in the break and under v07.
+- Full mix per section: H −12.3 · K −12.3 · G −15.1 · P −12.4 · C −14.1 · E −17.9 LUFS.
+
+**Not verified:** sound is measured, not heard: whether the pluck hook is catchy rather than busy under the pile-up; whether "Petnaest." (a stand-in Goran pitched down) reads as Kenan, tired, and is audible over q7 / q8; the livelier Vesna; the tom fills against the whip whooshes. The pills' 18 % step-back behind the copy was seen on two stills, not frame by frame.
+
+**Weakest shot:** the break (6.1–7.2): the music stem falls to −33…−35 LUFS under "Deseti put danas.". That is meant, but the music could read as dropping out right after the loudest moment. The CTA groove under v06/v07 also sits low (−28…−31, −11 dB duck), so the "biggest lift" in the CTA is only clearly heard once v07 ends (23.1 s).
+
 ## Round 2 · v3 (critic pass) · 2026-11-29 · renders/v3.mp4
 
 **Input:** four critics on v2 (`handoffs/critique-v2.md`: design, readability, pacing, brand-sound).

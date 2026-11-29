@@ -429,50 +429,113 @@ function clap(t0, g = 1) {
   const f = lp(), h = lp();
   add(t0, 0.25, (q) => { const n = rnd(), b = f(n, 2600) - h(f(n, 2600), 800); const e = (q < 0.012 ? 1 : q < 0.022 ? 0.2 : 1) * (q < 0.01 ? 1 : q < 0.02 ? 0.6 : 1); return b * e * Math.exp(-q * 22) * 2.2; }, 0.22 * g, -0.15, 0.35);
 }
+// ---- v4 (koliko-je-fade): extra voices for the arrangement — all built from the same simple parts ----
+// pluck: the hook lead, a woody marimba bar + a short filtered saw "pick" on top (marimba-ish, bright, playful)
+function pluck(t0, midi, g = 1, pan = 0, cut = 4200) {
+  marimba(t0, midi, 0.9 * g, pan);
+  const fr = hz(midi), f = lp(), f2 = lp();
+  add(t0, 0.5, (q) => { const s = 2 * ((fr * q) % 1) - 1 + 0.6 * (2 * ((fr * 1.005 * q + 0.3) % 1) - 1); const fc = 500 + cut * Math.exp(-q * 16); return f2(f(s, fc), fc) * Math.min(1, q / 0.002) * Math.exp(-q * 7); }, 0.05 * g, pan, 0.3);
+}
+// a plucky bass with its own low-pass (the hook's "rising filter" sweeps cut)
+function pbass(t0, dur, midi, g = 1, cut = 900) {
+  const fr = hz(midi), f = lp(), f2 = lp();
+  add(t0, dur + 0.06, (q) => { const env = Math.min(1, q / 0.004) * Math.exp(-q * 3.2) * (q > dur ? Math.exp(-(q - dur) * 50) : 1); const s = 2 * ((fr * q) % 1) - 1; const fc = cut * (0.6 + 1.4 * Math.exp(-q * 14)); return Math.tanh(1.6 * (f2(f(s, fc), fc) + 0.5 * Math.sin(TAU * fr * q))) * env; }, 0.42 * g);
+}
+// off-beat chord stab (saw, filtered: the cutoff rises through the hook)
+function stab(t0, dur, notes, g = 1, cut = 1200) {
+  notes.forEach((m, j) => { const fr = hz(m), f = lp(), f2 = lp(); add(t0, dur + 0.05, (q) => { const env = Math.min(1, q / 0.004) * Math.exp(-q * 5) * (q > dur ? Math.exp(-(q - dur) * 40) : 1); const s = 2 * ((fr * q + j * 0.21) % 1) - 1; return f2(f(s, cut), cut) * env; }, 0.022 * g, (j / Math.max(1, notes.length - 1) - 0.5) * 0.6, 0.3); });
+}
+// toms: a struck skin (pitch falls a little, short), for the fills into the whips
+function tom(t0, f0, g = 1, pan = 0) {
+  const f = lp(); let ph = 0;
+  add(t0, 0.45, (q) => { ph += f0 * (1 + 0.5 * Math.exp(-q * 30)) / SR; return Math.sin(TAU * ph) * Math.exp(-q * 9) + f(rnd(), 3000) * 0.25 * Math.exp(-q * 60); }, 0.32 * g, pan, 0.25);
+}
+// crash: bright noise with a long, falling tail + a few metallic partials (a real cymbal, not a synth hit)
+function crash(t0, g = 1) {
+  const h = lp(), h2 = lp(), P = [3150, 4470, 5830, 7210];
+  add(t0, 2.4, (q) => { const n = rnd(); const v = n - h(n, 3500); const w = v - h2(v, 6000) * 0.3; let m = 0; for (const p of P) m += Math.sin(TAU * p * q) * 0.06; return (w + m) * Math.min(1, q / 0.002) * (0.6 * Math.exp(-q * 2.2) + 0.4 * Math.exp(-q * 12)); }, 0.075 * g, 0.15, 0.45);
+}
+// open hat: an off-beat "tss"
+function ohat(t0, g = 1) { const h = lp(); add(t0, 0.3, (q) => { const n = rnd(); return (n - h(n, 6000)) * Math.exp(-q * 13); }, 0.05 * g, 0.3, 0.1); }
+
 if (M.synth) {
-  /* Poziv v2: 108 BPM, warm but driving, in F. F – Dm – Bb – C.
-     From frame 0: marimba 8ths (nearly straight), upright bass in 8ths, soft kick on 1 + 3, light claps on 2 + 4, a 16th shaker.
-     cues.lift1 ("Može."): four-on-the-floor kick, full claps, an off-beat open brush, marimba answers an octave up.
-     cues.rowIn (the landing): a bell + high marimba runs. cues.cta: the biggest — snare under the claps, chord stabs, busier bass.
-     cues.brand: the groove resolves into a held F chord (marimba roll + bells + pad + bass) under the logo. Never drops at a cut;
-     ducked under every voice line. */
-  const B = 60 / (M.bpm || 108), SW = 0.53;
-  const CH = [[41, [65, 69, 72, 77]], [38, [62, 65, 69, 74]], [46, [65, 70, 74, 77]], [36, [64, 67, 72, 76]]]; // F Dm Bb C
-  const PAT = [0, 2, 1, 3, 2, 1, 3, 2]; // marimba 8ths: index into the chord
-  const BAS = [0, 0, 12, 0, 7, 0, 10, 7]; // bass 8ths (semitones over the root)
-  const c0 = cues.musicIn ?? 0, lift1 = cues.lift1 ?? Infinity, lift2 = cues.rowIn ?? Infinity;
-  const ctaT = cues.cta ?? Infinity, rest0 = cues.brand ?? Infinity;
-  for (let b = 0; c0 + b * B < TOTAL; b++) {
-    const tt = c0 + b * B, bar = Math.floor(b / 4), pos = b % 4, [root, notes] = CH[bar % 4];
-    if (tt >= rest0 - 0.02) break;                       // the brand close: resolved below
-    const L1 = tt >= lift1 - 0.05, L2 = tt >= lift2 - 0.05, cta = tt >= Math.min(ctaT, M.bigAtRowIn ? lift2 : Infinity) - B * 0.5 || tt >= ctaT - B * 0.5; // v2 (koliko-je-fade): music.bigAtRowIn = the full groove from the payoff on
-    // marimba: two 8ths per beat; from the lift an answer an octave up on the off-beat
-    [0, SW].forEach((o, k) => marimba(tt + o * B, notes[PAT[(pos * 2 + k) % 8]], k ? 0.8 : 1, (k ? 0.25 : -0.2)));
-    if (L1 && (pos === 1 || pos === 3)) marimba(tt + SW * B, notes[(pos + bar) % 4] + 12, cta ? 0.7 : 0.5, 0.4);
-    if (cta && pos === 0) keys(tt, B * 1.7, notes.slice(0, 3), 1.1, 1.2);
-    // upright bass in 8ths (busier under the CTA)
-    [0, SW].forEach((o, k) => {
-      const n = BAS[(pos * 2 + k) % 8];
-      if (k && !cta && pos % 2 === 0) return;           // leave some air before the CTA
-      upright(tt + o * B, B * (k ? 0.4 : 0.5), root + n, k ? 0.65 : 0.9);
-    });
-    // kick: 1 + 3 from frame 0, four on the floor from "Može."
-    if (pos === 0 || pos === 2) kick(tt, cta ? 0.95 : L1 ? 0.8 : 0.6);
-    else if (L1) kick(tt, cta ? 0.8 : 0.6);
-    // claps on 2 + 4: light at first, full from "Može.", a snare under them in the CTA
-    if (pos === 1 || pos === 3) { clap(tt, cta ? 1.15 : L1 ? 1 : 0.55); if (cta) snare(tt, 0.7); }
-    // 16th shaker (accent on the off-beat 8th) + an open brush on the off-beat from the lift
-    for (let k = 0; k < 4; k++) brush(tt + k * B / 4, k === 2 ? 0.9 : k ? 0.45 : 0.6, 0.06);
-    if (L1) brush(tt + B / 2, cta ? 0.9 : 0.7, 0.22);
-    // the landing lift: high marimba runs
-    if (L2 && !cta && pos === 3) [0, 1, 2].forEach((i) => marimba(tt + i * B / 4, notes[i + 1] + 12, 0.45, 0.45));
+  /* v4 (koliko-je-fade): a real arrangement at 108 BPM in F (owner: "music is boring" — v3 was one loop).
+     The hook (2 bars, 8th grid) is a marimba-ish pluck: motif A over F–Dm, motif B over Bb–C.
+       H  hook / pile-up (0 → release): Dm – Bb – A (dominant = tension). Kick 1 + 3, four on the floor from bar 2, light claps,
+          16th shaker, a pumping 8th bass + off-beat stabs whose low-pass OPENS across the hook (rising filter), the motif teased
+          soft and dark, a snare build (8ths → 16ths, crescendo) into the release.
+       K  break on "Deseti put danas." (release → phoneIn): drums out, a soft Bb chord + held bass + 8th shaker (never silent),
+          a two-note pickup (C–E) into the drop.
+       G  groove drops on the push into the app (phoneIn): F – Dm – Bb – C, four on the floor, claps 2 + 4, shaker + open hats,
+          plucky bass riff, the hook lead. Tom fills into both whips (last beat before each lands).
+       P  payoff "Ti samo šišaš." (rowIn): BIGGEST — a snare-roll fill into it, crash, lead doubled an octave up, chord stabs,
+          snare under the claps, busier bass.  C  CTA (cta): crash, same size + bells answering the hook.
+       E  brand: resolves on F (marimba roll, bells, pad, bass) under the logo. Never drops out at a cut; ducked under the voice. */
+  const B = 60 / (M.bpm || 108), SW = 0.52;
+  const nb = (t) => Math.round(t / B);
+  const relB = nb(cues.release ?? 0), dropB = nb(cues.phoneIn ?? cues.release ?? 0), liftB = nb(cues.rowIn ?? Infinity), ctaB = nb(cues.cta ?? Infinity);
+  const endB = Number.isFinite(cues.brand) ? nb(cues.brand) : Math.floor(TOTAL / B);
+  const fills = [cues.whipIn, cues.whipBack].filter(Number.isFinite).map((w) => w + (cues.whipD ?? 0.42) * 0.55); // the whips "land" here
+  const HOOK_CH = [[38, [62, 65, 69]], [34, [62, 65, 70]], [33, [61, 64, 69]]]; // Dm Bb A
+  const CH = [[41, [65, 69, 72]], [38, [62, 65, 69]], [34, [62, 65, 70]], [36, [64, 67, 72]]];   // F Dm Bb C
+  // the hook: 16 eighths per 2 bars (null = rest); A over F–Dm, B over Bb–C
+  const MA = [77, null, 81, 84, null, 81, 79, null, 74, null, 77, null, 79, 81, null, 79];
+  const MB = [82, null, 81, 79, null, 77, 79, null, 76, null, 79, null, 84, null, 81, null];
+  const RIFF = [0, null, 12, 0, null, 7, 12, 10];   // bass 8ths over the root
+  for (let b = 0; b < endB; b++) {
+    const tt = b * B;
+    if (b < relB) {                                         // ---- H: the pile-up, building
+      const p = b / Math.max(1, relB), bar = Math.floor(b / 4), pos = b % 4, [root, notes] = HOOK_CH[Math.min(bar, 2)];
+      const cut = 260 + 2400 * p * p;                       // the filter opens
+      if (pos === 0 || pos === 2 || b >= 4) kick(tt, 0.75 + 0.35 * p);
+      if (pos === 1 || pos === 3) clap(tt, 0.7 + 0.45 * p);
+      for (let k = 0; k < 4; k++) brush(tt + k * B / 4, k === 2 ? 0.8 : 0.45, 0.06);
+      [0, 0.5].forEach((o) => pbass(tt + o * B, B * 0.42, root + (o ? 12 : 0), 1.1, 200 + cut * 0.5));
+      stab(tt + SW * B, B * 0.3, notes, 1.0 + 1.0 * p, cut);
+      if (b < 8) [0, 1].forEach((k) => { const m = MA[(b * 2 + k) % 16]; if (m) pluck(tt + (k ? SW : 0) * B, m - 12, 0.4, -0.2, 900 + 1600 * p); });
+      // the snare build: 8ths, then 16ths, crescendo, into the release
+      const into = relB - b;
+      if (into <= 4) { const n = into <= 2 ? 4 : 2; for (let k = 0; k < n; k++) { const q = (b + k / n - (relB - 4)) / 4; snare(tt + k * B / n, 0.25 + 0.75 * q * q); } }
+    } else if (b < dropB) {                                 // ---- K: the break ("Deseti put danas.")
+      if (b === relB) { pad(tt, (dropB - relB) * B - 0.1, [58, 62, 65, 69], 1400, 1.6, 0.05, 0.5); upright(tt, (dropB - relB) * B - 0.05, 34, 0.8); }
+      [0, 0.5].forEach((o) => brush(tt + o * B, 0.6, 0.07));
+      if (b === dropB - 1) { pluck(tt + 0.5 * B, 72, 0.7, 0.2); pluck(tt + 0.75 * B, 76, 0.75, 0.2); }
+    } else {                                                // ---- G / P / C: the groove from the drop on
+      const big = b >= liftB, cta = b >= ctaB;
+      const s0 = big ? (cta ? ctaB : liftB) : dropB, r = b - s0;   // each section restarts the 4-bar phrase on its downbeat
+      const bar = Math.floor(r / 4), pos = r % 4, [root, notes] = CH[bar % 4], mot = bar % 2 === 0 ? MA : MB;
+      const inFill = fills.some((f) => tt >= f - B - 0.05 && tt < f - 0.05);
+      const preLift = b >= liftB - 2 && b < liftB;
+      // drums
+      if (!inFill) kick(tt, big ? 0.95 : 0.8);
+      if (pos === 1 || pos === 3) { clap(tt, big ? 1.2 : 0.95); if (big) snare(tt, 0.65); }
+      for (let k = 0; k < 4; k++) brush(tt + k * B / 4, k === 2 ? 0.9 : 0.45, 0.06);
+      ohat(tt + B / 2, big ? 1.1 : 0.8);
+      if (b === s0 && (big || b === dropB)) { crash(tt, big ? 1.15 : 0.8); }
+      // bass riff (busier in the big part: the rests fill with octaves)
+      [0, 0.5].forEach((o, k) => { const n = RIFF[(pos * 2 + k) % 8]; const v = n ?? (big ? 12 : null); if (v !== null) pbass(tt + o * B, B * 0.4, root + v, k ? 0.75 : 0.95, big ? 1300 : 1000); });
+      // the hook lead (doubled an octave up in the big part)
+      [0, 1].forEach((k) => {
+        const m = mot[((bar % 2) * 8 + pos * 2 + k) % 16]; if (!m) return;
+        const t = tt + (k ? SW : 0) * B;
+        pluck(t, m, big ? 1.0 : 0.85, -0.1);
+        if (big) pluck(t, m + 12, 0.42, 0.25, 5200);
+      });
+      // chords: soft off-beat stabs in the groove, keys on the downbeat in the big part, bells answer in the CTA
+      stab(tt + SW * B, B * 0.25, notes, big ? 1.2 : 0.8, big ? 2600 : 1800);
+      if (big && pos === 0) keys(tt, B * 1.6, notes, 1.0, 1.1);
+      if (cta && pos === 2 && bar % 2 === 1) bell(tt, notes[2] + 12, 0.45, 0.35);
+      // fills: toms down over the beat before each whip lands; a snare roll into the payoff
+      fills.forEach((f) => { if (tt >= f - B - 0.05 && tt < f - 0.05) [0, 1, 2, 3].forEach((k) => tom(f - B + k * B / 4, [196, 165, 131, 110][k], 0.75 + 0.1 * k, 0.3 - 0.2 * k)); });
+      if (preLift) for (let k = 0; k < 4; k++) snare(tt + k * B / 4, 0.35 + 0.65 * ((b - (liftB - 2)) * 4 + k) / 8);
+    }
   }
-  if (Number.isFinite(lift2)) bell(lift2 + 0.02, 77, 0.6, 0.2);
-  // resolve on the brand close: a marimba roll on F, bells with the logo, a held pad + bass under it to the end
-  if (Number.isFinite(rest0)) {
-    const hold = Math.max(0.5, TOTAL - rest0), G = 1.78; // v3: +5 dB so the music doesn't fall ~10 dB at the cut from the CTA
-    kick(rest0, 0.9 * G);
+  // resolve on the brand close: kick + crash, a marimba roll on F, bells with the logo, a held pad + bass under it to the end
+  if (Number.isFinite(cues.brand)) {
+    const rest0 = endB * B, hold = Math.max(0.5, TOTAL - rest0), G = 1.2;
+    kick(rest0, 0.8); crash(rest0, 0.55);
     [65, 69, 72, 77, 81].forEach((m, i) => marimba(rest0 + i * 0.06, m, G, (i - 2) * 0.2));
+    pluck(rest0 + 0.36, 89, 0.6, 0.2);
     [72, 76, 79, 84].forEach((m, i) => bell((cues.endLogo ?? rest0) + 0.15 + i * 0.13, m, 0.75 * G, (i - 1.5) * 0.3));
     upright(rest0, hold, 29, 0.9 * G);
     pad(rest0, hold, [53, 57, 60, 65, 69], 1600, 1.3 * G, 0.25, 0.8);

@@ -82,6 +82,9 @@
         <path d="M700 532 C680 544 678 566 698 578" stroke="${KEN.skin[0]}" stroke-width="26" fill="none" stroke-linecap="round"/>
         <path d="M748 474 C720 440 690 424 664 426" stroke="${KEN.skin[0]}" stroke-width="30" fill="none" stroke-linecap="round"/></g>`;
     $("#shop-svg").innerHTML = s;
+    // v4 (owner: "sweat drops, hair etc. must move with the head"): the sweat drop lives INSIDE #kn-head, so the head shake
+    // (rotation around the neck) carries it; hair, brows, eyes, mouth and neck are already in that group (People.face)
+    $("#kn-head").appendChild($("#kn-sweat"));
   }
 
   /* ================= hands (shared by Kenan's left hand and, mirrored, the client's right hand) ================= */
@@ -162,6 +165,18 @@
   gsap.set("#nf-card", { opacity: 0, y: -120 });
   // v3: the service step shows only the picked card (the picker's faded neighbour rows read as ghosting in a video)
   $("#L-svc").querySelectorAll(".t").forEach((e) => { if (e.id !== "dz-fb" && e.id !== "dz-fb-km") e.parentElement.style.opacity = "0"; });
+  // v4 (owner: "Fade + brada not centred in its pill"): the drum's centred name sits on the card's centre line, but with the
+  // "45 min" sub-line under it the block reads low. Centre the visible block (cap top of the name → sub-line baseline) and the
+  // price on the card's centre line (a list row: two lines left, the value right, both centred).
+  {
+    const card = [...$("#L-svc").querySelectorAll("div")].find((d) => d.style.top === "341px" && d.style.height === "108px");
+    const C = card.getBoundingClientRect(), cy = C.top + C.height / 2, k = C.height / 108;
+    const nm = $("#dz-fb"), blk = nm.parentElement, sub = nm.nextElementSibling, N = nm.getBoundingClientRect(), S = sub.getBoundingClientRect();
+    const top = N.top + 0.2 * N.height, bot = S.bottom - 0.24 * S.height;   // cap top of the name, baseline of the sub-line
+    blk.style.top = `${parseFloat(blk.style.top) - ((top + bot) / 2 - cy) / k}px`;
+    const km = $("#dz-fb-km"), kp = km.parentElement, K = km.getBoundingClientRect(), kt = K.top + 0.2 * K.height, kb = K.bottom - 0.2 * K.height;
+    kp.style.top = `${parseFloat(kp.style.top) - ((kt + kb) / 2 - cy) / k}px`;
+  }
   const touch2 = document.createElement("div"); touch2.className = "touch"; ph2.screen.append(touch2);
   function tap(touch, p, t, lead) {
     tl.fromTo(touch, { x: p.x - 60, y: p.y + 150 }, { x: p.x, y: p.y, duration: lead - 0.1, ease: "power2.inOut", immediateRender: false }, t - lead);
@@ -170,14 +185,19 @@
     tl.to(touch, { opacity: 0, duration: 0.14, ease: "power1.in" }, t + 0.14);
   }
   /* the white stripe: soft-edged white band BEHIND the text (z −1 inside an isolated card), the text keeps its colour */
+  /* v4 (owner: "too sharp, a rectangle band on a rounded button"): the band lives in a HOST with a corner radius and
+     overflow hidden, so it always follows the element's rounding (o.host = the rounded card around a square row; an element with
+     no radius of its own gets one). Its top/bottom are feathered with a mask, its ends with the gradient: no hard edge anywhere. */
   let nWave = 0;
   function stripe(sel, t, d, o = {}) {
-    const el = typeof sel === "string" ? $(sel) : sel, w = document.createElement("span"), BW = o.w || 140;
-    if (getComputedStyle(el).position === "static") el.style.position = "relative";
-    el.style.isolation = "isolate"; el.style.overflow = "hidden";
-    w.className = "wave"; w.id = `wave${nWave++}`; w.style.width = `${BW}px`; el.appendChild(w);
+    const el = typeof sel === "string" ? $(sel) : sel, host = o.host || el, w = document.createElement("span"), BW = o.w || 140;
+    if (getComputedStyle(host).position === "static") host.style.position = "relative";
+    if (!parseFloat(getComputedStyle(host).borderTopLeftRadius)) host.style.borderRadius = `${o.r || 16}px`;
+    host.style.isolation = "isolate"; host.style.overflow = "hidden";
+    w.className = "wave"; w.id = `wave${nWave++}`; w.style.width = `${BW}px`; host.appendChild(w);
+    if (host !== el) { const H = host.getBoundingClientRect(), E = el.getBoundingClientRect(), k = H.height / host.offsetHeight; w.style.top = `${(E.top - H.top) / k - 4}px`; w.style.bottom = "auto"; w.style.height = `${E.height / k + 8}px`; }
     if (o.solid) w.style.background = "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.3) 7%, rgba(255,255,255,.3) 93%, rgba(255,255,255,0))"; // v3: a held full-row band
-    const W = el.offsetWidth, x0 = (o.from ?? -BW / 2) - BW / 2, x1 = (o.to ?? W + BW / 2) - BW / 2, hold = o.hold || 0;
+    const W = host.offsetWidth, x0 = (o.from ?? -BW / 2) - BW / 2, x1 = (o.to ?? W + BW / 2) - BW / 2, hold = o.hold || 0;
     tl.fromTo(w, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, t);
     tl.fromTo(w, { x: x0 }, { x: x1, duration: d, ease: o.ease || "sine.inOut", immediateRender: false }, t);
     tl.to(w, { opacity: 0, duration: 0.22, ease: "power1.in" }, t + d + hold - 0.22);
@@ -243,8 +263,10 @@
   // v3: on "šišaš" one clean clipper pass up the side of Mirza's head
   tl.fromTo("#clip-arm", { x: 0, y: 0 }, { keyframes: [{ x: 26, y: 34, duration: 0.16, ease: "power2.out" }, { x: -10, y: -26, duration: 0.24, ease: "power2.inOut" }, { x: 0, y: 0, duration: 0.12, ease: "power1.out" }], immediateRender: false }, c.snip - 0.05);
   // Mirza's eyes dart after the voices, then settle
-  [[0.95, 6, -2], [1.7, -5, -3], [2.35, 6, 0], [2.95, -6, -2], [3.45, 5, -3], [3.9, -4, 1], [4.5, 6, -2]].reduce((prev, [t, x, y]) => { move(".mz-iris", prev, { x, y }, t, 0.16, "power2.out"); return { x, y }; }, { x: 0, y: 0 });
-  move(".mz-iris", { x: 6, y: -2 }, { x: 0, y: 0 }, c.release + 0.1, 0.4, "power2.inOut");
+  // v4: they flick up-left to the mirror when Kenan answers, then to the voice that asks again
+  const lastDart = [[0.95, 6, -2], [1.7, -5, -3], [2.35, 6, 0], [2.95, -6, -2], [3.45, 5, -3], [3.9, -4, 1], [c.kenan + 0.05, -7, -5], [c.qs[7] + 0.05, 6, -2], [c.qs[9] + 0.05, -5, 0]]
+    .reduce((prev, [t, x, y]) => { move(".mz-iris", prev, { x, y }, t, 0.16, "power2.out"); return { x, y }; }, { x: 0, y: 0 });
+  move(".mz-iris", lastDart, { x: 0, y: 0 }, c.release + 0.1, 0.4, "power2.inOut");
 
   /* ================= Kenan's face in the mirror: stress builds, release, calm smile ================= */
   {
@@ -260,7 +282,22 @@
     move("#kn-sweat", { y: 0 }, { y: 12 }, 3.45, c.release - 3.45, "power1.in");
     // he shakes his head a little as it piles up
     gsap.set("#kn-head", { svgOrigin: "262 440" });
-    bake("#kn-head", 2.6, c.release, (t) => ({ rotation: 3.2 * clamp((t - 2.6) / 1.5, 0, 1) * Math.sin((t - 2.6) * 11) }), 30);
+    // v4: he holds still while he answers ("Petnaest."), then shakes harder when they ask again
+    const still = (t) => { const a = clamp((t - (c.kenan - 0.2)) / 0.2, 0, 1), b = clamp((c.kenanEnd - 0.05 - t) / 0.2, 0, 1); return 1 - Math.min(a, b); };
+    bake("#kn-head", 2.6, c.release, (t) => ({ rotation: (3.2 + 1.6 * clamp((t - c.kenanEnd) / 0.6, 0, 1)) * clamp((t - 2.6) / 1.5, 0, 1) * still(t) * Math.sin((t - 2.6) * 11) }), 30);
+    // v4: Kenan speaks: the mouth opens on each syllable of "Pet-na-est." (from the voice's letter times), flat and tired
+    {
+      const kt = T.lines.kenan.times, txt = T.lines.kenan.text.toLowerCase();
+      const syl = [0, txt.indexOf("na"), txt.indexOf("est")].map((i) => kt[Math.max(0, i)]);
+      const OU = "M-13 61 Q0 63 13 61", OL = "M-11 63.5 Q0 77 11 63.5 Q0 66 -11 63.5 Z";
+      syl.forEach((t0, i) => {
+        const len = i < syl.length - 1 ? syl[i + 1] - t0 : Math.max(0.16, c.kenanEnd - 0.25 - t0);
+        tl.fromTo(up, { attr: { d: MU.f } }, { keyframes: [{ attr: { d: OU }, duration: Math.min(0.08, len * 0.4), ease: "power2.out" }, { attr: { d: MU.f }, duration: Math.min(0.12, len * 0.5), ease: "power2.in" }], immediateRender: false }, t0);
+        tl.fromTo(lo, { attr: { d: ML.f } }, { keyframes: [{ attr: { d: OL }, duration: Math.min(0.08, len * 0.4), ease: "power2.out" }, { attr: { d: ML.f }, duration: Math.min(0.12, len * 0.5), ease: "power2.in" }], immediateRender: false }, t0);
+      });
+      // a tired half-blink on the answer
+      tl.fromTo("#kn-eyes", { scaleY: 0.78 }, { keyframes: [{ scaleY: 0.45, duration: 0.18, ease: "power2.inOut" }, { scaleY: 0.78, duration: 0.3, ease: "power2.inOut" }], immediateRender: false }, c.kenan);
+    }
     // release: a long blink (sigh), then he stays tired until the push
     tl.fromTo("#kn-eyes", { scaleY: 0.78 }, { scaleY: 0.08, duration: 0.12, ease: "power2.in", immediateRender: false }, c.release + 0.05);
     tl.fromTo("#kn-eyes", { scaleY: 0.08 }, { scaleY: 0.85, duration: 0.3, ease: "power2.out", immediateRender: false }, c.release + 0.45);
@@ -338,24 +375,43 @@
       else tl.fromTo(el, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, t0);
       bake(el, t0, c.phoneIn, pos, 30);
       // the release: everything dims and steps back
-      tl.to(el, { opacity: 0.42, scale: 0.86, duration: 0.3, ease: "power2.out" }, c.release);
+      // v4: the bubbles around the "Deseti put danas." caption (y ≈ 1010–1140) step right back so the caption stands alone
+      const dimTo = y > 760 && y < 1200 ? 0.14 : 0.42;
+      tl.to(el, { opacity: dimTo, scale: 0.86, duration: 0.3, ease: "power2.out" }, c.release);
       if (!lands) { tl.to(el, { opacity: 0, scale: 0.7, duration: 0.35, ease: "power1.in" }, c.phoneIn); continue; }
       const tL = c.answers[j], FL = 0.36, tA = tL - FL, pk = PARK[j], ps = clamp(250 / el.offsetWidth, 0.3, 0.8), tg = targets[j];
       tl.fromTo(el, pos(c.phoneIn), { x: pk[0], y: pk[1], rotation: 0, duration: c.pushD * 0.8, ease: "power2.inOut", immediateRender: false }, c.phoneIn);
-      tl.fromTo(el, { opacity: 0.42, scale: 0.86 }, { opacity: 1, scale: ps, duration: c.pushD * 0.8, ease: "power2.inOut", immediateRender: false }, c.phoneIn);
+      tl.fromTo(el, { opacity: dimTo, scale: 0.86 }, { opacity: 1, scale: ps, duration: c.pushD * 0.8, ease: "power2.inOut", immediateRender: false }, c.phoneIn);
       // the flight: into the price, never below 40 %; it dissolves on arrival (never a 1-frame pop)
       tl.fromTo(el, { x: pk[0], y: pk[1] }, { x: tg.x, y: tg.y, duration: FL, ease: "power2.in", immediateRender: false }, tA);
       tl.fromTo(el, { scale: ps }, { scale: Math.max(0.4, ps * 0.7), duration: FL, ease: "power1.in", immediateRender: false }, tA);
       tl.to(el, { opacity: 0, duration: 0.12, ease: "power1.in" }, tL - 0.08);
       // the price answers: a big pulse (one pop per landing, config sfxLists "answers")
+      gsap.set(tg.el, { transformOrigin: "100% 50%" });   // v4: grows leftwards, inside its rounded row (×1.95 from the centre was clipped)
       tl.fromTo(tg.el, { scale: 1 }, { keyframes: [{ scale: 1.95, duration: 0.12, ease: "power2.out" }, { scale: 1, duration: 0.4, ease: "power2.inOut" }], immediateRender: false }, tL - 0.02);
       if (!pulsed.has(tg.el)) { pulsed.add(tg.el); const row = tg.el.closest(".r") || tg.el.parentElement; stripe(row, tL - 0.05, 0.55, { w: 170, hold: 0.25 }); }
     }
   }
 
+  /* ================= 3b. v4: Kenan's own answer, "Petnaest.", a bubble over his reflection (his shirt colour) ================= */
+  {
+    const el = document.createElement("div"); el.className = "bub kn"; el.id = "bub-kn"; el.innerHTML = `<span>${Z.kenanSays}</span>`; $("#bubbles").appendChild(el);
+    const root = $("#root"), RR = root.getBoundingClientRect(), k = RR.width / 1080;
+    tl.seek(c.kenan, false); const H = $("#kn-head").getBoundingClientRect(); tl.seek(0, false);
+    // above his head, the tail (left, 44 px in) pointing down at him; clamped inside the frame
+    const w = el.offsetWidth, hcx = (H.left - RR.left + H.width / 2) / k, htop = (H.top - RR.top) / k;
+    const x = clamp(hcx - 74 + w / 2, w / 2 + 40, 1040 - w / 2), y = Math.max(htop - 40, 110);
+    const pos = (t) => ({ x, y: y + 4 * Math.sin((t - c.kenan) * 2.2), rotation: -3 + 0.8 * Math.sin((t - c.kenan) * 1.6) });
+    gsap.set(el, Object.assign({ xPercent: -50, yPercent: -50, opacity: 0 }, pos(c.kenan)));
+    tl.fromTo(el, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, c.kenan + 0.08);
+    bake(el, c.kenan + 0.08, c.phoneIn, pos, 30);
+    tl.to(el, { opacity: 0.42, scale: 0.86, duration: 0.3, ease: "power2.out" }, c.release);
+    tl.to(el, { opacity: 0, scale: 0.7, duration: 0.35, ease: "power1.in" }, c.phoneIn);
+  }
+
   /* ================= 4. the client's phone: what the client sees (home → service step → "Zakazano") ================= */
   const slideIn = (id, t, d) => tl.fromTo(id, { x: 390 }, { x: 0, duration: d || 0.42, ease: "power3.out", immediateRender: false }, t);
-  { const W = uslRow.offsetWidth; stripe(uslRow, c.homeStripe, 0.45, { w: W * 1.15, from: -W * 0.6, to: W / 2, hold: c.punchOut - c.homeStripe - 0.3, ease: "power2.out", solid: true }); } // the whole row, held
+  { const card = uslRow.parentElement, W = card.offsetWidth; stripe(uslRow, c.homeStripe, 0.45, { host: card, w: W * 1.15, from: -W * 0.6, to: W / 2, hold: c.punchOut - c.homeStripe - 0.3, ease: "power2.out", solid: true }); } // v4: the whole row, held, clipped to the card's 22 px radius
   tap(touch2, pZakazi, c.tapZakazi, 0.4);
   tl.to("#dz-zakazi-btn", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.tapZakazi);
   slideIn("#L-svc", c.service);
@@ -440,26 +496,40 @@
       // v3: no black gap — FRIZER clears just before the chair starts drawing, the salon cards (lower band) stay into the draw
       tl.to(["#big", "#k-nap", "#k-kom", "#k-chip"], { y: 60, duration: 0.28, ease: "power2.in" }, c.logoDraw - 0.3);
       tl.to(["#bigw", "#k-nap", "#k-kom", "#k-chip"], { opacity: 0, duration: 0.24, ease: "power1.in" }, c.logoDraw - 0.3);
-      tl.to("#stream", { opacity: 0, duration: 0.4, ease: "power1.out" }, c.brand + 0.15);
+      tl.to("#stream", { opacity: 0, duration: 0.45, ease: "power1.out" }, c.logoDraw - 0.1);   // v4: gone as the chair draws (no clutter under it)
     }
-    // other salons sending FRIZER too: message cards rising behind
+    // v4 (owner: "floating pills of people who sent us a message, like before"): the komentar/poziv stream — many small pills
+    // (avatar + handle + FRIZER) float up through the whole frame at different depths, drifting sideways, BEHIND the big FRIZER:
+    // the people who DMed FRIZER. Generic invented handles (never Kenan's own salon).
     {
-      // other salons (never Kenan's own "Brko Barber"); they pop into a lower band (y 1290–1710), full size, nothing clipped
-      const NAMES = ["salon.ena", "Studio Amar", "barber_mirza", "salon.lejla", "Kod Sende", "fade.house", "Damir Barber", "salon_hana", "frizer.edo", "barbershop.tz", "Beauty Ajla", "Salon Lana"];
+      const NAMES = ["salon.ena", "Studio Amar", "barber_almir", "salon.lejla", "Kod Sende", "fade.house", "Damir Barber", "salon_hana", "frizer.edo",
+        "barbershop.tz", "Beauty Ajla", "Salon Lana", "berberin.sa", "cuts.by.armin", "salon.amina", "frizer_jasmin", "barber.ze", "studio.nera",
+        "the.fade.mo", "salon.medina", "frizerka.selma", "adi.barber", "barbershop.bl", "salon_irma"];
       const COLS = ["#E8C46A", "#9FC2B8", "#E39A6E", "#B9A8D6", "#8FB3E0", "#F2EFE6", "#C89B6D"];
       const WORDS = ["FRIZER", "FRIZER", "FRIZER!", "frizer", "FRIZER"];
       let h = "";
-      NAMES.forEach((n, i) => { h += `<div class="cm" id="cm${i}" data-layout-ignore>${av(n[0].toUpperCase(), COLS[i % COLS.length], 76)}<div><div class="n">${n}</div><div class="w">${WORDS[i % WORDS.length]}</div></div></div>`; });
+      NAMES.forEach((n, i) => { h += `<div class="cm" id="cm${i}" data-layout-ignore>${av(n[0].toUpperCase(), COLS[i % COLS.length], 58)}<div><div class="n">${n}</div><div class="w">${WORDS[i % WORDS.length]}</div></div></div>`; });
       $("#stream").innerHTML = h;
-      const SL = [[0, 1300], [1, 1450], [0, 1600], [1, 1300], [0, 1450], [1, 1600]], LIFE = 1.7, GAPT = 0.3;
-      for (let k = 0; k < NAMES.length; k++) {
-        const t0 = c.final - 0.1 + k * GAPT;
-        if (t0 > c.brand - 0.6) break;
-        const el = $(`#cm${k}`), w = el.offsetWidth, [side, y] = SL[k % SL.length], x = side ? 1030 - w : 50;
-        gsap.set(el, { x, y });
-        tl.fromTo(el, { opacity: 0, y: y + 36, scale: 0.85 }, { opacity: 1, y, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, t0);
-        if (t0 + LIFE < c.brand + 0.15) tl.to(el, { opacity: 0, y: y - 30, duration: 0.35, ease: "power1.in" }, t0 + LIFE);
-      }
+      const RISE = 3.6, GAPT = 0.17, END = c.brand + 0.55;
+      NAMES.forEach((_, i) => {
+        const t0 = c.post + 0.05 + i * GAPT;
+        if (t0 > c.brand - 0.4) return;
+        const el = $(`#cm${i}`), w = el.offsetWidth;
+        // lanes spread across the width (seek-safe hash), alternate sides so neighbours never stack
+        const lane = (i * 7) % 5, x0 = clamp(30 + lane * 215 + (hash(i + 5) - 0.5) * 90, 20, 1060 - w), z = -320 + hash(i + 11) * 320;
+        const dsc = 0.82 + 0.18 * (z + 320) / 320;   // depth as scale (2D only: 3D z sorted the pills in FRONT of the big FRIZER)
+        const y0 = 1990 + hash(i + 3) * 60, y1 = -140, sw = 18 + hash(i + 7) * 22, ph0 = hash(i + 9) * 6;
+        const t1 = Math.min(t0 + RISE, END), op = 0.72 + 0.28 * (z + 320) / 320, ph = el.offsetHeight;
+        // v4: around the big FRIZER, not over it — a pill crossing the copy block ("Pošalji nam" → chip, x 200–900,
+        // y 560–1230) steps back to 18 % while it is behind the words, so the copy stays clean; fades in/out at the ends
+        const zone = (x, y) => { if (t1 < c.final) return 1; const ox = Math.min(x + w * dsc, 900) - Math.max(x, 200); if (ox < 30) return 1;
+          const d = Math.max(560 - (y + ph), y - 1230); return d > 70 ? 1 : d < 0 ? 0.18 : 0.18 + 0.82 * d / 70; };
+        bake(el, t0, t1, (t) => {
+          const q = (t - t0) / RISE, x = x0 + sw * Math.sin(ph0 + (t - t0) * 1.9), y = lerp(y0, y1, q);
+          const env = Math.min(1, (t - t0) / 0.3, t0 + RISE < END ? (t0 + RISE - t) / 0.5 : 1);
+          return { force3D: false, x, y, scale: dsc, rotation: 3 * Math.sin(ph0 * 2 + (t - t0) * 1.1), opacity: op * Math.max(0, env) * lerp(1, zone(x, y), clamp((t - c.final + 0.55) / 0.4, 0, 1)) };
+        }, 30);
+      });
     }
   }
 
