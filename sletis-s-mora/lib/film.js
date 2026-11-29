@@ -101,12 +101,8 @@
     s += `<g id="kr-hg">${faceX(Object.assign({ id: "kr", cx: 168, cy: 972, s: 0.98, mouth: "smile", neck: 120 }, KEN), glasses)}</g>`;
     // sleeping hat (drops over the face later)
     s += `<g id="kr-hat" opacity="0"><g transform="translate(168 940) rotate(-24)"><ellipse cx="0" cy="40" rx="150" ry="34" fill="#E9D08C"/><path d="M-84 36 C-84 -40 84 -40 84 36 Z" fill="#F0DA9C"/><path d="M-86 30 Q0 50 86 30 L86 14 Q0 34 -86 14 Z" fill="#D8483F"/><ellipse cx="-30" cy="-6" rx="24" ry="9" fill="#fff" opacity=".25"/></g></g>`;
-    // towel + the phone's soft shadow
-    s += `<g transform="rotate(4 805 1230)"><rect x="632" y="1058" width="346" height="346" rx="16" fill="#F5EEDD"/>
-      ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="632" y="${1058 + i * 58}" width="346" height="29" fill="${i % 2 ? "#F5EEDD" : "#E9525C"}"/>`).join("")}<rect x="632" y="1058" width="346" height="346" rx="16" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="3"/>
-      <ellipse cx="814" cy="1250" rx="92" ry="190" fill="#000" opacity=".22"/></g>`;
     // vibration arcs around the phone
-    s += `<g id="r-vib" opacity="0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><path d="M690 1170 q-26 60 0 120 M662 1150 q-44 80 0 160 M920 1170 q26 60 0 120 M948 1150 q44 80 0 160"/></g>`;
+    s += `<g id="r-vib" opacity="0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><path d="M650 1200 q-22 40 0 80 M622 1186 q-36 54 0 108 M960 1180 q22 40 0 80 M988 1166 q36 54 0 108"/></g>`;
     s += `<g id="r-zzz" opacity="0" fill="#fff" stroke="#141414" stroke-opacity=".35" stroke-width="3" font-family="Plus Jakarta Sans" font-weight="800"><text x="236" y="900" font-size="64">z</text><text x="290" y="840" font-size="50">z</text><text x="330" y="790" font-size="38">z</text></g>`;
     $("#r-svg").innerHTML = s;
   }
@@ -136,11 +132,17 @@
     // head group: face (frown + a talking mouth), phone at the right ear, hand over the forehead — all rotate together
     const talk = `<ellipse id="ks-mo" cx="0" cy="68" rx="15" ry="11" fill="#5A2A22" opacity="0"/>`;
     const face = faceX(Object.assign({ id: "ks", cx, cy: hy, s: 1.15, mouth: "frown", neck: 120 }, KEN), talk);
-    const phoneEar = `<g id="ks-ph"><rect x="400" y="866" width="52" height="188" rx="16" fill="#202022" transform="rotate(5 426 960)"/><rect x="404" y="872" width="9" height="170" rx="4" fill="#fff" opacity=".12" transform="rotate(5 426 960)"/>
-      <path d="M364 1010 C360 986 372 966 394 962 L460 958 C474 962 478 986 462 1000 L420 1028 C396 1040 368 1034 364 1010 Z" fill="${sd}"/>
-      ${[0, 1, 2, 3].map((i) => `<rect x="${396 - i * 1}" y="${888 + i * 32}" width="74" height="28" rx="14" fill="${sl}" transform="rotate(5 426 960)"/><path d="M${402 - i} ${912 + i * 32} h58" stroke="#000" stroke-opacity=".12" stroke-width="3" stroke-linecap="round" transform="rotate(5 426 960)"/>`).join("")}</g>`;
-    const handFh = `<g id="ks-fh">${[0, 1, 2, 3].map((i) => `<rect x="${500 - i * 3}" y="${838 + i * 17}" width="150" height="19" rx="9.5" fill="${sl}"/>`).join("")}
-      <path d="M628 824 C676 826 686 890 668 940 C650 962 628 940 632 912 Z" fill="${sd}"/><rect x="628" y="880" width="30" height="68" rx="15" fill="${sl}" transform="rotate(8 640 910)"/></g>`;
+    // v2 hands. RIGHT hand (viewer's left) holds the phone at the right ear: palm on the cheek side, the four fingers curl round the
+    // phone's back toward the face (tips point right, index on top, pinky shortest), forearm down-left to the elbow.
+    // LEFT hand (viewer's right) on the forehead: palm at the right temple, fingers point across the forehead (to his right), thumb down the temple.
+    const fing = (x1, y1, x2, y2, w) => capsule(x1, y1, x2, y2, w, sl) + capsule(x1 + (x2 - x1) * 0.62, y1 + (y2 - y1) * 0.62, x2, y2, w * 0.5, "#fff", 'stroke-opacity=".12"');
+    const phoneEar = `<g id="ks-ph"><path d="M352 1046 C350 1000 372 968 404 962 L452 966 C470 982 468 1030 448 1046 L410 1072 C384 1084 356 1074 352 1046 Z" fill="${sd}"/>
+      <rect x="404" y="858" width="54" height="192" rx="17" fill="#202022" transform="rotate(6 430 954)"/><rect x="409" y="864" width="9" height="174" rx="4" fill="#fff" opacity=".12" transform="rotate(6 430 954)"/>
+      ${fing(392, 902, 452, 900, 27)}${fing(388, 930, 458, 930, 28)}${fing(388, 958, 456, 960, 27)}${fing(392, 984, 446, 988, 24)}
+      <path d="M404 914 v-10 M402 944 v-10 M402 972 v-10" stroke="#000" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/></g>`;
+    const handFh = `<g id="ks-fh"><path d="M640 834 C690 834 704 896 690 944 C676 970 640 964 626 936 L618 862 C620 846 628 836 640 834 Z" fill="${sd}"/>
+      ${fing(640, 846, 548, 840, 23)}${fing(642, 868, 540, 866, 24)}${fing(642, 890, 546, 892, 23)}${fing(640, 910, 566, 914, 20)}
+      ${capsule(650, 912, 632, 962, 26, sl)}</g>`;
     s += `<g id="ks-hg">${face}${phoneEar}${handFh}</g>`;
     $("#s-svg").innerHTML = s;
     gsap.set("#ks-hg", { svgOrigin: "540 1060" });
@@ -162,14 +164,20 @@
     const call = `<div class="lay" id="L-call"><div class="ph" style="background:#1C1C1E;color:#fff;font-family:-apple-system,Inter,system-ui,sans-serif"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#3A3A3C,#1C1C1E)"></div>
       <div style="position:absolute;left:0;right:0;top:210px;text-align:center"><div style="width:130px;height:130px;border-radius:50%;background:#8E8E93;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:600">M</div><div style="font-size:44px;font-weight:600">Mirza</div></div>
       <div style="position:absolute;left:46px;right:46px;bottom:150px;display:flex;justify-content:space-between"><span style="width:84px;height:84px;border-radius:50%;background:#FF3B30"></span><span style="width:84px;height:84px;border-radius:50%;background:#34C759"></span></div></div></div>`;
-    ph.content.innerHTML = call + lock;
+    const off = `<div class="lay" id="L-off" style="z-index:60;background:#030303"></div>`;
+    ph.content.innerHTML = call + lock + off;
     $("#rfloat").innerHTML = [0, 1].map((i) => `<div class="ff" id="ff${i}"><span class="ic">${chairSvg(30, "#F2EFE6", 52)}</span><div style="flex:1;min-width:0"><div class="tt">${Z.push.title}</div><div class="bd">${PUSH[i][0]}: ${PUSH[i][1]}</div></div></div>`).join("");
   }
-  gsap.set("#rphone", { scale: 0.385, rotation: 8 });
+  // v2: the phone LIES FLAT on the towel. Towel, shadow and phone each tilt back (rotationX) around the same point;
+  // the yaw (turn on the towel) lives on an inner element so it happens in the towel's plane.
+  const TILT = 57, YAW = -22, TYAW = -7, PERSP = 2600;
+  gsap.set("#rphone", { scale: 0.385 });
+  gsap.set(["#rtowel", "#rpshadow", "#rptilt"], { transformPerspective: PERSP, rotationX: TILT });
+  gsap.set("#towel", { rotation: TYAW }); gsap.set("#rph-host", { rotation: YAW }); gsap.set("#rpsh", { rotation: YAW, x: 26, y: 30 });
   PUSH.forEach((_, i) => gsap.set(`#nf${i}`, { y: 0 }));
 
   /* ---------- the stress bubbles (calls + messages), around Kenan ---------- */
-  const BPOS = [[60, 520], [560, 640], [40, 740], [600, 1120], [30, 1290]];
+  const BPOS = [[80, 300], [540, 440], [80, 590], [540, 1270], [80, 1390]]; // v2: clear of the subtitle band (≈1080–1230)
   {
     const phoneSvg = (rot, col) => `<svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path ${rot ? 'transform="rotate(135 12 12)"' : ""} d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>`;
     $("#s-bub").innerHTML = Z.bubbles.map((b, i) => {
@@ -179,61 +187,114 @@
     }).join("");
   }
 
-  /* ---------- M: montage strips (clients booking on their own phones) ---------- */
-  function bust(id, x, y, o) {
-    const [sl, sd] = o.skin;
-    const hs = 1.12, w = 190;
-    let s = `<path d="M${x - w} ${y + 700} C${x - w - 10} ${y + 250} ${x - 120} ${y + 150} ${x} ${y + 140} C${x + 120} ${y + 150} ${x + w + 10} ${y + 250} ${x + w} ${y + 700} Z" fill="${o.shirt}"/>
-      <path d="M${x + 90} ${y + 170} C${x + 150} ${y + 230} ${x + 190} ${y + 330} ${x + w} ${y + 700} L${x + w + 40} ${y + 700} L${x + 120} ${y + 150} Z" fill="#000" opacity=".1"/>`;
-    s += `<g id="${id}-bob">${People.face(Object.assign({ id, cx: x, cy: y, s: hs, mouth: "smile", neck: 125 }, o))}</g>`;
-    // right arm (viewer's left): upper arm out + down, forearm in to the phone held at the chest, its BACK toward us (palm + fingers across the back)
-    const px = x - 6, py = y + 330;
-    s += `<g id="${id}-ph">${capsule(x - 140, y + 250, x - 220, y + 440, 72, o.shirt)}${capsule(x - 220, y + 440, x - 90, y + 436, 62, o.shirt)}
-      <rect x="${px - 64}" y="${py - 120}" width="128" height="240" rx="22" fill="#26262A"/><rect x="${px - 58}" y="${py - 114}" width="10" height="228" rx="5" fill="#fff" opacity=".1"/>
-      <circle cx="${px - 34}" cy="${py - 86}" r="13" fill="#0E0E10"/><circle cx="${px - 34}" cy="${py - 86}" r="6" fill="#3A4452"/>
-      <path d="M${px - 84} ${py + 62} C${px - 100} ${py + 20} ${px - 60} ${py + 6} ${px - 42} ${py + 30} L${px - 40} ${py + 120} C${px - 70} ${py + 132} ${px - 96} ${py + 110} ${px - 84} ${py + 62} Z" fill="${sd}"/>
-      ${[0, 1, 2, 3].map((i) => `<rect x="${px - 54 + i}" y="${py + 28 + i * 24}" width="${122 - i * 2}" height="21" rx="10.5" fill="${sl}"/><path d="M${px - 44 + i} ${py + 46 + i * 24} h80" stroke="#000" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>`).join("")}
-      <rect x="${px - 74}" y="${py - 34}" width="26" height="62" rx="13" fill="${sl}" transform="rotate(-8 ${px - 60} ${py})"/></g>`;
+  /* ---------- M (v2): black ground, one card per client: bust + their own phone held up (screen to us), "Zakaži" → "Zakazano" ----------
+     Hands: the LEFT hand holds the phone (viewer's right of the body): palm behind the phone, thumb over the viewer-left edge,
+     fingertips over the viewer-right edge, forearm coming up from below; the upper arm leaves the card at the bottom (elbow out of frame). */
+  function cardArt(id, o) {
+    const [sl, sd] = o.skin, x = 250, y = 210, w = 200;
+    let s = `<path d="M${x - w} 560 C${x - w - 6} ${y + 250} ${x - 110} ${y + 150} ${x} ${y + 142} C${x + 110} ${y + 150} ${x + w + 6} ${y + 250} ${x + w} 560 Z" fill="${o.shirt}"/>
+      <path d="M${x + 90} ${y + 170} C${x + 150} ${y + 230} ${x + 190} ${y + 300} ${x + w} 560 L${x + w + 30} 560 L${x + 120} ${y + 152} Z" fill="#000" opacity=".1"/>`;
+    // left upper arm (sleeve) from the shoulder down and out of the card
+    s += capsule(x + 168, y + 200, x + 280, 600, 92, o.shirt) + capsule(x + 168, y + 200, x + 280, 600, 92, "#000", 'stroke-opacity=".08"');
+    s += `<g id="${id}-bob">${People.face(Object.assign({ id, cx: x, cy: y, s: 1.08, mouth: "smile", neck: 128 }, o))}</g>`;
+    // forearm up to the wrist under the phone + the palm behind the phone (shows at its right edge)
+    s += capsule(610, 620, 690, 470, 78, sd) + capsule(610, 620, 690, 470, 78, "#000", 'stroke-opacity=".06"');
+    s += `<path d="M640 470 C640 420 700 372 790 364 L850 362 C884 372 892 470 862 500 L700 508 C664 508 640 492 640 470 Z" fill="${sd}"/>`;
     return s;
   }
-  const zk = (id, x, y, row) => `<div class="zk" id="${id}" style="left:${x}px;top:${y}px"><span class="ck"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><div class="a">Zakazano</div><div class="b">${row}</div></div></div>`;
+  const fingers = (o) => {
+    const [sl, sd] = o.skin;
+    // thumb over the left bezel (pointing up-right), four fingertips over the right bezel (pointing left), knuckle lines
+    let s = capsule(606, 540, 590, 470, 32, sl) + `<path d="M586 488 l4 -14" stroke="#000" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>`;
+    // fingertips: short, curled over the right bezel (tips 12–16 px onto the glass), shading line between each
+    [356, 392, 428, 462].forEach((yy, i) => { const L = [46, 50, 48, 40][i]; s += capsule(858, yy + 4, 858 - L, yy, 31, sl) + `<path d="M${846 - L} ${yy + 15} H858" stroke="#000" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>`; });
+    return s;
+  };
   {
-    // 0 · café: Mirza at a table
-    let s = `<rect width="1080" height="640" fill="#E8D4AE"/>`;
-    for (let x = 0; x < 1080; x += 90) s += `<rect x="${x}" y="0" width="45" height="640" fill="#fff" opacity=".07"/>`;
-    s += `<rect x="650" y="50" width="330" height="360" rx="10" fill="#7A5236"/><rect x="668" y="68" width="294" height="324" fill="#CFE3EA"/><rect x="809" y="68" width="12" height="324" fill="#7A5236"/><path d="M690 120 L760 90 M690 190 L800 140" stroke="#fff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
-      <path d="M668 392 L668 300 L720 300 L720 392 M730 392 L730 250 L790 250 L790 392 M830 392 L830 330 L900 330 L900 392" fill="#9DB3A0" stroke="none"/>`;
-    s += bust("mz", 330, 150, { skin: ["#EBC7A8", "#C99B7A"], hair: "crop", hairColor: ["#3A2B22", "#1A120D"], iris: "#3E2C20", beard: true, shirt: "#6F8461" });
-    s += `<rect x="40" y="500" width="1000" height="140" fill="#9A6B45"/><rect x="40" y="500" width="1000" height="14" fill="#fff" opacity=".18"/>
-      <ellipse cx="760" cy="520" rx="86" ry="20" fill="#F5EEDD"/><path d="M706 460 h108 l-12 58 h-84 Z" fill="#fff"/><path d="M706 460 h108 l-3 14 h-102 Z" fill="#6A4A33"/><path d="M814 470 q36 6 0 32" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>`;
-    $("#m0").innerHTML = `<svg width="1080" height="640" viewBox="0 0 1080 640">${s}</svg>` + zk("zk0", 620, 400, "Fade, pet 23.10. u 17:00");
-    // 1 · bus: Adnan holding the pole
-    s = `<rect width="1080" height="640" fill="#C9D4DC"/><rect x="40" y="60" width="440" height="300" rx="16" fill="#9FC2D3"/><rect x="600" y="60" width="440" height="300" rx="16" fill="#9FC2D3"/>
-      <path d="M60 340 L60 250 L130 250 L130 340 M150 340 L150 190 L240 190 L240 340 M260 340 L260 280 L330 280 L330 340 M620 340 L620 230 L700 230 L700 340 M720 340 L720 160 L810 160 L810 340 M830 340 L830 270 L930 270 L930 340" fill="#7C98A8"/>
-      <rect x="0" y="470" width="1080" height="170" fill="#4A5560"/><rect x="0" y="470" width="1080" height="12" fill="#fff" opacity=".12"/>`;
-    s += bust("ad", 330, 150, { skin: ["#E3BE9E", "#BF9373"], hair: "quiff", hairColor: ["#6B4A32", "#3A2616"], iris: "#4A3426", beard: false, shirt: "#B25C48" });
-    // left arm (viewer's right) up to the yellow pole
-    s += `<rect x="640" y="0" width="22" height="640" fill="#E8B93A"/><rect x="640" y="0" width="7" height="640" fill="#fff" opacity=".3"/>${capsule(480, 410, 600, 200, 70, "#B25C48")}${capsule(600, 200, 646, 130, 56, "#B25C48")}<rect x="618" y="84" width="76" height="76" rx="30" fill="#BF9373"/>`;
-    $("#m1").innerHTML = `<svg width="1080" height="640" viewBox="0 0 1080 640">${s}</svg>` + zk("zk1", 690, 330, "Fade + brada, sub 24.10. u 10:30");
-    // 2 · home: Dino on the sofa
-    s = `<rect width="1080" height="640" fill="#EBDDBD"/><rect x="70" y="60" width="230" height="180" rx="6" fill="#7A5236"/><rect x="86" y="76" width="198" height="148" fill="#DCE6D6"/><path d="M86 190 C130 140 170 150 210 180 C240 154 262 146 284 160 L284 224 L86 224 Z" fill="#AFC4A3"/>
-      <path d="M0 420 C0 380 40 360 100 360 L980 360 C1040 360 1080 380 1080 420 L1080 640 L0 640 Z" fill="#B86A4B"/><path d="M540 370 L540 640" stroke="#000" stroke-opacity=".12" stroke-width="6"/>
-      <rect x="800" y="150" width="190" height="210" rx="10" fill="#7C6A4E"/><path d="M870 150 q30 -60 40 -100 q-10 60 -60 100 Z" fill="#6E8F58"/><path d="M900 150 q-40 -50 -34 -96 q24 52 56 96 Z" fill="#7FA365"/>`;
-    s += bust("dn", 330, 150, { skin: ["#D9B79A", "#B58D6E"], hair: "curly", hairColor: ["#3B2A20", "#1C130E"], iris: "#3E2C20", beard: false, shirt: "#7C93A8" });
-    $("#m2").innerHTML = `<svg width="1080" height="640" viewBox="0 0 1080 640">${s}</svg>` + zk("zk2", 640, 390, "Fade, sub 24.10. u 11:30");
+    const LOOK = [
+      { skin: ["#EBC7A8", "#C99B7A"], hair: "crop", hairColor: ["#3A2B22", "#1A120D"], iris: "#3E2C20", beard: true, shirt: "#6F8461" },
+      { skin: ["#E3BE9E", "#BF9373"], hair: "quiff", hairColor: ["#6B4A32", "#3A2616"], iris: "#4A3426", beard: false, shirt: "#B25C48" },
+      { skin: ["#D9B79A", "#B58D6E"], hair: "curly", hairColor: ["#3B2A20", "#1C130E"], iris: "#3E2C20", beard: false, shirt: "#7C93A8" },
+    ];
+    const ckSvg = `<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+    Z.cards.forEach(([name, svc, when], i) => {
+      const id = ["mz", "ad", "dn"][i], o = LOOK[i], [day, time] = when.split(" · ");
+      const phone = `<div class="cph" id="cph${i}" style="left:570px;top:24px;width:260px;height:476px"><span class="isl"></span><div class="scr">
+        <div class="done" id="done${i}"><span class="ck" id="ck${i}">${ckSvg}</span><div class="a">Zakazano</div><div class="b">${svc}</div><div class="c">${day}</div><div class="d">${time}</div></div></div></div>`;
+      $(`#m${i}`).innerHTML = `<svg width="980" height="510" viewBox="0 0 980 510">${cardArt(id, o)}</svg>${phone}<svg width="980" height="510" viewBox="0 0 980 510" style="pointer-events:none">${fingers(o)}</svg>`;
+    });
   }
 
-  /* ---------- SH: the shop, Kenan walks in tanned ---------- */
+  /* ---------- SH (v2): the shop at poziv's level (arch mirror + counter, barber chair, shelf, poster, lamps, plank floor, open door);
+     Kenan walks in through the door TOWARD us with a real walk cycle (legs + arms on their own groups, no sliding figure) ---------- */
+  // walker(o): People.standing split into parts so the legs and arms can move. Same drawing as people.js standing().
+  function walker(o) {
+    const id = o.id, x = o.x, y = o.y, [cl, cd] = o.coat, sh = y + 84;
+    const mir = (k, inner) => `<g transform="translate(${x} 0) scale(${k} 1) translate(${-x} 0)">${inner}</g>`;
+    const arm = `<path d="M${x - 106} ${sh + 40} C${x - 128} ${sh + 110} ${x - 136} ${sh + 250} ${x - 126} ${sh + 368} L${x - 92} ${sh + 368} C${x - 94} ${sh + 270} ${x - 90} ${sh + 170} ${x - 80} ${sh + 110} Z" fill="url(#${id}-coatG)"/>
+      <path d="M${x - 96} ${sh + 120} C${x - 102} ${sh + 220} ${x - 102} ${sh + 300} ${x - 98} ${sh + 366}" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="5"/>
+      <rect x="${x - 128}" y="${sh + 350}" width="38" height="22" rx="6" fill="${cd}"/>
+      <path d="M${x - 124} ${sh + 370} C${x - 132} ${sh + 400} ${x - 120} ${sh + 428} ${x - 106} ${sh + 426} C${x - 92} ${sh + 424} ${x - 88} ${sh + 398} ${x - 92} ${sh + 370} Z" fill="${o.skin[1]}"/>`;
+    const leg = `<path d="M${x - 58} ${sh + 370} L${x - 4} ${sh + 370} L${x - 12} ${sh + 690} L${x - 54} ${sh + 690} Z" fill="${o.pants}"/>
+      <path d="M${x - 30} ${sh + 400} L${x - 32} ${sh + 680}" stroke="#000" stroke-opacity=".15" stroke-width="4"/>
+      <path d="M${x - 60} ${sh + 686} L${x - 8} ${sh + 686} C${x - 4} ${sh + 702} ${x - 8} ${sh + 716} ${x - 20} ${sh + 716} L${x - 74} ${sh + 716} C${x - 82} ${sh + 716} ${x - 80} ${sh + 698} ${x - 60} ${sh + 686} Z" fill="${o.shoes}"/>
+      <rect x="${x - 76}" y="${sh + 710}" width="70" height="7" rx="3" fill="#fff" opacity=".7"/>`;
+    const detail = `<path d="M${x} ${sh + 20} L${x} ${sh + 380}" stroke="#000" stroke-opacity=".3" stroke-width="4"/>
+      <path d="M${x - 46} ${sh - 2} C${x - 30} ${sh + 22} ${x + 30} ${sh + 22} ${x + 46} ${sh - 2} L${x + 50} ${sh + 16} C${x + 30} ${sh + 40} ${x - 30} ${sh + 40} ${x - 50} ${sh + 16} Z" fill="${cd}"/>
+      <rect x="${x - 98}" y="${sh + 356}" width="196" height="30" rx="8" fill="${cd}"/>
+      <path d="M${x - 70} ${sh + 200} L${x - 30} ${sh + 200} M${x + 30} ${sh + 200} L${x + 70} ${sh + 200}" stroke="#000" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>`;
+    // sunglasses pushed up on the hair (back from the sea)
+    const shades = `<g transform="translate(0 -70)"><rect x="-50" y="-12" width="42" height="26" rx="12" fill="#141414"/><rect x="8" y="-12" width="42" height="26" rx="12" fill="#141414"/><path d="M-8 -2 Q0 -8 8 -2" stroke="#141414" stroke-width="5" fill="none"/><path d="M-42 -6 l12 -4 M16 -6 l12 -4" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/></g>`;
+    return `<defs><linearGradient id="${id}-coatG" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="${cl}"/><stop offset="1" stop-color="${cd}"/></linearGradient></defs>
+      <g id="${id}-legR">${mir(1, leg)}</g><g id="${id}-legL">${mir(-1, leg)}</g>
+      <g id="${id}-armR">${mir(1, arm)}</g><g id="${id}-armL">${mir(-1, arm)}</g>
+      <path d="M${x - 108} ${sh + 40} C${x - 104} ${sh + 6} ${x - 70} ${sh - 6} ${x} ${sh - 8} C${x + 70} ${sh - 6} ${x + 104} ${sh + 6} ${x + 108} ${sh + 40} L${x + 98} ${sh + 384} L${x - 98} ${sh + 384} Z" fill="url(#${id}-coatG)"/>
+      <path d="M${x + 60} ${sh + 30} C${x + 84} ${sh + 120} ${x + 88} ${sh + 260} ${x + 80} ${sh + 380} L${x + 98} ${sh + 384} L${x + 108} ${sh + 40} Z" fill="#000" opacity=".1"/>
+      ${detail}${faceX(Object.assign({}, o, { cx: x, cy: y, neck: 136 }), shades)}`;
+  }
+  const KX = 540, KY = 700, KSH = KY + 84, KFEET = KY + 84 + 716; // Kenan drawn at full size; the group scales about his feet
   {
     const bottle = (x, top, col, h) => `<rect x="${x}" y="${top - h}" width="44" height="${h}" rx="10" fill="${col}"/><rect x="${x + 14}" y="${top - h - 26}" width="16" height="28" rx="4" fill="${col}"/><rect x="${x + 11}" y="${top - h - 36}" width="22" height="12" rx="4" fill="#2A2A2A"/><rect x="${x + 6}" y="${top - h * 0.62}" width="32" height="${h * 0.3}" rx="4" fill="#F2EFE6" opacity=".85"/>`;
+    const FL = 1290; // floor line
     let s = `<rect width="1080" height="1920" fill="#AFC4A3"/>`;
-    for (let x = 0; x < 1080; x += 120) s += `<rect x="${x}" y="0" width="60" height="1920" fill="#fff" opacity=".045"/>`;
-    s += `<rect x="360" y="190" width="560" height="940" rx="280" fill="#7A5236"/><rect x="378" y="208" width="524" height="904" rx="262" fill="#C9D6CC"/><path d="M470 340 L640 220 M470 440 L740 250" stroke="#fff" stroke-opacity=".35" stroke-width="14" stroke-linecap="round"/>
-      <rect x="780" y="380" width="300" height="18" rx="4" fill="#7A5236"/>${bottle(810, 380, "#2F6FA8", 110)}${bottle(870, 380, "#C8402F", 84)}${bottle(990, 380, "#E8C46A", 96)}
-      <rect x="0" y="1440" width="1080" height="480" fill="#A67B55"/><rect x="0" y="1430" width="1080" height="20" fill="#7A5236"/>
-      <rect x="0" y="1150" width="300" height="290" fill="#C49A6C"/><rect x="0" y="1150" width="300" height="10" fill="#fff" opacity=".18"/><rect x="0" y="1300" width="300" height="140" fill="#9A6B45"/>
-      <ellipse cx="560" cy="1450" rx="240" ry="26" fill="#000" opacity=".16"/>`;
-    s += `<g id="kn-g">` + People.standing(Object.assign({ id: "kn", x: 560, y: 600, cx: 560, cy: 600, s: 1, mouth: "smile", coat: ["#C99A3A", "#B98A2E"], pants: "#2A2F3A", shoes: "#1E1E1E" }, KEN_TAN)) + `</g>`;
+    for (let x = 0; x < 1080; x += 120) s += `<rect x="${x}" y="0" width="60" height="${FL}" fill="#fff" opacity=".045"/>`;
+    // plank floor in perspective (vanishing point behind the door)
+    s += `<rect x="0" y="${FL}" width="1080" height="${1920 - FL}" fill="#A67B55"/>`;
+    for (let i = -9; i <= 9; i++) s += `<path d="M${540 + i * 70} ${FL} L${540 + i * 300} 1920" stroke="#000" stroke-opacity=".09" stroke-width="4"/>`;
+    [1360, 1470, 1640, 1880].forEach((yy) => { s += `<path d="M0 ${yy} H1080" stroke="#000" stroke-opacity=".05" stroke-width="3"/>`; });
+    s += `<rect x="0" y="${FL - 18}" width="1080" height="22" fill="#7A5236"/>`;
+    // the door at the back, open: warm street light, the door leaf swung in on the left
+    s += `<rect x="388" y="560" width="304" height="${FL - 560}" fill="#7A5236"/><rect x="408" y="580" width="264" height="${FL - 580}" fill="#F7E3B4"/>
+      <rect x="408" y="${FL - 160}" width="264" height="160" fill="#E6CB92"/><rect x="408" y="${FL - 166}" width="264" height="10" fill="#fff" opacity=".4"/>
+      <path d="M408 580 L360 610 L360 ${FL + 26} L408 ${FL}" fill="#8A5E3E"/><circle cx="374" cy="${FL - 330}" r="8" fill="#E8C46A"/>
+      <rect x="350" y="430" width="380" height="96" rx="18" fill="#141414"/><text data-layout-ignore x="540" y="493" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="42" letter-spacing="1" fill="#F2EFE6">BRKO BARBER</text>`;
+    // barber pole by the door
+    s += `<rect x="720" y="600" width="38" height="300" rx="19" fill="#F5EEDD"/>${[0, 1, 2, 3, 4].map((i) => `<path d="M720 ${640 + i * 56} L758 ${610 + i * 56} L758 ${634 + i * 56} L720 ${664 + i * 56} Z" fill="${i % 2 ? "#2F6FA8" : "#D8483F"}"/>`).join("")}<rect x="714" y="586" width="50" height="20" rx="8" fill="#C9C9C9"/><rect x="714" y="894" width="50" height="20" rx="8" fill="#C9C9C9"/>`;
+    // left wall: arch mirror over a counter (clippers, comb, spray)
+    s += `<rect x="40" y="250" width="300" height="760" rx="150" fill="#7A5236"/><rect x="56" y="266" width="268" height="728" rx="134" fill="#C9D6CC"/>
+      <path d="M100 420 L230 320 M100 520 L300 360" stroke="#fff" stroke-opacity=".35" stroke-width="14" stroke-linecap="round"/>
+      <rect x="0" y="1010" width="380" height="30" rx="6" fill="#C49A6C"/><rect x="0" y="1040" width="360" height="70" fill="#9A6B45"/>
+      <rect x="70" y="950" width="30" height="62" rx="10" fill="#1E1E1E"/><rect x="66" y="940" width="38" height="16" rx="5" fill="#C9C9C9"/>
+      <rect x="140" y="986" width="110" height="14" rx="7" fill="#2A2A2A"/><path d="M146 1000 v12 M160 1000 v12 M174 1000 v12 M188 1000 v12 M202 1000 v12 M216 1000 v12 M230 1000 v12" stroke="#2A2A2A" stroke-width="4"/>
+      ${bottle(280, 1010, "#2F6FA8", 70)}`;
+    // the barber chair (front left): black seat + backrest, chrome column and base, footrest
+    s += `<ellipse cx="190" cy="1620" rx="190" ry="26" fill="#000" opacity=".16"/>
+      <rect x="70" y="1100" width="240" height="230" rx="36" fill="#1E1E1E"/><rect x="84" y="1112" width="40" height="200" rx="18" fill="#fff" opacity=".06"/>
+      <rect x="40" y="1310" width="300" height="90" rx="30" fill="#262626"/><rect x="30" y="1290" width="60" height="120" rx="22" fill="#141414"/><rect x="290" y="1290" width="60" height="120" rx="22" fill="#141414"/>
+      <rect x="168" y="1400" width="44" height="170" fill="#BDBDBD"/><rect x="176" y="1400" width="12" height="170" fill="#fff" opacity=".4"/>
+      <ellipse cx="190" cy="1590" rx="150" ry="34" fill="#A8A8A8"/><ellipse cx="190" cy="1582" rx="150" ry="30" fill="#CFCFCF"/>
+      <rect x="230" y="1450" width="140" height="18" rx="9" fill="#BDBDBD"/>`;
+    // right wall: shelf with bottles, a poster (fade cut), a plant
+    s += `<rect x="790" y="520" width="290" height="18" rx="4" fill="#7A5236"/><rect x="790" y="538" width="290" height="8" fill="#000" opacity=".15"/>${bottle(820, 520, "#2F6FA8", 110)}${bottle(880, 520, "#C8402F", 84)}${bottle(940, 520, "#F2EFE6", 96)}${bottle(1000, 520, "#E8C46A", 96)}
+      <rect x="820" y="640" width="210" height="280" rx="8" fill="#141414"/><rect x="836" y="656" width="178" height="248" fill="#E9D9B4"/>
+      <path d="M925 720 C890 720 875 750 878 790 C880 820 900 850 925 856 C950 850 970 820 972 790 C975 750 960 720 925 720 Z" fill="#C49A6C"/><path d="M878 780 C878 730 972 730 972 780 C960 760 890 760 878 780 Z" fill="#1A120D"/>
+      <path d="M876 790 C874 770 880 760 884 756 L884 800 Z M974 790 C976 770 970 760 966 756 L966 800 Z" fill="#1A120D" opacity=".45"/><rect x="866" y="868" width="118" height="16" rx="8" fill="#141414"/>
+      <ellipse cx="960" cy="1590" rx="110" ry="18" fill="#000" opacity=".14"/><path d="M900 1450 L1020 1450 L1004 1590 L916 1590 Z" fill="#C8402F"/><rect x="892" y="1440" width="136" height="22" rx="8" fill="#A8352A"/>
+      <path d="M960 1440 C930 1360 880 1330 850 1300 C900 1310 940 1340 962 1400 Z" fill="#6E8F58"/><path d="M960 1440 C980 1350 1030 1310 1066 1290 C1040 1340 1000 1380 970 1440 Z" fill="#7FA365"/><path d="M958 1440 C950 1350 960 1290 980 1250 C984 1310 976 1380 966 1440 Z" fill="#5E7E4A"/>`;
+    // two pendant lamps
+    [270, 810].forEach((lx) => { s += `<path d="M${lx} 0 V170" stroke="#2A2A2A" stroke-width="5"/><path d="M${lx - 70} 240 C${lx - 70} 186 ${lx - 40} 166 ${lx} 166 C${lx + 40} 166 ${lx + 70} 186 ${lx + 70} 240 Z" fill="#141414"/><ellipse cx="${lx}" cy="242" rx="34" ry="12" fill="#FFE7A8"/>`; });
+    // Kenan: shadow + walker (inside one group that scales about his feet)
+    s += `<g id="kn-g"><ellipse cx="${KX}" cy="${KFEET}" rx="170" ry="26" fill="#000" opacity=".2"/><g id="kn-bob">` + walker(Object.assign({ id: "kn", x: KX, y: KY, s: 1, mouth: "smile", coat: ["#C99A3A", "#B98A2E"], pants: "#2A2F3A", shoes: "#1E1E1E" }, KEN_TAN)) + `</g></g>`;
     $("#sh-svg").innerHTML = s;
   }
 
@@ -268,22 +329,28 @@
 
   /* ================= timeline ================= */
   tl.set("#S", { clipPath: "inset(0px 0px 0px 0px)" }, 0);
-  const PX = 805, PY = 1230, ZS = 2.6; // towel phone centre, push-in scale
-  const ZX = 540 - ZS * PX, ZY = 940 - ZS * PY;
+  const PX = 805, PY = 1230, PH = 0.385;   // towel phone centre (R coords) and its scale inside R
+  const ZS = 1.9 / PH, ZX = 540 - ZS * PX, ZY = 1000 - ZS * PY;   // top-down push: the phone at 1.9× (full phone, margin, pushes near the centre)
+  const MS = 2.3 / PH, MX = 540 - MS * PX, MY = 960 - MS * PY;    // match move: the lifted phone fills the frame
+  const ZS2 = ZS * 1.7, ZX2 = 540 - ZS2 * PX, ZY2 = 1000 - ZS2 * PY; // the dive into the screen before the black cards
 
-  /* ---- 0. hook on frame 0: relaxed Kenan, the phone buzzes on the towel ---- */
+  /* ---- 0. hook on frame 0: beach, relaxed Kenan, the phone flat on the towel, "FRIZER NA MORU." already up ---- */
   {
-    const lines = Z.hook.lines; let k = 0;
-    $("#hook-bx").innerHTML = lines.map((ln) => `<div class="ln">${ln.split(" ").map((w) => `<span class="w" id="hw${k++}">${w}</span>`).join(" ")}</div>`).join("");
-    const wl = []; lines.forEach((ln) => ln.split(" ").forEach((w) => wl.push(w)));
-    let cursor = 0;
-    const ln0 = T.lines.v01.text;
-    wl.forEach((w, i) => { const j = ln0.indexOf(w, cursor); const t = j < 0 ? 0 : T.lines.v01.times[j]; cursor = Math.max(cursor, j + 1); if (i < 2) tl.set(`#hw${i}`, { opacity: 1 }, 0); else fadeIn(`#hw${i}`, Math.max(0.2, t - 0.05), 0.25, 14); });
-    [[1, 3], [2, 6]].forEach(([li, wi]) => { $("#hook-bx").children[li].style.display = "none"; at($("#hook-bx").children[li], { display: "block" }, Math.max(0.2, T.lines.v01.times[T.lines.v01.text.indexOf(wl[wi])] - 0.06)); });
-    tl.to("#hookbox", { opacity: 0, duration: 0.15, ease: "power1.out" }, c.stress - 0.2);
-    // the call on the towel phone; buzz = the phone shakes + vibration arcs
-    c.buzz.forEach((t, i) => {
-      bake("#rphone", t, t + 0.4, (tt) => { const q = tt - t, d = Math.exp(-q * 5); return { x: Math.sin(q * 130) * 5 * d, rotation: 8 + Math.sin(q * 110) * 2.2 * d }; }, 30);
+    const P = Z.hook.punches, ids = [[], []]; let k = 0;
+    $("#hook").innerHTML = P.map((lines, pi) => lines.map((l) => { ids[pi].push(`#hl${k}`); return `<div class="hl" id="hl${k++}"><span>${l}</span></div>`; }).join("")).join("");
+    tl.fromTo(ids[0], { opacity: 1, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 0);
+    // punch 2: "A KLIJENTI" on its words, "OPET ZOVU." on "opet"; each slams (scale 1.8 → 1, opaque in 2 frames) + a small frame shake
+    [c.punch2, c.punch3].forEach((t, i) => {
+      const el = ids[1][i];
+      tl.fromTo(el, { scale: 1.8 }, { scale: 1, duration: 0.24, ease: "power4.out", immediateRender: false }, t);
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none", immediateRender: false }, t);
+      bake("#R", t + 0.1, t + 0.32, (tt) => { const q = tt - t - 0.1; return { x: Math.sin(q * 95) * 7 * Math.exp(-q * 14) }; }, 30);
+    });
+    tl.to("#hook", { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, c.hookOut);
+    // the phone lights up with the call on punch 2, then buzzes on the towel (yaw jitter in the towel plane + arcs)
+    tl.to("#L-off", { opacity: 0, duration: 0.12, ease: "power1.out" }, c.punch2);
+    c.buzz.forEach((t) => {
+      bake("#rph-host", t, t + 0.4, (tt) => { const q = tt - t, d = Math.exp(-q * 5); return { rotation: YAW + Math.sin(q * 110) * 2.6 * d, x: Math.sin(q * 130) * 14 * d }; }, 30);
       tl.fromTo("#r-vib", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.out", immediateRender: false }, t);
     });
     // life: umbrella sways, sea moves, clouds drift, chest breathes (finite loops)
@@ -294,15 +361,25 @@
     loop(".umb", [{ rotation: -0.8 }, { rotation: 0.8 }], 2.4, 0, TOTAL);
     loop("#kr-chest", [{ y: 0 }, { y: 4 }], 1.5, 0, c.stress);
     loop("#kr-hg", [{ rotation: -0.8, svgOrigin: "200 1060" }, { rotation: 0.9, svgOrigin: "200 1060" }], 1.5, 0, c.stress);
-    tl.set("#L-lock", { opacity: 1 }, c.stress); tl.set("#L-call", { opacity: 0 }, c.stress);
-    // the call screen: accept button breathes
+    // the hook has finished → one camera move: push into the phone while it lifts off the towel (Kenan picks it up) …
+    const D = c.matchD;
+    tl.fromTo("#Rs", { x: 0, y: 0, scale: 1 }, { x: MX, y: MY, scale: MS, duration: D, ease: "power2.in", immediateRender: false }, c.matchIn);
+    tl.to("#rptilt", { rotationX: 0, duration: D, ease: "power2.in" }, c.matchIn);
+    tl.to("#rph-host", { rotation: 0, duration: D, ease: "power2.in" }, c.matchIn);
+    tl.to("#rpsh", { opacity: 0, duration: D * 0.6, ease: "power1.in" }, c.matchIn);
+    // … match cut on the phone → pull out from the phone at stressed Kenan's ear (see 1.)
+    at("#R", { autoAlpha: 0 }, c.stress);
+    // reset R (hidden) for the split: phone flat on the towel again, lock screen
+    const r0 = c.stress + 0.04;
+    at("#Rs", { x: 0, y: 0, scale: 1 }, r0); at("#rptilt", { rotationX: TILT }, r0); at("#rph-host", { rotation: YAW, x: 0 }, r0); at("#rpsh", { opacity: 1 }, r0);
+    at("#L-lock", { opacity: 1 }, r0); at("#L-call", { opacity: 0 }, r0);
   }
 
-  /* ---- 1. the pile-up: cut to stressed Kenan; each client voice pops a call / message ---- */
+  /* ---- 1. the pile-up: stressed Kenan answering; each client voice pops a call / message ---- */
   {
     show("#S", c.stress);
-    tl.fromTo("#S", { scale: 1.07 }, { scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, c.stress);
-    at("#R", { autoAlpha: 0 }, c.stress + 0.05);
+    gsap.set("#S", { transformOrigin: "426px 960px" });
+    tl.fromTo("#S", { scale: 1.7 }, { scale: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, c.stress);
     c.qs.forEach((t, i) => {
       const el = `#bb${i}`;
       tl.fromTo(el, { opacity: 0, scale: 0.55, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.6)", immediateRender: false }, t);
@@ -315,14 +392,14 @@
     tl.fromTo("#ks-sweat", { y: 0, opacity: 1 }, { y: 18, opacity: 0.35, duration: 0.7, repeat: 9, yoyo: true, ease: "sine.inOut", immediateRender: false }, c.stress);
     // the day passes: sunset
     const D = c.sunsetD;
-    tl.to("#s-ssk", { opacity: 1, duration: D, ease: "sine.inOut" }, c.sunset);
-    tl.to("#s-seaS", { opacity: 1, duration: D, ease: "sine.inOut" }, c.sunset);
-    tl.to("#s-sunD", { opacity: 0, duration: D * 0.6, ease: "sine.inOut" }, c.sunset);
-    tl.to("#s-sunS", { opacity: 1, duration: D, ease: "sine.inOut" }, c.sunset);
+    tl.to("#sssk", { opacity: 1, duration: D, ease: "sine.inOut" }, c.sunset);
+    tl.to("#sseaS", { opacity: 1, duration: D, ease: "sine.inOut" }, c.sunset);
+    tl.to("#ssunD", { opacity: 0, duration: D * 0.6, ease: "sine.inOut" }, c.sunset);
+    tl.to("#ssunS", { opacity: 1, duration: D, ease: "sine.inOut" }, c.sunset);
     tl.to("#s-warm", { opacity: 0.2, duration: D, ease: "sine.inOut" }, c.sunset);
   }
 
-  /* ---- 2. the whip to the split frame: R on top (relaxed + Chairo pushes), S below (stressed) ---- */
+  /* ---- 2. the split frame: R on top (relaxed + Chairo pushes), S below (stressed); no labels ---- */
   {
     const t0 = c.splitIn, d = c.splitD, ez = "power3.inOut";
     tl.set("#R", { y: -960, clipPath: "inset(0px 0px 960px 0px)", autoAlpha: 1 }, t0);
@@ -332,51 +409,52 @@
     tl.to("#S", { y: 960, clipPath: "inset(0px 0px 960px 0px)", duration: d, ease: ez }, t0);
     tl.to("#Ss", { y: -480, duration: d, ease: ez }, t0);
     tl.fromTo("#seam", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, t0 + d - 0.1);
-    // the pushes stack by themselves (floats above the towel phone, the same cards sit on its lock screen)
+    tl.to(["#bb0", "#bb1", "#bb2"], { opacity: 0, duration: 0.25, ease: "power1.out" }, t0); // the top bubbles would be cut by the seam / sit under the subtitle
+    // the pushes stack by themselves (big readable copies float above the towel phone; the same cards land on its lock screen)
     c.pushA.forEach((t, i) => {
       tl.fromTo(`#ff${i}`, { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, t);
-      if (i) tl.to("#ff0", { y: 90, duration: 0.4, ease: "power3.out" }, t);
+      if (i) tl.to("#ff0", { y: 138, duration: 0.4, ease: "power3.out" }, t);
       tl.fromTo(`#nf${i}`, { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, t);
-      if (i) tl.to("#nf0", { y: 92, duration: 0.4, ease: "power3.out" }, t);
+      if (i) tl.to("#nf0", { y: 96, duration: 0.4, ease: "power3.out" }, t);
+      bake("#rph-host", t, t + 0.3, (tt) => { const q = tt - t, dd = Math.exp(-q * 7); return { rotation: YAW + Math.sin(q * 110) * 1.6 * dd }; }, 30);
     });
-    tl.fromTo("#rphone", { rotation: 8 }, { rotation: 8, duration: 0 , immediateRender: false}, t0);
-    // stressed Kenan keeps going in the bottom half
-    // grow: the top half takes the frame and pushes into the phone
-    const g = c.grow, gd = c.growD;
-    tl.to("#R", { clipPath: "inset(0px 0px 0px 0px)", duration: gd, ease: "power2.inOut" }, g);
-    tl.to("#Rs", { y: ZY, x: ZX, scale: ZS, duration: gd, ease: "power2.inOut" }, g);
-    tl.to("#rphone", { rotation: 0, duration: gd, ease: "power2.inOut" }, g);
-    tl.to("#S", { y: 1920, duration: gd, ease: "power2.inOut" }, g);
+    // the top half takes the frame; the camera cranes over the towel: towel + phone go flat to the lens (top-down), phone at 1.9×
+    const g = c.grow, gd = c.growD, e2 = "power2.inOut";
+    tl.to("#R", { clipPath: "inset(0px 0px 0px 0px)", duration: gd, ease: e2 }, g);
+    tl.to("#Rs", { y: ZY, x: ZX, scale: ZS, duration: gd, ease: e2 }, g);
+    tl.to(["#rtowel", "#rptilt", "#rpshadow"], { rotationX: 0, duration: gd, ease: e2 }, g);
+    tl.to(["#rph-host", "#rpsh"], { rotation: 0, duration: gd, ease: e2 }, g);
+    tl.to("#towel", { rotation: -3, duration: gd, ease: e2 }, g);
+    tl.to("#S", { y: 1920, duration: gd, ease: e2 }, g);
     tl.to("#seam", { opacity: 0, duration: 0.2 }, g);
+    at("#S", { autoAlpha: 0 }, g + gd + 0.02);
     tl.to(".ff", { opacity: 0, duration: 0.25, ease: "power1.out" }, g);
-    // phone pushes v04: one "Novi termin" per sentence (older cards slide down)
+    // v04: "Novi termin." "I opet." "I opet." — one push per cue, the stack keeps growing; the device (not its content) bumps
     c.pushes.forEach((t, k) => {
       const i = k + 2;
       tl.fromTo(`#nf${i}`, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out", immediateRender: false }, t);
-      for (let j = 0; j < i; j++) tl.to(`#nf${j}`, { y: `+=92`, duration: 0.42, ease: "power3.out" }, t);
-      tl.fromTo("#rphone", { scale: ZS * 0.385 * 0 + 0.385 }, { scale: 0.385, duration: 0, immediateRender: false }, t);
+      for (let j = 0; j < i; j++) tl.to(`#nf${j}`, { y: `+=96`, duration: 0.42, ease: "power3.out" }, t);
+      tl.fromTo("#rphone", { scale: PH * 1.035 }, { scale: PH, duration: 0.4, ease: "power2.out", immediateRender: false }, t);
     });
-    // after each push the phone gives a tiny buzz
-    c.pushes.forEach((t) => bake("#rphone", t, t + 0.3, (tt) => { const q = tt - t, dd = Math.exp(-q * 7); return { x: Math.sin(q * 120) * 3 * dd }; }, 30));
+    // the dive: into the phone's dark screen → black (the cards scene)
+    tl.to("#Rs", { x: ZX2, y: ZY2, scale: ZS2, duration: c.diveD, ease: "power2.in" }, c.dive);
   }
 
-  /* ---- 3. montage: clients go on with their lives (three strips), Kenan sleeps ---- */
+  /* ---- 3. black: clients slide in one by one, each books on their own phone; then Kenan asleep ---- */
   {
-    show("#M", c.strips[0] - 0.02);
-    ["#m0", "#m1", "#m2"].forEach((s, i) => {
-      tl.fromTo(s, { x: 1080 }, { x: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, c.strips[i]);
-      const t = c.ticks[i];
-      tl.fromTo(`#zk${i}`, { opacity: 0, scale: 0.6, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.5)", immediateRender: false }, t);
-      const id = ["mz", "ad", "dn"][i];
-      tl.fromTo(`#${id}-bob`, { y: 0 }, { y: 7, duration: 0.5, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, c.strips[i]);
-      tl.fromTo(`#${id}-ph`, { y: 0 }, { y: -6, duration: 0.5, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, c.strips[i] + 0.1);
-      tl.fromTo(`.${id}-iris`, { x: -5 }, { x: 4, duration: 0.3, repeat: 7, yoyo: true, ease: "sine.inOut", immediateRender: false }, c.strips[i]);
+    tl.fromTo("#M", { autoAlpha: 0 }, { autoAlpha: 1, duration: c.diveD, ease: "power1.in", immediateRender: false }, c.dive);
+    c.cards.forEach((t, i) => {
+      const dir = i % 2 ? 1 : -1, id = ["mz", "ad", "dn"][i], tk = c.ticks[i];
+      gsap.set(`#m${i}`, { x: 1100 * dir });
+      tl.fromTo(`#m${i}`, { x: 1100 * dir }, { x: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, t);
+      tl.fromTo(`#done${i}`, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, tk);
+      tl.fromTo(`#ck${i}`, { scale: 0.4 }, { scale: 1, duration: 0.42, ease: "back.out(2)", immediateRender: false }, tk);
+      tl.fromTo(`#${id}-bob`, { y: 0 }, { y: 6, duration: 0.45, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, t);
     });
-    // back to the beach, wide: the montage wipes up, Kenan is asleep and the phone buzzes unanswered
-    at("#Rs", { x: 0, y: 0, scale: 1 }, c.sleep - 0.05);
-    at("#R", { y: 0, clipPath: "inset(0px 0px 0px 0px)" }, c.sleep - 0.05);
-    at("#rphone", { rotation: 8 }, c.sleep - 0.05);
-    tl.set("#Rs", { transformOrigin: "0 0" }, c.sleep - 0.05);
+    // back to the beach, wide: the black wipes up, Kenan is asleep and the phone lights up unanswered on the towel
+    const s0 = c.sleep - 0.05;
+    at("#Rs", { x: 0, y: 0, scale: 1 }, s0); at("#R", { y: 0, clipPath: "inset(0px 0px 0px 0px)" }, s0);
+    at(["#rtowel", "#rptilt", "#rpshadow"], { rotationX: TILT }, s0); at("#rph-host", { rotation: YAW, x: 0 }, s0); at("#rpsh", { rotation: YAW }, s0); at("#towel", { rotation: TYAW }, s0);
     tl.to("#M", { clipPath: "inset(0px 0px 1920px 0px)", duration: 0.42, ease: "power3.inOut" }, c.sleep);
     at("#M", { autoAlpha: 0 }, c.sleep + 0.45);
     tl.fromTo("#Rs", { scale: 1.0, x: 0, y: 0 }, { scale: 1.1, x: 540 * (1 - 1.1), y: 1150 * (1 - 1.1), duration: 5, ease: "sine.inOut", immediateRender: false }, c.sleep);
@@ -384,20 +462,29 @@
     tl.to("#kr-gl", { opacity: 0, duration: 0.05 }, c.hat + 0.46);
     tl.fromTo("#r-zzz", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, c.hat + 0.45);
     tl.to("#r-zzz", { y: -26, duration: 1.4, ease: "sine.inOut" }, c.hat + 0.7);
-    // the phone keeps lighting up on the towel (unanswered): soft buzz twice
-    [c.hat + 0.35, c.hat + 1.15].forEach((t) => {
-      bake("#rphone", t, t + 0.35, (tt) => { const q = tt - t, d = Math.exp(-q * 6); return { x: Math.sin(q * 120) * 4 * d, rotation: 8 + Math.sin(q * 100) * 2 * d }; }, 30);
+    c.zzz.forEach((t) => {
+      bake("#rph-host", t, t + 0.35, (tt) => { const q = tt - t, d = Math.exp(-q * 6); return { rotation: YAW + Math.sin(q * 100) * 2.2 * d, x: Math.sin(q * 120) * 12 * d }; }, 30);
       tl.fromTo("#r-vib", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, t);
     });
   }
 
-  /* ---- 4. the shop: Kenan walks in, tanned ---- */
+  /* ---- 4. the shop: Kenan walks in through the door toward us (front walk cycle), stops, smiles ---- */
   {
     wipeIn("#SH", c.shop - 0.05, 0.4, "r");
     at("#R", { autoAlpha: 0 }, c.shop + 0.5);
-    tl.fromTo("#kn-g", { x: -520 }, { x: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, c.shop);
-    bake("#kn-g", c.shop, c.shop + 1.0, (tt) => { const q = (tt - c.shop) / 1.0; return { y: -Math.abs(Math.sin(q * Math.PI * 4.5)) * 12 * (1 - q * 0.6), rotation: Math.sin(q * Math.PI * 4.5) * 1.2 * (1 - q), svgOrigin: "560 1400" }; }, 30);
-    tl.fromTo("#kn-head", { rotation: 0 }, { rotation: -4, svgOrigin: "560 720", duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, c.shop + 1.0);
+    const T0 = c.shop - 0.05, WD = Math.max(0.9, Math.min(1.3, c.rasp - T0 - 0.3)), N = 4, STEP = WD / N;
+    const F0 = [540, 1296], F1 = [560, 1660], S0 = 0.46, S1 = 0.96;
+    gsap.set("#kn-g", { svgOrigin: "0 0" });
+    const pos = (tt) => { const p = Math.min(1, Math.max(0, (tt - T0) / WD)), e = 1 - Math.pow(1 - p, 1.7), sc = lerp(S0, S1, e);
+      return { scale: sc, x: lerp(F0[0], F1[0], e) - sc * KX, y: lerp(F0[1], F1[1], e) - sc * KFEET }; };
+    bake("#kn-g", T0, T0 + WD, pos, 30);
+    const phase = (tt) => { const q = Math.max(0, tt - T0) / STEP; const n = Math.floor(q), u = q - n; const fade = Math.min(1, Math.max(0, (T0 + WD - tt) / (STEP * 0.6))); return { n, u, a: Math.sin(Math.PI * u) * fade, sw: Math.sin(Math.PI * q) * fade }; };
+    bake("#kn-legL", T0, T0 + WD, (tt) => { const { n, a } = phase(tt); return { scaleY: 1 - 0.13 * (n % 2 === 0 ? a : 0), svgOrigin: `${KX + 31} ${KSH + 372}` }; }, 30);
+    bake("#kn-legR", T0, T0 + WD, (tt) => { const { n, a } = phase(tt); return { scaleY: 1 - 0.13 * (n % 2 === 1 ? a : 0), svgOrigin: `${KX - 31} ${KSH + 372}` }; }, 30);
+    bake("#kn-armR", T0, T0 + WD, (tt) => { const { sw } = phase(tt); return { rotation: -5 * sw, scaleY: 1 - 0.05 * Math.max(0, sw), svgOrigin: `${KX - 100} ${KSH + 40}` }; }, 30);
+    bake("#kn-armL", T0, T0 + WD, (tt) => { const { sw } = phase(tt); return { rotation: -5 * sw, scaleY: 1 - 0.05 * Math.max(0, -sw), svgOrigin: `${KX + 100} ${KSH + 40}` }; }, 30);
+    bake("#kn-bob", T0, T0 + WD, (tt) => { const { n, a } = phase(tt); return { y: -9 * a, rotation: (n % 2 ? 1 : -1) * 0.9 * a, svgOrigin: `${KX} ${KFEET}` }; }, 30);
+    tl.fromTo("#kn-head", { rotation: 0 }, { rotation: -4, svgOrigin: `${KX} ${KY + 80}`, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, T0 + WD);
   }
 
   /* ---- 5. Raspored: the week is full ---- */
@@ -508,10 +595,10 @@
       const w = document.createElement("div");
       w.className = "capw"; w.id = `cap${i}`;
       w.innerHTML = `<div class="cap">${text}</div>`;
+      const ln = Z.vo.find((v) => v.id === id); if (ln && ln.capY) { w.style.top = `${ln.capY - 1080}px`; w.setAttribute("data-layout-allow-overflow", ""); }
       host.appendChild(w);
-      if (id === "v02") { w.style.top = `${330 - 1070}px`; w.setAttribute("data-layout-allow-overflow", ""); }
-      if (id === "v03") { w.style.top = `${250 - 1070 - w.offsetHeight / 2}px`; w.setAttribute("data-layout-allow-overflow", ""); }
       let a = a0; if (id === "v03") a = Math.max(a, c.cap03);
+      if (ln && ln.capAt) a = Math.max(a, c[ln.capAt]);
       tl.fromTo(w, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, ease: "power1.out", immediateRender: false }, a);
       tl.to(w, { autoAlpha: 0, duration: 0.12, ease: "power1.in" }, Math.max(a + 0.2, b - 0.12));
     });

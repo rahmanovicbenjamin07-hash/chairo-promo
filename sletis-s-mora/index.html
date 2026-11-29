@@ -35,25 +35,31 @@
       .cont { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
       .sc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
       .sc > svg { position: absolute; left: 0; top: 0; overflow: visible; }
-      #R { z-index: 1; } #S { z-index: 2; visibility: hidden; transform-origin: 540px 960px; } #M { z-index: 3; visibility: hidden; background: #141414; }
+      #R { z-index: 1; } #S { z-index: 2; visibility: hidden; transform-origin: 540px 960px; } #M { z-index: 3; visibility: hidden; background: #0b0b0b; }
       #SH { z-index: 3; visibility: hidden; } #RP { z-index: 3; visibility: hidden; background: #141414; }
       #seam { position: absolute; left: 0; top: 956px; width: 1080px; height: 8px; background: #141414; z-index: 5; opacity: 0; }
       /* the phone lying on the towel: rig at its centre, host is the 390x844 iPhone */
       #rphone { position: absolute; left: 805px; top: 1230px; width: 0; height: 0; }
       #rphone .host, #rp-host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; }
+      /* v2: the phone LIES FLAT on the towel: towel, shadow and phone each sit in their own perspective tilt around the same point */
+      #rphone .tilt { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #towel { position: absolute; left: -620px; top: -860px; width: 1240px; height: 1720px; border-radius: 40px;
+        background: repeating-linear-gradient(180deg, #E9525C 0 150px, #F5EEDD 150px 300px); box-shadow: inset 0 0 0 10px rgba(0,0,0,.05); }
+      #rpsh { position: absolute; left: -205px; top: -420px; width: 410px; height: 864px; border-radius: 70px; background: rgba(0,0,0,.32); filter: blur(22px); }
       #rpwrap { position: absolute; left: 540px; top: 960px; width: 0; height: 0; }
       .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
       .lay { position: absolute; inset: 0; overflow: hidden; }
-      .nf { position: absolute; left: 9px; right: 9px; top: 300px; height: 84px; border-radius: 24px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 12px;
+      .nf { position: absolute; left: 8px; right: 8px; top: 290px; height: 88px; border-radius: 24px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 12px;
         background: rgba(72, 72, 84, 0.62); box-shadow: inset 0 .5px 0 rgba(255,255,255,.16); opacity: 0; color: #F2EFE6; font-family: Inter, system-ui, sans-serif; }
       .nf .ic { width: 44px; height: 44px; border-radius: 11px; background: #141414; box-shadow: inset 0 0 0 1px rgba(242,239,230,.2); display: flex; align-items: center; justify-content: center; flex: none; }
-      .nf .tt { font-size: 16px; font-weight: 700; } .nf .bd { font-size: 14px; margin-top: 2px; white-space: nowrap; }
+      .nf .tt { font-size: 18px; font-weight: 700; } .nf .bd { font-size: 15px; margin-top: 2px; white-space: nowrap; letter-spacing: -.2px; }
       /* enlarged copies of the pushes floating above the towel phone in the split frame */
-      #rfloat { position: absolute; left: 640px; top: 800px; width: 340px; height: 240px; }
-      .ff { position: absolute; left: 0; width: 340px; height: 78px; border-radius: 22px; display: flex; align-items: center; gap: 12px; padding: 0 12px;
-        background: rgba(40, 40, 46, 0.94); box-shadow: 0 10px 26px rgba(0,0,0,.28); color: #F2EFE6; font-family: Inter, system-ui, sans-serif; opacity: 0; }
-      .ff .ic { width: 44px; height: 44px; border-radius: 11px; background: #141414; box-shadow: inset 0 0 0 1px rgba(242,239,230,.2); display: flex; align-items: center; justify-content: center; flex: none; }
-      .ff .tt { font-size: 18px; font-weight: 700; } .ff .bd { font-size: 15px; margin-top: 2px; white-space: nowrap; }
+      /* enlarged copies of the pushes floating above the towel phone in the split frame (readable at 720p) */
+      #rfloat { position: absolute; left: 470px; top: 800px; width: 580px; height: 280px; }
+      .ff { position: absolute; left: 0; width: 580px; height: 124px; border-radius: 34px; display: flex; align-items: center; gap: 18px; padding: 0 22px;
+        background: rgba(28, 28, 32, 0.95); box-shadow: 0 14px 34px rgba(0,0,0,.3); color: #F2EFE6; font-family: Inter, system-ui, sans-serif; opacity: 0; }
+      .ff .ic { width: 74px; height: 74px; border-radius: 18px; background: #141414; box-shadow: inset 0 0 0 2px rgba(242,239,230,.2); display: flex; align-items: center; justify-content: center; flex: none; }
+      .ff .tt { font-size: 31px; font-weight: 700; letter-spacing: -.4px; } .ff .bd { font-size: 26px; margin-top: 3px; white-space: nowrap; letter-spacing: -.3px; }
       /* stressed side: generic call cards + generic messenger bubbles (not WhatsApp / Viber) */
       .bub { position: absolute; opacity: 0; font-family: -apple-system, Inter, system-ui, sans-serif; }
       .bub.call { width: 460px; height: 104px; border-radius: 52px; background: #2C2C2E; box-shadow: 0 14px 34px rgba(0,0,0,.4); display: flex; align-items: center; gap: 14px; padding: 0 14px; color: #fff; }
@@ -63,23 +69,35 @@
       .bub.msg { width: 450px; }
       .bub.msg .who { font-size: 22px; font-weight: 600; color: rgba(20,20,20,.62); margin: 0 0 6px 18px; }
       .bub.msg .tx { padding: 18px 26px 20px; border-radius: 34px 34px 34px 8px; background: #F2F2F7; color: #141414; font-size: 33px; font-weight: 500; line-height: 1.18; letter-spacing: -.5px; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
-      /* montage strips */
-      .strip { position: absolute; left: 0; width: 1080px; height: 640px; overflow: hidden; background: #141414; }
-      .strip svg { position: absolute; left: 0; top: 0; overflow: visible; }
-      .zk { position: absolute; width: 380px; padding: 18px 22px; border-radius: 26px; background: #141414; color: #F2EFE6; opacity: 0; box-shadow: 0 14px 34px rgba(0,0,0,.35);
-        display: flex; align-items: center; gap: 16px; font-family: "Plus Jakarta Sans", sans-serif; }
-      .zk .ck { width: 58px; height: 58px; border-radius: 50%; background: #F2EFE6; display: flex; align-items: center; justify-content: center; flex: none; }
-      .zk .a { font-size: 30px; font-weight: 800; letter-spacing: -.6px; } .zk .b { font-size: 21px; font-weight: 600; opacity: .7; margin-top: 3px; white-space: nowrap; }
+      /* v2 montage: black ground, one card per client (bust + their own phone, held up, screen to us) */
+      .card { position: absolute; left: 50px; width: 980px; height: 510px; border-radius: 48px; overflow: hidden; background: #1A1A1A;
+        box-shadow: inset 0 0 0 2px rgba(242,239,230,.06); }
+      .card > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .cph { position: absolute; left: 560px; top: 46px; width: 270px; height: 540px; border-radius: 44px; background: #050505;
+        box-shadow: 0 0 0 3px #3a3a3e, 0 24px 50px rgba(0,0,0,.5); overflow: hidden; }
+      .cph .isl { position: absolute; left: 50%; top: 12px; width: 82px; height: 24px; margin-left: -41px; border-radius: 12px; background: #000; z-index: 3; }
+      .cph .scr { position: absolute; inset: 7px; border-radius: 38px; overflow: hidden; background: linear-gradient(180deg, #1d1d1d, #0b0b0b); color: #F2EFE6;
+        font-family: "Plus Jakarta Sans", sans-serif; }
+      .cph .pick, .cph .done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+      .cph .pick .h { margin-top: 64px; font-size: 26px; font-weight: 700; opacity: .7; }
+      .cph .pick .tm { margin-top: 22px; padding: 16px 0; width: 196px; text-align: center; border-radius: 22px; background: #F2EFE6; color: #141414; font-size: 44px; font-weight: 800; letter-spacing: -1px; }
+      .cph .pick .go { margin-top: 30px; padding: 16px 0; width: 196px; text-align: center; border-radius: 22px; background: #515151; font-size: 30px; font-weight: 800; }
+      .cph .done { opacity: 0; }
+      .cph .done .ck { margin-top: 56px; width: 96px; height: 96px; border-radius: 50%; background: #F2EFE6; display: flex; align-items: center; justify-content: center; }
+      .cph .done .a { margin-top: 18px; font-size: 41px; font-weight: 800; letter-spacing: -1.2px; }
+      .cph .done .b { margin-top: 12px; font-size: 30px; font-weight: 700; opacity: .85; }
+      .cph .done .c { margin-top: 6px; font-size: 28px; font-weight: 600; opacity: .7; white-space: nowrap; }
+      .cph .done .d { margin-top: 2px; font-size: 36px; font-weight: 800; letter-spacing: -.8px; }
       .callpill { display: inline-block; padding: 1px 9px; border-radius: 12px; background: #34C759; color: #fff; }
       .wave { position: absolute; top: -6px; bottom: -6px; left: 0; width: 140px; z-index: -1; border-radius: 14px; opacity: 0; pointer-events: none;
         background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0)); }
       #zzz { position: absolute; font-weight: 800; color: #fff; opacity: 0; }
-      #hookbox { position: absolute; left: 0; right: 0; top: 130px; z-index: 50; display: flex; justify-content: center; }
-      #hookbox .bx { padding: 24px 44px 28px; border-radius: 40px; background: rgba(20, 20, 20, 0.92); color: #F2EFE6; text-align: center;
-        font-size: 92px; font-weight: 800; letter-spacing: -3px; line-height: 1.05; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
-      #hookbox .ln { white-space: nowrap; }
-      #hookbox .w { display: inline-block; opacity: 0; }
-      #caps { position: absolute; left: 0; right: 0; top: 1070px; height: 260px; z-index: 62; } /* v7: above the rising sveska (z 61) too; no caps during the CTA */
+      /* v2 hook: the spoken words as big type, two punches (FRIZER NA MORU. / A KLIJENTI OPET ZOVU.), ink slabs over the sky */
+      #hook { position: absolute; left: 0; right: 0; top: 400px; z-index: 50; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      .hl { display: flex; justify-content: center; opacity: 0; }
+      .hl span { display: block; padding: 8px 34px 18px; border-radius: 26px; background: #141414; color: #F2EFE6; font-size: 96px; font-weight: 800;
+        letter-spacing: -4px; line-height: 1.02; white-space: nowrap; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28); }
+      #caps { position: absolute; left: 0; right: 0; top: 1080px; height: 260px; z-index: 62; } /* house rule: solid dark box just below the centre */
       .capw { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
       .cap { max-width: 760px; padding: 20px 36px 22px; border-radius: 34px; background: #141414; color: #F2EFE6; text-align: center;
         font-size: 52px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.16; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
@@ -117,16 +135,16 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="30.672" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.783" data-width="1080" data-height="1920">
       <div id="R" class="cont"><div id="Rs" class="sc"><svg id="r-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
-        <div id="rphone"><div class="host" id="rph-host"></div></div><div id="rfloat"></div></div></div>
+        <div id="rphone"><div class="tilt" id="rtowel"><div id="towel"></div></div><div class="tilt" id="rpshadow"><div id="rpsh"></div></div><div class="tilt" id="rptilt"><div class="host" id="rph-host"></div></div></div><div id="rfloat"></div></div></div>
       <div id="S" class="cont"><div id="Ss" class="sc"><svg id="s-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="s-bub"></div></div></div>
-      <div id="M" class="cont"><div class="strip" id="m0" style="top:0"></div><div class="strip" id="m1" style="top:640px"></div><div class="strip" id="m2" style="top:1280px"></div></div>
+      <div id="M" class="cont"><div class="card" id="m0" style="top:160px"></div><div class="card" id="m1" style="top:695px"></div><div class="card" id="m2" style="top:1230px"></div></div>
       <div id="SH" class="cont"><svg id="sh-svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg></div>
       <div id="RP" class="cont"><div id="rpwrap"><div id="rp-host"></div></div></div>
       <div id="seam"></div>
 
-      <div id="hookbox"><div class="bx" id="hook-bx"></div></div>
+      <div id="hook"></div>
       <div id="caps"></div>
 
       <div id="dark"></div>
@@ -152,7 +170,7 @@
       </div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="30.672" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="31.783" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 

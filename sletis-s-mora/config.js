@@ -15,24 +15,26 @@ window.Z = {
   },
 
   /* ---------- 2. the script (readable copy in NARACIJA.md; keep identical) ----------
-     q1..q5 overlap with `at` (absolute start, s); v02 cuts through with a negative gap. v04/v05/v06 are split into short lines
+     v2: the hook is two lines (v01a/v01b) so each big-type punch has its own cue. q1..q5 overlap with `at` (absolute start, s):
+     they start right after the hook line ends (~2.74 s) and the match move; v02 cuts through with a negative gap. v04/v05/v06 are split into short lines
      (same words) so each beat gets its own cue and the pauses stay tiny. */
   vo: [
-    { id: "v01", who: "nar", gap: 0, say: "Na moru si. A klijenti zovu bez prestanka.", noCap: true },
-    { id: "q1", who: "goran", at: 2.9, pan: -0.3, say: "Kenane, ima li šta u petak?", noCap: true },
-    { id: "q2", who: "srecko", at: 3.45, pan: 0.45, vol: 0.92, say: "Jesi li otvoren u subotu?", noCap: true },
-    { id: "q3", who: "nicholas", at: 3.95, pan: -0.55, vol: 0.9, say: "Možeš li me ubaciti sutra?", noCap: true },
-    { id: "q4", who: "gabrijela", at: 4.45, pan: 0.6, vol: 0.9, say: "Brate, kad se vraćaš?", noCap: true },
-    { id: "q5", who: "goranLow", at: 4.9, pan: -0.25, vol: 0.92, say: "Ima li termin za bradu?", noCap: true },
+    { id: "v01a", who: "nar", gap: 0, say: "Frizer na moru.", noCap: true },
+    { id: "v01b", who: "nar", gap: 0.1, say: "A klijenti opet zovu.", noCap: true },
+    { id: "q1", who: "goran", at: 3.12, pan: -0.3, say: "Kenane, ima li šta u petak?", noCap: true },
+    { id: "q2", who: "srecko", at: 3.62, pan: 0.45, vol: 0.92, say: "Jesi li otvoren u subotu?", noCap: true },
+    { id: "q3", who: "nicholas", at: 4.1, pan: -0.55, vol: 0.9, say: "Možeš li me ubaciti sutra?", noCap: true },
+    { id: "q4", who: "gabrijela", at: 4.56, pan: 0.6, vol: 0.9, say: "Brate, kad se vraćaš?", noCap: true },
+    { id: "q5", who: "goranLow", at: 5.0, pan: -0.25, vol: 0.92, say: "Ima li termin za bradu?", noCap: true },
     { id: "v02", who: "nar", gap: -0.5, say: "Pola godišnjeg potrošiš na dogovaranje termina." },
     { id: "v03", who: "nar", gap: 0.05, say: "Ili se odmaraš, a Chairo zakazuje za tebe." },
     { id: "v04a", who: "nar", gap: 0.05, say: "Novi termin.", noCap: true },
-    { id: "v04b", who: "nar", gap: 0.04, say: "Novi termin.", noCap: true },
-    { id: "v04c", who: "nar", gap: 0.04, say: "Novi termin.", noCap: true },
-    { id: "v05a", who: "nar", gap: 0.08, say: "Klijenti zakažu sami." },
-    { id: "v05b", who: "nar", gap: 0.04, say: "Ti ne podigneš ni slušalicu." },
-    { id: "v06a", who: "nar", gap: 0.08, say: "Vratiš se odmoran." },
-    { id: "v06b", who: "nar", gap: 0.04, say: "A sedmica već puna.", noCap: true },
+    { id: "v04b", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
+    { id: "v04c", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
+    { id: "v05a", who: "nar", gap: 0.12, say: "Klijenti zakažu sami.", noCap: true },
+    { id: "v05b", who: "nar", gap: 0.4, say: "Ti ne podigneš ni slušalicu.", capY: 1400, capAt: "capSleep" },
+    { id: "v06a", who: "nar", gap: 0.08, say: "Vratiš se odmoran.", capAt: "capShop" },
+    { id: "v06b", who: "nar", gap: 0.22, say: "A sedmica već puna.", noCap: true },
     { id: "v07", who: "nar", gap: 0.3, say: "Hoćeš li je za svoj salon?", noCap: true },
     { id: "v08", who: "nar", gap: 0.15, say: "Napiši frizer u komentar… | i dobij je besplatno!", noCap: true },
   ],
@@ -48,31 +50,40 @@ window.Z = {
     const B = 60 / 108, snap = (t, notBefore) => { let s = Math.round(t / B) * B; if (s < notBefore) s = Math.ceil(t / B) * B; return s; };
     const Q = ["q1", "q2", "q3", "q4", "q5"];
     c.hookIn = 0; c.musicIn = 0;
-    // 1. hook: relaxed Kenan, the phone buzzes on the towel (every ~0.7 s)
-    c.buzz = [0.25, 0.85, 1.45, 2.0].filter((t) => t < L.s("q1") - 0.2);
-    // 2. pile-up: cut to stressed Kenan answering; each client voice pops a call / message around him
-    c.stress = L.s("q1") - 0.12;
+    // 1. hook: frame 0 = beach + Kenan + "FRIZER NA MORU." already up; "A KLIJENTI OPET ZOVU." slams in on its words, the phone lights up + buzzes
+    c.punch2 = L.s("v01b") + 0.02; c.punch3 = L.w("v01b", "opet") - 0.03;
+    c.buzz = [0, 0.62, 1.24].map((d) => c.punch2 + 0.04 + d).filter((t) => t < L.e("v01b") + 0.2);
+    // 2. the hook finishes, then one camera move: push into the towel phone (it lifts off the towel) → match cut on the phone → pull out from the phone at stressed Kenan's ear
+    c.hookOut = L.e("v01b") + 0.08;
+    c.matchIn = L.e("v01b") + 0.1; c.matchD = 0.36;
+    c.stress = c.matchIn + c.matchD;
     c.qs = Q.map((id) => L.s(id) + 0.04);
     c.sunset = L.s("v02") - 0.1; c.sunsetD = Math.max(1.2, L.e("v02") - L.s("v02") - 0.2);
-    // 3. the whip to the split frame: top relaxed + Chairo, bottom stressed
+    // 3. the split frame: top relaxed + Chairo, bottom stressed
     c.splitIn = L.s("v03") - 0.15; c.splitD = 0.55;
     c.lift1 = c.splitIn;
     c.cap03 = c.splitIn + c.splitD - 0.1;
     c.pushA = [L.w("v03", "Chairo") + 0.1, L.w("v03", "Chairo") + 0.65]; // two "Novi termin" pushes stack on the towel phone in the split top
-    // 4. the top half grows to full frame, camera pushes to the phone; pushes stack, one per "Novi termin."
+    // 4. the top half takes the frame, the camera cranes over the towel phone (top-down); one push per cue: "Novi termin." "I opet." "I opet."
     c.grow = Math.max(L.e("v03") - 0.35, c.pushA[1] + 0.5); c.growD = 1.0;
-    c.pushes = ["v04a", "v04b", "v04c"].map((id) => L.s(id) + 0.05);
-    // 5. montage: clients booking on their own phones (three strips), then Kenan asleep
-    c.strips = [L.s("v05a") - 0.05, L.w("v05a", "zakažu") - 0.05, L.w("v05a", "sami") - 0.08];
-    c.ticks = c.strips.map((t) => t + 0.5);
-    c.sleep = L.s("v05b") - 0.1;
-    c.hat = c.sleep + 0.5;
-    // 6. back at the shop: Kenan walks in; then the full Raspored
-    c.shop = L.s("v06a") - 0.1;
-    c.door = c.shop + 0.15;
-    c.rasp = L.s("v06b") - 0.2; c.rowIn = c.rasp + 0.45;
+    c.pushes = ["v04a", "v04b", "v04c"].map((id) => L.s(id) + 0.04);
+    // 5. into the phone's dark screen → black: clients slide in one by one, each phone flips to "Zakazano"
+    c.dive = L.e("v04c") - 0.42; c.diveD = 0.42;
+    c.cards = [L.s("v05a") - 0.12, L.w("v05a", "zakažu") - 0.06, L.w("v05a", "sami") - 0.02];
+    c.ticks = c.cards.map((t) => t + 0.36);
+    c.sleep = L.s("v05b") - 0.12;
+    c.hat = c.sleep + 0.45;
+    c.zzz = [c.hat + 0.35, c.hat + 1.15];
+    c.capSleep = c.sleep + 0.32; // the subtitle waits until the black has wiped off (never over the cards)
+    // 6. back at the shop: Kenan walks in through the door toward us; then the full Raspored
+    c.shop = L.s("v06a") - 0.12;
+    c.door = c.shop + 0.12;
+    c.capShop = c.shop + 0.3;    // the subtitle waits for the shop wipe (no two subtitles crossing)
+    c.rasp = L.s("v06b") - 0.15; c.rowIn = c.rasp + 0.45;
     c.days = [0.9, 1.1, 1.3, 1.5, 1.7].map((d) => c.rasp + d);
     c.stripe = c.rasp + 0.5;
+    // sea ambience windows (the beach shots)
+    c.sea0 = 0; c.sea1 = c.stress + 0.2; c.sea2 = c.splitIn; c.sea3 = c.dive + c.diveD; c.sea4 = c.sleep; c.sea5 = c.shop + 0.3;
     // 7. CTA
     c.cta = snap(L.e("v06b") + 0.25, L.e("v06b") + 0.1);
     c.free = Math.max(c.cta + 0.3, L.s("v07") + 0.05);
@@ -89,19 +100,25 @@ window.Z = {
 
   /* ---------- 5. sound effects: [cue, file, offset, volume, peak]. One sound per story beat. ---------- */
   sfx: [
+    ["matchIn", "whoosh-short.mp3", 0.12, 0.2, 0.162],
     ["splitIn", "whoosh-short.mp3", 0.05, 0.3, 0.162],
+    ["door", "door-bell.mp3", 0, 0.22, 0.02],
     ["grow", "whoosh-short.mp3", 0.05, 0.22, 0.162],
     ["rowIn", "chime.mp3", 0, 0.4, 0.42],
     ["cta", "whoosh-short.mp3", 0.1, 0.3, 0.162],
     ["post", "pop.mp3", 0, 0.35, 0.12],
     ["endWord", "chime.mp3", 0, 0.42, 0.42],
   ],
-  ambience: [],
-  sfxLists: [["buzz", "haptic.wav", 0.3, 0], ["qs", "pop.mp3", 0.12, 0.12], ["pushA", "notification.mp3", 0.4, 0], ["pushes", "notification.mp3", 0.5, 0], ["ticks", "pop.mp3", 0.25, 0.12], ["days", "click-soft.mp3", 0.25, 0.073], ["keys", "key-press.mp3", 0.3, 0]],
+  // sea: CC0, freesound.org/people/blukotek/sounds/276535 ("sea waves beach Poland Sopot"), via Openverse
+  ambience: [["sea-waves.mp3", "sea0", "sea1", 0.55], ["sea-waves.mp3", "sea2", "sea3", 0.45], ["sea-waves.mp3", "sea4", "sea5", 0.55]],
+  sfxLists: [["buzz", "haptic.wav", 0.3, 0], ["qs", "pop.mp3", 0.12, 0.12], ["pushA", "notification.mp3", 0.4, 0], ["pushes", "notification.mp3", 0.5, 0], ["ticks", "pop.mp3", 0.3, 0.12], ["days", "click-soft.mp3", 0.25, 0.073], ["keys", "key-press.mp3", 0.3, 0]],
 
   /* ---------- 6. look + copy ---------- */
   colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", warm: "#AFC4A3" },
-  hook: { lines: ["Na moru si.", "A klijenti zovu", "bez prestanka."] },
+  // the hook type = the spoken words, word for word, in two punches (v01a / v01b); each inner array = one slab line
+  hook: { punches: [["FRIZER NA MORU."], ["A KLIJENTI", "OPET ZOVU."]] },
+  // the "Klijenti zakažu sami" cards: [name, service, date + time, look]
+  cards: [["Mirza", "Fade", "pet 23.10. · 17:00"], ["Adnan", "Fade + brada", "sub 24.10. · 10:30"], ["Dino", "Fade", "sub 24.10. · 11:30"]],
   pushes: [
     ["Edin", "Brada, čet 22.10. u 16:30"], ["Mirza", "Fade, pet 23.10. u 17:00"], ["Senad", "Klasično, pet 23.10. u 18:00"],
     ["Adnan", "Fade + brada, sub 24.10. u 10:30"], ["Dino", "Fade, sub 24.10. u 11:30"],
