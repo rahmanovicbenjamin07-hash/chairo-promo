@@ -32,7 +32,7 @@ window.Z = {
     { id: "v04b", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
     { id: "v04c", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
     { id: "v05a", who: "nar", gap: 0.12, say: "Klijenti zakažu sami.", noCap: true },
-    { id: "v05b", who: "nar", gap: 1.65, say: "Ti ne podigneš ni slušalicu.", capY: 1400, capAt: "capSleep" },
+    { id: "v05b", who: "nar", gap: 1.1, say: "Ti ne podigneš ni slušalicu.", capY: 1400, capAt: "capSleep" },
     { id: "v06a", who: "nar", gap: 0.08, say: "Vratiš se odmoran.", capAt: "capShop" },
     { id: "v06b", who: "nar", gap: 0.22, say: "A sedmica već puna.", noCap: true },
     { id: "v07", who: "nar", gap: 0.3, say: "Hoćeš li je za svoj salon?", noCap: true },
@@ -69,13 +69,13 @@ window.Z = {
     c.pushes = ["v04a", "v04b", "v04c"].map((id) => L.s(id) + 0.04);
     // 5. into the phone's dark screen → black: clients slide in one by one, each phone flips to "Zakazano"
     c.dive = L.e("v04c") - 0.42; c.diveD = 0.42;
-    // v3: three FULL-SCREEN client scenes push in one over the other: the first right as the dive lands, the last holds ~0.5 s on "Zakazano"
-    // before the wipe to the beach (v05b gap 0.4 → 0.75 s gives each scene ~0.7 s; voice lines themselves unchanged)
+    // v4 (owner mockup photo-143): a vertical 3-panel split; the panels slide into their slots top → middle → bottom with the voice,
+    // a "Zakazano" card pops next to each client as his panel lands; all three hold together (~0.9 s after the last card) before the wipe
     c.sleep = L.s("v05b") - 0.12;
-    c.panelD = 0.44;
-    { const a = c.dive + c.diveD - 0.12, b = c.sleep - 1.05; c.cards = [a, (a + b) / 2, b]; }
-    c.taps = c.cards.map((t) => t + c.panelD + 0.02);
-    c.ticks = c.taps.map((t) => t + 0.07);
+    c.panelD = 0.5;
+    { const a = c.dive + c.diveD - 0.12; c.cards = [a, a + 0.6, a + 1.2]; }
+    c.ticks = c.cards.map((t) => t + c.panelD + 0.06);   // "Zakazano" pops (+ the pop sound)
+    c.mcap = c.cards[1] + c.panelD;                           // "Klijenti zakažu sami." box on the middle panel
     c.hat = c.sleep + 0.45;
     c.zzz = [c.hat + 0.35, c.hat + 1.15];
     c.capSleep = c.sleep + 0.32; // the subtitle waits until the black has wiped off (never over the cards)
@@ -121,8 +121,8 @@ window.Z = {
   colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", warm: "#AFC4A3" },
   // the hook type = the spoken words, word for word, in two punches (v01a / v01b); each inner array = one slab line
   hook: { punches: [["FRIZER NA MORU."], ["A KLIJENTI", "OPET ZOVU."]] },
-  // the "Klijenti zakažu sami" cards: [name, service, date + time, look]
-  cards: [["Mirza", "Fade", "pet 23.10. · 17:00"], ["Adnan", "Fade + brada", "sub 24.10. · 10:30"], ["Dino", "Fade", "sub 24.10. · 11:30"]],
+  // the "Klijenti zakažu sami" notification cards (v4): [name, booking line] — same bookings as the pushes below
+  cards: [["Mirza", "Fade, pet 23.10. u 17:00"], ["Adnan", "Fade + brada, sub 24.10. u 10:30"], ["Dino", "Fade, sub 24.10. u 11:30"]],
   pushes: [
     ["Edin", "Brada, čet 22.10. u 16:30"], ["Mirza", "Fade, pet 23.10. u 17:00"], ["Senad", "Klasično, pet 23.10. u 18:00"],
     ["Adnan", "Fade + brada, sub 24.10. u 10:30"], ["Dino", "Fade, sub 24.10. u 11:30"],

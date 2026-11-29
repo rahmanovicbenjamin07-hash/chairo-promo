@@ -78,6 +78,7 @@ Use these directly; don't search for them again. Paths are relative to the repo 
 - `Dizajn.dc.html` — design board v1, whole app (7 sections: 1 Klijent — zakazivanje, 2 Prekidač klijent ⇄ salon, 3 Salon — svaki dan, 4 Salon — analitika, 5 Profil, 6 Profil — uređivanje i nalog, 7 Početna kad nema termina). Uses `{{g1}} {{g2}} {{cr}} {{acc}} {{onacc}}` tokens resolved by its script at the bottom.
 - `dizajn.html` — same board with tokens baked in (use this one for copying exact markup/colours). Includes the salon side (Danas, Raspored) and portrait illustrations (SVG tiles, viewBox `0 0 100 120`, faceless; dot eyes/mouth/brows OK). Demo salon "Brko Barber".
 - `chairo-307.html` — early standalone motion prototype.
+- `sletis-s-mora/source/photo-143.jpg` — owner's mockup: 3-panel stacked client split with "Zakazano" notification cards.
 - These two HTML boards ARE the design frames (user confirmed 2026-11-28); there is no Figma file. New screenshots/recordings the user provides go in `<slug>/source/` — add their paths here.
 
 **Reusable code (copy, don't rewrite)**

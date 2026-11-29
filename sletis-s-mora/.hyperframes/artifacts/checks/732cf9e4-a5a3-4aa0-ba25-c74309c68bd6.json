@@ -37,27 +37,27 @@
   "layout": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 66,
-    "infoCount": 14,
+    "warningCount": 58,
+    "infoCount": 6,
     "findings": [
       {
         "selector": "#L-call > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 770.97,
-          "y": 1193.99,
-          "width": 29.62,
-          "height": 17.51
+          "x": 831.46,
+          "y": 1226.36,
+          "width": 23.98,
+          "height": 11.82
         },
         "time": 1.797,
         "rect": {
-          "left": 770.97,
-          "top": 1193.99,
-          "right": 800.59,
-          "bottom": 1211.5,
-          "width": 29.62,
-          "height": 17.51
+          "left": 831.46,
+          "top": 1226.36,
+          "right": 855.44,
+          "bottom": 1238.18,
+          "width": 23.98,
+          "height": 11.82
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -77,24 +77,24 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 776.29,
-          "y": 1214.04,
-          "width": 50.03,
-          "height": 19.51
+          "x": 837.27,
+          "y": 1239.4,
+          "width": 39.15,
+          "height": 13.18
         },
         "time": 1.797,
         "rect": {
-          "left": 776.29,
-          "top": 1214.04,
-          "right": 826.32,
-          "bottom": 1233.55,
-          "width": 50.03,
-          "height": 19.51
+          "left": 837.27,
+          "top": 1239.4,
+          "right": 876.42,
+          "bottom": 1252.58,
+          "width": 39.15,
+          "height": 13.18
         },
         "code": "outside_safe_zone",
         "severity": "warning",
         "text": "Mirza",
-        "message": "<div> \"Mirza\" is outside the safe area: TikTok (right edge).",
+        "message": "<div> \"Mirza\" is outside the safe area: TikTok (right edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 1.797,
         "lastSeen": 1.797,
@@ -102,6 +102,40 @@
         "heldMs": 0,
         "times": [
           1.797
+        ]
+      },
+      {
+        "selector": "#ph-stb > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 775.18,
+          "y": 1208.34,
+          "width": 14.44,
+          "height": 4.49
+        },
+        "time": 1.797,
+        "rect": {
+          "left": 775.18,
+          "top": 1208.34,
+          "right": 789.62,
+          "bottom": 1212.83,
+          "width": 14.44,
+          "height": 4.49
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "15:20",
+        "message": "<div> \"15:20\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.797,
+        "lastSeen": 16.17,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.797,
+          12.576,
+          16.17
         ]
       },
       {
@@ -397,54 +431,21 @@
         ]
       },
       {
-        "selector": "#ph-stb > div:nth-of-type(1)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 250.38,
-          "y": 230.54,
-          "width": 89.66,
-          "height": 38
-        },
-        "time": 12.576,
-        "rect": {
-          "left": 250.38,
-          "top": 230.54,
-          "right": 340.04,
-          "bottom": 268.54,
-          "width": 89.66,
-          "height": 38
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "15:20",
-        "message": "<div> \"15:20\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 12.576,
-        "lastSeen": 16.17,
-        "occurrences": 2,
-        "heldMs": 0,
-        "times": [
-          12.576,
-          16.17
-        ]
-      },
-      {
         "selector": "#L-lock > div:nth-of-type(1) > div:nth-of-type(2)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 256.34,
-          "y": -65.91,
+          "x": 256.38,
+          "y": -65.86,
           "width": 567.87,
           "height": 77.52
         },
         "time": 16.17,
         "rect": {
-          "left": 256.34,
-          "top": -65.91,
-          "right": 824.21,
-          "bottom": 11.61,
+          "left": 256.38,
+          "top": -65.86,
+          "right": 824.25,
+          "bottom": 11.66,
           "width": 567.87,
           "height": 77.52
         },
@@ -466,17 +467,17 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 132.29,
-          "y": -1.31,
+          "x": 132.32,
+          "y": -1.26,
           "width": 815.98,
           "height": 358.53
         },
         "time": 16.17,
         "rect": {
-          "left": 132.29,
-          "top": -1.31,
-          "right": 948.27,
-          "bottom": 357.22,
+          "left": 132.32,
+          "top": -1.26,
+          "right": 948.3,
+          "bottom": 357.27,
           "width": 815.98,
           "height": 358.53
         },
@@ -498,19 +499,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 155.91,
-          "y": 1888.24,
-          "width": 327.79,
-          "height": 67.83
+          "x": 155.94,
+          "y": 1888.29,
+          "width": 327.8,
+          "height": 67.84
         },
         "time": 16.17,
         "rect": {
-          "left": 155.91,
-          "top": 1888.24,
-          "right": 483.7,
-          "bottom": 1956.07,
-          "width": 327.79,
-          "height": 67.83
+          "left": 155.94,
+          "top": 1888.29,
+          "right": 483.74,
+          "bottom": 1956.13,
+          "width": 327.8,
+          "height": 67.84
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -530,19 +531,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 155.91,
-          "y": 1962.53,
-          "width": 665.68,
-          "height": 61.37
+          "x": 155.94,
+          "y": 1962.58,
+          "width": 665.69,
+          "height": 61.38
         },
         "time": 16.17,
         "rect": {
-          "left": 155.91,
-          "top": 1962.53,
-          "right": 821.59,
-          "bottom": 2023.9,
-          "width": 665.68,
-          "height": 61.37
+          "left": 155.94,
+          "top": 1962.58,
+          "right": 821.63,
+          "bottom": 2023.96,
+          "width": 665.69,
+          "height": 61.38
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -562,18 +563,18 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 155.91,
-          "y": 1578.16,
-          "width": 327.79,
+          "x": 155.94,
+          "y": 1578.21,
+          "width": 327.8,
           "height": 67.83
         },
         "time": 16.17,
         "rect": {
-          "left": 155.91,
-          "top": 1578.16,
-          "right": 483.7,
-          "bottom": 1645.99,
-          "width": 327.79,
+          "left": 155.94,
+          "top": 1578.21,
+          "right": 483.74,
+          "bottom": 1646.04,
+          "width": 327.8,
           "height": 67.83
         },
         "code": "outside_safe_zone",
@@ -594,18 +595,18 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 155.91,
-          "y": 1652.45,
-          "width": 670.42,
+          "x": 155.94,
+          "y": 1652.5,
+          "width": 670.43,
           "height": 61.37
         },
         "time": 16.17,
         "rect": {
-          "left": 155.91,
-          "top": 1652.45,
-          "right": 826.33,
-          "bottom": 1713.82,
-          "width": 670.42,
+          "left": 155.94,
+          "top": 1652.5,
+          "right": 826.37,
+          "bottom": 1713.87,
+          "width": 670.43,
           "height": 61.37
         },
         "code": "outside_safe_zone",
@@ -626,18 +627,18 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 155.91,
-          "y": 1268.08,
-          "width": 327.79,
+          "x": 155.94,
+          "y": 1268.13,
+          "width": 327.8,
           "height": 67.83
         },
         "time": 16.17,
         "rect": {
-          "left": 155.91,
-          "top": 1268.08,
-          "right": 483.7,
-          "bottom": 1335.91,
-          "width": 327.79,
+          "left": 155.94,
+          "top": 1268.13,
+          "right": 483.74,
+          "bottom": 1335.96,
+          "width": 327.8,
           "height": 67.83
         },
         "code": "outside_safe_zone",
@@ -658,18 +659,18 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 155.91,
-          "y": 1342.37,
-          "width": 770.81,
+          "x": 155.94,
+          "y": 1342.42,
+          "width": 770.82,
           "height": 61.37
         },
         "time": 16.17,
         "rect": {
-          "left": 155.91,
-          "top": 1342.37,
-          "right": 926.72,
-          "bottom": 1403.74,
-          "width": 770.81,
+          "left": 155.94,
+          "top": 1342.42,
+          "right": 926.76,
+          "bottom": 1403.79,
+          "width": 770.82,
           "height": 61.37
         },
         "code": "outside_safe_zone",
@@ -690,18 +691,18 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 155.91,
-          "y": 1032.29,
-          "width": 890.72,
+          "x": 155.94,
+          "y": 1032.34,
+          "width": 890.73,
           "height": 61.37
         },
         "time": 16.17,
         "rect": {
-          "left": 155.91,
-          "top": 1032.29,
-          "right": 1046.63,
-          "bottom": 1093.66,
-          "width": 890.72,
+          "left": 155.94,
+          "top": 1032.34,
+          "right": 1046.67,
+          "bottom": 1093.71,
+          "width": 890.73,
           "height": 61.37
         },
         "code": "outside_safe_zone",
@@ -718,28 +719,28 @@
         ]
       },
       {
-        "selector": "#done0 > div:nth-of-type(1)",
+        "selector": "#zn0 > div:nth-of-type(1) > div:nth-of-type(1)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 91.72,
-          "y": 1238,
-          "width": 256.56,
-          "height": 73
+          "x": 719.89,
+          "y": 385,
+          "width": 168.49,
+          "height": 47
         },
         "time": 16.17,
         "rect": {
-          "left": 91.72,
-          "top": 1238,
-          "right": 348.28,
-          "bottom": 1311,
-          "width": 256.56,
-          "height": 73
+          "left": 719.89,
+          "top": 385,
+          "right": 888.38,
+          "bottom": 432,
+          "width": 168.49,
+          "height": 47
         },
         "code": "outside_safe_zone",
         "severity": "warning",
         "text": "Zakazano",
-        "message": "<div> \"Zakazano\" is outside the safe area: TikTok (left and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "message": "<div> \"Zakazano\" is outside the safe area: YouTube Shorts (right edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 16.17,
         "lastSeen": 16.17,
@@ -750,28 +751,28 @@
         ]
       },
       {
-        "selector": "#done0 > div:nth-of-type(2)",
+        "selector": "#zn0 > div:nth-of-type(1) > div:nth-of-type(2)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 164.14,
-          "y": 1329,
-          "width": 111.7,
-          "height": 58
+          "x": 719.89,
+          "y": 431.8,
+          "width": 276.11,
+          "height": 32
         },
         "time": 16.17,
         "rect": {
-          "left": 164.14,
-          "top": 1329,
-          "right": 275.84,
-          "bottom": 1387,
-          "width": 111.7,
-          "height": 58
+          "left": 719.89,
+          "top": 431.8,
+          "right": 996,
+          "bottom": 463.8,
+          "width": 276.11,
+          "height": 32
         },
         "code": "outside_safe_zone",
         "severity": "warning",
-        "text": "Fade",
-        "message": "<div> \"Fade\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "text": "Fade, pet 23.10. u 17:00",
+        "message": "<div> \"Fade, pet 23.10. u 17:00\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 16.17,
         "lastSeen": 16.17,
@@ -782,92 +783,28 @@
         ]
       },
       {
-        "selector": "#done0 > div:nth-of-type(3)",
+        "selector": "#zn1 > div:nth-of-type(1) > div:nth-of-type(1)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 127.95,
-          "y": 1397,
-          "width": 184.08,
+          "x": 628.8,
+          "y": 953,
+          "width": 168.48,
           "height": 47
         },
         "time": 16.17,
         "rect": {
-          "left": 127.95,
-          "top": 1397,
-          "right": 312.03,
-          "bottom": 1444,
-          "width": 184.08,
+          "left": 628.8,
+          "top": 953,
+          "right": 797.28,
+          "bottom": 1000,
+          "width": 168.48,
           "height": 47
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "pet 23.10.",
-        "message": "<div> \"pet 23.10.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "selector": "#done0 > div:nth-of-type(4)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 123.48,
-          "y": 1450,
-          "width": 193.04,
-          "height": 91
-        },
-        "time": 16.17,
-        "rect": {
-          "left": 123.48,
-          "top": 1450,
-          "right": 316.52,
-          "bottom": 1541,
-          "width": 193.04,
-          "height": 91
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "17:00",
-        "message": "<div> \"17:00\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "selector": "#done1 > div:nth-of-type(1)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 307.45,
-          "y": 1238,
-          "width": 256.56,
-          "height": 73
-        },
-        "time": 16.17,
-        "rect": {
-          "left": 307.45,
-          "top": 1238,
-          "right": 564.01,
-          "bottom": 1311,
-          "width": 256.56,
-          "height": 73
         },
         "code": "outside_safe_zone",
         "severity": "warning",
         "text": "Zakazano",
-        "message": "<div> \"Zakazano\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "message": "<div> \"Zakazano\" is outside the safe area: TikTok (right edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 16.17,
         "lastSeen": 16.17,
@@ -878,28 +815,28 @@
         ]
       },
       {
-        "selector": "#done1 > div:nth-of-type(2)",
+        "selector": "#zn1 > div:nth-of-type(1) > div:nth-of-type(2)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 290.32,
-          "y": 1329,
-          "width": 290.82,
-          "height": 58
+          "x": 628.8,
+          "y": 999.8,
+          "width": 373.2,
+          "height": 32
         },
         "time": 16.17,
         "rect": {
-          "left": 290.32,
-          "top": 1329,
-          "right": 581.14,
-          "bottom": 1387,
-          "width": 290.82,
-          "height": 58
+          "left": 628.8,
+          "top": 999.8,
+          "right": 1002,
+          "bottom": 1031.8,
+          "width": 373.2,
+          "height": 32
         },
         "code": "outside_safe_zone",
         "severity": "warning",
-        "text": "Fade + brada",
-        "message": "<div> \"Fade + brada\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "text": "Fade + brada, sub 24.10. u 10:30",
+        "message": "<div> \"Fade + brada, sub 24.10. u 10:30\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 16.17,
         "lastSeen": 16.17,
@@ -910,231 +847,7 @@
         ]
       },
       {
-        "selector": "#done1 > div:nth-of-type(3)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 341.7,
-          "y": 1397,
-          "width": 188.06,
-          "height": 47
-        },
-        "time": 16.17,
-        "rect": {
-          "left": 341.7,
-          "top": 1397,
-          "right": 529.76,
-          "bottom": 1444,
-          "width": 188.06,
-          "height": 47
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "sub 24.10.",
-        "message": "<div> \"sub 24.10.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "selector": "#done1 > div:nth-of-type(4)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 337.48,
-          "y": 1450,
-          "width": 196.48,
-          "height": 91
-        },
-        "time": 16.17,
-        "rect": {
-          "left": 337.48,
-          "top": 1450,
-          "right": 533.96,
-          "bottom": 1541,
-          "width": 196.48,
-          "height": 91
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "10:30",
-        "message": "<div> \"10:30\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "selector": "#cpk2 > div:nth-of-type(1)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1181.6,
-          "y": 1012,
-          "width": 172.95,
-          "height": 38
-        },
-        "time": 16.17,
-        "rect": {
-          "left": 1181.6,
-          "top": 1012,
-          "right": 1354.55,
-          "bottom": 1050,
-          "width": 172.95,
-          "height": 38
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "Brko Barber",
-        "message": "<div> \"Brko Barber\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "selector": "#cpk2 > div:nth-of-type(2)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1212.05,
-          "y": 1094,
-          "width": 112.05,
-          "height": 61
-        },
-        "time": 16.17,
-        "rect": {
-          "left": 1212.05,
-          "top": 1094,
-          "right": 1324.1,
-          "bottom": 1155,
-          "width": 112.05,
-          "height": 61
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "Fade",
-        "message": "<div> \"Fade\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "selector": "#cpk2 > div:nth-of-type(3)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1178.99,
-          "y": 1163,
-          "width": 178.17,
-          "height": 45
-        },
-        "time": 16.17,
-        "rect": {
-          "left": 1178.99,
-          "top": 1163,
-          "right": 1357.16,
-          "bottom": 1208,
-          "width": 178.17,
-          "height": 45
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "sub 24.10.",
-        "message": "<div> \"sub 24.10.\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "selector": "#cpk2 > div:nth-of-type(4)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1171.24,
-          "y": 1262,
-          "width": 193.69,
-          "height": 101
-        },
-        "time": 16.17,
-        "rect": {
-          "left": 1171.24,
-          "top": 1262,
-          "right": 1364.93,
-          "bottom": 1363,
-          "width": 193.69,
-          "height": 101
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "11:30",
-        "message": "<div> \"11:30\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "selector": "#go2 > span:nth-of-type(2)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1197.37,
-          "y": 1543.5,
-          "width": 141.42,
-          "height": 61
-        },
-        "time": 16.17,
-        "rect": {
-          "left": 1197.37,
-          "top": 1543.5,
-          "right": 1338.79,
-          "bottom": 1604.5,
-          "width": 141.42,
-          "height": 61
-        },
-        "code": "outside_safe_zone",
-        "severity": "warning",
-        "text": "Zakaži",
-        "message": "<span> \"Zakaži\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
-        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "selector": "#pr-content > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "selector": "div.scr > div:nth-of-type(1) > span:nth-of-type(1)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
@@ -1542,23 +1255,55 @@
         ]
       },
       {
+        "selector": "#k-free > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 190.68,
+          "y": 543.63,
+          "width": 698.62,
+          "height": 185.41
+        },
+        "time": 23.356,
+        "rect": {
+          "left": 190.68,
+          "top": 543.63,
+          "right": 889.3,
+          "bottom": 729.04,
+          "width": 698.62,
+          "height": 185.41
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Besplatno",
+        "message": "<div> \"Besplatno\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.356,
+        "lastSeen": 23.356,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.356
+        ]
+      },
+      {
         "selector": "#big > div:nth-of-type(1)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 180.71,
-          "y": 694.83,
-          "width": 678.26,
-          "height": 277.24
+          "x": 190.92,
+          "y": 701.2,
+          "width": 686.77,
+          "height": 269.68
         },
         "time": 26.949,
         "rect": {
-          "left": 180.71,
-          "top": 694.83,
-          "right": 858.97,
-          "bottom": 972.07,
-          "width": 678.26,
-          "height": 277.24
+          "left": 190.92,
+          "top": 701.2,
+          "right": 877.69,
+          "bottom": 970.88,
+          "width": 686.77,
+          "height": 269.68
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1578,19 +1323,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 180.6,
-          "y": 694.1,
-          "width": 679.45,
-          "height": 277.75
+          "x": 190.43,
+          "y": 700.53,
+          "width": 688.01,
+          "height": 270.18
         },
         "time": 26.949,
         "rect": {
-          "left": 180.6,
-          "top": 694.1,
-          "right": 860.05,
-          "bottom": 971.85,
-          "width": 679.45,
-          "height": 277.75
+          "left": 190.43,
+          "top": 700.53,
+          "right": 878.44,
+          "bottom": 970.71,
+          "width": 688.01,
+          "height": 270.18
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1610,19 +1355,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 180.5,
-          "y": 693.36,
-          "width": 680.62,
-          "height": 278.26
+          "x": 189.93,
+          "y": 699.86,
+          "width": 689.28,
+          "height": 270.67
         },
         "time": 26.949,
         "rect": {
-          "left": 180.5,
-          "top": 693.36,
-          "right": 861.12,
-          "bottom": 971.62,
-          "width": 680.62,
-          "height": 278.26
+          "left": 189.93,
+          "top": 699.86,
+          "right": 879.21,
+          "bottom": 970.53,
+          "width": 689.28,
+          "height": 270.67
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1642,19 +1387,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 180.39,
-          "y": 692.62,
-          "width": 681.81,
-          "height": 278.78
+          "x": 189.43,
+          "y": 699.19,
+          "width": 690.54,
+          "height": 271.16
         },
         "time": 26.949,
         "rect": {
-          "left": 180.39,
-          "top": 692.62,
-          "right": 862.2,
-          "bottom": 971.4,
-          "width": 681.81,
-          "height": 278.78
+          "left": 189.43,
+          "top": 699.19,
+          "right": 879.97,
+          "bottom": 970.35,
+          "width": 690.54,
+          "height": 271.16
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1674,19 +1419,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 180.28,
-          "y": 691.89,
-          "width": 683.01,
-          "height": 279.28
+          "x": 188.93,
+          "y": 698.52,
+          "width": 691.81,
+          "height": 271.65
         },
         "time": 26.949,
         "rect": {
-          "left": 180.28,
-          "top": 691.89,
-          "right": 863.29,
-          "bottom": 971.17,
-          "width": 683.01,
-          "height": 279.28
+          "left": 188.93,
+          "top": 698.52,
+          "right": 880.74,
+          "bottom": 970.17,
+          "width": 691.81,
+          "height": 271.65
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1706,19 +1451,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 180.17,
-          "y": 691.14,
-          "width": 684.2,
-          "height": 279.81
+          "x": 188.43,
+          "y": 697.84,
+          "width": 693.08,
+          "height": 272.15
         },
         "time": 26.949,
         "rect": {
-          "left": 180.17,
-          "top": 691.14,
-          "right": 864.37,
-          "bottom": 970.95,
-          "width": 684.2,
-          "height": 279.81
+          "left": 188.43,
+          "top": 697.84,
+          "right": 881.51,
+          "bottom": 969.99,
+          "width": 693.08,
+          "height": 272.15
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1738,19 +1483,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 180.06,
-          "y": 690.4,
-          "width": 685.41,
-          "height": 280.32
+          "x": 187.93,
+          "y": 697.16,
+          "width": 694.35,
+          "height": 272.65
         },
         "time": 26.949,
         "rect": {
-          "left": 180.06,
-          "top": 690.4,
-          "right": 865.47,
-          "bottom": 970.72,
-          "width": 685.41,
-          "height": 280.32
+          "left": 187.93,
+          "top": 697.16,
+          "right": 882.28,
+          "bottom": 969.81,
+          "width": 694.35,
+          "height": 272.65
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1770,19 +1515,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 179.94,
-          "y": 689.65,
-          "width": 686.62,
-          "height": 280.84
+          "x": 187.43,
+          "y": 696.48,
+          "width": 695.62,
+          "height": 273.15
         },
         "time": 26.949,
         "rect": {
-          "left": 179.94,
-          "top": 689.65,
-          "right": 866.56,
-          "bottom": 970.49,
-          "width": 686.62,
-          "height": 280.84
+          "left": 187.43,
+          "top": 696.48,
+          "right": 883.05,
+          "bottom": 969.63,
+          "width": 695.62,
+          "height": 273.15
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1802,19 +1547,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 179.83,
-          "y": 688.9,
-          "width": 687.83,
-          "height": 281.36
+          "x": 186.92,
+          "y": 695.8,
+          "width": 696.91,
+          "height": 273.65
         },
         "time": 26.949,
         "rect": {
-          "left": 179.83,
-          "top": 688.9,
-          "right": 867.66,
-          "bottom": 970.26,
-          "width": 687.83,
-          "height": 281.36
+          "left": 186.92,
+          "top": 695.8,
+          "right": 883.83,
+          "bottom": 969.45,
+          "width": 696.91,
+          "height": 273.65
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1834,19 +1579,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 179.72,
-          "y": 688.15,
-          "width": 689.04,
-          "height": 281.88
+          "x": 186.41,
+          "y": 695.11,
+          "width": 698.2,
+          "height": 274.15
         },
         "time": 26.949,
         "rect": {
-          "left": 179.72,
-          "top": 688.15,
-          "right": 868.76,
-          "bottom": 970.03,
-          "width": 689.04,
-          "height": 281.88
+          "left": 186.41,
+          "top": 695.11,
+          "right": 884.61,
+          "bottom": 969.26,
+          "width": 698.2,
+          "height": 274.15
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1866,19 +1611,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 179.61,
-          "y": 687.39,
-          "width": 690.26,
-          "height": 282.41
+          "x": 185.9,
+          "y": 694.42,
+          "width": 699.49,
+          "height": 274.66
         },
         "time": 26.949,
         "rect": {
-          "left": 179.61,
-          "top": 687.39,
-          "right": 869.87,
-          "bottom": 969.8,
-          "width": 690.26,
-          "height": 282.41
+          "left": 185.9,
+          "top": 694.42,
+          "right": 885.39,
+          "bottom": 969.08,
+          "width": 699.49,
+          "height": 274.66
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1898,19 +1643,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 179.5,
-          "y": 686.63,
-          "width": 691.48,
-          "height": 282.94
+          "x": 185.39,
+          "y": 693.73,
+          "width": 700.79,
+          "height": 275.17
         },
         "time": 26.949,
         "rect": {
-          "left": 179.5,
-          "top": 686.63,
-          "right": 870.98,
-          "bottom": 969.57,
-          "width": 691.48,
-          "height": 282.94
+          "left": 185.39,
+          "top": 693.73,
+          "right": 886.18,
+          "bottom": 968.9,
+          "width": 700.79,
+          "height": 275.17
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1930,19 +1675,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 179.38,
-          "y": 685.87,
-          "width": 692.72,
-          "height": 283.46
+          "x": 184.87,
+          "y": 693.03,
+          "width": 702.1,
+          "height": 275.68
         },
         "time": 26.949,
         "rect": {
-          "left": 179.38,
-          "top": 685.87,
-          "right": 872.1,
-          "bottom": 969.33,
-          "width": 692.72,
-          "height": 283.46
+          "left": 184.87,
+          "top": 693.03,
+          "right": 886.97,
+          "bottom": 968.71,
+          "width": 702.1,
+          "height": 275.68
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1962,19 +1707,19 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 179.27,
-          "y": 685.1,
-          "width": 693.94,
-          "height": 284
+          "x": 184.36,
+          "y": 692.33,
+          "width": 703.4,
+          "height": 276.2
         },
         "time": 26.949,
         "rect": {
-          "left": 179.27,
-          "top": 685.1,
-          "right": 873.21,
-          "bottom": 969.1,
-          "width": 693.94,
-          "height": 284
+          "left": 184.36,
+          "top": 692.33,
+          "right": 887.76,
+          "bottom": 968.53,
+          "width": 703.4,
+          "height": 276.2
         },
         "code": "outside_safe_zone",
         "severity": "warning",
@@ -1994,24 +1739,24 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 179.15,
-          "y": 684.33,
-          "width": 695.19,
-          "height": 284.54
+          "x": 183.84,
+          "y": 691.64,
+          "width": 704.72,
+          "height": 276.7
         },
         "time": 26.949,
         "rect": {
-          "left": 179.15,
-          "top": 684.33,
-          "right": 874.34,
-          "bottom": 968.87,
-          "width": 695.19,
-          "height": 284.54
+          "left": 183.84,
+          "top": 691.64,
+          "right": 888.56,
+          "bottom": 968.34,
+          "width": 704.72,
+          "height": 276.7
         },
         "code": "outside_safe_zone",
         "severity": "warning",
         "text": "FRIZER",
-        "message": "<div> \"FRIZER\" is outside the safe area: TikTok (right edge).",
+        "message": "<div> \"FRIZER\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 26.949,
         "lastSeen": 26.949,
@@ -2026,24 +1771,24 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 179.04,
-          "y": 683.56,
-          "width": 696.42,
-          "height": 285.07
+          "x": 183.32,
+          "y": 690.93,
+          "width": 706.04,
+          "height": 277.23
         },
         "time": 26.949,
         "rect": {
-          "left": 179.04,
-          "top": 683.56,
-          "right": 875.46,
-          "bottom": 968.63,
-          "width": 696.42,
-          "height": 285.07
+          "left": 183.32,
+          "top": 690.93,
+          "right": 889.36,
+          "bottom": 968.16,
+          "width": 706.04,
+          "height": 277.23
         },
         "code": "outside_safe_zone",
         "severity": "warning",
         "text": "FRIZER",
-        "message": "<div> \"FRIZER\" is outside the safe area: TikTok (right edge).",
+        "message": "<div> \"FRIZER\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 26.949,
         "lastSeen": 26.949,
@@ -2058,24 +1803,24 @@
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 178.93,
-          "y": 682.79,
-          "width": 697.66,
-          "height": 285.61
+          "x": 182.8,
+          "y": 690.23,
+          "width": 707.36,
+          "height": 277.74
         },
         "time": 26.949,
         "rect": {
-          "left": 178.93,
-          "top": 682.79,
-          "right": 876.59,
-          "bottom": 968.4,
-          "width": 697.66,
-          "height": 285.61
+          "left": 182.8,
+          "top": 690.23,
+          "right": 890.16,
+          "bottom": 967.97,
+          "width": 707.36,
+          "height": 277.74
         },
         "code": "outside_safe_zone",
         "severity": "warning",
         "text": "FRIZER",
-        "message": "<div> \"FRIZER\" is outside the safe area: TikTok (right edge).",
+        "message": "<div> \"FRIZER\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
         "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
         "firstSeen": 26.949,
         "lastSeen": 26.949,
@@ -2188,12 +1933,12 @@
         "selector": "#towel",
         "message": "Painted panel extends outside the composition canvas.",
         "rect": {
-          "left": 524.59,
-          "top": 1080.1,
-          "right": 1175.46,
-          "bottom": 1508.21,
-          "width": 650.87,
-          "height": 428.12
+          "left": -150.8,
+          "top": 1143.4,
+          "right": 1108.87,
+          "bottom": 1471.88,
+          "width": 1259.67,
+          "height": 328.48
         },
         "containerSelector": "#root",
         "text": "",
@@ -2207,15 +1952,16 @@
           "height": 1920
         },
         "overflow": {
-          "right": 95.46
+          "left": 150.8,
+          "right": 28.87
         },
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 524.59,
-          "y": 1080.1,
-          "width": 650.87,
-          "height": 428.12
+          "x": -150.8,
+          "y": 1143.4,
+          "width": 1259.67,
+          "height": 328.48
         },
         "firstSeen": 1.797,
         "lastSeen": 1.797,
@@ -2226,476 +1972,18 @@
         ]
       },
       {
-        "code": "text_occluded",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#done0 > div:nth-of-type(1)",
-        "message": "Text is hidden beneath an opaque element.",
-        "rect": {
-          "left": 91.72,
-          "top": 1238,
-          "right": 348.28,
-          "bottom": 1311,
-          "width": 256.56,
-          "height": 73
-        },
-        "containerSelector": "#done1",
-        "text": "Zakazano",
-        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
-        "coveredFraction": 0.44,
-        "lifetime": {
-          "start": 0,
-          "end": 32.339
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 91.72,
-          "y": 1238,
-          "width": 256.56,
-          "height": 73
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "text_occluded",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#done0 > div:nth-of-type(2)",
-        "message": "Text is hidden beneath an opaque element.",
-        "rect": {
-          "left": 164.14,
-          "top": 1329,
-          "right": 275.84,
-          "bottom": 1387,
-          "width": 111.7,
-          "height": 58
-        },
-        "containerSelector": "#done1",
-        "text": "Fade",
-        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
-        "coveredFraction": 0.44,
-        "lifetime": {
-          "start": 0,
-          "end": 32.339
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 164.14,
-          "y": 1329,
-          "width": 111.7,
-          "height": 58
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "text_occluded",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#done0 > div:nth-of-type(3)",
-        "message": "Text is hidden beneath an opaque element.",
-        "rect": {
-          "left": 127.95,
-          "top": 1397,
-          "right": 312.03,
-          "bottom": 1444,
-          "width": 184.08,
-          "height": 47
-        },
-        "containerSelector": "#done1",
-        "text": "pet 23.10.",
-        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
-        "coveredFraction": 0.44,
-        "lifetime": {
-          "start": 0,
-          "end": 32.339
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 127.95,
-          "y": 1397,
-          "width": 184.08,
-          "height": 47
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "text_occluded",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#done0 > div:nth-of-type(4)",
-        "message": "Text is hidden beneath an opaque element.",
-        "rect": {
-          "left": 123.48,
-          "top": 1450,
-          "right": 316.52,
-          "bottom": 1541,
-          "width": 193.03,
-          "height": 91
-        },
-        "containerSelector": "#done1",
-        "text": "17:00",
-        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
-        "coveredFraction": 0.44,
-        "lifetime": {
-          "start": 0,
-          "end": 32.339
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 123.48,
-          "y": 1450,
-          "width": 193.03,
-          "height": 91
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "canvas_overflow",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#cpk2 > div:nth-of-type(1)",
-        "message": "Text extends outside the composition canvas.",
-        "rect": {
-          "left": 1181.6,
-          "top": 1012,
-          "right": 1354.55,
-          "bottom": 1050,
-          "width": 172.95,
-          "height": 38
-        },
-        "containerSelector": "#root",
-        "text": "Brko Barber",
-        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "overflow": {
-          "right": 274.55
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1181.6,
-          "y": 1012,
-          "width": 172.95,
-          "height": 38
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "canvas_overflow",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#cpk2 > div:nth-of-type(2)",
-        "message": "Text extends outside the composition canvas.",
-        "rect": {
-          "left": 1212.05,
-          "top": 1094,
-          "right": 1324.1,
-          "bottom": 1155,
-          "width": 112.05,
-          "height": 61
-        },
-        "containerSelector": "#root",
-        "text": "Fade",
-        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "overflow": {
-          "right": 244.1
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1212.05,
-          "y": 1094,
-          "width": 112.05,
-          "height": 61
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "canvas_overflow",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#cpk2 > div:nth-of-type(3)",
-        "message": "Text extends outside the composition canvas.",
-        "rect": {
-          "left": 1178.99,
-          "top": 1163,
-          "right": 1357.16,
-          "bottom": 1208,
-          "width": 178.17,
-          "height": 45
-        },
-        "containerSelector": "#root",
-        "text": "sub 24.10.",
-        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "overflow": {
-          "right": 277.16
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1178.99,
-          "y": 1163,
-          "width": 178.17,
-          "height": 45
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "canvas_overflow",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#cpk2 > div:nth-of-type(4)",
-        "message": "Text extends outside the composition canvas.",
-        "rect": {
-          "left": 1171.24,
-          "top": 1262,
-          "right": 1364.93,
-          "bottom": 1363,
-          "width": 193.69,
-          "height": 101
-        },
-        "containerSelector": "#root",
-        "text": "11:30",
-        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "overflow": {
-          "right": 284.93
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1171.24,
-          "y": 1262,
-          "width": 193.69,
-          "height": 101
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "canvas_overflow",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#go2 > span:nth-of-type(2)",
-        "message": "Text extends outside the composition canvas.",
-        "rect": {
-          "left": 1197.37,
-          "top": 1543.5,
-          "right": 1338.79,
-          "bottom": 1604.5,
-          "width": 141.42,
-          "height": 61
-        },
-        "containerSelector": "#root",
-        "text": "Zakaži",
-        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "overflow": {
-          "right": 258.79
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 1197.37,
-          "y": 1543.5,
-          "width": 141.42,
-          "height": 61
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "container_overflow",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#m0",
-        "message": "Element extends outside a clipping layout container.",
-        "rect": {
-          "left": -320,
-          "top": 0,
-          "right": 760,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "containerSelector": "#M",
-        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "overflow": {
-          "left": 320
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": -320,
-          "y": 0,
-          "width": 1080,
-          "height": 1920
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
-        "code": "container_overflow",
-        "severity": "info",
-        "time": 16.17,
-        "selector": "#m1",
-        "message": "Element extends outside a clipping layout container.",
-        "rect": {
-          "left": -104.27,
-          "top": 0,
-          "right": 975.73,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "containerSelector": "#M",
-        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
-        "containerRect": {
-          "left": 0,
-          "top": 0,
-          "right": 1080,
-          "bottom": 1920,
-          "width": 1080,
-          "height": 1920
-        },
-        "overflow": {
-          "left": 104.27
-        },
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": -104.27,
-          "y": 0,
-          "width": 1080,
-          "height": 1920
-        },
-        "firstSeen": 16.17,
-        "lastSeen": 16.17,
-        "occurrences": 1,
-        "heldMs": 0,
-        "times": [
-          16.17
-        ]
-      },
-      {
         "code": "container_overflow",
         "severity": "info",
         "time": 16.17,
         "selector": "#m2",
         "message": "Element extends outside a clipping layout container.",
         "rect": {
-          "left": 728.09,
-          "top": 0,
-          "right": 1808.09,
+          "left": 15.96,
+          "top": 1280,
+          "right": 1095.96,
           "bottom": 1920,
           "width": 1080,
-          "height": 1920
+          "height": 640
         },
         "containerSelector": "#M",
         "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
@@ -2708,15 +1996,15 @@
           "height": 1920
         },
         "overflow": {
-          "right": 728.09
+          "right": 15.96
         },
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 728.09,
-          "y": 0,
+          "x": 15.96,
+          "y": 1280,
           "width": 1080,
-          "height": 1920
+          "height": 640
         },
         "firstSeen": 16.17,
         "lastSeen": 16.17,
@@ -2727,40 +2015,168 @@
         ]
       },
       {
-        "code": "panel_out_of_canvas",
+        "code": "container_overflow",
         "severity": "info",
         "time": 16.17,
-        "selector": "#cph2",
-        "message": "Painted panel extends outside the composition canvas.",
+        "selector": "#m0 > svg:nth-of-type(1) > path:nth-of-type(5)",
+        "message": "Element extends outside a clipping layout container.",
         "rect": {
-          "left": 1058.09,
-          "top": 880,
-          "right": 1478.09,
-          "bottom": 1740,
-          "width": 420,
-          "height": 860
+          "left": 139.67,
+          "top": 340,
+          "right": 520.33,
+          "bottom": 680,
+          "width": 380.66,
+          "height": 340
         },
-        "containerSelector": "#root",
-        "text": "Brko Barber Fade sub 24.10. 11:30 Zakaži Zakazan",
-        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerSelector": "#m0 > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
         "containerRect": {
           "left": 0,
           "top": 0,
           "right": 1080,
-          "bottom": 1920,
+          "bottom": 640,
           "width": 1080,
-          "height": 1920
+          "height": 640
         },
         "overflow": {
-          "right": 398.09
+          "bottom": 40
         },
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 1058.09,
-          "y": 880,
-          "width": 420,
-          "height": 860
+          "x": 139.67,
+          "y": 340,
+          "width": 380.66,
+          "height": 340
+        },
+        "firstSeen": 16.17,
+        "lastSeen": 16.17,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.17
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 16.17,
+        "selector": "#m1 > svg:nth-of-type(1) > path:nth-of-type(5)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 139.67,
+          "top": 960,
+          "right": 520.33,
+          "bottom": 1320,
+          "width": 380.66,
+          "height": 360
+        },
+        "containerSelector": "#m1 > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 640,
+          "right": 1080,
+          "bottom": 1280,
+          "width": 1080,
+          "height": 640
+        },
+        "overflow": {
+          "bottom": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 139.67,
+          "y": 960,
+          "width": 380.66,
+          "height": 360
+        },
+        "firstSeen": 16.17,
+        "lastSeen": 16.17,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.17
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 16.17,
+        "selector": "#m2 > svg:nth-of-type(1) > path:nth-of-type(6)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 155.63,
+          "top": 1620,
+          "right": 536.29,
+          "bottom": 1960,
+          "width": 380.66,
+          "height": 340
+        },
+        "containerSelector": "#m2 > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 15.96,
+          "top": 1280,
+          "right": 1095.96,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 640
+        },
+        "overflow": {
+          "bottom": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 155.63,
+          "y": 1620,
+          "width": 380.66,
+          "height": 340
+        },
+        "firstSeen": 16.17,
+        "lastSeen": 16.17,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.17
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 16.17,
+        "selector": "#m2 > svg:nth-of-type(1) > path:nth-of-type(9)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 503.96,
+          "top": 1680,
+          "right": 531.96,
+          "bottom": 1940,
+          "width": 28,
+          "height": 260
+        },
+        "containerSelector": "#m2 > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 15.96,
+          "top": 1280,
+          "right": 1095.96,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 640
+        },
+        "overflow": {
+          "bottom": 20
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 503.96,
+          "y": 1680,
+          "width": 28,
+          "height": 260
         },
         "firstSeen": 16.17,
         "lastSeen": 16.17,
@@ -2786,7 +2202,7 @@
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
     "tolerance": 2,
-    "totalIssueCount": 80,
+    "totalIssueCount": 64,
     "truncated": false,
     "faceCheck": {
       "ran": true,
@@ -2806,35 +2222,9 @@
   "contrast": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 1,
+    "warningCount": 0,
     "infoCount": 0,
-    "findings": [
-      {
-        "code": "contrast_aa_failure",
-        "severity": "warning",
-        "message": "Contrast is 2.73:1; WCAG AA requires 3:1.",
-        "text": "Fade",
-        "fg": "rgb(242,239,230)",
-        "bg": "rgb(178,137,107)",
-        "ratio": 2.73,
-        "requiredRatio": 3,
-        "suggestedColor": "rgb(71,70,68)",
-        "large": true,
-        "selector": "div > div:nth-of-type(3) > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div:nth-of-type(2)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 164.140625,
-          "y": 1329,
-          "width": 111.703125,
-          "height": 58
-        },
-        "time": 16.17,
-        "times": [
-          16.17
-        ]
-      }
-    ],
+    "findings": [],
     "enabled": true,
     "samples": [
       1.797,
@@ -2843,975 +2233,234 @@
       23.356,
       30.542
     ],
-    "checked": 16,
-    "passed": 15
+    "checked": 13,
+    "passed": 13
   },
   "craft": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 15,
+    "warningCount": 3,
     "infoCount": 0,
     "findings": [
       {
         "code": "line_unread",
         "severity": "warning",
-        "message": "\"Brko Barber\" (2 words) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "Brko Barber",
-        "selector": "#cpk0 > div:nth-of-type(1)",
+        "message": "\"Fade + brada, sub 24.10. u 10:30\" (7 words) is on screen 1.50 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Fade + brada, sub 24.10. u 10:30",
+        "selector": "#zn1 > div:nth-of-type(1) > div:nth-of-type(2)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 492.91,
-          "y": 1012,
-          "width": 172.95,
-          "height": 38
+          "x": 628.79,
+          "y": 998.65,
+          "width": 381.12,
+          "height": 32.67999999999995
         },
-        "time": 14.874,
-        "words": 2,
-        "seconds": 0.328,
-        "floorSeconds": 0.4,
+        "time": 15.904,
+        "words": 7,
+        "seconds": 1.499,
+        "floorSeconds": 1.95,
         "measured": [
-          {
-            "time": 14.609,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.734,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.858,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.983,
-            "opacity": 0.6,
-            "heightPx": 38
-          },
-          {
-            "time": 15.108,
-            "opacity": 0.6,
-            "heightPx": 38
-          },
-          {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.358,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"Fade\" (1 word) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
-        "text": "Fade",
-        "selector": "#cpk0 > div:nth-of-type(2)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 523.36,
-          "y": 1094,
-          "width": 112.04999999999995,
-          "height": 61
-        },
-        "time": 14.874,
-        "words": 1,
-        "seconds": 0.328,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 14.609,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.734,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.858,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.983,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 15.108,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.358,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"pet 23.10.\" (2 words) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "pet 23.10.",
-        "selector": "#cpk0 > div:nth-of-type(3)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 492.19,
-          "y": 1163,
-          "width": 174.38999999999993,
-          "height": 45
-        },
-        "time": 14.874,
-        "words": 2,
-        "seconds": 0.328,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 14.609,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.734,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.858,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.983,
-            "opacity": 0.75,
-            "heightPx": 45
-          },
-          {
-            "time": 15.108,
-            "opacity": 0.75,
-            "heightPx": 45
-          },
-          {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.358,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"17:00\" (2 words) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "17:00",
-        "selector": "#cpk0 > div:nth-of-type(4)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 472.98,
-          "y": 1262,
-          "width": 212.81999999999994,
-          "height": 101
-        },
-        "time": 14.874,
-        "words": 2,
-        "seconds": 0.328,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 14.609,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.734,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.858,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.983,
-            "opacity": 1,
-            "heightPx": 101
-          },
-          {
-            "time": 15.108,
-            "opacity": 1,
-            "heightPx": 101
-          },
-          {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.358,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"Zakaži\" (1 word) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
-        "text": "Zakaži",
-        "selector": "#go0 > span:nth-of-type(2)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 508.67,
-          "y": 1543.5,
-          "width": 141.42000000000002,
-          "height": 61
-        },
-        "time": 14.874,
-        "words": 1,
-        "seconds": 0.328,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 14.609,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.734,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.858,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 14.983,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 15.108,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.358,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"Brko Barber\" (2 words) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "Brko Barber",
-        "selector": "#cpk1 > div:nth-of-type(1)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 555.42,
-          "y": 1012,
-          "width": 172.94999999999993,
-          "height": 38
-        },
-        "time": 15.538,
-        "words": 2,
-        "seconds": 0.335,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.358,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          },
           {
             "time": 15.608,
-            "opacity": 0.6,
-            "heightPx": 38
+            "opacity": null,
+            "heightPx": null
           },
           {
             "time": 15.732,
-            "opacity": 0.6,
-            "heightPx": 38
+            "opacity": null,
+            "heightPx": null
           },
           {
             "time": 15.857,
-            "opacity": 0.6,
-            "heightPx": 38
+            "opacity": 0.29,
+            "heightPx": 26
           },
           {
             "time": 15.982,
-            "opacity": null,
-            "heightPx": null
+            "opacity": 0.78,
+            "heightPx": 33
           },
           {
             "time": 16.107,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 16.232,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 16.357,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 16.981,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 17.106,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 17.231,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 17.356,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 17.481,
             "opacity": null,
             "heightPx": null
           },
           {
-            "time": 16.232,
+            "time": 17.605,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.73,
             "opacity": null,
             "heightPx": null
           }
         ]
       },
       {
-        "code": "line_unread",
+        "code": "text_below_floor",
         "severity": "warning",
-        "message": "\"Fade + brada\" (2 words) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "Fade + brada",
-        "selector": "#cpk1 > div:nth-of-type(2)",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"Fade, sub 24.10. u 11:30\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Fade, sub 24.10. u 11:30",
+        "selector": "#zn2 > div:nth-of-type(1) > div:nth-of-type(2)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 496.21,
-          "y": 1094,
-          "width": 291.37999999999994,
-          "height": 61
+          "x": 721.9,
+          "y": 1745.3,
+          "width": 244.37,
+          "height": 28.75
         },
-        "time": 15.538,
-        "words": 2,
-        "seconds": 0.335,
-        "floorSeconds": 0.4,
-        "measured": [
+        "time": 16.482,
+        "times": [
+          15.358,
+          15.982,
+          16.482
+        ],
+        "fontPx": 22.46,
+        "floorPx": 28,
+        "seconds": 0.999,
+        "elements": [
           {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
+            "selector": "#zn2 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Fade, sub 24.10. u 11:30",
+            "fontPx": 22.46,
+            "time": 16.482,
+            "seconds": 0.999
           },
           {
+            "selector": "#zn0 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Fade, pet 23.10. u 17:00",
+            "fontPx": 24.98,
             "time": 15.358,
-            "opacity": null,
-            "heightPx": null
+            "seconds": 2.123
           },
           {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.608,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 15.732,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 15.857,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
+            "selector": "#zn1 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Fade + brada, sub 24.10. u 10:30",
+            "fontPx": 25,
             "time": 15.982,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.107,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.232,
-            "opacity": null,
-            "heightPx": null
+            "seconds": 1.499
           }
         ]
       },
       {
         "code": "line_unread",
         "severity": "warning",
-        "message": "\"sub 24.10.\" (2 words) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "sub 24.10.",
-        "selector": "#cpk1 > div:nth-of-type(3)",
+        "message": "\"Fade, sub 24.10. u 11:30\" (6 words) is on screen 0.90 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Fade, sub 24.10. u 11:30",
+        "selector": "#zn2 > div:nth-of-type(1) > div:nth-of-type(2)",
         "dataAttributes": {},
         "sourceFile": "index.html",
         "bbox": {
-          "x": 552.81,
-          "y": 1163,
-          "width": 178.16999999999996,
-          "height": 45
+          "x": 724.53,
+          "y": 1738.2,
+          "width": 280.11,
+          "height": 32.950000000000045
         },
-        "time": 15.538,
-        "words": 2,
-        "seconds": 0.335,
-        "floorSeconds": 0.4,
+        "time": 16.505,
+        "words": 6,
+        "seconds": 0.897,
+        "floorSeconds": 1.725,
         "measured": [
-          {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.358,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.608,
-            "opacity": 0.75,
-            "heightPx": 45
-          },
-          {
-            "time": 15.732,
-            "opacity": 0.75,
-            "heightPx": 45
-          },
-          {
-            "time": 15.857,
-            "opacity": 0.75,
-            "heightPx": 45
-          },
-          {
-            "time": 15.982,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.107,
-            "opacity": null,
-            "heightPx": null
-          },
           {
             "time": 16.232,
             "opacity": null,
             "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"10:30\" (2 words) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "10:30",
-        "selector": "#cpk1 > div:nth-of-type(4)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 533.57,
-          "y": 1262,
-          "width": 216.64,
-          "height": 101
-        },
-        "time": 15.538,
-        "words": 2,
-        "seconds": 0.335,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.358,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.608,
-            "opacity": 1,
-            "heightPx": 101
-          },
-          {
-            "time": 15.732,
-            "opacity": 1,
-            "heightPx": 101
-          },
-          {
-            "time": 15.857,
-            "opacity": 1,
-            "heightPx": 101
-          },
-          {
-            "time": 15.982,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.107,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.232,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"Zakaži\" (1 word) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
-        "text": "Zakaži",
-        "selector": "#go1 > span:nth-of-type(2)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 571.18,
-          "y": 1543.5,
-          "width": 141.41999999999996,
-          "height": 61
-        },
-        "time": 15.538,
-        "words": 1,
-        "seconds": 0.335,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 15.233,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.358,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.483,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.608,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 15.732,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 15.857,
-            "opacity": 1,
-            "heightPx": 57
-          },
-          {
-            "time": 15.982,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.107,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.232,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"Brko Barber\" (2 words) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "Brko Barber",
-        "selector": "#cpk2 > div:nth-of-type(1)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 893.35,
-          "y": 1012,
-          "width": 172.94999999999993,
-          "height": 38
-        },
-        "time": 16.201,
-        "words": 2,
-        "seconds": 0.305,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 15.857,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.982,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.107,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.232,
-            "opacity": 0.6,
-            "heightPx": 38
           },
           {
             "time": 16.357,
-            "opacity": 0.6,
-            "heightPx": 38
+            "opacity": null,
+            "heightPx": null
           },
           {
             "time": 16.482,
-            "opacity": 0.6,
-            "heightPx": 38
+            "opacity": 0.52,
+            "heightPx": 29
           },
           {
             "time": 16.607,
-            "opacity": null,
-            "heightPx": null
+            "opacity": 0.78,
+            "heightPx": 33
           },
           {
             "time": 16.731,
-            "opacity": null,
-            "heightPx": null
+            "opacity": 0.78,
+            "heightPx": 32
           },
           {
             "time": 16.856,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"Fade\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
-        "text": "Fade",
-        "selector": "#cpk2 > div:nth-of-type(2)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 923.8,
-          "y": 1094,
-          "width": 112.04999999999995,
-          "height": 61
-        },
-        "time": 16.201,
-        "words": 1,
-        "seconds": 0.305,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 15.857,
-            "opacity": null,
-            "heightPx": null
+            "opacity": 0.78,
+            "heightPx": 32
           },
           {
-            "time": 15.982,
+            "time": 16.981,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 17.106,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 17.231,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 17.356,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 17.481,
             "opacity": null,
             "heightPx": null
           },
           {
-            "time": 16.107,
+            "time": 17.605,
             "opacity": null,
             "heightPx": null
           },
           {
-            "time": 16.232,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 16.357,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 16.482,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 16.607,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.731,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.856,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"sub 24.10.\" (2 words) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "sub 24.10.",
-        "selector": "#cpk2 > div:nth-of-type(3)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 890.74,
-          "y": 1163,
-          "width": 178.17000000000007,
-          "height": 45
-        },
-        "time": 16.201,
-        "words": 2,
-        "seconds": 0.305,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 15.857,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.982,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.107,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.232,
-            "opacity": 0.75,
-            "heightPx": 45
-          },
-          {
-            "time": 16.357,
-            "opacity": 0.75,
-            "heightPx": 45
-          },
-          {
-            "time": 16.482,
-            "opacity": 0.75,
-            "heightPx": 45
-          },
-          {
-            "time": 16.607,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.731,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.856,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"11:30\" (2 words) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
-        "text": "11:30",
-        "selector": "#cpk2 > div:nth-of-type(4)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 882.99,
-          "y": 1262,
-          "width": 193.69000000000005,
-          "height": 101
-        },
-        "time": 16.201,
-        "words": 2,
-        "seconds": 0.305,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 15.857,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.982,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.107,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.232,
-            "opacity": 1,
-            "heightPx": 101
-          },
-          {
-            "time": 16.357,
-            "opacity": 1,
-            "heightPx": 101
-          },
-          {
-            "time": 16.482,
-            "opacity": 1,
-            "heightPx": 101
-          },
-          {
-            "time": 16.607,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.731,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.856,
-            "opacity": null,
-            "heightPx": null
-          }
-        ]
-      },
-      {
-        "code": "line_unread",
-        "severity": "warning",
-        "message": "\"Zakaži\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
-        "text": "Zakaži",
-        "selector": "#go2 > span:nth-of-type(2)",
-        "dataAttributes": {},
-        "sourceFile": "index.html",
-        "bbox": {
-          "x": 909.11,
-          "y": 1543.5,
-          "width": 141.42999999999995,
-          "height": 61
-        },
-        "time": 16.201,
-        "words": 1,
-        "seconds": 0.305,
-        "floorSeconds": 0.4,
-        "measured": [
-          {
-            "time": 15.857,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 15.982,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.107,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.232,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 16.357,
-            "opacity": 1,
-            "heightPx": 61
-          },
-          {
-            "time": 16.482,
-            "opacity": 1,
-            "heightPx": 59
-          },
-          {
-            "time": 16.607,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.731,
-            "opacity": null,
-            "heightPx": null
-          },
-          {
-            "time": 16.856,
+            "time": 17.73,
             "opacity": null,
             "heightPx": null
           }

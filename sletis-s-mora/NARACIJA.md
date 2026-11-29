@@ -1,7 +1,7 @@
 # Chairo — "Sletiš s mora" · narration
 
 Script as built (config.js → vo[] is the machine copy; keep identical). Stand-in voices: edge-tts (NAR Vesna, clients Goran/Srećko/Nicholas/Gabrijela/Goran-low, overlapping with `at`).
-Length (v3): voice 0.00–26.66 s, FRIZER card, brand close at 28.89 s, **film 32.34 s** (v3: +0.35 s pause after "Klijenti zakažu sami." for the three full-screen client scenes).
+Length (v4): voice 0.00–27.00 s, brand close at 28.89 s, **film 32.34 s** (v4: v05b gap 1.65 → 1.1 s; the 3-panel beat holds ~0.97 s after the last "Zakazano").
 
 | # | id | Who | Scene | Text (exactly as spoken) | Starts | Subtitle? |
 |---|----|-----|-------|--------------------------|--------|-----------|
@@ -18,8 +18,8 @@ Length (v3): voice 0.00–26.66 s, FRIZER card, brand close at 28.89 s, **film 3
 | 10 | v04a | NAR | top takes the frame, camera cranes over the towel phone (top-down), push 3 | Novi termin. | 11.43 | no (app) |
 | 11 | v04b | NAR | push 4, the stack grows | I opet. | 12.56 | no (app) |
 | 12 | v04c | NAR | push 5, then the dive into the dark screen | I opet. | 13.72 | no (app) |
-| 13 | v05a | NAR | three FULL-SCREEN client scenes (Mirza in a café, Adnan on the bus, Dino on his couch) push in one over the other; each taps "Zakaži" → "Zakazano" | Klijenti zakažu sami. | 14.88 | no (the cards say it) |
-| 14 | v05b | NAR | Kenan asleep under a hat, phone lights up unanswered on the towel | Ti ne podigneš ni slušalicu. | 17.14 | yes (lower, on the sand) |
+| 13 | v05a | NAR | vertical 3-panel split (Mirza in a café, Adnan on the bus, Dino on his couch) slides in panel by panel; a "Zakazano" card pops next to each; subtitle on the middle panel | Klijenti zakažu sami. | 14.88 | yes (box on the middle panel) |
+| 14 | v05b | NAR | Kenan asleep under a hat, phone lights up unanswered on the towel | Ti ne podigneš ni slušalicu. | 17.49 | yes (lower, on the sand) |
 | 15 | v06a | NAR | the shop: Kenan walks in through the door toward us, tanned, shades on his head | Vratiš se odmoran. | 18.99 | yes |
 | 16 | v06b | NAR | full Raspored, week strip flips Pon–Sub, all full | A sedmica već puna. | 20.46 | no (app) |
 | 17 | v07 | NAR | CTA | Hoćeš li je za svoj salon? | 22.22 | no |
@@ -28,4 +28,4 @@ Length (v3): voice 0.00–26.66 s, FRIZER card, brand close at 28.89 s, **film 3
 
 Hook, v04, v05, v06 are split into short lines (one cue per beat). On-screen hook type is the spoken words, word for word.
 Push bodies (app format): Edin: Brada, čet 22.10. u 16:30 · Mirza: Fade, pet 23.10. u 17:00 · Senad: Klasično, pet 23.10. u 18:00 · Adnan: Fade + brada, sub 24.10. u 10:30 · Dino: Fade, sub 24.10. u 11:30.
-Client cards ("Zakazano"): Mirza · Fade · pet 23.10. 17:00 · Adnan · Fade + brada · sub 24.10. 10:30 · Dino · Fade · sub 24.10. 11:30.
+Client "Zakazano" cards (v4): Mirza — Fade, pet 23.10. u 17:00 · Adnan — Fade + brada, sub 24.10. u 10:30 · Dino — Fade, sub 24.10. u 11:30.

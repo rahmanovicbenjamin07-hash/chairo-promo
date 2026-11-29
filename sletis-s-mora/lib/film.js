@@ -75,9 +75,10 @@
 
   /* ---------- R: the relaxed side ---------- */
   {
-    let s = beach("r", 340) + umbrella("r", 340);
-    // shadow under the umbrella
-    s += `<ellipse cx="400" cy="1330" rx="380" ry="40" fill="#000" opacity=".1"/>`;
+    // v4: two layers: the beach (r-svg), then the towel spread on the sand (#rtw, DOM, 3D-tilted with the phone's plane),
+    // then the umbrella, lounger and Kenan (r-svg2) standing ON the towel, then the flat phone lying on the towel by the lounger's foot end
+    $("#r-svg").innerHTML = beach("r", 340);
+    let s = `<ellipse cx="420" cy="1335" rx="360" ry="34" fill="#3C140A" opacity=".1"/>` + umbrella("r", 340);
     // lounger: wooden legs, frame, striped cushions (backrest raised on the left)
     s += `<path d="M300 1285 L270 1350 M700 1285 L730 1350 M470 1285 L470 1350" stroke="#7A5236" stroke-width="14" stroke-linecap="round"/>
       <path d="M330 1250 L150 1010" stroke="#7A5236" stroke-width="22" stroke-linecap="round"/>
@@ -102,9 +103,9 @@
     // sleeping hat (drops over the face later)
     s += `<g id="kr-hat" opacity="0"><g transform="translate(168 940) rotate(-24)"><ellipse cx="0" cy="40" rx="150" ry="34" fill="#E9D08C"/><path d="M-84 36 C-84 -40 84 -40 84 36 Z" fill="#F0DA9C"/><path d="M-86 30 Q0 50 86 30 L86 14 Q0 34 -86 14 Z" fill="#D8483F"/><ellipse cx="-30" cy="-6" rx="24" ry="9" fill="#fff" opacity=".25"/></g></g>`;
     // vibration arcs around the phone
-    s += `<g id="r-vib" opacity="0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><path d="M650 1200 q-22 40 0 80 M622 1186 q-36 54 0 108 M960 1180 q22 40 0 80 M988 1166 q36 54 0 108"/></g>`;
+    s += `<g id="r-vib" opacity="0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><path d="M731 1222 q-18 30 0 60 M705 1210 q-30 42 0 84 M989 1222 q18 30 0 60 M1015 1210 q30 42 0 84"/></g>`;
     s += `<g id="r-zzz" opacity="0" fill="#fff" stroke="#141414" stroke-opacity=".35" stroke-width="3" font-family="Plus Jakarta Sans" font-weight="800"><text x="236" y="900" font-size="64">z</text><text x="290" y="840" font-size="50">z</text><text x="330" y="790" font-size="38">z</text></g>`;
-    $("#r-svg").innerHTML = s;
+    $("#r-svg2").innerHTML = s;
   }
 
   /* ---------- S: the stressed side ---------- */
@@ -155,8 +156,12 @@
   const st = document.createElement("style"); st.textContent = DZ.css; document.head.appendChild(st);
   const CHAIR = [...document.querySelectorAll("#e-logo path")].map((p) => p.getAttribute("d"));
   const chairSvg = (size, color, sw) => `<svg width="${size}" height="${size * 0.893}" viewBox="232 262 560 500" fill="none" stroke="${color}" stroke-width="${sw || 45}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CHAIR.map((d) => `<path d="${d}"/>`).join("")}</svg>`;
-  const ph = IPhone.create($("#rph-host"), { id: "ph", time: "15:20", battery: 64 });
+  // v4 (owner, round 3: "a real bad image pasted onto the canvas"): the towel phone is drawn in the flat illustrated style:
+  // one dark body + a lighter rim tone + one soft highlight strip (like stressed Kenan's phone), a flat island; no titanium, bevel, glare or drop shadow.
+  $("#rph-host").innerHTML = `<div class="fbody"><i></i></div>`;
+  const ph = IPhone.create($("#rph-host"), { id: "ph", time: "15:20", battery: 64, bare: true, glare: false });
   ph.root.style.left = "0"; ph.root.style.top = "0"; ph.root.style.margin = "0";
+  ph.screen.insertAdjacentHTML("beforeend", `<div class="fisl"></div>`);
   const PUSH = Z.pushes;
   {
     const cards = PUSH.map(([n, b], i) => `<div class="nf" id="nf${i}"><span class="ic">${chairSvg(30, "#F2EFE6", 52)}</span><div style="flex:1;min-width:0"><div class="tt">${Z.push.title}</div><div class="bd">${n}: ${b}</div></div></div>`).join("");
@@ -172,10 +177,14 @@
   }
   // v2: the phone LIES FLAT on the towel. Towel, shadow and phone each tilt back (rotationX) around the same point;
   // the yaw (turn on the towel) lives on an inner element so it happens in the towel's plane.
-  const TILT = 57, YAW = -22, TYAW = -7, PERSP = 2600;
-  gsap.set("#rphone", { scale: 0.385 });
+  // v4: smaller (a phone next to a man, not a slab), a flatter ground (tilt 63°, like the scene's low eye line), gentler perspective;
+  // the towel is big and lies under the lounger (it reaches left under the umbrella + lounger and a bit past the phone on the right)
+  const TILT = 63, YAW = -24, TYAW = -4, PERSP = 4200, PH = 0.3;
+  gsap.set(["#rphone", "#rtw"], { scale: PH });
   gsap.set(["#rtowel", "#rpshadow", "#rptilt"], { transformPerspective: PERSP, rotationX: TILT });
-  gsap.set("#towel", { rotation: TYAW }); gsap.set("#rph-host", { rotation: YAW }); gsap.set("#rpsh", { rotation: YAW, x: 26, y: 30 });
+  { const u0 = -775 / PH, u1 = 175 / PH, v0 = -270 / PH, v1 = 310 / PH;   // towel rectangle in the towel plane (R px / PH), phone at (0, 0)
+    gsap.set("#towel", { left: u0, top: v0, width: u1 - u0, height: v1 - v0, rotation: TYAW, transformOrigin: `${-u0}px ${-v0}px` }); }
+  gsap.set("#rph-host", { rotation: YAW }); gsap.set(["#rpsh", "#rpglow"], { rotation: YAW }); gsap.set("#rpsh", { x: 14, y: 22 });
   PUSH.forEach((_, i) => gsap.set(`#nf${i}`, { y: 0 }));
 
   /* ---------- the stress bubbles (calls + messages), around Kenan ---------- */
@@ -189,80 +198,90 @@
     }).join("");
   }
 
-  /* ---------- M (v3): FULL-SCREEN client scenes (owner, round 2: v1's whole-scene feel, v2's cards were too small).
-     Each client is one solid 1080x1920 illustrated scene (café / bus / home) that pushes in from the right over the previous one
-     in one eased move; the client shows us their phone, taps "Zakaži", "Zakazano" pops. #0b0b0b shows only under the first move.
-     Hands: both hands hold the phone at its sides, screen to us: palms + fingers behind the phone (hidden), thumbs on the front bezel
-     pointing up-in, forearms foreshortened toward us from elbows at the body's sides (right hand = viewer's left, mirrored). ---------- */
-  const PNX = 330, PNY = 880, PNW = 420, PNH = 860;   // the client's phone in panel coords
-  function panelBody(id, o) {
-    const [sl, sd] = o.skin, x = 540, y = 470, S = 2.0;
-    let s = `<path d="M110 1920 C100 1020 230 730 540 705 C850 730 980 1020 970 1920 Z" fill="${o.shirt}"/>`;
-    s += People.face(Object.assign({ id, cx: x, cy: y, s: S, mouth: "smile", neck: 128 }, o));
-    s += `<path d="M452 712 Q540 760 628 712" stroke="#000" stroke-opacity=".14" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  /* ---------- M (v4, owner mockup source/photo-143.jpg): a VERTICAL 3-PANEL SPLIT. Three 1080x640 scenes stacked one under the other:
+     top Mirza at the café table, middle Adnan standing on the bus (left hand on the yellow pole), bottom Dino on the couch at home.
+     Each holds his phone in ONE hand, screen toward himself, back of the phone toward us: his RIGHT hand (viewer's left) cups the
+     phone's edge on our left (heel of the palm + thenar), the four fingers lie across the back with the tips at our right edge
+     (index on top, pinky lowest + shortest), the wrist + forearm go down and in toward the body. The thumb is on the screen (hidden).
+     A dark "Zakazano" card pops next to each client when his booking is confirmed. ---------- */
+  const MP = 640;   // panel height
+  function mBody(id, o, x, hy, hs) {
+    let s = `<path d="M${x - 190} ${MP + 40} C${x - 196} ${hy + 250} ${x - 120} ${hy + 160} ${x} ${hy + 150} C${x + 120} ${hy + 160} ${x + 196} ${hy + 250} ${x + 190} ${MP + 40} Z" fill="${o.shirt}"/>`;
+    s += `<path d="M${x + 120} ${hy + 180} C${x + 170} ${hy + 240} ${x + 186} ${hy + 330} ${x + 186} ${MP + 40} L${x + 190} ${MP + 40} C${x + 196} ${hy + 250} ${x + 150} ${hy + 175} ${x + 120} ${hy + 165} Z" fill="#000" opacity=".1"/>`;
+    s += People.face(Object.assign({ id, cx: x, cy: hy, s: hs, mouth: "smile", neck: 132 }, o));
+    s += `<path d="M${x - 46} ${hy + 152} Q${x} ${hy + 176} ${x + 46} ${hy + 152}" stroke="#000" stroke-opacity=".14" stroke-width="7" fill="none" stroke-linecap="round"/>`;
     return s;
   }
-  // arms + palms (behind the phone), drawn per side; k = 1 viewer-left (his right hand), -1 mirrored about x 540
-  function panelArms(o) {
-    const [sl, sd] = o.skin;
-    const side = `${capsule(228, 880, 200, 1330, 118, o.shirt)}${capsule(244, 900, 222, 1320, 30, "#000", 'stroke-opacity=".08"')}
-      ${capsule(200, 1336, 304, 1340, 96, sd)}${capsule(210, 1356, 304, 1356, 40, "#000", 'stroke-opacity=".06"')}
-      <ellipse cx="342" cy="1330" rx="58" ry="84" fill="${sd}"/>`;
-    return side + `<g transform="translate(1080 0) scale(-1 1)">${side}</g>`;
+  // phone (back toward us) + the right hand holding it. px/py = phone top-left; 124x244; elbow = where the forearm comes from
+  function mPhone(i, o, px, py, elbow) {
+    const [sl, sd] = o.skin, W = 124, H = 244;
+    const wx = px - 4, wy = py + H - 40;   // the wrist, below the heel of the palm on our left
+    let s = `<g id="mh${i}">`;
+    s += capsule(elbow[0], elbow[1], wx - 6, wy + 34, 76, o.shirt) + capsule(elbow[0] + 8, elbow[1], wx + 2, wy + 40, 20, "#000", 'stroke-opacity=".08"');
+    s += capsule(wx - 6, wy + 30, wx + 2, wy - 6, 50, sd);                                         // wrist
+    s += `<rect x="${px}" y="${py}" width="${W}" height="${H}" rx="24" fill="#26262B"/><rect x="${px + 3}" y="${py + 3}" width="${W - 6}" height="${H - 6}" rx="21" fill="none" stroke="#3A3A41" stroke-width="4"/>
+      <rect x="${px + 9}" y="${py + 30}" width="7" height="${H - 90}" rx="3.5" fill="#fff" opacity=".12"/>
+      <rect x="${px + 14}" y="${py + 14}" width="46" height="46" rx="14" fill="#34343B"/><circle cx="${px + 28}" cy="${py + 28}" r="8" fill="#141416"/><circle cx="${px + 46}" cy="${py + 46}" r="8" fill="#141416"/><circle cx="${px + 46}" cy="${py + 28}" r="3.5" fill="#5A5A62"/>`;
+    s += `<path d="M${px - 30} ${py + 120} C${px - 34} ${py + 92} ${px - 8} ${py + 84} ${px + 12} ${py + 96} L${px + 22} ${py + 214} C${px + 10} ${py + 236} ${px - 24} ${py + 232} ${px - 30} ${py + 200} Z" fill="${sd}"/>`; // heel of the palm + thenar on our-left edge
+    const fing = (y, len, w) => capsule(px + 8, y, px + len, y + 2, w, sl) + `<path d="M${px + len - 12} ${y - w / 2 + 6} q8 ${w / 2 - 6} 0 ${w - 12}" stroke="#000" stroke-opacity=".12" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    s += fing(py + 116, W + 4, 28) + fing(py + 146, W + 6, 28) + fing(py + 175, W + 2, 27) + fing(py + 202, W - 12, 24);    // index … pinky, tips at our right edge
+    s += `<path d="M${px + 12} ${py + 130} v-12 M${px + 12} ${py + 160} v-12 M${px + 12} ${py + 189} v-12" stroke="#000" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>`;
+    return s + `</g>`;
   }
-  // the two thumbs over the front bezel (drawn above the phone)
-  function panelThumbs(o) {
-    const [sl] = o.skin;
-    const th = `${capsule(324, 1384, 368, 1300, 40, sl)}<path d="M352 1316 l9 -10" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
-      <path d="M332 1356 q10 4 18 0" stroke="#000" stroke-opacity=".16" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-    return th + `<g transform="translate(1080 0) scale(-1 1)">${th}</g>`;
-  }
-  const SCENE_BG = [
-    // 0 · café: warm wall, a big window on the city, a pendant lamp; the table + cup come in front of him (see TABLE)
-    () => { let s = `<rect width="1080" height="1920" fill="#E8D4AE"/>`;
-      for (let x = 0; x < 1080; x += 120) s += `<rect x="${x}" y="0" width="60" height="1920" fill="#fff" opacity=".07"/>`;
-      s += `<rect x="690" y="110" width="360" height="560" rx="12" fill="#7A5236"/><rect x="710" y="130" width="320" height="520" fill="#CFE3EA"/><rect x="862" y="130" width="16" height="520" fill="#7A5236"/>
-        <path d="M710 650 L710 500 L770 500 L770 650 M790 650 L790 420 L850 420 L850 650 M890 650 L890 470 L960 470 L960 650 M980 650 L980 540 L1030 540 L1030 650" fill="#9DB3A0"/>
-        <path d="M740 220 L820 180 M740 300 L850 240" stroke="#fff" stroke-opacity=".5" stroke-width="12" stroke-linecap="round"/>
-        <path d="M150 0 V180" stroke="#2A2A2A" stroke-width="6"/><path d="M70 270 C70 210 110 180 150 180 C190 180 230 210 230 270 Z" fill="#141414"/><ellipse cx="150" cy="272" rx="44" ry="14" fill="#FFE7A8"/>
-        <rect x="30" y="760" width="190" height="18" rx="6" fill="#7A5236"/><path d="M60 760 C60 700 80 680 100 680 L150 680 C170 680 190 700 190 760 Z" fill="#6E8F58"/>`;
-      return s; },
-    // 1 · bus: two windows on the city, a yellow pole, hand straps, the seat backs
-    () => { let s = `<rect width="1080" height="1920" fill="#C9D4DC"/><rect x="0" y="0" width="1080" height="90" fill="#9FB0BC"/>`;
-      s += `<rect x="20" y="170" width="480" height="620" rx="26" fill="#9FC2D3"/><rect x="580" y="170" width="480" height="620" rx="26" fill="#9FC2D3"/>
-        <path d="M40 790 L40 560 L130 560 L130 790 M150 790 L150 430 L260 430 L260 790 M280 790 L280 600 L370 600 L370 790 M390 790 L390 500 L480 500 L480 790 M600 790 L600 520 L700 520 L700 790 M720 790 L720 380 L830 380 L830 790 M850 790 L850 580 L960 580 L960 790 M970 790 L970 470 L1040 470 L1040 790" fill="#7C98A8"/>
-        <path d="M60 260 L180 210 M620 260 L740 210" stroke="#fff" stroke-opacity=".45" stroke-width="12" stroke-linecap="round"/>
-        <rect x="0" y="90" width="1080" height="14" fill="#7E8C96"/>${[150, 400, 680, 930].map((x) => `<path d="M${x} 104 V200" stroke="#3A3F44" stroke-width="6"/><rect x="${x - 26}" y="196" width="52" height="64" rx="22" fill="none" stroke="#3A3F44" stroke-width="10"/>`).join("")}
-        <rect x="944" y="0" width="30" height="1920" fill="#E8B93A"/><rect x="944" y="0" width="9" height="1920" fill="#fff" opacity=".3"/>
-        <rect x="0" y="1500" width="1080" height="420" fill="#4A5560"/><rect x="0" y="1500" width="1080" height="14" fill="#fff" opacity=".12"/>`;
-      return s; },
-    // 2 · home: the couch behind him, a framed picture, a floor lamp, a plant
-    () => { let s = `<rect width="1080" height="1920" fill="#EBDDBD"/>`;
-      s += `<rect x="90" y="170" width="300" height="230" rx="8" fill="#7A5236"/><rect x="110" y="190" width="260" height="190" fill="#DCE6D6"/><path d="M110 340 C170 270 220 285 270 320 C305 290 340 280 370 296 L370 380 L110 380 Z" fill="#AFC4A3"/>
-        <path d="M930 140 V700" stroke="#2A2A2A" stroke-width="10"/><path d="M850 140 L1010 140 L970 40 L890 40 Z" fill="#E8C46A"/><ellipse cx="930" cy="720" rx="70" ry="16" fill="#2A2A2A"/>
-        <path d="M0 960 C0 880 60 850 140 850 L940 850 C1020 850 1080 880 1080 960 L1080 1920 L0 1920 Z" fill="#B86A4B"/>
-        <path d="M0 960 C0 880 60 850 140 850 L940 850 C1020 850 1080 880 1080 960" stroke="#fff" stroke-opacity=".12" stroke-width="12" fill="none"/>
-        <rect x="0" y="1560" width="1080" height="360" fill="#A65D41"/><rect x="0" y="1560" width="1080" height="14" fill="#fff" opacity=".12"/>
-        <rect x="30" y="1000" width="140" height="160" rx="40" fill="#E9C46A" transform="rotate(-8 100 1080)"/>`;
-      return s; },
+  const M_LOOK = [
+    { skin: ["#EBC7A8", "#C99B7A"], hair: "crop", hairColor: ["#3A2B22", "#1A120D"], iris: "#3E2C20", beard: true, shirt: "#6F8461" },
+    { skin: ["#E3BE9E", "#BF9373"], hair: "quiff", hairColor: ["#6B4A32", "#3A2616"], iris: "#4A3426", beard: false, shirt: "#B25C48" },
+    { skin: ["#D9B79A", "#B58D6E"], hair: "curly", hairColor: ["#3B2A20", "#1C130E"], iris: "#3E2C20", beard: false, shirt: "#7C93A8" },
   ];
-  // the café table sits in front of Mirza's body (behind the arms + phone)
-  const TABLE = `<rect x="0" y="1590" width="1080" height="330" fill="#9A6B45"/><rect x="0" y="1590" width="1080" height="18" fill="#fff" opacity=".18"/>
-    <ellipse cx="900" cy="1630" rx="110" ry="24" fill="#F5EEDD"/><path d="M836 1540 h128 l-14 76 h-100 Z" fill="#fff"/><path d="M836 1540 h128 l-4 16 h-120 Z" fill="#6A4A33"/><path d="M962 1556 q44 8 0 40" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  const M_ART = [
+    // 0 · café: striped warm wall, a window on the city, a pendant lamp; the table in front (his elbow on it), a cup by his left hand
+    (o) => { let s = `<rect width="1080" height="${MP}" fill="#E8D4AE"/>`;
+      for (let x = 0; x < 1080; x += 120) s += `<rect x="${x}" y="0" width="60" height="${MP}" fill="#fff" opacity=".08"/>`;
+      s += `<rect x="650" y="40" width="380" height="430" rx="10" fill="#7A5236"/><rect x="668" y="58" width="344" height="394" fill="#CFE3EA"/><rect x="832" y="58" width="16" height="394" fill="#7A5236"/>
+        <path d="M668 452 L668 330 L730 330 L730 452 M748 452 L748 260 L812 260 L812 452 M860 452 L860 300 L930 300 L930 452 M948 452 L948 360 L1012 360 L1012 452" fill="#9DB3A0"/>
+        <path d="M700 130 L780 92 M700 196 L812 140" stroke="#fff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
+        <path d="M80 0 V60" stroke="#2A2A2A" stroke-width="5"/><path d="M20 120 C20 80 50 60 80 60 C110 60 140 80 140 120 Z" fill="#141414"/><ellipse cx="80" cy="121" rx="34" ry="10" fill="#FFE7A8"/>`;
+      s += mBody("mz", o, 330, 190, 1.2);
+      s += `<rect x="0" y="540" width="1080" height="100" fill="#9A6B45"/><rect x="0" y="528" width="1080" height="22" rx="6" fill="#B07D52"/><rect x="0" y="528" width="1080" height="6" fill="#fff" opacity=".18"/>`;
+      // his left arm resting on the table, hand by the cup
+      s += capsule(486, 400, 500, 540, 70, o.shirt) + capsule(500, 540, 600, 536, 62, o.shirt) + `<ellipse cx="628" cy="534" rx="34" ry="26" fill="${o.skin[1]}"/>`;
+      s += `<ellipse cx="760" cy="532" rx="74" ry="14" fill="#F5EEDD"/><path d="M714 470 h92 l-10 58 h-72 Z" fill="#fff"/><path d="M714 470 h92 l-3 12 h-86 Z" fill="#6A4A33"/><path d="M804 482 q34 6 0 32" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+      return s + mPhone(0, o, 248, 300, [196, 580]); },
+    // 1 · bus: two windows on the city, hand straps, the yellow pole his left hand holds, the seat backs below
+    (o) => { let s = `<rect width="1080" height="${MP}" fill="#C9D4DC"/><rect x="0" y="0" width="1080" height="40" fill="#9FB0BC"/>`;
+      s += `<rect x="30" y="70" width="440" height="380" rx="22" fill="#9FC2D3"/><rect x="560" y="70" width="490" height="380" rx="22" fill="#9FC2D3"/>
+        <path d="M50 450 L50 330 L130 330 L130 450 M150 450 L150 250 L240 250 L240 450 M260 450 L260 360 L340 360 L340 450 M360 450 L360 290 L450 290 L450 450 M580 450 L580 320 L670 320 L670 450 M760 450 L760 230 L860 230 L860 450 M880 450 L880 340 L970 340 L970 450 M990 450 L990 280 L1040 280 L1040 450" fill="#7C98A8"/>
+        <path d="M70 150 L170 110 M600 150 L700 110" stroke="#fff" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/>
+        <rect x="0" y="40" width="1080" height="10" fill="#7E8C96"/>${[860, 990].map((x) => `<path d="M${x} 50 V110" stroke="#3A3F44" stroke-width="5"/><rect x="${x - 20}" y="106" width="40" height="50" rx="18" fill="none" stroke="#3A3F44" stroke-width="8"/>`).join("")}
+        <rect x="0" y="500" width="1080" height="140" fill="#4A5560"/><rect x="0" y="500" width="1080" height="10" fill="#fff" opacity=".12"/>
+        <rect x="636" y="0" width="28" height="${MP}" fill="#E8B93A"/><rect x="636" y="0" width="8" height="${MP}" fill="#fff" opacity=".3"/>`;
+      s += mBody("ad", o, 330, 170, 1.15);
+      // his LEFT arm (our right) up to the pole: upper arm out + up, forearm up, the fist wraps the pole (fingers across its front, thumb over the top)
+      const [sl, sd] = o.skin;
+      s += capsule(470, 360, 560, 250, 70, o.shirt) + capsule(560, 250, 640, 150, 60, o.shirt) + capsule(560, 250, 640, 150, 16, "#000", 'stroke-opacity=".07"');
+      s += `<rect x="622" y="96" width="58" height="76" rx="24" fill="${sd}"/>` + [110, 128, 146, 162].map((y, k) => capsule(630, y, 672, y, 17 - (k === 3 ? 2 : 0), sl)).join("") +
+        capsule(636, 98, 660, 90, 18, sd) + `<path d="M664 104 v62" stroke="#000" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>`;
+      return s + mPhone(1, o, 248, 270, [190, 560]); },
+    // 2 · home: the couch behind him, a framed picture, a plant on a box, the floor lamp
+    (o) => { let s = `<rect width="1080" height="${MP}" fill="#EBDDBD"/>`;
+      s += `<rect x="60" y="60" width="240" height="180" rx="8" fill="#7A5236"/><rect x="76" y="76" width="208" height="148" fill="#DCE6D6"/><path d="M76 190 C130 130 170 140 210 168 C238 146 262 140 284 152 L284 224 L76 224 Z" fill="#AFC4A3"/>
+        <rect x="770" y="150" width="190" height="200" rx="10" fill="#7A6A4E"/><path d="M865 150 C850 90 820 60 800 40 M865 150 C870 100 890 70 915 50 M865 150 C860 110 860 80 868 40" stroke="#6E8F58" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M0 400 C0 350 40 330 100 330 L980 330 C1040 330 1080 350 1080 400 L1080 ${MP} L0 ${MP} Z" fill="#B86A4B"/><path d="M0 400 C0 350 40 330 100 330 L980 330 C1040 330 1080 350 1080 400" stroke="#fff" stroke-opacity=".12" stroke-width="10" fill="none"/>
+        <path d="M640 345 V${MP}" stroke="#000" stroke-opacity=".1" stroke-width="5"/><rect x="0" y="560" width="1080" height="80" fill="#A65D41"/>
+        <rect x="830" y="400" width="130" height="120" rx="34" fill="#E9C46A" transform="rotate(8 895 460)"/>`;
+      s += mBody("dn", o, 330, 190, 1.2);
+      s += capsule(488, 400, 516, MP + 20, 70, o.shirt);
+      return s + mPhone(2, o, 248, 300, [196, 600]); },
+  ];
   {
-    const LOOK = [
-      { skin: ["#EBC7A8", "#C99B7A"], hair: "crop", hairColor: ["#3A2B22", "#1A120D"], iris: "#3E2C20", beard: true, shirt: "#6F8461" },
-      { skin: ["#E3BE9E", "#BF9373"], hair: "quiff", hairColor: ["#6B4A32", "#3A2616"], iris: "#4A3426", beard: false, shirt: "#B25C48" },
-      { skin: ["#D9B79A", "#B58D6E"], hair: "curly", hairColor: ["#3B2A20", "#1C130E"], iris: "#3E2C20", beard: false, shirt: "#7C93A8" },
-    ];
-    const ckSvg = `<svg width="92" height="92" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
-    Z.cards.forEach(([name, svc, when], i) => {
-      const id = ["mz", "ad", "dn"][i], o = LOOK[i], [day, time] = when.split(" · ");
-      const phone = `<div class="fph" id="cph${i}"><span class="isl"></span><div class="scr">
-        <div class="pick" id="cpk${i}"><div class="h">Brko Barber</div><div class="sv">${svc}</div><div class="dy">${day}</div><div class="tm">${time}</div><div class="go" id="go${i}"><span class="rp" id="rp${i}"></span><span class="gl">Zakaži</span></div></div>
-        <div class="done" id="done${i}" data-layout-allow-overlap><span class="ck" id="ck${i}">${ckSvg}</span><div class="a">Zakazano</div><div class="b">${svc}</div><div class="c">${day}</div><div class="d">${time}</div></div></div></div>`;
-      $(`#m${i}`).innerHTML = `<svg width="1080" height="1920" viewBox="0 0 1080 1920">${SCENE_BG[i]()}${panelBody(id, o)}${i === 0 ? TABLE : ""}${panelArms(o)}</svg>${phone}<svg width="1080" height="1920" viewBox="0 0 1080 1920" style="pointer-events:none">${panelThumbs(o)}</svg>`;
+    const ckSvg = `<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+    const ZPOS = [[56, 372], [50, 300], [56, 400]];   // [right inset, top] per panel: right-aligned next to the client, clear of his face + phone
+    Z.cards.forEach(([name, line], i) => {
+      const id = ["mz", "ad", "dn"][i];
+      $(`#m${i}`).innerHTML = `<svg width="1080" height="${MP}" viewBox="0 0 1080 ${MP}">${M_ART[i](M_LOOK[i])}</svg>
+        <div class="zn" id="zn${i}" style="right:${ZPOS[i][0]}px;top:${ZPOS[i][1]}px"><span class="zi">${ckSvg}</span><div><div class="zt">Zakazano</div><div class="zb">${line}</div></div></div>`;
     });
+    $("#mcap .cap").textContent = Z.vo.find((v) => v.id === "v05a").say;
   }
 
   /* ---------- SH (v2): the shop at poziv's level (arch mirror + counter, barber chair, shelf, poster, lamps, plank floor, open door);
@@ -369,7 +388,7 @@
 
   /* ================= timeline ================= */
   tl.set("#S", { clipPath: "inset(0px 0px 0px 0px)" }, 0);
-  const PX = 805, PY = 1230, PH = 0.385;   // towel phone centre (R coords) and its scale inside R
+  const PX = 860, PY = 1250;   // towel phone centre (R coords); its scale inside R is PH (see the towel phone)
   const ZS = 1.9 / PH, ZX = 540 - ZS * PX, ZY = 1000 - ZS * PY;   // top-down push: the phone at 1.9× (full phone, margin, pushes near the centre)
   const MS = 2.3 / PH, MX = 540 - MS * PX, MY = 960 - MS * PY;    // match move: the lifted phone fills the frame
   const ZS2 = ZS * 1.7, ZX2 = 540 - ZS2 * PX, ZY2 = 1000 - ZS2 * PY; // the dive into the screen before the black cards
@@ -389,7 +408,9 @@
     tl.to("#hook", { opacity: 0, y: -50, duration: 0.2, ease: "power2.in" }, c.hookOut);
     // the phone lights up with the call on punch 2, then buzzes on the towel (yaw jitter in the towel plane + arcs)
     tl.to("#L-off", { opacity: 0, duration: 0.12, ease: "power1.out" }, c.punch2);
+    tl.to("#rpglow", { opacity: 0.5, duration: 0.15, ease: "power1.out" }, c.punch2);   // v4: a soft clean glow on the towel while the screen is lit
     c.buzz.forEach((t) => {
+      tl.fromTo("#rpglow", { opacity: 0.5 }, { opacity: 0.9, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
       bake("#rph-host", t, t + 0.4, (tt) => { const q = tt - t, d = Math.exp(-q * 5); return { rotation: YAW + Math.sin(q * 110) * 2.6 * d, x: Math.sin(q * 130) * 14 * d }; }, 30);
       tl.fromTo("#r-vib", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.out", immediateRender: false }, t);
     });
@@ -406,12 +427,13 @@
     tl.fromTo("#Rs", { x: 0, y: 0, scale: 1 }, { x: MX, y: MY, scale: MS, duration: D, ease: "power2.in", immediateRender: false }, c.matchIn);
     tl.to("#rptilt", { rotationX: 0, duration: D, ease: "power2.in" }, c.matchIn);
     tl.to("#rph-host", { rotation: 0, duration: D, ease: "power2.in" }, c.matchIn);
-    tl.to("#rpsh", { opacity: 0, duration: D * 0.6, ease: "power1.in" }, c.matchIn);
+    tl.to(["#rpsh", "#rpglow"], { opacity: 0, duration: D * 0.6, ease: "power1.in" }, c.matchIn);
+    tl.to("#r-svg2", { x: -260, duration: D, ease: "power2.in" }, c.matchIn);   // parallax: the lounger + Kenan slide out of the push (above the ground plane)
     // … match cut on the phone → pull out from the phone at stressed Kenan's ear (see 1.)
     at("#R", { autoAlpha: 0 }, c.stress);
     // reset R (hidden) for the split: phone flat on the towel again, lock screen
     const r0 = c.stress + 0.04;
-    at("#Rs", { x: 0, y: 0, scale: 1 }, r0); at("#rptilt", { rotationX: TILT }, r0); at("#rph-host", { rotation: YAW, x: 0 }, r0); at("#rpsh", { opacity: 1 }, r0);
+    at("#Rs", { x: 0, y: 0, scale: 1 }, r0); at("#rptilt", { rotationX: TILT }, r0); at("#rph-host", { rotation: YAW, x: 0 }, r0); at("#rpsh", { opacity: 1 }, r0); at("#rpglow", { opacity: 0.45 }, r0); at("#r-svg2", { x: 0 }, r0);
     at("#L-lock", { opacity: 1 }, r0); at("#L-call", { opacity: 0 }, r0);
   }
 
@@ -463,7 +485,8 @@
     tl.to("#R", { clipPath: "inset(0px 0px 0px 0px)", duration: gd, ease: e2 }, g);
     tl.to("#Rs", { y: ZY, x: ZX, scale: ZS, duration: gd, ease: e2 }, g);
     tl.to(["#rtowel", "#rptilt", "#rpshadow"], { rotationX: 0, duration: gd, ease: e2 }, g);
-    tl.to(["#rph-host", "#rpsh"], { rotation: 0, duration: gd, ease: e2 }, g);
+    tl.to(["#rph-host", "#rpsh", "#rpglow"], { rotation: 0, duration: gd, ease: e2 }, g);
+    tl.to("#r-svg2", { x: -300, duration: gd, ease: e2 }, g);   // the camera rises over the towel: the lounger + Kenan slide out to the left
     tl.to("#towel", { rotation: -3, duration: gd, ease: e2 }, g);
     tl.to("#S", { y: 1920, duration: gd, ease: e2 }, g);
     tl.to("#seam", { opacity: 0, duration: 0.2 }, g);
@@ -483,29 +506,26 @@
   /* ---- 3. black: clients slide in one by one, each books on their own phone; then Kenan asleep ---- */
   {
     tl.fromTo("#M", { autoAlpha: 0 }, { autoAlpha: 1, duration: c.diveD, ease: "power1.in", immediateRender: false }, c.dive);
-    // v3: each client scene is a solid full-frame panel that pushes in from the right over the previous one (one eased move);
-    // the previous scene drifts left under it (parallax), so the frame is always covered; black only under the first move
+    // v4: the three panels slide into their slots one after another (top from the right, middle from the left, bottom from the right),
+    // one eased move each; a "Zakazano" card pops next to each client once his panel has landed; all three hold together until the wipe
     const PD = c.panelD;
     c.cards.forEach((t, i) => {
-      const id = ["mz", "ad", "dn"][i], tk = c.ticks[i], tp = c.taps[i];
-      gsap.set(`#m${i}`, { x: 1080 });
-      tl.fromTo(`#m${i}`, { x: 1080 }, { x: 0, duration: PD, ease: "power3.inOut", immediateRender: false }, t);
-      if (i) tl.fromTo(`#m${i - 1}`, { x: 0 }, { x: -320, duration: PD, ease: "power3.inOut", immediateRender: false }, t);
-      // tap: the button presses + a ripple, then "Zakazano" pops over the booking screen
-      tl.fromTo(`#go${i}`, { scale: 1 }, { scale: 0.93, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.inOut", immediateRender: false }, tp);
-      tl.fromTo(`#rp${i}`, { opacity: 0.55, scale: 0.2 }, { opacity: 0, scale: 2.6, duration: 0.36, ease: "power2.out", immediateRender: false }, tp);
-      // "Zakazano" covers the booking screen in 2 frames (no crossfade / ghosting), then settles
-      tl.fromTo(`#done${i}`, { opacity: 0 }, { opacity: 1, duration: 0, immediateRender: false }, tk);
-      tl.fromTo(`#done${i}`, { y: 30 }, { y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, tk);
-      tl.fromTo(`#cpk${i}`, { opacity: 1 }, { opacity: 0, duration: 0, immediateRender: false }, tk); // the booking screen is gone once "Zakazano" covers it
-      tl.fromTo(`#ck${i}`, { scale: 0.4 }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, tk);
+      const id = ["mz", "ad", "dn"][i], tk = c.ticks[i], dir = i % 2 ? -1 : 1;
+      gsap.set(`#m${i}`, { x: 1080 * dir });
+      tl.fromTo(`#m${i}`, { x: 1080 * dir }, { x: 0, duration: PD, ease: "power3.out", immediateRender: false }, t);
+      if (i) tl.fromTo(`#ms${i - 1}`, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, t + PD - 0.15);
+      // the phone hand gives a small nudge as he confirms (hand + phone move as one group)
+      tl.fromTo(`#mh${i}`, { y: 0 }, { y: -8, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, tk - 0.14);
+      tl.fromTo(`#zn${i}`, { opacity: 0, scale: 0.7, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.7)", immediateRender: false }, tk);
       // life: the head tilts a touch about the neck (the whole head group, face parts move with it)
-      tl.fromTo(`#${id}-head`, { rotation: -1.5, svgOrigin: "540 720" }, { rotation: 1.5, svgOrigin: "540 720", duration: 0.5, repeat: 3, yoyo: true, ease: "sine.inOut", immediateRender: false }, t);
+      const hy = i === 1 ? 170 : 190;
+      tl.fromTo(`#${id}-head`, { rotation: -1.5, svgOrigin: `330 ${hy + 140}` }, { rotation: 1.5, svgOrigin: `330 ${hy + 140}`, duration: 0.55, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, t);
     });
+    tl.fromTo("#mcap", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, c.mcap);
     // back to the beach, wide: the black wipes up, Kenan is asleep and the phone lights up unanswered on the towel
     const s0 = c.sleep - 0.05;
     at("#Rs", { x: 0, y: 0, scale: 1 }, s0); at("#R", { y: 0, clipPath: "inset(0px 0px 0px 0px)" }, s0);
-    at(["#rtowel", "#rptilt", "#rpshadow"], { rotationX: TILT }, s0); at("#rph-host", { rotation: YAW, x: 0 }, s0); at("#rpsh", { rotation: YAW }, s0); at("#towel", { rotation: TYAW }, s0);
+    at(["#rtowel", "#rptilt", "#rpshadow"], { rotationX: TILT }, s0); at("#rph-host", { rotation: YAW, x: 0 }, s0); at(["#rpsh", "#rpglow"], { rotation: YAW }, s0); at("#r-svg2", { x: 0 }, s0); at("#towel", { rotation: TYAW }, s0);
     tl.to("#M", { clipPath: "inset(0px 0px 1920px 0px)", duration: 0.42, ease: "power3.inOut" }, c.sleep);
     at("#M", { autoAlpha: 0 }, c.sleep + 0.45);
     tl.fromTo("#Rs", { scale: 1.0, x: 0, y: 0 }, { scale: 1.1, x: 540 * (1 - 1.1), y: 1150 * (1 - 1.1), duration: 5, ease: "sine.inOut", immediateRender: false }, c.sleep);
@@ -516,6 +536,7 @@
     c.zzz.forEach((t) => {
       bake("#rph-host", t, t + 0.35, (tt) => { const q = tt - t, d = Math.exp(-q * 6); return { rotation: YAW + Math.sin(q * 100) * 2.2 * d, x: Math.sin(q * 120) * 12 * d }; }, 30);
       tl.fromTo("#r-vib", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 1, immediateRender: false }, t);
+      tl.fromTo("#rpglow", { opacity: 0.45 }, { opacity: 0.9, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
     });
   }
 

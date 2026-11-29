@@ -39,13 +39,21 @@
       #SH { z-index: 3; visibility: hidden; } #RP { z-index: 3; visibility: hidden; background: #141414; }
       #seam { position: absolute; left: 0; top: 956px; width: 1080px; height: 8px; background: #141414; z-index: 5; opacity: 0; }
       /* the phone lying on the towel: rig at its centre, host is the 390x844 iPhone */
-      #rphone { position: absolute; left: 805px; top: 1230px; width: 0; height: 0; }
+      /* v4: towel spread on the sand UNDER the lounger (its own layer below the lounger + Kenan); the flat illustrated phone lies on it */
+      #rphone, #rtw { position: absolute; left: 860px; top: 1250px; width: 0; height: 0; }
       #rphone .host, #rp-host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; }
-      /* v2: the phone LIES FLAT on the towel: towel, shadow and phone each sit in their own perspective tilt around the same point */
-      #rphone .tilt { position: absolute; left: 0; top: 0; width: 0; height: 0; }
-      #towel { position: absolute; left: -620px; top: -860px; width: 1240px; height: 1720px; border-radius: 40px;
-        background: repeating-linear-gradient(180deg, #E9525C 0 150px, #F5EEDD 150px 300px); box-shadow: inset 0 0 0 10px rgba(0,0,0,.05); }
-      #rpsh { position: absolute; left: -205px; top: -420px; width: 410px; height: 864px; border-radius: 70px; background: rgba(0,0,0,.32); filter: blur(22px); }
+      #rphone .tilt, #rtw .tilt { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #towel { position: absolute; border-radius: 30px; background: repeating-linear-gradient(90deg, #E9525C 0 170px, #F5EEDD 170px 340px); }
+      #towel::after { content: ""; position: absolute; inset: 0; border-radius: 30px; box-shadow: inset 0 0 0 14px rgba(255,255,255,.18); }
+      /* flat contact shadow (no blur, low opacity, like the umbrella's) + a soft clean screen glow on the towel */
+      #rpsh { position: absolute; left: -207px; top: -436px; width: 414px; height: 872px; border-radius: 66px; background: rgba(60,20,10,.18); }
+      #rpglow { position: absolute; left: -420px; top: -700px; width: 840px; height: 1400px; border-radius: 50%; opacity: 0;
+        background: radial-gradient(closest-side, rgba(255,250,232,.75), rgba(255,250,232,.32) 55%, rgba(255,250,232,0)); }
+      /* the flat phone body (people.js style: one dark fill, a lighter rim tone, one soft highlight strip; no bevel, no glare) */
+      .fbody { position: absolute; left: -16px; top: -16px; right: -16px; bottom: -16px; border-radius: 66px; background: #26262B; box-shadow: inset 0 0 0 5px #3A3A41; }
+      .fbody i { position: absolute; left: 9px; top: 90px; bottom: 90px; width: 9px; border-radius: 5px; background: rgba(255,255,255,.14); }
+      #rph-host .iph.bare .iph-scr { border-radius: 50px; clip-path: inset(0 round 50px); }
+      .fisl { position: absolute; left: 50%; top: 13px; width: 110px; height: 32px; margin-left: -55px; border-radius: 16px; background: #0b0b0b; z-index: 50; }
       #rpwrap { position: absolute; left: 540px; top: 960px; width: 0; height: 0; }
       .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
       .lay { position: absolute; inset: 0; overflow: hidden; }
@@ -69,29 +77,16 @@
       .bub.msg { width: 450px; }
       .bub.msg .who { font-size: 22px; font-weight: 600; color: rgba(20,20,20,.62); margin: 0 0 6px 18px; }
       .bub.msg .tx { padding: 18px 26px 20px; border-radius: 34px 34px 34px 8px; background: #F2F2F7; color: #141414; font-size: 33px; font-weight: 500; line-height: 1.18; letter-spacing: -.5px; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
-      /* v3 montage: full-screen client scenes (1080x1920 panels) pushing in one over the other; #0b0b0b only under the first move */
-      .pan { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; box-shadow: -40px 0 70px rgba(0,0,0,.28); }
-      .pan > svg { position: absolute; left: 0; top: 0; overflow: visible; }
-      .fph { position: absolute; left: 330px; top: 880px; width: 420px; height: 860px; border-radius: 66px; background: #050505;
-        box-shadow: 0 0 0 5px #3a3a3e, 0 40px 80px rgba(0,0,0,.35); overflow: hidden; }
-      .fph .isl { position: absolute; left: 50%; top: 22px; width: 124px; height: 36px; margin-left: -62px; border-radius: 18px; background: #000; z-index: 3; }
-      .fph .scr { position: absolute; inset: 12px; border-radius: 56px; overflow: hidden; background: linear-gradient(180deg, #1d1d1d, #0b0b0b); color: #F2EFE6;
-        font-family: "Plus Jakarta Sans", sans-serif; }
-      .fph .pick, .fph .done { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
-      .fph .pick .h { margin-top: 120px; font-size: 30px; font-weight: 700; opacity: .6; }
-      .fph .pick .sv { margin-top: 44px; font-size: 48px; font-weight: 800; letter-spacing: -1.2px; }
-      .fph .pick .dy { margin-top: 8px; font-size: 36px; font-weight: 600; opacity: .75; }
-      .fph .pick .tm { margin-top: 34px; width: 290px; padding: 20px 0; text-align: center; border-radius: 32px; background: #F2EFE6; color: #141414; font-size: 80px; font-weight: 800; letter-spacing: -2px; }
-      .fph .pick .go { position: absolute; left: 38px; right: 38px; bottom: 96px; height: 116px; border-radius: 38px; background: #515151; overflow: hidden;
-        display: flex; align-items: center; justify-content: center; }
-      .fph .pick .gl { position: relative; font-size: 48px; font-weight: 800; letter-spacing: -1px; }
-      .fph .pick .rp { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: #F2EFE6; opacity: 0; }
-      .fph .done { opacity: 0; background: linear-gradient(180deg, #1d1d1d, #0b0b0b); }
-      .fph .done .ck { margin-top: 150px; width: 160px; height: 160px; border-radius: 50%; background: #F2EFE6; display: flex; align-items: center; justify-content: center; }
-      .fph .done .a { margin-top: 36px; font-size: 58px; font-weight: 800; letter-spacing: -1.6px; }
-      .fph .done .b { margin-top: 18px; font-size: 46px; font-weight: 700; opacity: .9; }
-      .fph .done .c { margin-top: 10px; font-size: 38px; font-weight: 600; opacity: .7; white-space: nowrap; }
-      .fph .done .d { margin-top: 6px; font-size: 72px; font-weight: 800; letter-spacing: -1.5px; }
+      /* v4 (owner mockup photo-143): three stacked 1080x640 client panels, each slides into its slot; a "Zakazano" card pops next to each client */
+      .pan { position: absolute; left: 0; width: 1080px; height: 640px; overflow: hidden; }
+      .pan > svg { position: absolute; left: 0; top: 0; }
+      .mseam { position: absolute; left: 0; width: 1080px; height: 6px; margin-top: -3px; background: #141414; z-index: 5; opacity: 0; }
+      .zn { position: absolute; display: flex; align-items: center; gap: 18px; padding: 16px 28px 16px 16px; transform-origin: 20% 50%; border-radius: 34px; background: #161618; color: #F2EFE6;
+        box-shadow: 0 14px 32px rgba(0,0,0,.28); white-space: nowrap; opacity: 0; font-family: "Plus Jakarta Sans", sans-serif; }
+      .zn .zi { width: 66px; height: 66px; border-radius: 50%; background: #F2EFE6; display: flex; align-items: center; justify-content: center; flex: none; }
+      .zn .zt { font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+      .zn .zb { font-size: 25px; font-weight: 600; letter-spacing: -.4px; opacity: .78; margin-top: 2px; }
+      #mcap { position: absolute; left: 0; right: 0; top: 1150px; display: flex; justify-content: center; z-index: 6; opacity: 0; }
       .callpill { display: inline-block; padding: 1px 9px; border-radius: 12px; background: #34C759; color: #fff; }
       .wave { position: absolute; top: -6px; bottom: -6px; left: 0; width: 140px; z-index: -1; border-radius: 14px; opacity: 0; pointer-events: none;
         background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0)); }
@@ -139,11 +134,12 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="32.894" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.339" data-width="1080" data-height="1920">
       <div id="R" class="cont"><div id="Rs" class="sc"><svg id="r-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
-        <div id="rphone"><div class="tilt" id="rtowel"><div id="towel"></div></div><div class="tilt" id="rpshadow"><div id="rpsh"></div></div><div class="tilt" id="rptilt"><div class="host" id="rph-host"></div></div></div><div id="rfloat"></div></div></div>
+        <div id="rtw"><div class="tilt" id="rtowel"><div id="towel"></div></div></div><svg id="r-svg2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+        <div id="rphone"><div class="tilt" id="rpshadow"><div id="rpglow"></div><div id="rpsh"></div></div><div class="tilt" id="rptilt"><div class="host" id="rph-host"></div></div></div><div id="rfloat"></div></div></div>
       <div id="S" class="cont"><div id="Ss" class="sc"><svg id="s-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="s-bub"></div></div></div>
-      <div id="M" class="cont"><div class="pan" id="m0"></div><div class="pan" id="m1"></div><div class="pan" id="m2"></div></div>
+      <div id="M" class="cont"><div class="pan" id="m0" style="top:0"></div><div class="pan" id="m1" style="top:640px"></div><div class="pan" id="m2" style="top:1280px"></div><div class="mseam" id="ms0" style="top:640px"></div><div class="mseam" id="ms1" style="top:1280px"></div><div id="mcap"><div class="cap">Klijenti zakažu sami.</div></div></div>
       <div id="SH" class="cont"><svg id="sh-svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg></div>
       <div id="RP" class="cont"><div id="rpwrap"><div id="rp-host"></div></div></div>
       <div id="seam"></div>
@@ -174,7 +170,7 @@
       </div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="32.894" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="32.339" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 

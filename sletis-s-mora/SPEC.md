@@ -24,9 +24,9 @@ Type: Plus Jakarta Sans 700–800; hook = big cream-on-ink slabs (96 px) in the 
 OBJECTS:
 - `kr` relaxed Kenan on the lounger (arms behind head, sunglasses, smile); hat over his face when he sleeps; zzz.
 - `ks` stressed Kenan: sitting on the lounger, phone at right ear, left hand on forehead, frown + talking mouth, sweat. Head, phone and hand rotate together.
-- `rphone` the phone LYING FLAT on the striped towel (towel + phone in a CSS 3D tilt, seen from above at an angle, screen up): screen off on frame 0, lights up with a generic incoming call on punch 2, then lock screen with stacking "Novi termin" pushes; `ff0/ff1` big readable copies floating above it in the split frame; top-down (tilt → 0) for the push stack.
+- `rtowel` (v4) the striped towel spread on the sand UNDER the lounger (the lounger + umbrella stand on it). `rphone` the FLAT ILLUSTRATED phone (one dark body, lighter rim, highlight strip, flat contact shadow, soft glow on the towel when lit) LYING FLAT on the towel by the lounger's foot end (towel + phone in a CSS 3D tilt, seen from above at an angle, screen up): screen off on frame 0, lights up with a generic incoming call on punch 2, then lock screen with stacking "Novi termin" pushes; `ff0/ff1` big readable copies floating above it in the split frame; top-down (tilt → 0) for the push stack.
 - `bb0..bb4` generic call cards (name only) and generic messenger bubbles around ks (not WhatsApp/Viber).
-- `m0..m2` (v3) FULL-SCREEN client scenes, 1080×1920 each: Mirza in a café (window, lamp, table + cup), Adnan on the bus (windows, straps, yellow pole), Dino at home on the couch (picture, floor lamp). Each shows us their phone with both hands (thumbs on the front bezel, palms + fingers behind), screen "Brko Barber · service · day · time · Zakaži" → tap → "Zakazano" + service + day + time. `#0b0b0b` only under the first push-in.
+- `m0..m2` (v4, owner mockup `source/photo-143.jpg`): a VERTICAL 3-PANEL SPLIT, three 1080×640 scenes stacked: Mirza at the café table (window, cup), Adnan standing on the bus (left hand on the yellow pole), Dino on the couch. Each holds his phone in his RIGHT hand, back of the phone to us (heel of the palm on our-left edge, four fingers across the back). Panels slide into their slots top → middle → bottom; a dark "Zakazano" card (check circle + booking line, same as the pushes) pops next to each; subtitle "Klijenti zakažu sami." in the dark box on the middle panel; all three hold together, then the wipe to the beach.
 - `kn` Kenan in the shop (poziv-level shop: arch mirror + counter, barber chair, open door with "BRKO BARBER" sign, barber pole, shelf, poster, plant, pendant lamps, plank floor), tanned, shades on his head; walks in toward the camera with a front walk cycle. `RP` Raspored (dizajn.html markup): week strip Pon 19–Sub 24, 8 booked rows, "8 termina · 129 KM".
 - Hook type (two punches), subtitle box, FRIZER CTA (pill, big 3D FRIZER, chip, comment stream), brand close.
 
@@ -44,7 +44,7 @@ SHOTS (by voice line):
   v02  sunset fades in, still on the phone  ·  NAR
   v03  the SPLIT (no labels): top relaxed + two pushes float big, bottom stressed  ·  whoosh
   v04a-c  top grows, camera cranes over the towel phone, one push per "Novi termin." / "I opet." / "I opet."  ·  notification
-  v05a  dive into the dark screen → black; three clients slide in one by one, each phone flips to "Zakazano"  ·  pop per booking
+  v05a  dive into the dark screen → the 3-panel split fills top → middle → bottom, a "Zakazano" card pops next to each client  ·  pop per booking
   v05b  Kenan asleep under a hat, phone lights up unanswered
   v06a  Kenan walks in through the shop door toward us, tanned  ·  door bell
   v06b  Raspored full, stripe over the rows, days flip Pon→Sub  ·  chime, clicks
