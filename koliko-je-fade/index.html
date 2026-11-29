@@ -40,7 +40,36 @@
       #hand-front { z-index: 50; }
       #rig, #rig2 { position: absolute; left: 540px; top: 960px; width: 0; height: 0; }
       /* v2: the client's phone lives in its own room (#client), whipped in over the shop; terracotta case = clearly another phone */
-      #client { position: absolute; inset: 0; z-index: 30; overflow: hidden; visibility: hidden; }
+      #client { position: absolute; inset: 0; z-index: 48; overflow: hidden; visibility: hidden; }
+      /* v6: the night (split: Kenan on the sofa on top, his phone below), the door shot (Dino walks in), the counter insert */
+      #dip { position: absolute; inset: 0; z-index: 46; background: #10151F; opacity: 0; visibility: hidden; }
+      #night { position: absolute; inset: 0; z-index: 47; overflow: hidden; visibility: hidden; }
+      #night-in { position: absolute; inset: 0; opacity: 0; }
+      #night-top { position: absolute; left: 0; top: -60px; width: 1080px; height: 820px; overflow: hidden; }
+      #night-bot { position: absolute; left: 0; top: 760px; width: 1080px; height: 1160px; overflow: hidden; }
+      #rig3, #rig4 { position: absolute; width: 0; height: 0; }
+      #rig3 { left: 540px; top: 590px; }
+      #rig4 { left: 540px; top: 960px; }
+      #rigw3 { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #rig3 .host, #rig4 .host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; }
+      #hand-back3, #hand-front3 { position: absolute; overflow: visible; }
+      #hand-front3 { z-index: 50; }
+      .nb { position: absolute; left: 9px; right: 9px; top: 52px; height: 74px; border-radius: 22px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 12px;
+        background: #34343C; box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.45); font-size: 16px; color: #F2EFE6; z-index: 30; opacity: 0; }
+      .nb b { font-size: 16px; font-weight: 700; }
+      .nb > div { font-size: 18px; }
+      .nb .dav { width: 42px; height: 42px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #141414; }
+      .mb { position: absolute; max-width: 280px; padding: 11px 18px 13px; border-radius: 24px; font-size: 23px; font-weight: 500; line-height: 1.25; }
+      .mb.in { left: 14px; background: #2C2C2F; color: #F2EFE6; border-bottom-left-radius: 8px; }
+      .mb.out { right: 14px; background: #E8C46A; color: #141414; font-weight: 700; border-bottom-right-radius: 8px; opacity: 0; }
+      .kb { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: #1C1C1F; padding: 12px 4px 0; }
+      .kr { display: flex; justify-content: center; gap: 6px; margin-bottom: 11px; }
+      .kk { width: 32px; height: 44px; border-radius: 6px; background: #3A3A3E; color: #F2EFE6; font-size: 19px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+      #entry { position: absolute; inset: 0; z-index: 49; overflow: hidden; visibility: hidden; }
+      #entry svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      #desk { position: absolute; inset: 0; z-index: 49; overflow: hidden; visibility: hidden; }
+      #desk-bg { position: absolute; left: 0; top: 0; }
+      #ph4-shadow { position: absolute; left: -205px; top: -420px; width: 410px; height: 864px; border-radius: 70px; background: rgba(40, 22, 8, 0.45); filter: blur(18px); }
       #client-bg { position: absolute; left: 0; top: 0; }
       #hand-back2, #hand-front2 { position: absolute; overflow: visible; }
       #hand-front2 { z-index: 50; }
@@ -78,7 +107,8 @@
       /* v3: the two story lines are cream boxes (they sit on the ink cape / over dimmed ink bubbles), big */
       .cap-v02 { position: relative; top: 360px; }
       .cap-v05 { position: relative; top: 520px; }
-      .cap.cap-v02, .cap.cap-v05 { background: #F2EFE6; color: #141414; font-size: 84px; letter-spacing: -3px; padding: 24px 46px 30px; border-radius: 44px; max-width: 980px; white-space: nowrap; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
+      .cap-v02b { position: relative; top: 42px; }
+      .cap.cap-v02, .cap.cap-v02b, .cap.cap-v05 { background: #F2EFE6; color: #141414; font-size: 84px; letter-spacing: -3px; padding: 24px 46px 30px; border-radius: 44px; max-width: 980px; white-space: nowrap; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
       .cap { max-width: 760px; padding: 20px 36px 22px; border-radius: 34px; background: #141414; color: #F2EFE6; text-align: center;
         font-size: 60px; font-weight: 800; letter-spacing: -1.6px; line-height: 1.14; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
 
@@ -123,7 +153,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="28.956" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.511" data-width="1080" data-height="1920">
       <div id="cam">
         <div id="shop"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
         <div id="rig"><div id="rigw">
@@ -140,6 +170,26 @@
           <div class="host" id="ph2-host"></div>
           <svg id="hand-front2" style="left:0;top:0" width="1" height="1"></svg>
         </div></div>
+      </div>
+
+      <div id="dip"></div>
+      <div id="night"><div id="night-in">
+        <div id="night-top"><svg id="night-svg" width="1080" height="860" viewBox="0 0 1080 860"></svg></div>
+        <div id="night-bot"><svg id="night-bg2" width="1080" height="1160" viewBox="0 0 1080 1160" style="position:absolute;left:0;top:0"></svg>
+          <div id="rig3"><div id="rigw3">
+            <svg id="hand-back3" style="left:0;top:0" width="1" height="1"></svg>
+            <div class="host" id="ph3-host"></div>
+            <svg id="hand-front3" style="left:0;top:0" width="1" height="1"></svg>
+          </div></div>
+        </div>
+        <div style="position:absolute;left:0;right:0;top:756px;height:8px;background:#0b0b0b"></div>
+      </div></div>
+
+      <div id="entry"><svg id="entry-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="dino-bub" class="bub"><span></span></div></div>
+
+      <div id="desk"><svg id="desk-bg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+        <div id="rig4"><div id="ph4-shadow"></div><div class="host" id="ph4-host"></div></div>
+        <svg id="desk-fg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;pointer-events:none"></svg>
       </div>
 
       <div id="bubbles"></div>
@@ -173,7 +223,7 @@
       </div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="28.956" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="39.511" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 

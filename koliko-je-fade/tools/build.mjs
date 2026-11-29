@@ -356,7 +356,8 @@ function place(file, at, vol, maxDur = Infinity, fadeOut = 0.05, bufL = fxL, buf
   }
 }
 const cueT = (c) => { const v = typeof c === "number" ? c : cues[c]; if (!Number.isFinite(v)) throw new Error(`unknown cue "${c}"`); return v; };
-for (const [cue, file, off, vol, peak] of Z.sfx || []) place(file, cueT(cue) + off - peak + F1, vol);
+// v6: optional 6th field = playback rate (pitch), e.g. the door bell is the chime ×1.5
+for (const [cue, file, off, vol, peak, rate = 1] of Z.sfx || []) place(file, cueT(cue) + off - peak / rate + F1, vol, Infinity, 0.05, fxL, fxR, false, rate);
 for (const [list, file, vol, peak, jit = 0] of Z.sfxLists || []) {
   if (!Array.isArray(cues[list])) throw new Error(`sfxLists: cue "${list}" is not a list`);
   // v3: optional ±jit playback-rate variation per hit (seeded pattern, so builds are identical)
@@ -473,9 +474,10 @@ if (M.synth) {
        E  brand: resolves on F (marimba roll, bells, pad, bass) under the logo. Never drops out at a cut; ducked under the voice. */
   const B = 60 / (M.bpm || 108), SW = 0.52;
   const nb = (t) => Math.round(t / B);
-  const relB = nb(cues.release ?? 0), dropB = nb(cues.phoneIn ?? cues.release ?? 0), liftB = nb(cues.rowIn ?? Infinity), ctaB = nb(cues.cta ?? Infinity);
+  // v6: K (break) runs release → nightIn, N (night: filtered, softer, still moving) nightIn → drop (the whip into the fix)
+  const relB = nb(cues.release ?? 0), nightB = nb(cues.nightIn ?? cues.release ?? 0), dropB = nb(cues.drop ?? cues.phoneIn ?? cues.release ?? 0), liftB = nb(cues.rowIn ?? Infinity), ctaB = nb(cues.cta ?? Infinity);
   const endB = Number.isFinite(cues.brand) ? nb(cues.brand) : Math.floor(TOTAL / B);
-  const fills = [cues.whipIn, cues.whipBack].filter(Number.isFinite).map((w) => w + (cues.whipD ?? 0.42) * 0.55); // the whips "land" here
+  const fills = [cues.whipBack].filter(Number.isFinite).map((w) => w + (cues.whipD ?? 0.42) * 0.55); // the whips "land" here
   const HOOK_CH = [[38, [62, 65, 69]], [34, [62, 65, 70]], [33, [61, 64, 69]]]; // Dm Bb A
   const CH = [[41, [65, 69, 72]], [38, [62, 65, 69]], [34, [62, 65, 70]], [36, [64, 67, 72]]];   // F Dm Bb C
   // the hook: 16 eighths per 2 bars (null = rest); A over F–Dm, B over Bb–C
@@ -496,10 +498,20 @@ if (M.synth) {
       // the snare build: 8ths, then 16ths, crescendo, into the release
       const into = relB - b;
       if (into <= 4) { const n = into <= 2 ? 4 : 2; for (let k = 0; k < n; k++) { const q = (b + k / n - (relB - 4)) / 4; snare(tt + k * B / n, 0.25 + 0.75 * q * q); } }
-    } else if (b < dropB) {                                 // ---- K: the break ("Deseti put danas.")
-      if (b === relB) { pad(tt, (dropB - relB) * B - 0.1, [58, 62, 65, 69], 1400, 1.6, 0.05, 0.5); upright(tt, (dropB - relB) * B - 0.05, 34, 0.8); }
+    } else if (b < nightB) {                                // ---- K: the break ("Deseti put danas.")
+      if (b === relB) { pad(tt, (nightB - relB) * B + 0.3, [58, 62, 65, 69], 1400, 1.6, 0.05, 0.5); upright(tt, (nightB - relB) * B - 0.05, 34, 0.8); }
       [0, 0.5].forEach((o) => brush(tt + o * B, 0.6, 0.07));
-      if (b === dropB - 1) { pluck(tt + 0.5 * B, 72, 0.7, 0.2); pluck(tt + 0.75 * B, 76, 0.75, 0.2); }
+    } else if (b < dropB) {                                 // ---- N: the night (filtered, softer, still moving: never a dropout)
+      const r = b - nightB, bar = Math.floor(r / 4), pos = r % 4, [root, notes] = [[38, [62, 65, 69]], [34, [62, 65, 70]]][bar % 2];
+      if (r === 0) pad(tt, (dropB - nightB) * B, [50, 57, 62, 65], 900, 1.5, 0.4, 0.6);
+      if (pos === 0 || pos === 2) kick(tt, 0.55);
+      if (pos === 1 || pos === 3) brush(tt, 1.0, 0.12);    // a soft brush where the claps were
+      for (let k = 0; k < 4; k++) brush(tt + k * B / 4, k === 2 ? 0.55 : 0.3, 0.05);
+      [0, 0.5].forEach((o) => pbass(tt + o * B, B * 0.4, root + (o ? 12 : 0), 0.8, 320));
+      stab(tt + SW * B, B * 0.3, notes, 0.8, 700);
+      [0, 1].forEach((k) => { const m = MA[(r * 2 + k) % 16]; if (m) pluck(tt + (k ? SW : 0) * B, m - 12, 0.45, -0.15, 700); });
+      // the last beat before the drop: a tom fill into the whip, then the C–E pickup
+      if (b === dropB - 1) { [0, 1, 2, 3].forEach((k) => tom(tt + k * B / 4, [196, 165, 131, 110][k], 0.6 + 0.1 * k, 0.3 - 0.2 * k)); pluck(tt + 0.5 * B, 72, 0.6, 0.2); pluck(tt + 0.75 * B, 76, 0.65, 0.2); }
     } else {                                                // ---- G / P / C: the groove from the drop on
       const big = b >= liftB, cta = b >= ctaB;
       const s0 = big ? (cta ? ctaB : liftB) : dropB, r = b - s0;   // each section restarts the 4-bar phrase on its downbeat

@@ -23,6 +23,7 @@ window.Z = {
     sreckoLow: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+20%", pitch: "-8Hz" },
     sreckoHi: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+22%", pitch: "+7Hz" },
     sophie: { provider: "edge", id: "sr-RS-SophieNeural", rate: "+20%" },
+    dino: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+6%", pitch: "-3Hz" },   // v6: Dino walks in (stand-in)
     nicholasHi: { provider: "edge", id: "sr-RS-NicholasNeural", rate: "+24%", pitch: "+6Hz" },
     goranHi: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+26%", pitch: "+5Hz" },
     gabrijelaHi: { provider: "edge", id: "hr-HR-GabrijelaNeural", rate: "+26%", pitch: "+8Hz" },
@@ -45,14 +46,21 @@ window.Z = {
     { id: "q9", who: "goranHi", gap: -0.72, pan: -0.7, vol: 0.85, duck: -5, cutAt: "release", say: "Cijena za bradu?", noCap: true },
     { id: "q10", who: "gabrijelaHi", gap: -0.78, pan: 0.2, vol: 0.9, duck: -5, cutAt: "release", say: "Koliko je fade?!", noCap: true },
     { id: "v02", who: "nar", gap: -0.82, vol: 1.25, say: "Deseti put danas." },  // cuts through the pile-up: hard release (louder than the chaos)
-    { id: "v03", who: "nar", gap: 0.12, say: "U Chairu je cijena već tu.", noCap: true },
-    { id: "v03b", who: "nar", gap: 1.3, say: "Uz svaku uslugu.", noCap: true },   // v3: own line, lands on the client's price row (punch-in)
-    { id: "v04", who: "nar", gap: 1.1, say: "Klijent vidi, zakaže, dođe.", noCap: true },
-    { id: "v05", who: "nar", gap: 1.72, duck: -4, say: "Ti samo šišaš." },   // v4: tighter (was 2.3); tuned so "šišaš" sits on a beat
-    { id: "v06", who: "nar", gap: 0.46, say: "Hoćeš li je za svoj salon?", noCap: true },   // v4: tighter (was 1.2)
+    // v6 (owner R5: "made just to show the CTA, the story is too short"): a real middle. THE COST — the questions follow him home.
+    { id: "v02b", who: "nar", gap: 0.22, say: "A navečer, opet isto." },
+    // THE FIX — one continuous thought, no dead pauses (≤ 0.35 s between lines); the visuals keep moving under the voice
+    { id: "v03", who: "nar", gap: 2.75, say: "U Chairu su usluge i cijene već na profilu.", noCap: true },
+    { id: "v04", who: "nar", gap: 0.05, say: "Klijent vidi cijenu i zakaže.", noCap: true },
+    { id: "v04b", who: "nar", gap: 0.05, say: "Tebi stigne termin… i on dođe.", noCap: true },
+    // THE PAYOFF IN THE STORY — Dino walks in already knowing what he booked (customer speech, his bubble carries it)
+    { id: "dino", who: "dino", gap: 1.1, vol: 1.05, say: "Fade i brada, zakazao sam.", noCap: true },
+    // CALM AFTER — the day goes by: Raspored fills by itself, the phone stays quiet
+    { id: "v05a", who: "nar", gap: 1.25, say: "Bez pitanja. Bez poruka.", noCap: true },
+    { id: "v05", who: "nar", gap: 1.435, duck: -4, say: "Ti samo šišaš." },
+    { id: "v06", who: "nar", gap: 0.46, say: "Hoćeš li je za svoj salon?", noCap: true },
     { id: "v07", who: "nar", gap: 0.15, say: "Pošalji nam frizer u di-em… | i dobij je besplatno!", noCap: true },
   ],
-  maxLength: 36,
+  maxLength: 46,
   endHold: 1.6,
   endSeconds: 3.4,
 
@@ -76,36 +84,54 @@ window.Z = {
     c.dmsBuzz = c.dms.filter((_, i) => i % 2 === 0 && i);  // a haptic on every second DM only (no machine-gun)
     c.release = snap(L.s("v02") - 0.04, 0);   // the narrator cuts through on the beat: shake stops, client voices cut, clipper stops
     c.capV02 = L.s("v02");
-    // 2. push into Kenan's phone: the DM lock screen unlocks into Raspored; four bubbles fly into their prices (the rest dissolve)
-    c.pushD = 1.0;
-    c.phoneIn = snap(L.e("v02") - 0.45, L.e("v02") - 0.6);
-    c.unlock = c.phoneIn + 0.35;
-    c.lift1 = c.phoneIn;
-    const a0 = Math.max(L.w("v03", "cijena") - 0.05, c.phoneIn + c.pushD + 0.05);
-    c.answers = [0, 1, 2, 3].map((i) => a0 + i * B / 2);       // 8th notes at 108 BPM, one pop each
-    // 3. whip to a CLIENT's phone: home punches in on "Usluge i cijene" on "uz svaku uslugu", service step, "Zakazano"
+    // 2. v6 THE COST: the lights go out in the shop (dip to night blue), Kenan at home on the sofa, 22:41. Split frame: him on
+    // top, his phone below. Two more DMs drop in on the words, he types the same answer again, sends, and the next one lands.
+    c.nightIn = L.s("v02b") - 0.4;       // the shop darkens (0.35 s), then the night fades up (0.35 s)
+    c.nightUp = c.nightIn + 0.25;
+    c.nDms = [L.w("v02b", "navečer") + 0.25, L.w("v02b", "isto") - 0.05];
+    c.nKeys = [...Array(10)].map((_, i) => L.e("v02b") + 0.1 + i * 0.075);   // "Fade 15 KM"
+    c.nSend = c.nKeys[9] + 0.3;
+    c.nReply = c.nSend + 0.55;            // …and the next one already lands
+    c.sigh = c.nReply + 0.3;
+    c.nDmsAll = [...c.nDms, c.nReply];
+    // 3. THE FIX: whip to the CLIENT's phone on "Chairu"; punch in on "Usluge i cijene" while it is said; service step on
+    // "cijenu"; tap "Nastavi" on "zakaže" → "Zakazano"
     c.whipD = 0.42;
-    c.whipIn = Math.max(L.s("v03b") - c.whipD - 0.45, c.answers[3] + 0.8);
+    c.whipIn = Math.max(L.s("v03") - 0.25, c.sigh + 0.75);
+    c.drop = c.whipIn + c.whipD * 0.55;   // music: the groove drops where the whip lands
     c.punch = c.whipIn + c.whipD - 0.02;
     c.punchD = 0.5;
-    c.homeStripe = Math.max(c.punch + c.punchD - 0.05, L.w("v03b", "svaku") - 0.1);
-    c.punchOut = c.homeStripe + 1.3;
+    c.homeStripe = Math.max(c.punch + c.punchD - 0.05, L.w("v03", "usluge") - 0.05);
+    c.punchOut = Math.max(c.homeStripe + 1.0, L.e("v03") - 0.3);
     c.tapZakazi = c.punchOut + 0.45;
     c.service = c.tapZakazi + 0.2;
-    c.svcStripe = Math.max(c.service + 0.45, L.w("v04", "vidi") - 0.15);
+    c.svcStripe = Math.max(c.service + 0.45, L.w("v04", "cijenu") - 0.15);
     c.tapNastavi = Math.max(L.w("v04", "zakaže") - 0.05, c.svcStripe + 0.75);
     c.done = c.tapNastavi + 0.2;
-    c.doneStripe = Math.max(c.done + 0.4, L.w("v04", "dođe") - 0.1);
-    // 4. whip back to Kenan's phone: "Novi termin" lands on his lock screen, the camera pushes onto it
-    c.whipBack = c.doneStripe + 0.45;   // v4: tighter (was +0.55)
+    c.doneStripe = c.done + 0.4;
+    // 4. whip back to Kenan's phone on "Tebi stigne termin": "Novi termin" lands, the camera pushes onto it
+    c.whipBack = Math.max(c.doneStripe + 0.45, L.s("v04b") - 0.2);
     c.notif = c.whipBack + c.whipD - 0.05;
     c.notifStripe = c.notif + 0.4;
-    // 5. pull back to the shop on a downbeat: the phone goes down out of frame, calm, music lifts big
-    c.pullBack = snap(c.notifStripe + 0.45, c.notifStripe + 0.35);   // v4: tighter (was +0.75)
-    c.pullD = 0.7;
-    c.capV05 = Math.max(c.pullBack + 0.3, L.s("v05") - 0.05);   // v4: the line starts on the pull-back
+    // 5. THE PAYOFF IN THE STORY: on "dođe" the shop bell rings, we turn to the door, Dino walks in and says it himself
+    c.bell = Math.max(L.w("v04b", "dođe") - 0.05, c.notifStripe + 0.8);   // "Novi termin" stays readable ≥ 1.1 s before we turn
+    c.door = c.bell - 0.05; c.doorD = 0.6;
+    c.walk = c.bell + 0.35; c.walkEnd = Math.max(c.walk + 1.2, L.s("dino") + 0.4);
+    c.dinoSays = L.s("dino");
+    c.swapDino = c.door + c.doorD + 0.1;  // Mirza → Dino in the chair while the shop is off screen
+    c.dinoExit = L.e("dino") + 0.02;      // he walks on, out of frame right, toward the chair (never two Dinos on screen)
+    c.toChair = c.dinoExit + 0.5;         // turn back: Dino in the chair, Kenan nods in the mirror and starts
+    c.nod = c.toChair + c.doorD - 0.05;
+    c.cutOn = c.toChair + 0.35;
+    // 6. CALM AFTER: "Bez pitanja." on the chair (he just starts cutting); on "Bez poruka." tilt down to the counter: Kenan's
+    // phone lies quiet, Raspored fills row by row, the light warms; a light pass on Dino's booking, then back up on the payoff
+    c.deskD = 0.55; c.deskIn = Math.max(L.w("v05a", "poruka") - 0.75, c.toChair + 0.6 + 1.3);
+    c.rows = [0, 1, 2, 3].map((i) => c.deskIn + c.deskD + 0.05 + i * 0.36);
+    c.pullBack = Math.max(snap(L.s("v05") - 0.4, 0), c.rows[3] + 0.75);   // tilt back up to the chair on a downbeat; music lift
+    c.pullD = 0.6;
+    c.capV05 = Math.max(c.pullBack + 0.35, L.s("v05") - 0.05);
     c.snip = L.w("v05", "šišaš");             // a clean clipper pass on the word
-    c.rowIn = c.pullBack;                     // music: the big lift lands with the pull-back (beat)
+    c.rowIn = c.pullBack;                     // music: the big lift lands with the tilt back up (beat)
     // 6. CTA (DMs) straight after the payoff, crossfaded
     c.cta = snap(L.e("v05") + 0.3, L.e("v05") + 0.2);   // v4: the payoff lands, then straight into the CTA (was +0.9: dead gap)
     c.free = c.cta + 0.3;   // the kicker flips in once the dark ground is down (no shop showing through)
@@ -122,20 +148,24 @@ window.Z = {
 
   /* ---------- 5. sound effects ---------- */
   sfx: [
+    ["nSend", "pop.mp3", 0, 0.22, 0.12],          // his answer goes out (soft)
     ["whipIn", "whoosh-short.mp3", 0.05, 0.22, 0.162],
     ["tapZakazi", "click-soft.mp3", 0, 0.7, 0.073],
     ["tapNastavi", "click-soft.mp3", 0, 0.7, 0.073],
     ["whipBack", "whoosh-short.mp3", 0.05, 0.22, 0.162],
     ["notif", "notification.mp3", 0, 0.5, 0],     // the barber's push lands: one sound
+    ["bell", "chime.mp3", 0, 0.3, 0.05, 1.5],     // v6: the shop door bell (chime, pitched up ×1.5 so it is not the logo chime)
     ["cta", "whoosh-short.mp3", 0.1, 0.3, 0.162],
     ["post", "pop.mp3", 0, 0.4, 0.12],
     ["endWord", "chime.mp3", 0, 0.42, 0.42],
   ],
-  ambience: [["shop-ambience.mp3", "hookIn", "whipIn", 0.6], ["clipper.mp3", "hookIn", "release", 1.3],
-    ["shop-ambience.mp3", "whipBack", "cta", 0.45], ["clipper.mp3", "pullBack", "cta", 1.0]],
-  // [cue list, file, vol, peak, rate jitter ±] — v3: no pops on the client voices (the bubble lands on the voice), haptic on
-  // every second DM only, four answer pops with ±6 % pitch jitter so they are not one sample machine-gunned
-  sfxLists: [["dmsBuzz", "haptic.wav", 0.16, 0], ["answers", "pop.mp3", 0.3, 0.12, 0.06], ["keys", "key-press.mp3", 0.3, 0]],
+  ambience: [["shop-ambience.mp3", "hookIn", "nightIn", 0.6], ["clipper.mp3", "hookIn", "release", 1.3],
+    ["room-night.wav", "nightIn", "whipIn", 0.5],
+    ["shop-ambience.mp3", "whipBack", "cta", 0.45], ["clipper.mp3", "cutOn", "cta", 0.9]],
+  // [cue list, file, vol, peak, rate jitter ±] — haptic on every second hook DM; the night DMs buzz once each; keys; soft pops
+  // as Raspored fills (quiet: the calm beat)
+  sfxLists: [["dmsBuzz", "haptic.wav", 0.16, 0], ["nDmsAll", "haptic.wav", 0.14, 0], ["nKeys", "key-press.mp3", 0.22, 0, 0.04],
+    ["rows", "pop.mp3", 0.16, 0.12, 0.06], ["keys", "key-press.mp3", 0.3, 0]],
 
   /* ---------- 6. look + copy ---------- */
   colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", warm: "#AFC4A3" },
@@ -149,7 +179,12 @@ window.Z = {
   dms: [["Adnan", "Koliko je fade?"], ["Edin", "Brate, koliko brada?"], ["Tarik", "Cijena za skin fade?"], ["Haris", "Koliko šišanje?"],
     ["Faruk", "Fade + brada koliko?"], ["Emir", "Imaš li danas? Koliko fade?"], ["Senad", "Koliko je klasično?"], ["Dino", "Koliko je fade i brada?"],
     ["Mirza", "Koliko je fade??"], ["Edin", "???"]],
-  kenanSays: "Petnaest.",   // v4: Kenan's own answer bubble (his board: Fade 15 KM)
+  kenanSays: "Petnaest.",
+  // v6 the night (customer speech in a generic messenger, not app copy): an open thread with Haris, two banners from others on
+  // the words, his typed answer, and the next one already landing
+  night: { clock: "22:41", thread: "Haris", first: "Koliko je fade?", banners: [["Edin", "Koliko brada?"], ["Tarik", "A za dijete?"]],
+    type: "Fade 15 KM", reply: ["Emir", "Koliko je fade?"] },
+  dinoSays: "Fade i brada, zakazao sam.",   // v6: his own line, a bubble at the door (customer speech)   // v4: Kenan's own answer bubble (his board: Fade 15 KM)
   app: { clock: "12:10" },   // v3: Raspored "SAD" sits at 12:00, client home "Prvi slobodan: danas u 15:30",
   push: { title: "Novi termin", body: "Dino: Fade + brada, pet 9.10. u 17:30" },
   endCard: { word: "Chairo", lines: ["Cijena uz svaku uslugu.", "Ti samo šišaš."], url: "chairo.app", drawDuration: 1.0, drawStagger: 0.07 },

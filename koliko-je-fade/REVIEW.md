@@ -3,6 +3,70 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 5 · 2026-11-29 · owner notes on renders/v5-final.mp4
+
+**Your notes:**
+- "U Chairu je cijena već tu": weird pause before the next line and again after it; feels misplaced, tighten.
+- The whole video feels weird, like it was made just to show the CTA at the end; the actual story is too short. OK to make the film longer.
+
+**Orchestrator's diagnosis:** the film has a hook and a CTA but no middle. Missing: (1) the cost, i.e. the questions follow him home at night; (2) the payoff in the story, i.e. the client actually walks in already knowing what he booked, with no price talk; (3) a "day goes by calm" beat before "Ti samo šišaš". The voice runs as one continuous thought, no dead pauses.
+
+**Changed:** (v6 → `renders/v6.mp4`, delivery `renders/v6-final.mp4`, 39.51 s; was 28.96)
+- A real middle. Hook, release, music, client phone, DM CTA with floating pills and the logo close stay as they were.
+- THE COST (7.45–12.4): on "A navečer, opet isto." the shop's lights go out (a 0.3 s dip to night blue, then the night fades up). The frame splits, with the seam at y 760. On top, Kenan sits on the sofa at home (people.js, the mustard shirt from the mirror, a dim warm lamp, the moon, his phone's light on his face, his eyes on the phone). Below, his phone is in his left hand at 22:41 with a generic messenger thread ("Haris · Koliko je fade?"). Banners from Edin ("Koliko brada?") and Tarik ("A za dijete?") drop in on the words. He types "Fade 15 KM" again letter by letter and sends it. Emir's "Koliko je fade?" lands straight away, and he closes his eyes and sighs (head drops, brows lift, shoulders sink, the phone sinks). The cream caption sits on the seam. Room-night ambience runs under it.
+- THE FIX is one thought with no dead pauses: "U Chairu su usluge i cijene već na profilu." → "Klijent vidi cijenu i zakaže." → "Tebi stigne termin… i on dođe." The lines start 0.05 s apart, and the measured silences between them are 0.31 s and 0.33 s (target ≤ 0.35). The punch-in lands on "usluge i cijene" with a light 0.8 s pass (no held band). Then the service step comes on "cijenu", "Nastavi" on "zakaže", then "Zakazano". "Novi termin" lands on "termin" and is held 1.2 s before the turn.
+  - Deviation from the brief: "Tebi stigne termin" was added so the voice covers "Novi termin" instead of a pause.
+- The Raspored "answers" bubble flight is removed. After the release the hook bubbles fade out as the lights go out.
+- THE PAYOFF IN THE STORY (19.06–22.6): the shop bell rings (chime ×1.5, one sound) and we turn left to the door. The door swings open on its hinge and Dino walks in toward us. He is the client from the phone: denim, the same skin as the hand, curly hair, a beard. He moves with a bob and sway, and his legs stay behind the foreground counter. He says "Fade i brada, zakazao sam." himself (stand-in Srećko, his mouth opens on the vowels, cream bubble), then walks on out of frame toward the chair. There is no price talk.
+- CALM AFTER: we turn back to the chair. Dino sits in the cape now (swapped while off screen; never two Dinos on screen). Kenan in the mirror is calm, nods and smiles, and the clipper starts on "Bez pitanja.". On "Bez poruka." the camera tilts down to the counter. Kenan's phone lies there quietly (top-down, full phone with margin) on Raspored, now "Petak, 9. oktobar" to match Dino's booking, with the "SAD" pill hidden. The four afternoon rows land one by one with a soft pop each, the status clock runs 17:31 → 19:40, a sun patch slides across, and a light pass goes over Dino's row. The shop is warmer when we tilt back up.
+- "Ti samo šišaš.": the tilt back lands on a beat (27.22) with the music lift, and "šišaš" + the clipper pass fall on beat 50 (27.78). The CTA follows 0.3 s after the line, as in v5.
+- Music (`tools/build.mjs`): a new N section for the night. It is a filtered, softer Dm–Bb groove that never drops out: kick 1+3, brushes, low-pass bass and stabs, the motif low and dark, and a pad. A tom fill and the C–E pickup lead into the drop at the whip. The groove runs from the fix through the door, chair and counter, the payoff is biggest, and the CTA and end are as in v5. `sfx` takes an optional 6th field, the playback rate (used for the bell).
+- Copy: `NARACIJA.md` and `config.js vo[]` (new lines v02b, v04b, dino, v05a; v03 and v04 rewritten); `SPEC.md` SHOTS, OBJECTS and QA for v6.
+
+**Built / measured:**
+- 39.51 s · −14.0 LUFS · true peak −1.4 dBTP (final file). `npm run check`: 0 errors. Warnings: the night keyboard keys and the hook DM cards sit in the platform bottom safe zone, and the two short pile-up bubbles flag line_unread (texture, as before).
+- 1080×1920 H.264 30 fps + AAC 48 kHz stereo, 20.8 MB, moov first (`final.mjs` +faststart).
+- Frame-diff audit over 1186 frames:
+  - 0 one-frame flashes.
+  - The big frame-to-frame changes are all continuous moves: release 6.1, dip 7.7, whip 12.6, punch 13.0, punch-out 14.8, whip back 17.7, banner push 18.0, door turn 19.3, turn to chair 22.9, tilt down 24.8, tilt up 27.5, CTA 29.1.
+  - 32 "near-black" frames (mean < 22/255). All of them are the CTA's dark #141414 ground in the moments when it carries little: kicker in 29.3, kicker out before the thread 30.5–30.6, 32.8, and FRIZER clearing before the chair draws 35.9–36.0. These are the same moments as v5, shifted by +0.56 s.
+- Contact sheets at 4 fps of every new section (night 7.3–12.6, door + chair + counter 18.5–27.7, banner hold 17.8–20.0) plus key frames of the app part, hook and CTA (`snaps/v6-*`). Fixed from what they showed:
+  - The keyboard was up from the start.
+  - The phone top was hidden under the caption, so the seam moved to y 760.
+  - The phone light and lamp were hard discs; they are soft radial gradients now.
+  - A lump-shaped arm was removed.
+  - Two Dinos were on screen during the turn back. He now walks out of frame first.
+  - The counter clock lost its first digit.
+  - The "SAD" pill at 12:00 is hidden in the evening.
+  - "Novi termin" was on screen only 0.35 s before the door; the turn now waits for 0.8 s after the pass.
+- Voice gaps in the app part (vo stem, silencedetect −40 dB): v03 → v04 0.31 s, v04 → v04b 0.33 s. "Tebi stigne termin… i on dođe" has no internal pause over 0.15 s.
+- Music stem per section (after the duck, integrated):
+
+  | Section | Time | Music | Full mix |
+  |---|---|---|---|
+  | H | 0–6.1 | −25.2 | −12.0 |
+  | K | 6.1–7.45 | −33.0 | −12.3 |
+  | N night | 7.45–12.4 | −25.2 | −16.4 |
+  | G app | 12.4–17.5 | −31.2 | −14.1 |
+  | G banner + door | 17.5–22.6 | −26.6 | −14.3 |
+  | G chair + counter | 22.6–27.2 | −25.0 | −15.8 |
+  | P | 27.2–28.9 | −22.2 | −12.0 |
+  | C | 28.9–36.1 | −23.4 | −13.8 |
+  | E | 36.1–39.5 | −22.5 | −17.3 LUFS |
+
+  The lowest momentary reading after 1 s is −38.4 LUFS, under Dino's line (−11 dB duck). It never drops to silence at a cut.
+
+**Not verified:** sound is measured, not heard:
+- whether the night section reads as "softer but still moving" (its integrated level equals the hook, but it is low-passed and has no claps);
+- the bell (the chime pitched ×1.5) as a shop-door bell;
+- the stand-in Srećko as Dino ("zakazao sam" in a hr voice);
+- the edge-tts "…" in "Tebi stigne termin… i on dođe";
+- the soft pops on the counter rows.
+
+Kenan's nod in the mirror is small (7 px) and was seen only on stills. The walk was checked at 4 fps, not frame by frame.
+
+**Weakest shot:** the door walk-in (19.1–22.6). Dino is a stiff standing figure that slides forward with a bob, because the counter hides his legs. It reads as walking at a glance but has no real step. Also, the 1.45 s on the counter after "Bez poruka." (25.9–27.2) has no voice; it is carried by the last row landing and the pass on Dino's row, then the tilt up.
+
 ## Round 4 · 2026-11-29 · renders/v5-final.mp4
 
 **Your notes:** "Uz svaku uslugu" at ~0:11: the white highlight is too much; it should be like before, a white span passing left → right just to point at it, not a full held highlight (looked bad).

@@ -47,6 +47,7 @@
       <path id="kn-sweat" d="M338 246 C331 263 326 273 326 281 C326 289 331 294 338 294 C345 294 350 289 350 281 C350 273 345 263 338 246 Z" fill="#DDEFF7" stroke="#6E98AE" stroke-width="2.5" opacity="0"/>
     </g><rect x="168" y="108" width="544" height="944" fill="#C9D6CC" opacity=".16"/></g>`;
   const KEN = { skin: ["#E3BE9E", "#BF9373"] };
+  const DINO = { skin: ["#D9A47F", "#AE7652"], hair: "curly", hairColor: ["#2E241C", "#16100B"], iris: "#3B2A20", beard: true };   // v6: the client (same skin + denim as the hand on the client's phone)
   const MIRZA = { skin: ["#EBC7A8", "#C99B7A"], hair: "crop", hairColor: ["#3A2B22", "#1A120D"], iris: "#3E2C20", beard: true };
   {
     const bottle = (x, top, col, h) => `<rect x="${x}" y="${top - h}" width="44" height="${h}" rx="10" fill="${col}"/><rect x="${x + 14}" y="${top - h - 26}" width="16" height="28" rx="4" fill="${col}"/><rect x="${x + 11}" y="${top - h - 36}" width="22" height="12" rx="4" fill="#2A2A2A"/><rect x="${x + 6}" y="${top - h * 0.62}" width="32" height="${h * 0.3}" rx="4" fill="#F2EFE6" opacity=".85"/>`;
@@ -67,6 +68,8 @@
       <path d="M${HX - 150} ${HY + 260} C${HX - 190} ${HY + 500} ${HX - 200} ${HY + 700} ${HX - 210} ${HY + 1400} M${HX + 120} ${HY + 280} C${HX + 150} ${HY + 520} ${HX + 170} ${HY + 760} ${HX + 190} ${HY + 1400} M${HX - 20} ${HY + 300} C${HX - 30} ${HY + 600} ${HX - 20} ${HY + 900} ${HX - 10} ${HY + 1400}" stroke="#000" stroke-opacity=".5" stroke-width="10" fill="none" stroke-linecap="round"/>
       <path d="M${HX - 260} ${HY + 260} C${HX - 300} ${HY + 380} ${HX - 320} ${HY + 600} ${HX - 330} ${HY + 1400}" stroke="#fff" stroke-opacity=".08" stroke-width="24" fill="none"/>`;
     s += People.face(Object.assign({ id: "mz", cx: HX, cy: HY, s: HS, mouth: "neutral", neck: 120 }, MIRZA));
+    // v6: Dino takes the chair after he walks in (swapped while the shop is off screen; never two of anyone on screen)
+    s += People.face(Object.assign({ id: "dn", cx: HX, cy: HY, s: HS, mouth: "neutral", neck: 120 }, DINO));
     s += `<path d="M${HX - 74} ${HY + 150} Q${HX} ${HY + 190} ${HX + 74} ${HY + 150} L${HX + 78} ${HY + 178} Q${HX} ${HY + 222} ${HX - 78} ${HY + 178} Z" fill="#F7F4EC"/>`;
     // Kenan's right arm with the clippers at Mirza's temple (mustard shirt)
     s += `<g id="clip-arm">
@@ -81,6 +84,7 @@
         <path d="M688 500 C662 506 652 530 668 548" stroke="${KEN.skin[0]}" stroke-width="28" fill="none" stroke-linecap="round"/>
         <path d="M700 532 C680 544 678 566 698 578" stroke="${KEN.skin[0]}" stroke-width="26" fill="none" stroke-linecap="round"/>
         <path d="M748 474 C720 440 690 424 664 426" stroke="${KEN.skin[0]}" stroke-width="30" fill="none" stroke-linecap="round"/></g>`;
+    s += `<rect id="shop-warm" width="1080" height="1920" fill="#F2A65A" opacity="0"/>`;   // v6: later in the day, warmer light
     $("#shop-svg").innerHTML = s;
     // v4 (owner: "sweat drops, hair etc. must move with the head"): the sweat drop lives INSIDE #kn-head, so the head shake
     // (rotation around the neck) carries it; hair, brows, eyes, mouth and neck are already in that group (People.face)
@@ -130,7 +134,7 @@
       <div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">${Z.push.title}</div><div style="font-size:14.5px;margin-top:2px;white-space:nowrap">${Z.push.body}</div></div></div>
     <div class="hi" style="background:#F2EFE6"></div></div>`;
   const lay = (id, html, z) => `<div class="lay" id="${id}" style="position:absolute;inset:0;overflow:hidden;z-index:${z || 10}">${html}</div>`;
-  ph.content.innerHTML = `<div id="L-ras" style="position:absolute;inset:0">${DZ.raspored}</div>` + lay("L-lock", lockHTML) + lay("L-dms", dmsHTML, 12);
+  ph.content.innerHTML = lay("L-lock", lockHTML) + lay("L-dms", dmsHTML, 12);   // v6: Raspored moved to the phone on the counter
   ph.status.querySelector(".tm").innerHTML = `<span id="tm-plain">${Z.app.clock}</span>`;
   {
     const h = handSVG("", KEN0.skin, "#B98A2E", "#8E6A22");
@@ -208,12 +212,14 @@
   const MED0 = { x: 40, y: 470, rotation: -2, scale: 1.22 }, MED1 = { x: 36, y: 456, rotation: -2.3, scale: 1.25 },
     FULL = { x: -27, y: -86, rotation: -3.2, scale: 1.571 }, FULL2 = { x: -27, y: -74, rotation: -3.7, scale: 1.55 },
     PULL = { x: 120, y: 1750, rotation: -9, scale: 1.12 }; // v3: on the pull-back he lowers the phone out of frame (pocketed): the payoff is him cutting
-  move("#rig", MED0, MED1, 0, c.phoneIn);
-  move("#rig", MED1, FULL, c.phoneIn, c.pushD, "power2.inOut");
-  move("#rig", FULL, FULL2, c.phoneIn + c.pushD, c.pullBack - c.phoneIn - c.pushD);
-  move("#rig", FULL2, PULL, c.pullBack, c.pullD * 0.8, "power2.in");
+  // v6: the rig stays in the medium shot through the hook; while the night covers the shop it is set to the full phone (lock
+  // screen, "Novi termin" comes there), drifts, and after the door shot it is out of frame (he put it down: the payoff is cutting)
+  const rigEnd = c.door + c.doorD;
+  move("#rig", MED0, MED1, 0, c.nightUp);
+  move("#rig", FULL, FULL2, c.whipBack, rigEnd - c.whipBack);
+  at("#rig", PULL, c.swapDino);
   // #cam (transform-origin 540 900): the hook pushes in on Kenan + Mirza (keeps ≈ (420, 520) still) and shakes harder and harder
-  // with the pile-up; the narrator's line is the hard release (shake gone in 0.3 s); then the push into the phone.
+  // with the pile-up; the narrator's line is the hard release (shake gone in 0.3 s); then a slow drift until the lights go out.
   const hookCam = (t) => {
     const p = clamp(t / c.release, 0, 1), s = 1 + 0.15 * Math.pow(p, 1.5), a = Math.pow(p, 2.2);
     return { scale: s, x: -120 * (1 - s) + 9 * a * wob(t, 1), y: -380 * (1 - s) + 9 * a * wob(t, 2), rotation: 0.7 * a * wob(t, 3) };
@@ -221,30 +227,42 @@
   bake("#cam", 0, c.release, hookCam, 30);
   const REL = { scale: 1.11, x: -120 * -0.11, y: -380 * -0.11, rotation: 0 };
   move("#cam", hookCam(c.release), REL, c.release, 0.32, "power3.out");
-  move("#cam", REL, { scale: 1.115, x: 13.8, y: 43.7, rotation: 0 }, c.release + 0.32, c.phoneIn - c.release - 0.32);
-  move("#cam", { scale: 1.115, x: 13.8, y: 43.7, rotation: 0 }, { scale: 1.12, x: 0, y: 0, rotation: 0 }, c.phoneIn, c.pushD, "power2.inOut");
-  // whip to the client's phone and back: the shop pans out left as the client's room comes in from the right (and the reverse)
+  move("#cam", REL, { scale: 1.13, x: 15.6, y: 49.4, rotation: 0 }, c.release + 0.32, c.nightUp - c.release - 0.32);
+  // whip back from the client's phone to Kenan's (in the shop): the client's room pans out left as the shop comes in from the right
   const WX = 760;
-  move("#cam", { x: 0 }, { x: -WX }, c.whipIn, c.whipD, "power3.in");
   move("#client", { x: 1080 }, { x: 0 }, c.whipIn, c.whipD, "power3.inOut");
   show("#client", c.whipIn, c.whipBack + c.whipD + 0.02);
   move("#client", { x: 0 }, { x: -1080 }, c.whipBack, c.whipD, "power3.inOut");
-  move("#cam", { x: WX }, { x: 0 }, c.whipBack + 0.06, c.whipD, "power3.out");
-  // v3: "Novi termin" — the camera pushes onto the banner (≈ 80 % of the frame width), then pulls back to the shop
+  move("#cam", { scale: 1.12, x: WX, y: 0, rotation: 0 }, { x: 0 }, c.whipBack + 0.06, c.whipD, "power3.out");
+  // "Novi termin" — the camera pushes onto the banner (≈ 80 % of the frame width)
   let NP = { scale: 1.12, x: 0, y: 0 };
   {
-    // geometry, no seek: the banner centre (195, 342 in phone points) through the rig (≈ FULL2) and the camera (scale 1.12)
-    const q = gsap.parseEase("sine.inOut")((c.notifStripe - c.phoneIn - c.pushD) / (c.pullBack - c.phoneIn - c.pushD));
+    // geometry, no seek: the banner centre (195, 342 in phone points) through the rig (FULL → FULL2) and the camera (scale 1.12)
+    const q = gsap.parseEase("sine.inOut")((c.notifStripe - c.whipBack) / (rigEnd - c.whipBack));
     const RG = { x: lerp(FULL.x, FULL2.x, q), y: lerp(FULL.y, FULL2.y, q), r: lerp(FULL.rotation, FULL2.rotation, q) * Math.PI / 180, s: lerp(FULL.scale, FULL2.scale, q) };
     const lx = 195 - 195, ly = 342 - 422, P = { x: 540 + RG.x + RG.s * (lx * Math.cos(RG.r) - ly * Math.sin(RG.r)), y: 960 + RG.y + RG.s * (lx * Math.sin(RG.r) + ly * Math.cos(RG.r)) };
     const B = { x: 540 + 1.12 * (P.x - 540), y: 900 + 1.12 * (P.y - 900) }, S = 1.12 * 1.6;
     NP = { scale: S, x: -S * (B.x - 540) / 1.12, y: 880 - 900 - S * (B.y - 900) / 1.12 };
     move("#cam", { scale: 1.12, x: 0, y: 0 }, NP, c.whipBack + 0.46, 0.42, "power2.out");
   }
-  // pull back to the shop, then a slow push toward Kenan's smile in the mirror + Mirza (keeps ≈ (360, 520) still)
-  const PAY = { scale: 1.04, x: (360 - 540) * (1 - 1.04), y: (520 - 900) * (1 - 1.04) }, PAY2 = { scale: 1.16, x: (360 - 540) * (1 - 1.16), y: (520 - 900) * (1 - 1.16) };
-  move("#cam", NP, PAY, c.pullBack, c.pullD, "power2.inOut");
-  move("#cam", PAY, PAY2, c.pullBack + c.pullD, c.cta + 0.4 - c.pullBack - c.pullD, "sine.out");
+  // v6: on "dođe" the bell rings and we turn LEFT to the door: the shop pans out right as the door comes in from the left
+  move("#cam", NP, { x: NP.x + WX }, c.door, c.doorD, "power2.inOut");
+  move("#entry", { x: -1080 }, { x: 0 }, c.door, c.doorD, "power2.inOut");
+  show("#entry", c.door, c.toChair + c.doorD + 0.02);
+  // …and back RIGHT to the chair: Dino sits in it now; then a slow push toward Kenan in the mirror + Dino (keeps ≈ (360, 520) still)
+  const PAY = { scale: 1.04, x: (360 - 540) * (1 - 1.04), y: (520 - 900) * (1 - 1.04), rotation: 0 }, PAYm = { scale: 1.08, x: (360 - 540) * (1 - 1.08), y: (520 - 900) * (1 - 1.08) },
+    PAY2 = { scale: 1.16, x: (360 - 540) * (1 - 1.16), y: (520 - 900) * (1 - 1.16) };
+  move("#entry", { x: 0 }, { x: -1080 }, c.toChair, c.doorD, "power2.inOut");
+  move("#cam", Object.assign({}, PAY, { x: PAY.x + WX }), PAY, c.toChair, c.doorD, "power2.inOut");
+  move("#cam", PAY, PAYm, c.toChair + c.doorD, c.deskIn - c.toChair - c.doorD);
+  // the calm: tilt DOWN to the counter (the shop moves up out, the counter rises from below), and back up on the payoff
+  const TY = 760;
+  move("#cam", PAYm, { y: PAYm.y - TY }, c.deskIn, c.deskD, "power2.inOut");
+  move("#desk", { y: 1920 }, { y: 0 }, c.deskIn, c.deskD, "power2.inOut");
+  show("#desk", c.deskIn, c.pullBack + c.pullD + 0.02);
+  move("#desk", { y: 0 }, { y: 1920 }, c.pullBack, c.pullD, "power2.inOut");
+  move("#cam", Object.assign({}, PAYm, { y: PAYm.y - TY }), PAYm, c.pullBack, c.pullD, "power2.inOut");
+  move("#cam", PAYm, PAY2, c.pullBack + c.pullD, c.cta + 0.4 - c.pullBack - c.pullD, "sine.out");
   // the client's rig drifts the whole time it is on screen
   // v3: it punches in on "Usluge i cijene · Šišanje od 12 KM · brada od 8 KM" (≥ 24 px at 720p, row centred), holds still while
   // it is read, punches out before the tap
@@ -259,7 +277,7 @@
 
   // the clippers keep working (mid-cut): through the hook, again after the pull-back
   const buzz = (a, b) => { const n = Math.max(1, Math.floor((b - a) / 0.26)); tl.fromTo("#clip-arm", { x: 0, y: 0 }, { x: -6, y: 10, duration: (b - a) / n, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: false }, a); };
-  buzz(0, c.release); buzz(c.pullBack + 0.3, c.snip - 0.05); buzz(c.snip + 0.45, c.cta + 0.6);
+  buzz(0, c.release); buzz(c.cutOn, c.snip - 0.05); buzz(c.snip + 0.45, c.cta + 0.6);
   // v3: on "šišaš" one clean clipper pass up the side of Mirza's head
   tl.fromTo("#clip-arm", { x: 0, y: 0 }, { keyframes: [{ x: 26, y: 34, duration: 0.16, ease: "power2.out" }, { x: -10, y: -26, duration: 0.24, ease: "power2.inOut" }, { x: 0, y: 0, duration: 0.12, ease: "power1.out" }], immediateRender: false }, c.snip - 0.05);
   // Mirza's eyes dart after the voices, then settle
@@ -302,10 +320,14 @@
     tl.fromTo("#kn-eyes", { scaleY: 0.78 }, { scaleY: 0.08, duration: 0.12, ease: "power2.in", immediateRender: false }, c.release + 0.05);
     tl.fromTo("#kn-eyes", { scaleY: 0.08 }, { scaleY: 0.85, duration: 0.3, ease: "power2.out", immediateRender: false }, c.release + 0.45);
     // calm at the payoff: smiling, brows back, no sweat
-    move("#kn-sweat", { opacity: 1 }, { opacity: 0 }, c.pullBack - 0.4, 0.3, "power1.out");
-    mouth("f", "s", c.pullBack + 0.5, 0.5);
-    move("#kn-brows", { y: 8 }, { y: -2 }, c.pullBack + 0.5, 0.5, "power2.inOut");
-    move("#kn-eyes", { scaleY: 0.85 }, { scaleY: 1 }, c.pullBack + 0.5, 0.4, "power2.inOut");
+    // v6: when we turn back from the door (a later day) he is calm: no sweat, brows back, eyes open (set while the shop is off
+    // screen); he nods to Dino ("Fade i brada, zakazao sam."), then smiles on the payoff
+    move("#kn-sweat", { opacity: 1 }, { opacity: 0 }, c.swapDino, 0.3, "power1.out");
+    move("#kn-brows", { y: 8 }, { y: 0 }, c.swapDino, 0.3, "power2.inOut");
+    move("#kn-eyes", { scaleY: 0.85 }, { scaleY: 1 }, c.swapDino, 0.3, "power2.inOut");
+    mouth("f", "n", c.swapDino, 0.3);
+    tl.fromTo("#kn-head", { y: 0 }, { keyframes: [{ y: 7, duration: 0.16, ease: "power2.out" }, { y: 0, duration: 0.2, ease: "power2.inOut" }, { y: 5, duration: 0.15, ease: "power2.out" }, { y: 0, duration: 0.22, ease: "power2.inOut" }], immediateRender: false }, c.nod);
+    mouth("n", "s", c.nod + 0.3, 0.4);
   }
 
   /* ================= 1. the question bubbles: one per voice, they pile up and shake ================= */
@@ -332,64 +354,23 @@
       // the phone buzzes in his hand
       tl.fromTo("#rigw", { x: 0, rotation: 0 }, { keyframes: [{ x: 4, rotation: 0.6, duration: 0.04 }, { x: -4, rotation: -0.6, duration: 0.05 }, { x: 3, rotation: 0.4, duration: 0.05 }, { x: 0, rotation: 0, duration: 0.05 }], immediateRender: false }, t);
     }
-    // unlock: the DM lock screen slides up, Raspored is underneath
-    tl.fromTo("#L-dms", { y: 0 }, { y: -844, duration: 0.45, ease: "power3.in", immediateRender: false }, c.unlock);
-    tl.to("#L-dms .lockclock", { opacity: 0, duration: 0.2, ease: "power1.in" }, c.unlock);
   }
 
-  /* ================= 3. every bubble flies into its price on Raspored and pops ================= */
+  /* ================= 3. the bubbles float and shake with the pile-up, dim at the release, fade as the lights go out ================= */
   {
     const { SLOTS } = window.__BUB;
-    // the price element of a Raspored row, by the client's name (Adnan 15 KM, Mirza 20 KM, Senad 12 KM, Dino 20 KM)
-    const ras = $("#L-ras");
-    const priceOf = (name) => {
-      const leafs = [...ras.querySelectorAll("*")].filter((e) => e.children.length === 0 && /^\d+ KM$/.test(e.textContent.trim()));
-      // v3: start from the name and walk up to the smallest block that holds a price (v2 could hit Mirza's row for "Adnan")
-      const nameEl = [...ras.querySelectorAll("*")].find((e) => e.children.length === 0 && e.textContent.trim() === name);
-      let hit = null;
-      for (let p = nameEl && nameEl.parentElement; p && !hit; p = p.parentElement) hit = leafs.find((e) => p.contains(e)) || null;
-      if (hit && getComputedStyle(hit).display === "inline") hit.style.display = "inline-block";
-      return hit;
-    };
-    // measure the targets on screen at their landing time (seek once at setup, then back to 0)
-    const root = $("#root"), RR = root.getBoundingClientRect(), k = RR.width / 1080;
-    const targets = [], landIdx = [];
-    for (let i = 0; i < nQ; i++) if (Z.bubbles[i][1]) landIdx.push(i);
-    for (let j = 0; j < landIdx.length; j++) {
-      const el = priceOf(Z.bubbles[landIdx[j]][1]);
-      tl.seek(c.answers[j], false);
-      const r = el.getBoundingClientRect();
-      targets.push({ el, x: (r.left - RR.left + r.width / 2) / k, y: (r.top - RR.top + r.height / 2) / k });
-    }
-    tl.seek(0, false);
-    const pulsed = new Set();
-    // v3: four bubbles land (one per row), the other six dissolve during the push. At the release they all dim so the narrator reads.
-    // During the push the landers park at the left edge (small) so they don't sit on the rows/prices; then each flies into its price.
-    const PARK = [[175, 520], [175, 700], [175, 880], [175, 1060]];
     for (let i = 0; i < nQ; i++) {
-      const el = $(`#bub${i}`), [x, y, r] = SLOTS[i], t0 = c.qs[i], j = landIdx.indexOf(i), lands = j >= 0;
+      const el = $(`#bub${i}`), [x, y, r] = SLOTS[i], t0 = c.qs[i];
       const shake = (t) => 7 * Math.pow(clamp(t / c.release, 0, 1), 2) * (t < c.release ? 1 : 0);
       const pos = (t) => ({ x: x + shake(t) * wob(t, 10 + i), y: y + 6 * Math.sin((t - t0) * 2.4 + i) + shake(t) * wob(t, 20 + i), rotation: r + 1.2 * Math.sin((t - t0) * 1.7 + i * 2) });
       gsap.set(el, Object.assign({ xPercent: -50, yPercent: -50, opacity: t0 <= 0.01 ? 1 : 0 }, pos(t0)));
       if (t0 <= 0.01) tl.fromTo(el, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, 0);   // frame 0: mid-pop
       else tl.fromTo(el, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, t0);
-      bake(el, t0, c.phoneIn, pos, 30);
-      // the release: everything dims and steps back
-      // v4: the bubbles around the "Deseti put danas." caption (y ≈ 1010–1140) step right back so the caption stands alone
+      bake(el, t0, c.nightUp, pos, 30);
+      // the release: everything dims and steps back (the ones around the "Deseti put danas." caption step right back)
       const dimTo = y > 760 && y < 1200 ? 0.14 : 0.42;
       tl.to(el, { opacity: dimTo, scale: 0.86, duration: 0.3, ease: "power2.out" }, c.release);
-      if (!lands) { tl.to(el, { opacity: 0, scale: 0.7, duration: 0.35, ease: "power1.in" }, c.phoneIn); continue; }
-      const tL = c.answers[j], FL = 0.36, tA = tL - FL, pk = PARK[j], ps = clamp(250 / el.offsetWidth, 0.3, 0.8), tg = targets[j];
-      tl.fromTo(el, pos(c.phoneIn), { x: pk[0], y: pk[1], rotation: 0, duration: c.pushD * 0.8, ease: "power2.inOut", immediateRender: false }, c.phoneIn);
-      tl.fromTo(el, { opacity: dimTo, scale: 0.86 }, { opacity: 1, scale: ps, duration: c.pushD * 0.8, ease: "power2.inOut", immediateRender: false }, c.phoneIn);
-      // the flight: into the price, never below 40 %; it dissolves on arrival (never a 1-frame pop)
-      tl.fromTo(el, { x: pk[0], y: pk[1] }, { x: tg.x, y: tg.y, duration: FL, ease: "power2.in", immediateRender: false }, tA);
-      tl.fromTo(el, { scale: ps }, { scale: Math.max(0.4, ps * 0.7), duration: FL, ease: "power1.in", immediateRender: false }, tA);
-      tl.to(el, { opacity: 0, duration: 0.12, ease: "power1.in" }, tL - 0.08);
-      // the price answers: a big pulse (one pop per landing, config sfxLists "answers")
-      gsap.set(tg.el, { transformOrigin: "100% 50%" });   // v4: grows leftwards, inside its rounded row (×1.95 from the centre was clipped)
-      tl.fromTo(tg.el, { scale: 1 }, { keyframes: [{ scale: 1.95, duration: 0.12, ease: "power2.out" }, { scale: 1, duration: 0.4, ease: "power2.inOut" }], immediateRender: false }, tL - 0.02);
-      if (!pulsed.has(tg.el)) { pulsed.add(tg.el); const row = tg.el.closest(".r") || tg.el.parentElement; stripe(row, tL - 0.05, 0.55, { w: 170, hold: 0.25 }); }
+      tl.to(el, { opacity: 0, scale: 0.8, duration: 0.3, ease: "power1.in" }, c.nightIn);
     }
   }
 
@@ -404,9 +385,9 @@
     const pos = (t) => ({ x, y: y + 4 * Math.sin((t - c.kenan) * 2.2), rotation: -3 + 0.8 * Math.sin((t - c.kenan) * 1.6) });
     gsap.set(el, Object.assign({ xPercent: -50, yPercent: -50, opacity: 0 }, pos(c.kenan)));
     tl.fromTo(el, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, c.kenan + 0.08);
-    bake(el, c.kenan + 0.08, c.phoneIn, pos, 30);
+    bake(el, c.kenan + 0.08, c.nightUp, pos, 30);
     tl.to(el, { opacity: 0.42, scale: 0.86, duration: 0.3, ease: "power2.out" }, c.release);
-    tl.to(el, { opacity: 0, scale: 0.7, duration: 0.35, ease: "power1.in" }, c.phoneIn);
+    tl.to(el, { opacity: 0, scale: 0.8, duration: 0.3, ease: "power1.in" }, c.nightIn);
   }
 
   /* ================= 4. the client's phone: what the client sees (home → service step → "Zakazano") ================= */
@@ -425,9 +406,215 @@
   stripe("#dz-dhead", c.doneStripe, 0.65, { w: 150 });                 // "Zakazano · Vidimo se u petak u 17:30"
 
   /* ================= 5. back on Kenan's phone: his lock screen, "Novi termin" drops in ================= */
-  at("#L-lock", { opacity: 1 }, c.whipIn + c.whipD + 0.1);              // swapped while the client's room covers the shop
+  at("#L-lock", { opacity: 1 }, c.nightUp + 0.1);                       // v6: swapped while the night covers the shop
+  at("#L-dms", { opacity: 0 }, c.nightUp + 0.1);
   tl.fromTo("#nf-card", { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, c.notif);
   stripe("#nf-card", c.notifStripe, 0.7, { w: 150 });
+
+  /* ================= v6 · THE COST: the lights go out, Kenan at home at 22:41, the same questions again ================= */
+  {
+    // the shop darkens to night blue, then the night fades up (never a double exposure: the dip is solid under the fade)
+    show("#dip", c.nightIn, c.whipIn + c.whipD + 0.02);
+    tl.fromTo("#dip", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.in", immediateRender: false }, c.nightIn);
+    show("#night", c.nightUp, c.whipIn + c.whipD + 0.02);
+    tl.fromTo("#night-in", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out", immediateRender: false }, c.nightUp);
+    // whip out to the client's phone (the night pans out left as the client's room comes in from the right)
+    move("#night", { x: 0 }, { x: -760 }, c.whipIn, c.whipD, "power3.in");
+    // top: Kenan on the sofa, dim warm lamp, the phone's light on his face (people.js, the same man as in the mirror)
+    let h = `<rect width="1080" height="860" fill="#2C3546"/>`;
+    for (let x = 0; x < 1080; x += 120) h += `<rect x="${x}" y="0" width="60" height="860" fill="#fff" opacity=".03"/>`;
+    h += `<rect x="70" y="80" width="300" height="400" rx="10" fill="#3B2C22"/><rect x="88" y="98" width="264" height="364" rx="4" fill="#18243C"/>
+      <path d="M220 98 V462 M88 280 H352" stroke="#3B2C22" stroke-width="12"/><circle cx="300" cy="160" r="28" fill="#E9E3CF" opacity=".9"/>
+      ${[[130, 140], [180, 210], [120, 330], [270, 360], [320, 250]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#E9E3CF" opacity=".7"/>`).join("")}
+      <defs><radialGradient id="lampG"><stop offset="0" stop-color="#E8B860" stop-opacity=".28"/><stop offset="1" stop-color="#E8B860" stop-opacity="0"/></radialGradient>
+        <radialGradient id="phG"><stop offset="0" stop-color="#CFE3F0" stop-opacity=".2"/><stop offset="1" stop-color="#CFE3F0" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="930" cy="280" rx="330" ry="300" fill="url(#lampG)"/>
+      <path d="M930 220 V860" stroke="#20242C" stroke-width="10"/><path d="M860 140 L1000 140 L1030 236 L830 236 Z" fill="#E8C46A"/><path d="M846 200 L1016 200" stroke="#fff" stroke-opacity=".2" stroke-width="6"/>
+      <path d="M110 860 L110 560 C110 500 150 470 210 470 L870 470 C930 470 970 500 970 560 L970 860 Z" fill="#3D5257"/>
+      <path d="M110 560 C110 500 150 470 210 470 L870 470 C930 470 970 500 970 560" stroke="#fff" stroke-opacity=".08" stroke-width="10" fill="none"/>
+      <path d="M540 480 V860" stroke="#000" stroke-opacity=".15" stroke-width="6"/>`;
+    h += `<g id="kh-torso"><g transform="translate(540 400) scale(1.384) translate(-262 -322)">
+        <path d="M96 560 C110 470 180 428 262 426 C344 428 414 470 428 560 L440 800 L84 800 Z" fill="#B98A2E"/>
+        <path d="M226 428 L262 466 L298 428" fill="none" stroke="#8E6A22" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>`;
+    h += People.face({ id: "kh", cx: 540, cy: 400, s: 1.55, mouth: "neutral", neck: 120, skin: KEN0.skin, hair: "quiff", hairColor: ["#4A3428", "#22160F"], iris: "#3B2A20" });
+    h += `<rect width="1080" height="860" fill="#0E1830" opacity=".3" pointer-events="none"/>`;
+    $("#night-svg").innerHTML = h;
+    // the phone's light on his face lives in the head group, so it moves with the head
+    const glow = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+    Object.entries({ cx: 540, cy: 520, rx: 190, ry: 150, fill: "url(#phG)" }).forEach(([k, v]) => glow.setAttribute(k, v));
+    $("#kh-head").appendChild(glow);
+    // bottom: his phone in his left hand over the sofa cushion
+    let b = `<rect width="1080" height="1060" fill="#2B383D"/><rect y="1060" width="1080" height="100" fill="#2B383D"/><path d="M0 420 C300 400 760 400 1080 430" stroke="#000" stroke-opacity=".18" stroke-width="10" fill="none"/>
+      <path d="M0 760 C340 740 700 750 1080 780" stroke="#fff" stroke-opacity=".05" stroke-width="14" fill="none"/><rect width="1080" height="1160" fill="#0E1830" opacity=".35"/>`;
+    $("#night-bg2").innerHTML = b;
+    const hn = handSVG("k3", KEN0.skin, "#B98A2E", "#8E6A22");
+    $("#hand-back3").innerHTML = hn.back; $("#hand-front3").innerHTML = hn.front;
+    const N = Z.night, ph3 = IPhone.create($("#ph3-host"), { id: "ph3", time: N.clock, battery: 23 });
+    ph3.root.style.left = "0"; ph3.root.style.top = "0"; ph3.root.style.margin = "0";
+    const keyRows = ["QWERTZUIOP", "ASDFGHJKL", "YXCVBNM"];
+    const ban = (id, [n, txt], col) => `<div class="nb" id="${id}"><span class="dav" style="background:${col}">${n[0]}</span><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b>${n}</b><span style="font-size:13px;color:rgba(242,239,230,.55)">sada</span></div><div style="font-size:16px;margin-top:2px">${txt}</div></div></div>`;
+    ph3.content.innerHTML = `<div class="ph" style="background:#0f0f11;color:#F2EFE6;font-family:'Inter',system-ui,sans-serif">
+      <div style="position:absolute;left:0;right:0;top:0;height:124px;background:#18181B;border-bottom:1px solid rgba(242,239,230,.08)"></div>
+      <div style="position:absolute;left:14px;top:66px;display:flex;align-items:center;gap:12px">
+        <svg width="14" height="24" viewBox="0 0 14 24" fill="none" stroke="#F2EFE6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3 L3 12 L11 21"/></svg>
+        <span class="av" style="width:42px;height:42px;background:#9FC2B8;font-size:18px">${N.thread[0]}</span>
+        <div><div style="font-size:18px;font-weight:700">${N.thread}</div><div style="font-size:12.5px;color:rgba(242,239,230,.5)">aktivan</div></div></div>
+      <div style="position:absolute;left:0;right:0;top:152px;text-align:center;font-size:12.5px;color:rgba(242,239,230,.45)">Danas ${N.clock}</div>
+      <div class="mb in" style="top:182px">${N.first}</div>
+      <div class="mb out" id="n-out" style="top:244px">${N.type}</div>
+      <div id="n-comp" style="position:absolute;left:12px;right:12px;bottom:30px;height:52px;display:flex;gap:10px;align-items:center">
+        <div style="flex:1;height:52px;border-radius:26px;background:#2C2C2F;display:flex;align-items:center;padding:0 18px;font-size:19px;font-weight:600">
+          <span id="n-ph" style="color:rgba(242,239,230,.42);font-weight:500">Poruka…</span><span id="n-tx">${[...N.type].map((ch, i) => `<span id="nk${i}" style="display:none;white-space:pre">${ch}</span>`).join("")}</span></div>
+        <span id="n-go" style="width:48px;height:48px;border-radius:50%;background:#E8C46A;display:flex;align-items:center;justify-content:center;flex:none">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+      <div class="kb" id="n-kb">${keyRows.map((r) => `<div class="kr">${[...r].map((k) => `<span class="kk">${k}</span>`).join("")}</div>`).join("")}
+        <div class="kr"><span class="kk" style="width:84px;font-size:15px">123</span><span class="kk" style="width:190px;font-size:15px">razmak</span><span class="kk" style="width:84px;font-size:15px">↵</span></div></div>
+      ${ban("nb0", N.banners[0], "#E39A6E")}${ban("nb1", N.banners[1], "#B9A8D6")}${ban("nb2", N.reply, "#8FB3E0")}
+      <div class="hi" style="background:#F2EFE6"></div></div>`;
+    gsap.set("#n-kb", { y: 300 });
+    const R3 = { x: 0, y: 0, rotation: -2, scale: 1.14 };
+    move("#rig3", R3, { x: 6, y: -8, rotation: -2.6, scale: 1.15 }, c.nightUp, c.sigh - c.nightUp);
+    move("#rig3", { x: 6, y: -8, rotation: -2.6, scale: 1.15 }, { x: 14, y: 40, rotation: 1.5, scale: 1.15 }, c.sigh, c.whipIn + c.whipD - c.sigh, "power2.inOut");   // he lets the phone sink
+    // banners: each drops in on its word and pushes the previous one up and out
+    const bans = ["#nb0", "#nb1", "#nb2"], bt = [c.nDms[0], c.nDms[1], c.nReply];
+    bans.forEach((q, i) => {
+      tl.fromTo(q, { opacity: 0, y: -90 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, bt[i]);
+      if (i < 2) tl.to(q, { y: -90, opacity: 0, duration: 0.3, ease: "power2.in" }, i === 0 ? bt[1] : c.nKeys[0] - 0.45);
+      tl.fromTo("#rigw3", { x: 0, rotation: 0 }, { keyframes: [{ x: 4, rotation: 0.6, duration: 0.04 }, { x: -4, rotation: -0.6, duration: 0.05 }, { x: 3, rotation: 0.4, duration: 0.05 }, { x: 0, rotation: 0, duration: 0.05 }], immediateRender: false }, bt[i]);
+    });
+    // he types the same answer again (keyboard up, letter by letter), sends it
+    tl.fromTo("#n-kb", { y: 300 }, { y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, c.nKeys[0] - 0.4);
+    tl.fromTo("#n-comp", { y: 0 }, { y: -270, duration: 0.35, ease: "power3.out", immediateRender: false }, c.nKeys[0] - 0.4);
+    at("#n-ph", { opacity: 0 }, c.nKeys[0]);
+    c.nKeys.forEach((t, i) => { at(`#nk${i}`, { display: "inline" }, t); });
+    tl.fromTo("#n-go", { scale: 1 }, { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, c.nSend - 0.08);
+    at("#n-tx", { opacity: 0 }, c.nSend); at("#n-ph", { opacity: 1 }, c.nSend);
+    tl.fromTo("#n-out", { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, c.nSend);
+    // his face: tired, eyes on the phone; a blink; on the next one he closes his eyes and sighs (head drops, shoulders sink)
+    gsap.set(".kh-iris", { y: 4 }); gsap.set("#kh-brows", { y: 5 });
+    gsap.set("#kh-eyes", { svgOrigin: "0 4", scaleY: 0.8 });
+    gsap.set("#kh-head", { svgOrigin: "540 586" });
+    const up = document.querySelector("#kh-head path[stroke='#6E3E32']"), lo = document.querySelector("#kh-head path[fill='#B96F5E']");
+    gsap.set(up, { attr: { d: "M-15 67 Q0 61 15 67" } }); gsap.set(lo, { attr: { d: "M-10 68 Q0 73.5 10 68 Q0 70 -10 68 Z" } });
+    tl.fromTo("#kh-eyes", { scaleY: 0.8 }, { keyframes: [{ scaleY: 0.08, duration: 0.09 }, { scaleY: 0.8, duration: 0.14 }], immediateRender: false }, c.nDms[1] + 0.35);
+    tl.fromTo("#kh-eyes", { scaleY: 0.8 }, { keyframes: [{ scaleY: 0.06, duration: 0.25, ease: "power2.in" }, { scaleY: 0.06, duration: 0.6 }, { scaleY: 0.55, duration: 0.35, ease: "power2.out" }], immediateRender: false }, c.sigh);
+    tl.fromTo("#kh-head", { rotation: 0, y: 0 }, { rotation: -5, y: 18, duration: 0.6, ease: "power2.out", immediateRender: false }, c.sigh);
+    tl.fromTo(".kh-iris", { y: 4 }, { y: 6, duration: 0.3, immediateRender: false }, c.sigh);
+    tl.fromTo("#kh-brows", { y: 5 }, { y: -3, duration: 0.4, ease: "power2.out", immediateRender: false }, c.sigh);
+    tl.fromTo(lo, { attr: { d: "M-10 68 Q0 73.5 10 68 Q0 70 -10 68 Z" } }, { keyframes: [{ attr: { d: "M-8 64 Q0 80 8 64 Q0 63 -8 64 Z" }, duration: 0.3, ease: "power2.out" }, { attr: { d: "M-10 68 Q0 73.5 10 68 Q0 70 -10 68 Z" }, duration: 0.5, ease: "power2.inOut", delay: 0.35 }], immediateRender: false }, c.sigh + 0.1);
+    tl.fromTo("#kh-torso", { y: 0 }, { keyframes: [{ y: -6, duration: 0.35, ease: "power1.out" }, { y: 10, duration: 0.7, ease: "power2.inOut" }], immediateRender: false }, c.sigh - 0.15);
+  }
+
+  /* ================= v6 · THE PAYOFF: the bell, the door opens, Dino walks in and says it himself ================= */
+  {
+    let h = `<rect width="1080" height="1920" fill="#AFC4A3"/>`;
+    for (let x = 0; x < 1080; x += 120) h += `<rect x="${x}" y="0" width="60" height="1920" fill="#fff" opacity=".045"/>`;
+    // the street through the doorway (late afternoon): sky, the building across, the pavement
+    h += `<rect x="60" y="230" width="500" height="1300" fill="#F3E4C6"/><rect x="60" y="620" width="500" height="760" fill="#D9C3A2"/>
+      ${[[110, 700], [330, 700], [110, 980], [330, 980]].map(([x, y]) => `<rect x="${x}" y="${y}" width="160" height="200" rx="6" fill="#BFD6E2"/><rect x="${x}" y="${y}" width="160" height="200" rx="6" fill="none" stroke="#A88E6E" stroke-width="10"/>`).join("")}
+      <rect x="60" y="1300" width="500" height="230" fill="#CBC2B4"/><rect x="60" y="1300" width="500" height="10" fill="#fff" opacity=".3"/>
+      <rect x="47" y="217" width="526" height="1400" rx="6" fill="none" stroke="#7A5236" stroke-width="26"/>`;
+    // the right wall: a framed print and a coat hook, so it reads as the same shop
+    h += `<rect x="690" y="300" width="300" height="380" rx="8" fill="#7A5236"/><rect x="708" y="318" width="264" height="344" fill="#F2EFE6"/>
+      ${chairSvg(170, "#141414", 40).replace("<svg", '<svg x="755" y="405"')}
+      <rect x="760" y="820" width="160" height="16" rx="8" fill="#7A5236"/><circle cx="800" cy="846" r="10" fill="#5E3E28"/><circle cx="880" cy="846" r="10" fill="#5E3E28"/>
+      <path d="M868 850 C840 900 836 1040 850 1180 L930 1180 C940 1040 920 900 892 850 Z" fill="#C8654A"/>`;
+    h += `<g id="dw">${People.standing(Object.assign({ id: "dw", x: 0, y: 0, s: 1, mouth: "neutral", coat: ["#4A6C98", "#2C4466"], pants: "#2A2A30", shoes: "#EEEAE0" }, DINO))}</g>`;
+    // the door (opens inward toward us on its left hinge) and the bell over it
+    h += `<g id="dpanel"><rect x="60" y="230" width="500" height="1300" fill="#7A5236"/><rect x="100" y="280" width="420" height="760" rx="6" fill="#C9DCE0"/>
+        <path d="M150 340 L300 300 M150 440 L420 330" stroke="#fff" stroke-opacity=".45" stroke-width="16" stroke-linecap="round"/>
+        <rect x="100" y="1080" width="420" height="380" rx="6" fill="#000" opacity=".12"/><rect x="480" y="860" width="22" height="120" rx="11" fill="#D8B45A"/></g>
+      <path d="M560 200 C600 200 610 230 600 244" stroke="#3A3A3A" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <g id="dbell"><path d="M600 244 V262" stroke="#3A3A3A" stroke-width="6"/><path d="M576 310 C576 276 586 262 600 262 C614 262 624 276 624 310 Z" fill="#D8B45A"/><circle cx="600" cy="314" r="7" fill="#A8842E"/></g>`;
+    // the counter in the foreground (we stand behind it: legs never show)
+    h += `<rect x="0" y="1500" width="1080" height="420" fill="#9A6B45"/><rect x="0" y="1500" width="1080" height="44" fill="#C49A6C"/><rect x="0" y="1500" width="1080" height="8" fill="#fff" opacity=".2"/>
+      <rect x="0" y="1544" width="1080" height="14" fill="#000" opacity=".15"/>
+      <rect x="860" y="1380" width="120" height="124" rx="14" fill="#C8654A"/><path d="M880 1384 C860 1300 880 1240 920 1210 M920 1384 C930 1300 960 1260 1000 1240 M900 1384 C880 1320 840 1300 820 1280" stroke="#5E7F57" stroke-width="26" fill="none" stroke-linecap="round"/>`;
+    $("#entry-svg").innerHTML = h;
+    gsap.set("#dpanel", { svgOrigin: "60 0" }); gsap.set("#dbell", { svgOrigin: "600 250" });
+    // the bell swings (damped), the door swings open
+    tl.fromTo("#dbell", { rotation: 0 }, { keyframes: [18, -14, 10, -6, 3, 0].map((r) => ({ rotation: r, duration: 0.14, ease: "sine.inOut" })), immediateRender: false }, c.bell);
+    tl.fromTo("#dpanel", { scaleX: 1 }, { scaleX: 0.1, duration: 0.7, ease: "power2.inOut", immediateRender: false }, c.bell);
+    // Dino: in the doorway behind the door, then he walks in toward us (bob + sway, his legs stay behind the counter) and stops
+    const W0 = { x: 310, y: 640, s: 1.7 }, W1 = { x: 640, y: 700, s: 2.05 };
+    const wpos = (t) => {
+      const q = gsap.parseEase("power1.inOut")(clamp((t - c.walk) / (c.walkEnd - c.walk), 0, 1)), walking = q > 0 && q < 1;
+      const step = (t - c.walk) * 3.6, qx = gsap.parseEase("power1.in")(clamp((t - c.dinoExit) / 0.45, 0, 1));
+      if (qx > 0) { const st2 = (t - c.dinoExit) * 3.6; return { x: lerp(W1.x, 1420, qx), y: W1.y - 9 * Math.abs(Math.sin(st2 * Math.PI / 2)), scale: W1.s, rotation: 1.2 * Math.sin(st2 * Math.PI / 2) }; }
+      return { x: lerp(W0.x, W1.x, q), y: lerp(W0.y, W1.y, q) - (walking ? 9 * Math.abs(Math.sin(step * Math.PI / 2)) : 0) + 2 * Math.sin(t * 1.7), scale: lerp(W0.s, W1.s, q), rotation: walking ? 1.2 * Math.sin(step * Math.PI / 2) : 0.4 * Math.sin(t * 1.3) };
+    };
+    bake("#dw", c.door, c.toChair + c.doorD, wpos, 30);
+    // he talks: the mouth opens on each vowel of his line
+    {
+      gsap.set("#dw-head", { svgOrigin: "0 120" });
+      const dup = document.querySelector("#dw-head path[stroke='#6E3E32']"), dlo = document.querySelector("#dw-head path[fill='#B96F5E']");
+      const kt = T.lines.dino.times, txt = T.lines.dino.text.toLowerCase(), MN = "M-15 63 Q0 66 15 63", LN = "M-10 65.5 Q0 72.5 10 65.5 Q0 68.5 -10 65.5 Z";
+      const vow = [...txt].map((ch, i) => (/[aeiou]/.test(ch) ? i : -1)).filter((i) => i >= 0).map((i) => kt[i]);
+      vow.forEach((t0, i) => {
+        const len = Math.max(0.1, Math.min(0.22, (vow[i + 1] ?? t0 + 0.2) - t0));
+        tl.fromTo(dup, { attr: { d: MN } }, { keyframes: [{ attr: { d: "M-14 61 Q0 63 14 61" }, duration: len * 0.45, ease: "power2.out" }, { attr: { d: MN }, duration: len * 0.5, ease: "power2.in" }], immediateRender: false }, t0);
+        tl.fromTo(dlo, { attr: { d: LN } }, { keyframes: [{ attr: { d: "M-11 63.5 Q0 79 11 63.5 Q0 66 -11 63.5 Z" }, duration: len * 0.45, ease: "power2.out" }, { attr: { d: LN }, duration: len * 0.5, ease: "power2.in" }], immediateRender: false }, t0);
+      });
+      tl.fromTo("#dw-head", { rotation: 0 }, { keyframes: [{ rotation: -2.5, duration: 0.3 }, { rotation: 1.5, duration: 0.5 }, { rotation: 0, duration: 0.4 }], ease: "sine.inOut", immediateRender: false }, c.dinoSays);
+      gsap.set("#dw-eyes", { svgOrigin: "0 4" });
+      tl.fromTo("#dw-eyes", { scaleY: 1 }, { keyframes: [{ scaleY: 0.08, duration: 0.08 }, { scaleY: 1, duration: 0.14 }], immediateRender: false }, c.walkEnd - 0.1);
+    }
+    // his line as a bubble (customer speech), up-left of his head, the tail pointing at him
+    const bub = $("#dino-bub"); bub.classList.add("r"); bub.querySelector("span").textContent = Z.dinoSays;
+    bub.style.maxWidth = "560px"; bub.style.fontSize = "56px";
+    const bpos = (t) => ({ x: 400, y: 330 + 5 * Math.sin((t - c.dinoSays) * 2.1), rotation: -2 + 0.8 * Math.sin((t - c.dinoSays) * 1.5) });
+    gsap.set(bub, Object.assign({ xPercent: -50, yPercent: -50, opacity: 0 }, bpos(c.dinoSays)));
+    tl.fromTo(bub, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, c.dinoSays + 0.05);
+    bake(bub, c.dinoSays + 0.05, c.dinoExit + 0.3, bpos, 30);
+    tl.to(bub, { opacity: 0, scale: 0.9, duration: 0.25, ease: "power1.in" }, c.dinoExit);
+    // the chair: Mirza → Dino while the shop is off screen
+    gsap.set("#dn-head", { autoAlpha: 0 });
+    at("#mz-head", { autoAlpha: 0 }, c.swapDino); at("#dn-head", { autoAlpha: 1 }, c.swapDino);
+    gsap.set(".dn-iris", { x: -3, y: -4 });   // he looks up at Kenan in the mirror
+  }
+
+  /* ================= v6 · CALM AFTER: the phone lies quiet on the counter, Raspored fills by itself, the day goes by ================= */
+  {
+    let h = `<rect width="1080" height="1920" fill="#B98B5E"/>`;
+    for (let y = 0; y < 1920; y += 160) h += `<rect x="0" y="${y}" width="1080" height="6" fill="#8E6440" opacity=".5"/><path d="M0 ${y + 60} C300 ${y + 50} 600 ${y + 80} 1080 ${y + 66}" stroke="#A67A50" stroke-width="4" fill="none" opacity=".6"/>`;
+    // a comb and a few clippings on the counter
+    h += `<g transform="translate(150 300) rotate(-28)"><rect x="-150" y="-26" width="300" height="52" rx="12" fill="#2A2A2A"/>${[...Array(18)].map((_, i) => `<rect x="${-140 + i * 15.5}" y="20" width="8" height="48" rx="3" fill="#2A2A2A"/>`).join("")}</g>
+      ${[...Array(26)].map((_, i) => { const x = 60 + hash(i + 40) * 960, y = 1500 + hash(i + 70) * 380, r = hash(i + 90) * 180; return `<path d="M${x} ${y} l${(8 + hash(i) * 10).toFixed(1)} 0" stroke="#2A1D16" stroke-width="3" stroke-linecap="round" transform="rotate(${r.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})" opacity=".75"/>`; }).join("")}`;
+    $("#desk-bg").innerHTML = h;
+    $("#desk-fg").innerHTML = `<path id="sunpatch" d="M-200 0 L260 0 L-140 1920 L-600 1920 Z" fill="#FFE9B8" opacity=".1"/>`;
+    const ph4 = IPhone.create($("#ph4-host"), { id: "ph4", time: "17:31", battery: 48 });
+    ph4.root.style.left = "0"; ph4.root.style.top = "0"; ph4.root.style.margin = "0";
+    ph4.content.innerHTML = `<div id="L-ras" style="position:absolute;inset:0">${DZ.raspored}</div>`;
+    // Dino booked Friday 9.10. (his push): the board's day becomes Friday
+    const ras = $("#L-ras"), leaf = (txt) => [...ras.querySelectorAll("*")].find((e) => e.children.length === 0 && e.textContent.trim() === txt);
+    const dl = [...ras.querySelectorAll("*")].find((e) => e.children.length === 0 && /^Srijeda/.test(e.textContent.trim()));
+    if (dl) dl.textContent = dl.textContent.replace(/Srijeda, 7\./, "Petak, 9.");
+    const sad = leaf("SAD"); if (sad) sad.style.visibility = "hidden";   // the "now" pill sits at 12:00; this is the evening
+    const pS = leaf("Sri"), pP = leaf("Pet");
+    if (pS && pP) { const a = pS.parentElement, b = pP.parentElement; const sa = a.getAttribute("style"); a.setAttribute("style", b.getAttribute("style")); b.setAttribute("style", sa); }
+    gsap.set("#rig4", { x: 0, y: -190, rotation: -6, scale: 1.4 });
+    move("#rig4", { x: 0, y: -190, rotation: -6, scale: 1.4 }, { x: -6, y: -205, rotation: -5.2, scale: 1.43 }, c.deskIn, c.pullBack + c.pullD - c.deskIn);
+    // the afternoon rows land one after another (one soft pop each, no buzz, no banner)
+    const rows = [...ras.querySelectorAll(".r")].filter((r) => r.style.alignItems === "stretch");
+    const names = ["Mirza", "Senad", "Adnan", "Dino"];
+    names.forEach((n, i) => {
+      const row = rows.find((r) => [...r.querySelectorAll("*")].some((e) => e.children.length === 0 && e.textContent.trim() === n));
+      if (!row) return;
+      gsap.set(row, { opacity: 0, y: 14, scale: 0.96, transformOrigin: "50% 50%" });
+      tl.fromTo(row, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)", immediateRender: false }, c.rows[i]);
+      if (n === "Dino") { const card = row.children[1]; stripe(card, c.rows[i] + 0.2, 0.7, { w: 170 }); }   // light pass on Dino's booking
+    });
+    // the day goes by: the clock moves on with each row, the sun patch slides across the counter, the shop gets warmer
+    {
+      const TM = ["17:31", "17:58", "18:34", "19:05", "19:40"], tmEl = ph4.status.querySelector(".tm");
+      tmEl.style.display = "grid";
+      tmEl.innerHTML = TM.map((tm, i) => `<span id="t4-${i}" style="grid-area:1/1;opacity:${i ? 0 : 1}">${tm}</span>`).join("");
+      TM.slice(1).forEach((_, i) => { at(`#t4-${i}`, { opacity: 0 }, c.rows[i]); at(`#t4-${i + 1}`, { opacity: 1 }, c.rows[i]); });
+    }
+    move("#sunpatch", { x: -300 }, { x: 1500 }, c.deskIn, c.pullBack + c.pullD - c.deskIn, "none");
+    tl.to("#shop-warm", { attr: { opacity: 0.1 }, duration: 1.2, ease: "power1.inOut" }, c.deskIn + c.deskD);
+  }
 
   /* ================= 6. the dark ground for the CTA ================= */
   tl.fromTo("#dark", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.inOut", immediateRender: false }, c.cta);
@@ -542,7 +729,8 @@
       w.className = "capw"; w.id = `cap${i}`;
       w.innerHTML = `<div class="cap cap-${id}">${text}</div>`;
       host.appendChild(w);
-      if (id === "v02") { a = Math.max(a, c.capV02 - 0.05); b = Math.min(b, c.phoneIn + 0.2); }
+      if (id === "v02") { a = Math.max(a, c.capV02 - 0.05); b = Math.min(b, c.nightIn + 0.12); }
+      if (id === "v02b") { a = Math.max(a, c.nightUp + 0.1); b = Math.min(b, T.lines.v02b.end + 0.3); }
       if (id === "v05") { a = Math.max(a, c.capV05); b = c.cta + 0.25; }
       tl.fromTo(w, { autoAlpha: 0, scale: 1.12 }, { autoAlpha: 1, scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, a);
       tl.to(w, { autoAlpha: 0, duration: 0.12, ease: "power1.in" }, Math.max(a + 0.2, b - 0.12));
