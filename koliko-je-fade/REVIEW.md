@@ -6,7 +6,10 @@
 ## Round 1 · 2026-11-29 · renders/v1.mp4
 
 **Your notes** (timestamp + what you felt, in your own words; "feels slow at 0:07" is perfect):
--
+- "Aspect ratio a cube": the file is 1080x1920 9:16 (ffprobe, moov first, same as poziv). Telegram's inline preview showed it square.
+- Hook: "Koliko je fade? Koliko je brada?" + other services must OVERLAP each other a bit (several voices), urgency + stress.
+- CTA: send FRIZER to our DMs and get it free.
+- Feels bland, maybe too short, slow paced. Something is missing.
 
 **Changed:**
 -
