@@ -290,9 +290,13 @@ function pencil(t0, dur, g = 1, strokes = 0) {
     fxAdd(a, d, (q) => { const env = Math.sin(Math.PI * Math.min(1, q / d)) ** 0.6; return h(f(rnd(), 3800 + 900 * Math.sin(q * 40)), 1500) * env * (0.7 + 0.3 * Math.sin(q * 90)); }, 0.42 * g, 0.15 * Math.sin(k * 2.1));
   }
 }
-pencil(cues.sketch, 1.25, 0.9); pencil(cues.scribble, 0.9, 0.7);
-pencil(cues.sketch2, 0.55, 0.8);
-cues.slash.forEach((t) => pencil(t - 0.04, 0.2, 1.2, 1));
+// (the synthetic pencil() above is no longer used: the user found it unconvincing, 2026-11-28)
+// real pencil recordings, CC0 from freesound via Openverse: "scribble.mp3" by indigosierra (drawing),
+// "pencil scribble" by odilonmarcenaro (the cross-outs). Cut into assets/sfx/pencil-*.wav.
+// the salon flight: a low room tone under it, a soft tick as each mirror bulb lights (scenes.js: bulb k at flyEnd − 0.9 + k·0.07)
+place("shop-ambience.mp3", 0, 0.22, fxL, fxR, cues.real + 0.5, 0.6);
+for (let k = 0; k < 12; k++) place("tick.wav", cues.flyEnd - 0.9 + k * 0.07, Z.tickVolume * 0.55);
+cues.slash.forEach((t) => place(`pencil-x${(cues.slash.indexOf(t) % 3) + 1}.wav`, t - 0.03, 0.8));
 // the sun / the bars: soft rising ticks
 for (let i = 0; i < 8; i++) place("tick.wav", cues.bars + 0.1 + i * 0.09, Z.tickVolume * (0.6 + i * 0.06));
 // the ring of Fridays: a tick per tile as it lands
