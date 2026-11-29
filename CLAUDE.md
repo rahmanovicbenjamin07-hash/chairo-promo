@@ -16,3 +16,7 @@ Use these assets directly (full map in the Chairo section of `.claude/video/memo
 - **Existing compositions:** `_template/`, `stalni/`, `zakazivanje/`, `komentar/`, `pomjeranje*/` (voice-timed); `poruke-vs-chairo*/` (phone-led, the quality bar); `off-the-clock*/` (3D room); `kosa-raste*/` (paper/beat grid); `dm-deleted*/`; `chairo-307/`, `video2/` (footage).
 
 Secrets only in the repo-root `.env` (gitignored). Audio/video are in Git LFS (`git lfs pull`).
+
+## Idea rounds
+For "the daily ideas" or `/ideas`, load the `chairo-ideas` skill. Cards and council notes live in `ideas/<date>/`;
+`ideas/log.md` records which cards the owner picked or dropped (and why), so later rounds learn from it.
