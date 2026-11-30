@@ -37,6 +37,9 @@
       .sc > svg { position: absolute; left: 0; top: 0; overflow: visible; }
       #R { z-index: 1; } #S { z-index: 2; visibility: hidden; transform-origin: 540px 960px; } #M { z-index: 3; visibility: hidden; background: #0b0b0b; }
       #SH { z-index: 3; visibility: hidden; } #RP { z-index: 3; visibility: hidden; background: #141414; }
+      /* v6: the beach behind the towel phone (#rbg) softly blurs + darkens (#rdim) while the phone lifts and grows upright */
+      #rbg, #rdim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; } #rbg > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      #rdim { background: #0b0b0b; opacity: 0; }
       #seam { position: absolute; left: 0; top: 956px; width: 1080px; height: 8px; background: #141414; z-index: 5; opacity: 0; }
       /* the phone lying on the towel: rig at its centre, host is the 390x844 iPhone */
       /* v4: towel spread on the sand UNDER the lounger (its own layer below the lounger + Kenan); the flat illustrated phone lies on it */
@@ -136,8 +139,8 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="32.339" data-width="1080" data-height="1920">
-      <div id="R" class="cont"><div id="Rs" class="sc"><svg id="r-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
-        <div id="rtw"><div class="tilt" id="rtowel"><div id="towel"></div></div></div><svg id="r-svg2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div id="R" class="cont"><div id="Rs" class="sc"><div id="rbg"><svg id="r-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+        <div id="rtw"><div class="tilt" id="rtowel"><div id="towel"></div></div></div><svg id="r-svg2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div><div id="rdim"></div>
         <div id="rphone"><div class="tilt" id="rpshadow"><div id="rpglow"></div></div><div class="tilt" id="rptilt"><div id="rpsh"></div><div class="host" id="rph-host"></div></div></div><div id="rfloat"></div></div></div>
       <div id="S" class="cont"><div id="Ss" class="sc"><svg id="s-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="s-bub"></div></div></div>
       <div id="M" class="cont"><div class="pan" id="m0" style="top:0"></div><div class="pan" id="m1" style="top:640px"></div><div class="pan" id="m2" style="top:1280px"></div><div class="mseam" id="ms0" style="top:640px"></div><div class="mseam" id="ms1" style="top:1280px"></div><div id="mcap"><div class="cap">Klijenti zakažu sami.</div></div></div>

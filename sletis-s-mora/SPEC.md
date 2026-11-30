@@ -24,14 +24,14 @@ Type: Plus Jakarta Sans 700–800; hook = big cream-on-ink slabs (96 px) in the 
 OBJECTS:
 - `kr` relaxed Kenan on the lounger (arms behind head, sunglasses, smile); hat over his face when he sleeps; zzz.
 - `ks` stressed Kenan: sitting on the lounger, phone at right ear, left hand on forehead, frown + talking mouth, sweat. Head, phone and hand rotate together.
-- `rtowel` (v4) the striped towel spread on the sand UNDER the lounger (the lounger + umbrella stand on it). `rphone` the FLAT ILLUSTRATED phone (one dark body, lighter rim, highlight strip, flat contact shadow, soft glow on the towel when lit) LYING on the towel by the lounger's foot end (v5: a plain flat 2D phone, correct proportions, never skewed, ~125 px long, across the towel at −78°; only the towel + glow are in the CSS 3D tilt; the close shots roll the camera so the phone ends upright): screen off on frame 0, lights up with a generic incoming call on punch 2, then lock screen with stacking "Novi termin" pushes; `ff0/ff1` big readable copies floating above it in the split frame; top-down (tilt → 0) for the push stack.
+- `rtowel` (v4) the striped towel spread on the sand UNDER the lounger (the lounger + umbrella stand on it). `rphone` the FLAT ILLUSTRATED phone (one dark body, lighter rim, highlight strip, flat contact shadow, soft glow on the towel when lit) LYING on the towel by the lounger's foot end (v5: a plain flat 2D phone, correct proportions, never skewed, ~125 px long, across the towel at −78°; only the towel + glow are in the CSS 3D tilt; v6: no camera rolls — for the close-up the phone itself lifts, turns upright and grows to 1.9× at the frame centre while the beach blurs + darkens behind it): screen off on frame 0, lights up with a generic incoming call on punch 2, then lock screen with stacking "Novi termin" pushes; `ff0/ff1` big readable copies floating above it in the split frame; the big upright phone for the push stack.
 - `bb0..bb4` generic call cards (name only) and generic messenger bubbles around ks (not WhatsApp/Viber).
 - `m0..m2` (v4, owner mockup `source/photo-143.jpg`): a VERTICAL 3-PANEL SPLIT, three 1080×640 scenes stacked: Mirza at the café table (window, cup), Adnan standing on the bus (left hand on the yellow pole), Dino on the couch. Each holds his phone in his RIGHT hand, back of the phone to us (heel of the palm on our-left edge, four fingers across the back). Panels slide into their slots top → middle → bottom; a dark "Zakazano" card (check circle + booking line, same as the pushes) pops next to each; subtitle "Klijenti zakažu sami." in the dark box on the middle panel; all three hold together, then the wipe to the beach.
 - `kn` Kenan in the shop (poziv-level shop: arch mirror + counter, barber chair, open door with "BRKO BARBER" sign, barber pole, shelf, poster, plant, pendant lamps, plank floor), tanned, shades on his head; walks in toward the camera with a front walk cycle. `RP` Raspored (dizajn.html markup): week strip Pon 19–Sub 24, 8 booked rows, "8 termina · 129 KM".
 - Hook type (two punches), subtitle box, FRIZER CTA (pill, big 3D FRIZER, chip, comment stream), brand close.
 
 MOTION:
-- Cuts on voice beats, never before a beat has finished; wipes (clip-path) between worlds. Hook → pile-up = one camera move: push into the lifting phone (0.36 s) → match cut on the phone → pull out from the phone at stressed Kenan's ear (0.5 s). Split frame = R slides in from above, S compresses below in one 0.55 s move. Top half grows to full frame while the camera cranes over the towel (1.0 s). Pushes → dive into the dark screen → black cards.
+- Cuts on voice beats, never before a beat has finished; wipes (clip-path) between worlds. Hook → pile-up (v6) = no cut, no roll: the type lifts, one slow push toward Kenan (1 → 1.1, 2.2 s, sine.inOut, shared by R and S), he lifts his head and pushes his sunglasses up, and the same beach (S uses R's umbrella spot) dissolves in 0.55 s into him sitting up with the phone at his ear; the push eases back to 1 inside the split move. Split frame = R slides in from above, S compresses below in one 0.55 s move. Top half grows to full frame while the towel phone lifts, turns upright and grows to the centre (1.0 s, power2.inOut), beach blurs (9 px) + darkens (55 %) behind it. Pushes → a soft 0.5 s fade to black (the phone drifts 5 % closer) → the 3-panel clients. No camera rolls, whips or zoom-throughs anywhere.
 - Everything eased (no linear/stepped), nothing static: waves, clouds, umbrella, breathing, phone buzz, bobbing clients.
 - Pushes land one per cue ("Novi termin." "I opet." "I opet."); older cards slide down; the device bumps (frame, not content). Client scenes (v3) push in from the right one over the other (0.44 s, power3.inOut, ~0.65 s apart; the previous drifts 320 px left under it); tap ripple on "Zakaži" right after each lands, "Zakazano" covers the screen at once (no crossfade), the last holds ~0.6 s before the wipe to the beach.
 - Raspored: header first, rows land, white stripe cascades down the rows, week chips flip.
@@ -39,19 +39,19 @@ MOTION:
 SHOTS (by voice line):
   v01a  frame 0 full light: beach, Kenan relaxed, phone flat + dark on the towel, "FRIZER NA MORU." up  ·  NAR
   v01b  "A KLIJENTI" / "OPET ZOVU." slam in on their words, the phone lights up with the call and buzzes (arcs)  ·  NAR + haptic
-  move  push into the lifting phone → match cut → pull out at stressed Kenan's ear  ·  soft whoosh
+  move  gentle push toward Kenan, he looks up + shades off, soft dissolve to him on the phone (same beach)  ·  no whoosh
   q1–q5  each client voice pops a bubble/call; mouth talks, head jitters, sweat  ·  overlapping voices
   v02  sunset fades in, still on the phone  ·  NAR
   v03  the SPLIT (no labels): top relaxed + two pushes float big, bottom stressed  ·  whoosh
-  v04a-c  top grows, camera cranes over the towel phone, one push per "Novi termin." / "I opet." / "I opet."  ·  notification
-  v05a  dive into the dark screen → the 3-panel split fills top → middle → bottom, a "Zakazano" card pops next to each client  ·  pop per booking
+  v04a-c  top grows, the towel phone lifts + grows upright to the centre over a blurred, darker beach, one push per "Novi termin." / "I opet." / "I opet."  ·  notification
+  v05a  soft fade to black → the 3-panel split fills top → middle → bottom, a "Zakazano" card pops next to each client  ·  pop per booking
   v05b  Kenan asleep under a hat, phone lights up unanswered
   v06a  Kenan walks in through the shop door toward us, tanned  ·  door bell
   v06b  Raspored full, stripe over the rows, days flip Pon→Sub  ·  chime, clicks
   v07/v08  CTA (FRIZER pill → big FRIZER → comment stream) → brand close
 
 SOUND:
-Voice (edge stand-ins; narrator + 5 overlapping clients, panned). Music synthesized 108 BPM from frame 0, lift at the split, big at the Raspored and CTA, ducked under voice, never drops at a cut.
+Voice (edge stand-ins; narrator + 5 overlapping clients). v6 client mix (config `vo[]`): q1 lead vol 1.0 pan −0.1; q2 0.7 / +0.4 (starts 3.78 so q1's first words are clear); q3 0.62 / −0.45; q4 0.45 / +0.8 + low-pass 2.8 kHz; q5 0.5 / −0.75 + low-pass 3.2 kHz. Music synthesized 108 BPM from frame 0, lift at the split, big at the Raspored and CTA, ducked under voice, never drops at a cut.
 One soft real SFX per beat: haptic (buzz), pop (bubbles/ticks), notification (pushes), whoosh (split, grow, CTA), chime (Raspored, logo), click-soft (day flips), key-press (typing). Sea ambience on the beach shots: CC0 `assets/sfx/sea-waves.mp3` (freesound.org/people/blukotek/sounds/276535). Door bell `door-bell.mp3` (repo, video2/) on the shop.
 
 BANNED:
@@ -59,5 +59,5 @@ House list (memory.md): titles over the phone in the app part, WhatsApp/Viber lo
 Film-specific (owner, Round 1): a phone standing upright on the towel; hook type that differs from the voice; a cut before the current beat finishes; "Novi termin" said 3×; labels on the split frame; a front-facing figure sliding without a walk.
 
 QA:
-0 hook frame · 1.3 / 2.1 punch 2 · 3.0–3.4 match move · 4.5 pile-up · 6.5 sunset · 9.3 split · 10.8 floats · 12.3 / 13.9 pushes · 14.6 dive · 15.1 / 15.8 / 16.4 client scenes · 17.6 asleep · 18.8–19.85 walk · 21.2 Raspored · 25 FRIZER · 30 brand.
+0 hook frame · 1.3 / 2.1 punch 2 · 2.8–3.6 push + dissolve · 4.5 pile-up · 6.5 sunset · 9.3 split · 10.8 floats · 11.1–12.1 phone lifts + grows · 12.3 / 13.9 pushes · 14.3–14.8 fade to black · 15.1 / 15.8 / 16.4 client scenes · 17.6 asleep · 18.8–19.85 walk · 21.2 Raspored · 25 FRIZER · 30 brand.
 Check every cut for 1-frame leftovers; hands (phone at ear, forehead hand, client scenes: two thumbs on the front bezel).

@@ -16,16 +16,19 @@ window.Z = {
 
   /* ---------- 2. the script (readable copy in NARACIJA.md; keep identical) ----------
      v2: the hook is two lines (v01a/v01b) so each big-type punch has its own cue. q1..q5 overlap with `at` (absolute start, s):
-     they start right after the hook line ends (~2.74 s) and the match move; v02 cuts through with a negative gap. v04/v05/v06 are split into short lines
+     they start right after the hook line ends (~2.74 s) as the beach dissolves to Kenan on the phone; v02 cuts through with a negative gap.
+     v6 (owner: "they should be in different volumes, some louder, some quieter"): a real pile-up, not five equal voices. q1 is the lead
+     (loudest, near the centre, q2 enters a bit later so "Kenane, ima li šta u petak?" reads); q2/q3 medium, left/right; q4/q5 quiet, wide and
+     dull (lp = one-pole low-pass in Hz, build.mjs), like voices further away. The real takes (snimak/tts/q1.mp3 …) keep these settings. v04/v05/v06 are split into short lines
      (same words) so each beat gets its own cue and the pauses stay tiny. */
   vo: [
     { id: "v01a", who: "nar", gap: 0, say: "Frizer na moru.", noCap: true },
     { id: "v01b", who: "nar", gap: 0.1, say: "A klijenti opet zovu.", noCap: true },
-    { id: "q1", who: "goran", at: 3.12, pan: -0.3, say: "Kenane, ima li šta u petak?", noCap: true },
-    { id: "q2", who: "srecko", at: 3.62, pan: 0.45, vol: 0.92, say: "Jesi li otvoren u subotu?", noCap: true },
-    { id: "q3", who: "nicholas", at: 4.1, pan: -0.55, vol: 0.9, say: "Možeš li me ubaciti sutra?", noCap: true },
-    { id: "q4", who: "gabrijela", at: 4.56, pan: 0.6, vol: 0.9, say: "Brate, kad se vraćaš?", noCap: true },
-    { id: "q5", who: "goranLow", at: 5.0, pan: -0.25, vol: 0.92, say: "Ima li termin za bradu?", noCap: true },
+    { id: "q1", who: "goran", at: 3.12, pan: -0.1, vol: 1.0, say: "Kenane, ima li šta u petak?", noCap: true },
+    { id: "q2", who: "srecko", at: 3.78, pan: 0.4, vol: 0.7, say: "Jesi li otvoren u subotu?", noCap: true },
+    { id: "q3", who: "nicholas", at: 4.16, pan: -0.45, vol: 0.62, say: "Možeš li me ubaciti sutra?", noCap: true },
+    { id: "q4", who: "gabrijela", at: 4.56, pan: 0.8, vol: 0.45, lp: 2800, say: "Brate, kad se vraćaš?", noCap: true },
+    { id: "q5", who: "goranLow", at: 5.0, pan: -0.75, vol: 0.5, lp: 3200, say: "Ima li termin za bradu?", noCap: true },
     { id: "v02", who: "nar", gap: -0.5, say: "Pola godišnjeg potrošiš na dogovaranje termina." },
     { id: "v03", who: "nar", gap: 0.05, say: "Ili se odmaraš, a Chairo zakazuje za tebe." },
     { id: "v04a", who: "nar", gap: 0.05, say: "Novi termin.", noCap: true },
@@ -53,22 +56,26 @@ window.Z = {
     // 1. hook: frame 0 = beach + Kenan + "FRIZER NA MORU." already up; "A KLIJENTI OPET ZOVU." slams in on its words, the phone lights up + buzzes
     c.punch2 = L.s("v01b") + 0.02; c.punch3 = L.w("v01b", "opet") - 0.03;
     c.buzz = [0, 0.62, 1.24].map((d) => c.punch2 + 0.04 + d).filter((t) => t < L.e("v01b") + 0.2);
-    // 2. the hook finishes, then one camera move: push into the towel phone (it lifts off the towel) → match cut on the phone → pull out from the phone at stressed Kenan's ear
+    // 2. v6 (owner: the v5 zoom-into-the-phone + roll + match cut was disorienting): no cut, no roll. The hook type lifts, the camera pushes
+    // gently toward Kenan (1 → 1.1, one slow eased move), he lifts his head and pushes his sunglasses up, and the same beach softly
+    // dissolves (0.55 s) into him sitting up with the phone at his ear; the push keeps going through the dissolve
     c.hookOut = L.e("v01b") + 0.08;
-    c.matchIn = L.e("v01b") + 0.1; c.matchD = 0.36;
-    c.stress = c.matchIn + c.matchD;
-    c.qs = Q.map((id) => L.s(id) + 0.04);
+    c.wake = c.hookOut; c.camIn = c.hookOut; c.camD = 2.2;
+    c.xfade = c.hookOut + 0.15; c.xfadeD = 0.55;
+    c.stress = c.xfade;
+    c.qs = Q.map((id) => L.s(id) + 0.04); c.qs[0] = Math.max(c.qs[0], c.xfade + c.xfadeD - 0.2);   // the first bubble waits for the dissolve
     c.sunset = L.s("v02") - 0.1; c.sunsetD = Math.max(1.2, L.e("v02") - L.s("v02") - 0.2);
     // 3. the split frame: top relaxed + Chairo, bottom stressed
     c.splitIn = L.s("v03") - 0.15; c.splitD = 0.55;
     c.lift1 = c.splitIn;
     c.cap03 = c.splitIn + c.splitD - 0.1;
     c.pushA = [L.w("v03", "Chairo") + 0.1, L.w("v03", "Chairo") + 0.65]; // two "Novi termin" pushes stack on the towel phone in the split top
-    // 4. the top half takes the frame, the camera cranes over the towel phone (top-down); one push per cue: "Novi termin." "I opet." "I opet."
+    // 4. v6: the top half takes the frame while the towel phone lifts off the towel and grows upright to the centre (no camera roll),
+    // the beach softly blurs + darkens behind it; one push per cue: "Novi termin." "I opet." "I opet."
     c.grow = Math.max(L.e("v03") - 0.35, c.pushA[1] + 0.5); c.growD = 1.0;
     c.pushes = ["v04a", "v04b", "v04c"].map((id) => L.s(id) + 0.04);
-    // 5. into the phone's dark screen → black: clients slide in one by one, each phone flips to "Zakazano"
-    c.dive = L.e("v04c") - 0.42; c.diveD = 0.42;
+    // 5. v6: a soft fade to black (0.5 s) while the phone drifts a touch closer (no dive): then the 3-panel clients
+    c.dive = L.e("v04c") - 0.42; c.diveD = 0.5;
     // v4 (owner mockup photo-143): a vertical 3-panel split; the panels slide into their slots top → middle → bottom with the voice,
     // a "Zakazano" card pops next to each client as his panel lands; all three hold together (~0.9 s after the last card) before the wipe
     c.sleep = L.s("v05b") - 0.12;
@@ -104,7 +111,6 @@ window.Z = {
 
   /* ---------- 5. sound effects: [cue, file, offset, volume, peak]. One sound per story beat. ---------- */
   sfx: [
-    ["matchIn", "whoosh-short.mp3", 0.12, 0.2, 0.162],
     ["splitIn", "whoosh-short.mp3", 0.05, 0.3, 0.162],
     ["door", "door-bell.mp3", 0, 0.22, 0.02],
     ["grow", "whoosh-short.mp3", 0.05, 0.22, 0.162],

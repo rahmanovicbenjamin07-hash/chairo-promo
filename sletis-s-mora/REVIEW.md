@@ -3,6 +3,34 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## v6 · Round 5 · 2026-11-30 · renders/v5.mp4 → renders/v6.mp4
+
+**Your notes** (on v5):
+1. "what the fuck is this animation zoom into phone on scene 1, it is so bad, like it goes in and then snaps and something i get so lost and overwhelmed and see its bad" (the hook → pile-up move, ~2.8–3.8 s: push into the towel phone with a 78° camera roll, match cut, pull out at stressed Kenan's ear).
+2. "the second scene ... weird the overlaps ... they should be in different volumes, like some louder, some quieter, not all the same" (client voices q1–q5, ~3.1–6.5 s).
+
+**Changed** (v6 = `renders/v6.mp4`):
+- Note 1 · Hook → pile-up: the roll, the zoom into the phone and the match cut are gone. After the type lifts (2.82 s), the camera makes one slow push toward Kenan (scale 1 → 1.1 over 2.2 s, sine.inOut, about 420/1100). The phone keeps glowing on the towel. Kenan lifts his head and pushes his sunglasses up (0.4–0.5 s). Then the same beach dissolves softly (2.97–3.52 s, 0.55 s) into him sitting up with the phone at his ear. The stressed scene now uses R's umbrella spot, so sky, sea, sand and umbrella stay in place through the dissolve. Only Kenan, the lounger and the towel change. The push is shared by both layers and keeps going through the dissolve. It eases back to 1 inside the split move (8.57 s). The first bubble waits for the dissolve (3.32 s). The other bubbles moved in from the edges (x 120 / 470) so they stay clear at 1.1×. The match whoosh is removed.
+- Note 1 (same technique, not commented yet) · Crane at v04 (11.06 s): no crane, no roll. The top half grows to full frame while the towel phone lifts off the towel, turns upright (an object turn, not the camera) and grows to 1.9× at the centre (540/1000) in one 1.0 s power2.inOut move. Its shadow and glow fade. The beach stays put and softly blurs (0–9 px) and darkens (0–55 %) behind it. The pushes stack on it exactly as before (same on-screen size). The bump on each push is now on the phone frame (`#rptilt`).
+- Note 1 · Dive at v05a (14.34 s): no dive into the screen. The phone drifts 5 % closer while the black fades up over it (0.5 s, sine.inOut). Then the 3-panel clients slide in as in v5, 0.08 s later.
+- Note 2 · Client voice mix (`config.js vo[]`, carries over to the ElevenLabs files): q1 "Kenane, ima li šta u petak?" is the lead: vol 1.0, pan −0.1. q2 0.7 (−3.1 dB), pan +0.4, starts 3.78 (was 3.62) so q1's first words are heard alone. q3 0.62 (−4.2 dB), pan −0.45. q4 0.45 (−6.9 dB), pan +0.8, low-pass 2.8 kHz. q5 0.5 (−6.0 dB), pan −0.75, low-pass 3.2 kHz. New `lp` field in `tools/build.mjs`: a one-pole low-pass per line (Hz), so the far voices are also duller. Overlaps are kept; v02 still enters at 5.97 s.
+- README §5 (+ `_template/README.md`): new "Transitions" rule and a sound rule for overlapping voices.
+
+**Built / measured:**
+- `npm run build`: 32.34 s (same length), mix −14.1 LUFS / −1.5 dBTP. `npm run check`: 0 errors, 0 warnings.
+- `renders/v6-raw.mp4` (HyperFrames render, 11.7 MB) → `renders/v6.mp4` delivery re-encode (same ffmpeg line as Round 2): 32.37 s · 7.8 MB · `h264 High · 1080x1920 · SAR 1:1 · yuv420p · 30/1` · AAC · faststart. Loudness −14.2 LUFS, true peak −1.5 dBTP.
+- Snapshots looked at: 2.6, 2.95, 3.15, 3.3, 3.6, 4.5, 8.8, 10.9, 11.3, 11.6, 12.2, 14.0, 14.5, 14.8, 17.4 s. Frame strips from the render: 2.5–6.0 s (10 fps) and 10.5–16.0 s (7.5 fps). No roll, no snap, no 1-frame leftovers. The phone keeps correct proportions in every frame. The sleep shot (17.4 s) is reset correctly: small phone on the towel, no blur/dim. ffmpeg scene scan (>0.25): no hard cuts anywhere (v5 had one at 3.2 s).
+
+**Not verified:** sound is measured, not heard. Whether q1 is clearly understandable over q2–q5 with the edge stand-ins, and whether the low-pass on q4/q5 sounds "further away" rather than muffled. The real ElevenLabs takes will have different loudness per line. build.mjs levels each line to the same RMS before `vol`, so the ratios should carry over. No one has watched the dissolve at full speed. For ~0.3 s it shows both Kenans half-transparent (lying + sitting). That is a plain cross-dissolve, but it is a double exposure.
+
+**Weakest shot:** the dissolve 2.97–3.52 s. It is calm and stays in the same place, but it is not the preferred "he sits up and picks the phone up" in one drawing. R's lying Kenan and S's sitting Kenan are different rigs (arms behind the head vs. phone at ear), and his phone lies at his feet, out of reach. A true continuous action needs a new sit-up rig for R. If the ghosting bothers you, the next step is to shorten the overlap with a dip (R → 85 % → S) or to build that rig. Second: the phone's 78° turn while it grows (11.1–12.0 s) is an object turning, not the camera. It reads fine frame by frame, but it is the busiest move left.
+
+**Edit points:**
+- Hook push → `config.js cues` `camIn / camD`; strength + aim → `lib/film.js` `PUSH_K` (1.1) / `PUSH_O`. Dissolve → `cues.xfade / xfadeD`. Kenan wakes → `cues.wake` (`#kr-hg` rotation, `#kr-gl` lift in film.js section 0).
+- Phone lift/grow → `cues.grow / growD`; size + spot → `BIG / BX / BY`; blur + dim → `#rbg` filter / `#rdim` opacity (film.js section 2, CSS in index.html).
+- Fade to the clients → `cues.dive / diveD`.
+- Client voices → `config.js vo[]` q1–q5: `at`, `vol`, `pan`, `lp` (Hz, optional).
+
 ## v5 · Round 4 · 2026-11-30 · renders/v4.mp4 → renders/v5.mp4
 
 **Your notes** (on v4):

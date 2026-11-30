@@ -188,10 +188,14 @@ Scribe, which was spot on. It costs a few cents a run.
 - Effects dissolve, they never vanish in one frame. Never two copies of a character on screen.
 - No leftover frames: after a cut, nothing from the old scene shows for even one frame; no double exposures. Hands hold the phone with fingers OVER the frame. A character's face parts move as one with the head. An object that grows/moves keeps the same render the whole way (no look switch). Check every frame (frame diff) before a render goes to review.
 
+**Transitions** (sletis-s-mora v5: "I get so lost and overwhelmed")
+- Calm and easy to follow: a gentle eased push (≤ ~1.2×), the action happening in the same place, or a soft dissolve (≥ 0.4 s). Never a camera roll, a whip, or a zoom through a phone/screen into the next scene. The viewer must always know where they are.
+
 **Sound**
 - Every tap and every thing that lands gets its own sound, but **one sound per story beat**: never stacked.
 - Real, soft, physical sounds (click, paper, haptic) over synthetic hits, sub-drops or cartoon boings.
 - Music never drops out at a cut; payoff moments sound big and energetic.
+- Overlapping voices (a pile-up of clients) are mixed at different levels and places: one lead voice loud and near the centre, the rest quieter and wider, the furthest also duller (`vo[].vol / pan / lp`). Never five equal voices (sletis-s-mora v5).
 - Music is energetic by default (≈108 BPM, kick + claps, driving bass), never a chill bed. Strike-throughs and similar accents get a soft, pleasant sound, never a harsh scratch.
 
 **Brand**

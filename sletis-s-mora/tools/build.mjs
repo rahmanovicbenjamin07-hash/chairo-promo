@@ -297,6 +297,8 @@ for (const line of Z.vo) {
   const ln = lines[line.id]; if (!ln) continue;
   const v = line.vol ?? 1, pn = Math.max(-1, Math.min(1, line.pan ?? 0));
   ln.gl = v * (pn ? Math.cos((pn + 1) * Math.PI / 4) * Math.SQRT2 : 1); ln.gr = v * (pn ? Math.sin((pn + 1) * Math.PI / 4) * Math.SQRT2 : 1);
+  // v6 (sletis-s-mora): line.lp = one-pole low-pass cutoff in Hz, so a quiet overlapping voice also sounds further away (less presence)
+  if (Number.isFinite(line.lp) && line.lp > 0) ln.lpA = 1 - Math.exp(-2 * Math.PI * line.lp / SR);
 }
 for (const ln of Object.values(lines)) {
   ln.gl ??= 1; ln.gr ??= 1;
@@ -304,9 +306,12 @@ for (const ln of Object.values(lines)) {
   const g = gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1;
   const o = ln.joinOf ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01), fo = idx(ln.fadeOut ?? 0.01);
   endAt[ln.id] = o + n;
+  let yl = 0, yr = 0;
   for (let k = 0; k < n && o + k < N; k++) {
     const env = Math.min(1, fi ? k / fi : 1, fo ? (n - k) / fo : 1);
-    voL[o + k] += a.L[i0 + k] * g * env * ln.gl; voR[o + k] += a.R[i0 + k] * g * env * ln.gr;
+    let xl = a.L[i0 + k], xr = a.R[i0 + k];
+    if (ln.lpA) { yl += ln.lpA * (xl - yl); yr += ln.lpA * (xr - yr); xl = yl; xr = yr; }
+    voL[o + k] += xl * g * env * ln.gl; voR[o + k] += xr * g * env * ln.gr;
   }
   for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) voActive[b] = 1;
 }
