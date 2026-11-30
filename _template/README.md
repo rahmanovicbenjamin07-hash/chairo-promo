@@ -188,11 +188,11 @@ word times (`<name>.json`), and `./new-video.sh` copies them into every new film
 `tools/build.mjs` places them from those files in **every** voice mode (edge / ElevenLabs / recordings); the rest of the film
 can stay a stand-in. A line whose file doesn't exist yet is spoken by the stand-in voice in TTS modes (the build says so).
 
-**The DM line has no recording yet.** Make it on elevenlabs.io → Text to Speech → *Eleven v3*, voice **Katie**, 3–4 takes, keep the best:
+**The DM line** is Katie's ElevenLabs v3 take from koliko-je-fade (`koliko-je-fade/snimak/tts/v07.mp3`), prompt:
 ```
 [excited] Pošalji nam frizer u DM... [emphatic] [joyful] i dobij je besplatno!
 ```
-Save it as `_template/assets/vo/cta/cta-dm.mp3`, run `node tools/transcribe.mjs assets/vo/cta/cta-dm.mp3` (Scribe) from `_template/`,
+To replace it: save the new take as `_template/assets/vo/cta/cta-dm.mp3`, run `node tools/transcribe.mjs assets/vo/cta/cta-dm.mp3` (Scribe) from `_template/`,
 commit both, and copy them into any DM film's `assets/vo/cta/`. If the take says "DM" and the script says "di-em", the build still
 matches (letter by letter); the send lands on that word.
 
