@@ -37,7 +37,7 @@
       .sc > svg { position: absolute; left: 0; top: 0; overflow: visible; }
       #R { z-index: 1; } #S { z-index: 2; visibility: hidden; transform-origin: 540px 960px; } #M { z-index: 3; visibility: hidden; background: #0b0b0b; }
       #SH { z-index: 3; visibility: hidden; } #RP { z-index: 3; visibility: hidden; background: #141414; }
-      /* v6: the beach behind the towel phone (#rbg) softly blurs + darkens (#rdim) while the phone lifts and grows upright */
+      /* #rbg = the beach layers; #rdim (unused since v8) */
       #rbg, #rdim { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; } #rbg > svg { position: absolute; left: 0; top: 0; overflow: visible; }
       #rdim { background: #0b0b0b; opacity: 0; }
       #seam { position: absolute; left: 0; top: 956px; width: 1080px; height: 8px; background: #141414; z-index: 5; opacity: 0; }
@@ -46,7 +46,8 @@
       #rphone, #rtw { position: absolute; left: 860px; top: 1250px; width: 0; height: 0; }
       #rphone .host, #rp-host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; }
       #rphone .tilt, #rtw .tilt { position: absolute; left: 0; top: 0; width: 0; height: 0; }
-      #towel { position: absolute; border-radius: 30px; background: repeating-linear-gradient(90deg, #E9525C 0 170px, #F5EEDD 170px 340px); }
+      /* v8: stripes 170 → 125 px so the top-down close-up shows several stripes around the phone */
+      #towel { position: absolute; border-radius: 30px; background: repeating-linear-gradient(90deg, #E9525C 0 125px, #F5EEDD 125px 250px); }
       #towel::after { content: ""; position: absolute; inset: 0; border-radius: 30px; box-shadow: inset 0 0 0 14px rgba(255,255,255,.18); }
       /* flat contact shadow (no blur, low opacity, like the umbrella's) + a soft clean screen glow on the towel */
       /* v5: the phone itself is NOT in the towel's 3D tilt any more (no skew): a plain flat 2D phone lying across the towel; only the glow lies in the towel plane */
@@ -54,9 +55,9 @@
       #rpglow { position: absolute; left: -420px; top: -700px; width: 840px; height: 1400px; border-radius: 50%; opacity: 0;
         background: radial-gradient(closest-side, rgba(255,250,232,.75), rgba(255,250,232,.32) 55%, rgba(255,250,232,0)); }
       /* the flat phone body (people.js style: one dark fill, a lighter rim tone, one soft highlight strip; no bevel, no glare) */
-      .fbody { position: absolute; left: -18px; top: -18px; right: -18px; bottom: -18px; border-radius: 68px; background: #26262B; box-shadow: inset 0 0 0 9px #44444C; }
-      .fbody i { position: absolute; left: 12px; top: 110px; bottom: 110px; width: 12px; border-radius: 6px; background: rgba(255,255,255,.16); }
-      #rph-host .iph.bare .iph-scr { border-radius: 50px; clip-path: inset(0 round 50px); }
+      /* v8 (owner on v7: "looks like it has multiple borders"): ONE clean dark bezel with a subtle outer edge; no inner rim, no highlight strip */
+      .fbody { position: absolute; left: -18px; top: -18px; right: -18px; bottom: -18px; border-radius: 68px; background: #1E1E21; box-shadow: inset 0 0 0 2px #3A3A3F; }
+      #rph-host .iph.bare .iph-scr, #rp-host .iph.bare .iph-scr { border-radius: 50px; clip-path: inset(0 round 50px); }
       .fisl { position: absolute; left: 50%; top: 13px; width: 110px; height: 32px; margin-left: -55px; border-radius: 16px; background: #0b0b0b; z-index: 50; }
       #rpwrap { position: absolute; left: 540px; top: 960px; width: 0; height: 0; }
       .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }

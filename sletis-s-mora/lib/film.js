@@ -164,7 +164,7 @@
   const chairSvg = (size, color, sw) => `<svg width="${size}" height="${size * 0.893}" viewBox="232 262 560 500" fill="none" stroke="${color}" stroke-width="${sw || 45}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CHAIR.map((d) => `<path d="${d}"/>`).join("")}</svg>`;
   // v4 (owner, round 3: "a real bad image pasted onto the canvas"): the towel phone is drawn in the flat illustrated style:
   // one dark body + a lighter rim tone + one soft highlight strip (like stressed Kenan's phone), a flat island; no titanium, bevel, glare or drop shadow.
-  $("#rph-host").innerHTML = `<div class="fbody"><i></i></div>`;
+  $("#rph-host").innerHTML = `<div class="fbody"></div>`;
   const ph = IPhone.create($("#rph-host"), { id: "ph", time: "15:20", battery: 64, bare: true, glare: false });
   ph.root.style.left = "0"; ph.root.style.top = "0"; ph.root.style.margin = "0";
   ph.screen.insertAdjacentHTML("beforeend", `<div class="fisl"></div>`);
@@ -392,8 +392,11 @@
     chips.forEach((ch, i) => { ch.id = `chip${i}`; ch.querySelector(".t").textContent = 19 + i; });
     t.querySelector("#dz-date").textContent = "Ponedjeljak, 19. oktobar";
     const nowLine = [...t.querySelectorAll("div")].find((d) => (d.getAttribute("style") || "").includes("top:431px")); if (nowLine) nowLine.remove();
-    const phR = IPhone.create($("#rp-host"), { id: "pr", time: "09:15", battery: 71 });
+    // v8: the same single-bezel phone as the towel phone (one dark bezel + subtle edge; no stacked rims)
+    $("#rp-host").innerHTML = `<div class="fbody"></div>`;
+    const phR = IPhone.create($("#rp-host"), { id: "pr", time: "09:15", battery: 71, bare: true, glare: false });
     phR.root.style.left = "0"; phR.root.style.top = "0"; phR.root.style.margin = "0";
+    phR.screen.insertAdjacentHTML("beforeend", `<div class="fisl"></div>`);
     phR.content.innerHTML = t.innerHTML;
     gsap.set("#rpwrap", { scale: 1.9 });
   }
@@ -403,7 +406,8 @@
   const PX = 860, PY = 1250;   // towel phone centre (R coords); its scale inside R is PH (see the towel phone)
   // v6 (owner: the v5 push-into-the-phone with a 78° camera roll was disorienting): no camera rolls, no zoom-through anywhere.
   // The close-up phone is the towel phone itself lifting off the towel and growing upright to the centre (an object move; the beach stays put).
-  const BIG = 1.9, BX = 540, BY = 1000;   // the big upright phone: 1.9× (full phone, margin, readable pushes), centred at (BX, BY)
+  const BIG = 1.9, BX = 540, BY = 1000;   // the top-down phone: 1.9× on screen (full phone, margin, readable pushes), centred at (BX, BY)
+  const ZS = BIG / PH, ZX = BX - ZS * PX, ZY = BY - ZS * PY;   // v8: the camera (#Rs, origin 0 0) that puts the towel phone there
   const PUSH_K = 1.1, PUSH_O = "420px 1100px";   // the gentle hook push toward Kenan (shared by R and S so the dissolve lines up)
 
   /* ---- 0. hook on frame 0: beach, relaxed Kenan, the phone flat on the towel, "FRIZER NA MORU." already up ---- */
@@ -498,16 +502,22 @@
       if (i) tl.to("#nf0", { y: 96, duration: 0.4, ease: "power3.out" }, t);
       bake("#rph-host", t, t + 0.3, (tt) => { const q = tt - t, dd = Math.exp(-q * 7); return { rotation: YAW + Math.sin(q * 110) * 1.6 * dd }; }, 30);
     });
-    // v6: the top half takes the frame while the towel phone lifts off the towel and grows upright to the centre (the phone turns, not the camera);
-    // the beach stays where it is and softly blurs + darkens behind it
+    // v8 (owner on v7: "i liked the zoom into phone to see notifications coming in and towel in bg, we dont need it popping out"): the v4 crane
+    // is back, without a roll. One eased camera move: the top half takes the frame while the camera pushes down over the towel (#Rs, scale ZS
+    // about the phone); the towel's ground plane flattens to the lens (rotationX 63 → 0) so it ends top-down, the stripes standing straight
+    // around the phone. The phone stays the same flat drawing the whole way (never skewed); it straightens on the towel (YAW → 0, a small
+    // turn in the towel's plane like v4, not the camera). The lounger + Kenan slide out to the left (they stand above the ground plane).
     const g = c.grow, gd = c.growD, e2 = "power2.inOut";
     tl.to("#R", { clipPath: "inset(0px 0px 0px 0px)", duration: gd, ease: e2 }, g);
-    tl.to("#Rs", { y: 0, duration: gd, ease: e2 }, g);
-    tl.to("#rphone", { x: BX - PX, y: BY - PY, scale: BIG, duration: gd, ease: e2 }, g);
-    tl.to("#rph-host", { rotation: 0, x: 0, duration: gd * 0.85, ease: "power2.inOut" }, g + gd * 0.1);
-    tl.to(["#rpsh", "#rpglow"], { opacity: 0, duration: 0.3, ease: "power1.out" }, g);
-    tl.fromTo("#rbg", { filter: "blur(0px)" }, { filter: "blur(9px)", duration: gd, ease: e2, immediateRender: false }, g);
-    tl.to("#rdim", { opacity: 0.55, duration: gd, ease: e2 }, g);
+    tl.to("#Rs", { x: ZX, y: ZY, scale: ZS, duration: gd, ease: e2 }, g);
+    tl.to(["#rtowel", "#rpshadow"], { rotationX: 0, duration: gd, ease: e2 }, g);
+    tl.to("#towel", { rotation: 0, duration: gd, ease: e2 }, g);
+    // the straightening is done in the first ~2/3 while the phone is still small on screen, so the close part of the push is a plain push
+    tl.to(["#rph-host", "#rpsh", "#rpglow"], { rotation: 0, duration: gd * 0.65, ease: "sine.inOut" }, g);
+    tl.to("#rph-host", { x: 0, duration: gd * 0.65, ease: "sine.inOut" }, g);
+    tl.to("#rpsh", { y: 16, opacity: 0.55, duration: gd, ease: e2 }, g);   // a soft flat contact shadow right under it (no drop shadow)
+    tl.to("#rpglow", { opacity: 0.2, duration: gd, ease: e2 }, g);
+    tl.to("#r-svg2", { x: -300, duration: gd, ease: e2 }, g);
     tl.to("#S", { y: 1920, duration: gd, ease: e2 }, g);
     tl.to("#seam", { opacity: 0, duration: 0.2 }, g);
     at("#S", { autoAlpha: 0 }, g + gd + 0.02);
@@ -520,7 +530,7 @@
       tl.fromTo("#rptilt", { scale: 1.035 }, { scale: 1, duration: 0.4, ease: "power2.out", immediateRender: false }, t);
     });
     // v6: no dive: the phone drifts a touch closer while the black fades up over it (see 3.)
-    tl.to("#rphone", { scale: BIG * 1.05, duration: c.diveD + 0.2, ease: "sine.inOut" }, c.dive);
+    { const k = ZS * 1.05; tl.to("#Rs", { x: BX - k * PX, y: BY - k * PY, scale: k, duration: c.diveD + 0.2, ease: "sine.inOut" }, c.dive); }
   }
 
   /* ---- 3. black: clients slide in one by one, each books on their own phone; then Kenan asleep ---- */
@@ -546,7 +556,8 @@
     const s0 = c.sleep - 0.05;
     at("#Rs", { x: 0, y: 0, scale: 1, rotation: 0 }, s0); at("#R", { y: 0, clipPath: "inset(0px 0px 0px 0px)" }, s0);
     at("#rph-host", { rotation: YAW, x: 0 }, s0); at("#rphone", { x: 0, y: 0, scale: PH }, s0); at("#rpsh", { opacity: 1 }, s0); at("#rpglow", { opacity: 0.45 }, s0);
-    at("#rbg", { filter: "blur(0px)" }, s0); at("#rdim", { opacity: 0 }, s0);
+    at(["#rtowel", "#rpshadow"], { rotationX: TILT }, s0); at("#towel", { rotation: TYAW }, s0); at(["#rpsh", "#rpglow"], { rotation: YAW }, s0);
+    at("#rpsh", { y: 46 }, s0); at("#r-svg2", { x: 0 }, s0);
     tl.to("#M", { clipPath: "inset(0px 0px 1920px 0px)", duration: 0.42, ease: "power3.inOut" }, c.sleep);
     at("#M", { autoAlpha: 0 }, c.sleep + 0.45);
     tl.fromTo("#Rs", { scale: 1.0, x: 0, y: 0 }, { scale: 1.1, x: 540 * (1 - 1.1), y: 1150 * (1 - 1.1), duration: 5, ease: "sine.inOut", immediateRender: false }, c.sleep);

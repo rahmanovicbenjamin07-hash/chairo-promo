@@ -3,6 +3,28 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## v8 · Round 6 · 2026-11-30 · renders/v7.mp4 → renders/v8.mp4
+
+**Your notes** (on v7): "at 00:09 i liked the zoom into phone to see notifications coming in and towel in bg, we dont need it popping out like this - also this phone render looks like it has multiple borders looks weird"
+
+**Changed** (v8 = `renders/v8.mp4`):
+- Note 1 · The v4 crane is back, without a roll (11.06–12.06 s, `cues.grow / growD`, unchanged timing). From the split, one eased camera move (power2.inOut, 1.0 s): the top half takes the frame, the camera (`#Rs`, origin 0 0) pushes down onto the phone to 1.9× on screen at (540, 1000), and the towel's ground plane flattens to the lens (`#rtowel` rotationX 63° → 0, towel turn −4° → 0). It ends top-down: the phone lies on the towel with red/cream stripes standing straight around it. The lounger + Kenan slide out to the left (`#r-svg2` x −300, parallax like v4). The phone never leaves the towel: no lift, no blur, no dim (the v6/v7 `#rbg` blur and `#rdim` tweens are gone). It stays the same flat drawing the whole way (never skewed). It straightens on the towel (−78° → 0, sine.inOut) in the first 65 % of the move while it is still small, so the close part is a plain push. Contact shadow softens to a 16 px flat offset, glow to 0.2. The "Novi termin" pushes (copy unchanged) stack on it on v04a/b/c with the same device bump.
+- Note 1 · Fade to the clients (v05a): the camera (not the phone) drifts 5 % closer while the black fades up, so the towel stays under the phone.
+- Note 1 · Towel stripes 170 → 125 px so the top-down frame shows a red stripe under the phone and cream on both sides (at 170 px it was just two colour blocks). The wide shots get a few more, thinner stripes.
+- Note 2 · Phone body: the "multiple borders" were the 9 px lighter inner rim (`#44444C`) on the dark body, the dark band between it and the screen, and the white highlight strip down the left side. Now `.fbody` is ONE dark bezel (`#1E1E21`) with a 2 px subtle outer edge (`#3A3A3F`); no inner rim, no strip. The Raspored phone (21 s) was the full titanium iPhone (rim gradient + outline + bezel + ring); it now uses the same single-bezel body (`bare` iPhone + `.fbody` + `.fisl`), so both big phones are the same simple device. Proportions 390:844 + 18 px bezel, unchanged scale (1.9×).
+- Voice, script, timing, mix: unchanged (rebuild = same cues, 32.34 s).
+
+**Built / measured:**
+- `npm run build` 32.34 s, mix −14.1 LUFS / −1.5 dBTP. `npm run check`: 0 errors (carried safe-zone / z-index / line-unread notices only).
+- `renders/v8-raw.mp4` (11.9 MB) → `renders/v8.mp4` (same re-encode as Round 2): 32.37 s · 7.5 MB · `h264 High · 1080x1920 · SAR 1:1 · yuv420p · 30/1` · AAC · faststart. −14.2 LUFS, peak −1.4 dB.
+- Snapshots: 0, 10.9, 11.2–12.3 (every 0.2 s), 13.9, 14.5, 17.6, 21.5 s. Render strips: every frame 10.95–12.35 s, 5 fps over 8.5–15.1 s. The phone keeps 390:844 in every frame, no roll, no snap, the towel is under the phone the whole way, no 1-frame leftovers. Full-size crop at 13.9 s: one bezel, one subtle edge. ffmpeg scene scan (>0.25): no hard cuts.
+
+**Not verified:** not watched at full speed. The 1.9/0.14 = 13.6× push is far past the house "≤ 1.2× push" rule; kept because the owner asked for this exact move. The phone's 78° straightening happens while small and during the towel flattening; frame by frame it reads as the view settling, but in real time it may still read as the phone turning by itself.
+
+**Weakest shot:** the first half of the crane (11.06–11.5 s): the stressed-Kenan half slides off the bottom while the phone straightens and the beach tilts away, three things at once. If it feels busy, next: rotate the phone less (lay it at ~−40° in the wide shots so the turn halves) or start the S slide-off 0.2 s earlier.
+
+**Edit points:** crane → film.js section 2 (`ZS / ZX / ZY` from `BIG / BX / BY`, `c.grow / growD`; straightening `gd * 0.65`; lounger parallax `#r-svg2` x); resets at `s0` in section 3. Phone body → `index.html .fbody`; stripe width → `#towel` gradient; Raspored phone → film.js `#rp-host`.
+
 ## v7 · 2026-11-30 · renders/v6.mp4 → renders/v7.mp4 (internal check, before the owner saw v6)
 
 **Note** (orchestrator, v6 at 3.25 s): the dissolve showed two half-transparent Kenans (lying + sitting) plus a ghosted lounger/towel, which reads as a glitch. Never cross-fade the two Kenans over each other.
