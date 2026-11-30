@@ -3,6 +3,7 @@
 <!-- The script, readable. config.js → vo[] (+ shops[id].voice) is the machine copy: keep them identical. -->
 
 Spoken BY THE SHOP to its clients ("kod nas"). Film (round 10, v11, Stefan): 27.67 s, max 32 s. (Round 9 shop finals: 28.7–29.8 s, made with the old split v05.)
+Round 13 (v13, Zile): + the web booking line w01 → 34.93 s, max 36 s. w01 is a free edge-tts STAND-IN until he records it (see "Re-recording a line").
 No subtitles (`captions: false` in config.js; `true` brings them back).
 
 **Voice (round 9): the user's own voice**, native Bosnian, phone recordings in `snimak/ja/`, word times by ElevenLabs Scribe in
@@ -24,8 +25,9 @@ the parts used, then each line ≥ 0.45 s matched on its own (±3 dB cap). (The 
 | 11 | v07 | r01 10.06–12.15 | Uveče prije termina stiže podsjetnik. | lock screen 18:00, "Sutra imaš termin" on "podsjetnik" |
 | 12 | v08a | r01 12.25–13.08 (an inhale after it left out) | Ne stižeš? | tap the reminder → the app opens → the Termini tab |
 | 13 | v08b | r01 13.38–15.12 | Pomjeri ili otkaži u terminima. | Termini: stripes on "Pomjeri" / "otkaži" |
+| 13b | w01 | r10 1.20–4.42 (his re-take, round 15; r09 = round 14; the edge-tts stand-in in `snimak/stand-in/` is no longer used) | Nemaš aplikaciju? Zakaži preko našeg linka. | round 13, web booking: app switch → generic browser, empty focused address bar → `chairo.app/book/{code}` typed over "Zakaži preko našeg", "Idi" on "linka" → the booking page: Kenan → Fade + brada → pet 11 → 17:30 → "Termin je zakazan" (runs on into the 3.5 s gap before v09) |
 | 14 | v09 | r01 15.465–17.08 (a lip click at 15.45 and a sound at 17.13 left out) | Vidimo se u stolici. | the shop: Mirza in Kenan's chair |
-| — | end | — | — | "{shop} × Chairo", Kod salona: {code}, chairo.app (2.7 s, no voice) |
+| — | end | — | — | "{shop} × Chairo", Kod salona: {code}, chairo.app/book/{code} (2.7 s, no voice) |
 
 ## Per shop (lines 2–3, `config.js → shops[id].voice`)
 | shop | file | v02 | v03a | v03b | v04 gap | he says |

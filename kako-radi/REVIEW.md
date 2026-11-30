@@ -3,6 +3,110 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 19 · 2026-11-30 · all 7 shops → Desktop\Chairo videi v19- New Sara takes from the user ("[joyful] Termine kod barberšop … Čeiro" + "Unesi naš kod …"), 18:21–18:28 → `snimak/sara/t<mmss>.mp3`,
+  identified with Parakeet (word JSON next to each, text = the script line): stefan t2702/t2723 · still t2627/t2643 · eman t2552/t2609 ·
+  kila t2511/t2533 · beli t2432/t2452 · harun t2355/t2413 · zile t2141/t2218; new v04 "Dodirni Zakaži termin." = t2851 (all shops).
+- Round 18 timing (tap → Zakazano at once) in every shop. Films 35.4–36.0 s, −14.0…−14.1 LUFS, ≤ −1.6 dBTP, voice ≥ 10.1 dB over music.
+- The old kila-final.mp4 was locked open → kila/beli/harun/zile rendered as `renders/kako-radi-<id>-v19-final.mp4` (TAG=v19).
+- Sound NOT heard. Parakeet heard Stefan's code as "mića" (may be ASR only).
+
+## Round 18 · 2026-11-30 · video/zile-v18/kako-radi-zile-v18.mp4 (Zile only — others wait for approval)
+- **Note:** "big pause between click the button and the appointment, somewhere in the middle": 17:30 landed at ≈16.4 s, then the
+  phone sat still ≈0.7 s until the Zakaži · 20 KM tap (it waited for "I to je to." to end), and the check waited for the voice.
+- **Fix:** tapBook = swipeT + 0.5 (0.19 s after 17:30 lands), Zakazano slides in 0.04 s after, check at +0.2 (never waits for the voice);
+  gaps v06a 0.2 → 0.05, v06b 0.3 → 0.1 so "Zakazano." follows sooner (17.22). Film 35.64 s, −14.1 LUFS, −1.8 dBTP.
+- **Measured:** frames 15.8–17.6 s at 15 fps: 17:30 lands → tap → Zakazano on the next frame, no idle hold.
+
+## Round 17 · 2026-11-30 · renders/kako-radi-<id>-final.mp4 → video/svi-saloni-v17/ (all 7 shops)
+- **Note:** "there is a pause between the click and something": after every tap the finger dot sat on the button ≈ 0.35 s before
+  anything moved (dot down 0.2 s before the press, the next screen 0.1–0.2 s after it; the web "Termin je zakazan" 0.45 s).
+- **Fix:** every screen now answers its tap 0.04 s after the press (sheet, homeIn, frIn, usIn, vrIn, zakIn, openApp, tmIn, wUs, wVr);
+  wDone 0.45 → 0.25 s after the 17:30 tap. The finger lands 0.1 s before the press (was 0.2) and lifts at +0.04 over 0.08 s (was
+  +0.1 / 0.1) so it does not ride along with the camera move. Voice and word cues unchanged; length still 35.99 s.
+- **Measured:** frames around Zakaži termin / Zakaži · 20 KM: the push starts on the frame after the press (was 4–5 frames later).
+  `npm run check`: 0 errors.
+- **Not verified:** nobody has watched the new renders at full speed yet.
+
+## Round 16 · 2026-11-30 · renders/kako-radi-<id>-v16-final.mp4 → video/svi-saloni-v16-sara/ (5 shops)
+- Narrator switch `window.Z.narrator = "sara"` at the end of config.js: ElevenLabs "Sara - Sharp & Professional" (v4), made by the user on
+  the website, 24 takes in `snimak/sara/` (s<mmss> = generation time). Identified with Parakeet (`hyperframes models install parakeet`,
+  `transcribe --engine parakeet --language hr`; ElevenLabs STT quota out); word JSON next to each take, text = the script line.
+- "Prvi put?" made once → shared by all shops. Zile v02: retake s3932 used (s3913 unused).
+- Later the same day: the two missing takes arrived (s0325 = beli v03b, s0454 = harun v02, Parakeet-verified) → beli + harun rendered
+  (35.9 s each); all 7 shops now in video/svi-saloni-v16-sara/.
+- (was) MISSING: beli v03b ("Unesi naš kod Beli i odmah si kod nas.") and harun v02 ("Termine kod Barbershop Harun sad zakazuješ u aplikaciji
+  Čairo.") → those two shops point at MISSING-… files and stop; not rendered.
+- Sara reads ~20 % slower than his voice (38.7 s at 1.0) → tempo 1.12 (atempo), maxLength 37; light af (high-pass + 2:1 comp).
+  v06b duck −2.5 dB (was +9.5 dB over the music on the build). Films 35.8–36.1 s, −14.0…−14.2 LUFS, ≤ −1.2 dBTP, voice ≥ 10.3 dB over music.
+- `npm run check` 0 errors (zile). Snapshots `snaps/v16/`. Sound NOT heard.
+
+## Round 15 · 2026-11-30 · renders/v15.mp4 → renders/kako-radi-zile-v15-final.mp4 (Zile template only)
+- The user re-recorded w01 for a better tone (Downloads "74260 12.m4a" → `snimak/ja/r10.m4a`), cut 1.20–4.42 (speech 1.25–4.30).
+- r10.json word times are ESTIMATED from the loudness envelope, scaled from r09's Scribe times: ElevenLabs STT quota is out (1 credit
+  left), local Whisper isn't installed (hyperframes: whisper_unavailable; installing faster-whisper was blocked). Words assumed identical
+  to r09 ("Nemaš aplikaciju? Zakaži preko našeg linka.") — not machine-verified. Re-run `node tools/transcribe.mjs snimak/ja/r10.m4a` when credits reset.
+- Note: tools/transcribe.mjs --free fails on Windows (spawnSync "npx" without shell → r.stderr undefined).
+- Film 34.29 s; w01 23.13–26.28, v09 29.78. `npm run check` 0 errors. Snapshots `snaps/v15/`. Sound NOT heard.
+
+## Round 14 · 2026-11-30 · renders/v14.mp4 → renders/kako-radi-zile-v14-final.mp4 (Zile template only)
+- w01 is now the user's own take (Downloads "74260 8.m4a" → `snimak/ja/r09.m4a`, Scribe `r09.json`, word-exact), cut 0.06–3.00
+  (speech 0.08–2.86; checked: no click before, silence after). Replaces the edge-tts stand-in (kept in `snimak/stand-in/`, unused).
+- Film 34.07 s (was 34.93). w01 23.13–26.04, v09 29.54. URL typing over "Zakaži preko našeg" (24.51–25.36), "Idi" on "linka".
+- Measured: −14.1 LUFS, −1.3 dBTP; w01 voice +12.3 dB over music. `npm run check` 0 errors. Snapshots `snaps/v14/`. Sound NOT heard.
+
+## Round 13 · 2026-11-30 · renders/v13.mp4 → renders/kako-radi-zile-v13-final.mp4 (Barbershop Zile template only)
+
+**Brief:** add WEB BOOKING (chairo.app/book/<code>, the same code as the join code) as one beat after "Pomjeri ili otkaži u terminima."
+and before "Vidimo se u stolici.". Only zile was rendered; the other shops wait for your approval. v12's scenes, voice cuts and
+timing up to v08b are unchanged (v01–v08b start at exactly the same seconds as before).
+
+**Changed**
+- **New line w01** "Nemaš aplikaciju? Zakaži preko našeg linka." (shared by every shop; the URL is only on screen, never spoken).
+  STAND-IN voice: edge-tts `bs-BA-GoranNeural` +10 % (free; no ElevenLabs), `snimak/stand-in/w01.mp3` + `w01.json` (word times in
+  the Scribe format build.mjs reads). Cut `from 0.1 / to 4.2` (the silences around the sentence; nothing cut inside it, the TTS keeps
+  its own 0.8 s pause after the question). Same clean-up chain + level match as your lines: −24.1 → −19.0 LUFS.
+- **The picture (one phone-led scene on the app stage, same camera language, no hands, no titles):**
+  - 22.83 Termini slides out left, a GENERIC mobile browser slides in from the right (an app switch; opaque, one eased 0.5 s move).
+    A new tab: one plain rounded address bar with a lock, focused right above the keyboard, empty, caret blinking, under "Nemaš aplikaciju?".
+  - 25.05–26.13 `chairo.app/book/zile` is typed letter by letter over "Zakaži preko našeg" (key light + pop-up + a soft key click each,
+    like v03b), "Idi" at 26.29 on "linka"; the keyboard drops with the bar riding on its top edge to the bottom of the screen, where the
+    link stays readable for the rest of the beat; the page fades up 6 px like the site (26.53).
+  - The real page (bsaas-landing AuthCard + StepHeader with the 5-step bar + the `bs` copy word for word, Geist): Izaberi frizera → tap
+    Kenan 27.03 · Izaberi uslugu (Kenan) → tap Fade + brada · 45 min · 20 KM 27.65 · Izaberi dan i vrijeme (Kenan · Fade + brada,
+    Decembar 2026., sri 9 … pon 14) → tap pet 11 28.25 → tap 17:30 28.65 (fills cream) · "Tvoji podaci" + the email code skipped →
+    29.10 "Termin je zakazan" (bar full, no back arrow) + "Potvrdu s linkom za otkazivanje poslali smo na mirza@email.com." + the summary
+    card (Broj rezervacije K7M2QX · Kada petak, 11. decembar 2026. u 17:30 · Frizer Kenan · Usluga Fade + brada · 20 KM · Salon
+    Barbershop Zile); the white stripe passes over "Termin je zakazan" at 29.40. Hard cut to the shop (v09) at 30.21, as before.
+  - Each step swap: the old step goes in 2 frames exactly as the next one starts at 25 % and rises 6 px (never an empty card, never both).
+- **v09 gap 0.22 → 3.5 s** (the montage runs on after the sentence; never silence inside a sentence).
+- **End card:** the small line is now `chairo.app/book/zile` (was `chairo.app`); everything else unchanged. Fit-checked for STILL and
+  LAZAR (`snaps/v13/fit/fit-still-lazar.jpg`): the URL bar, the done card and the end card fit.
+- **Sound (one per beat):** one soft key click per URL character + "Idi" (key-press.mp3 at 0.24, softer than v03b's 0.34 because they
+  are 0.06 s apart); click + haptic per web tap (like the app taps); "Termin je zakazan" = the same chime at 0.5 (Zakazano: 1.15).
+- `maxLength` 32 → 36.
+
+**Measured (sound measured, not heard):** final −14.1 LUFS, −1.4 dBTP (`npm run final`). Film **34.93 s** (v12 zile: 27.57 s; STILL builds
+to 35.88 s, LAZAR 34.95 s). w01 −19.0 LUFS, voice over music **+13.2 dB** (all lines 11.9–13.7 dB, levels.json). Music never drops out:
+ducked to −30…−34 dBFS RMS under w01, full (−12…−15) in the montage gap, ducked again under v09. Payoff on the web done: fx peak −19.2 dBFS
+vs −11.9 on Zakazano (≈ 7 dB smaller). `npm run check`: 0 errors (the safe-zone warnings are the keyboard while typing, as in v03b, and the
+link bar at y ≈ 1410–1450, inside the house 420 px Reels band rule).
+**Frame audit:** every frame 22.73–23.53 (the app switch), 26.20–26.73 (keyboard drop + page load), 27.0–29.6 (each step swap) and
+30.0–30.5 (the cut to the shop): no leftover frame, no double exposure, no jump; the cut to v09 is clean on one frame. Round 13 audit
+fixes: the address bar slid BEHIND the keyboard for 3 frames (now drawn over it, same ease); an empty card frame + a lone tap dot
+between steps (now the 25 % start above); the tap dots moved off the names so "Kenan" / "Fade + brada" stay readable.
+Snapshots + contact sheet: `snaps/v13/` (`contact-sheet-1.jpg`).
+
+**Not verified:** not heard, not watched on a phone. The stand-in is a TTS voice; your recording will replace it.
+
+**Weakest moment:** the blank new tab: ≈ 2 s with only the empty focused bar + keyboard while the stand-in says "Nemaš aplikaciju?" and
+holds its 0.8 s pause. With your (shorter) recording this shrinks. Runner-up: the web steps read at ≈ 0.5 s each (a fast montage; the
+titles are big, the rows are 26 px in the frame).
+
+**To swap in your recording:** record "Nemaš aplikaciju? Zakaži preko našeg linka.", put it in `snimak/ja/` (e.g. `w01.m4a`),
+`node tools/transcribe.mjs snimak/ja/w01.m4a`, then in `config.js → vo` change only the w01 line's `file`, `from` / `to` (the silences
+around the sentence) and `say`; `SHOP=zile npm run build`. The montage is cued on "linka" and the line's end, so it re-times itself;
+if your line is much shorter than 3.8 s, lower v09's `gap` (3.5) by the difference to keep the beat tight.
+
 ## Round 10 · 2026-11-29 · renders/v11.mp4 → renders/kako-radi-v11-final.mp4 (Barbershop Stefan only)
 
 **Your note:** "In the part where I say 'uslugu i vrijeme' you made a silent part. Change that: adapt the VIDEO, but don't cut that part inside the audio."

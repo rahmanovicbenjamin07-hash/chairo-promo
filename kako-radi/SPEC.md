@@ -14,8 +14,9 @@ The shop's CLIENTS (not barbers): men 16–45 in BiH who follow their barbershop
 sound often off → Bosnian subtitles on the story part. The film is spoken BY THE SHOP ("kod nas", "naš kod").
 Round 5: EVERY SHOP GETS ITS OWN VERSION. `config.js → shops` holds one entry per barbershop (name + join code from the
 admin panel; address optional and never invented); `SHOP=<id> npm run build` picks one, `node tools/render-shops.mjs` renders
-them all (`renders/kako-radi-<id>-final.mp4`). Master v6 = `stefan` (Barbershop Stefan, code MICA). There is NO web booking and
-NO QR in the film: clients join with the shop's code.
+them all (`renders/kako-radi-<id>-final.mp4`). Master v6 = `stefan` (Barbershop Stefan, code MICA). NO QR in the film: clients join the app with the shop's code.
+Round 13: WEB BOOKING exists (chairo.app/book/<code>, the SAME code as the join code; a client books in the browser, no app) and the film
+shows it in one beat (w01) for clients without the app.
 
 OUTPUT:
 HyperFrames, 1080 × 1920 portrait, 30 fps, target ~35 s, hard max 42 s (`maxLength: 42`; an explainer of the whole
@@ -110,7 +111,8 @@ BANNED:
 WhatsApp/Viber/iMessage marks (generic messenger only) · logo in a corner · titles above the phone during the app demo ·
 text that moves while it is being read · running labels · stacked sound effects · invented app features, copy, prices
 or codes (round 5: only the shop's REAL code from config.shops; FADEKING = the app's own placeholder, test entry only;
-no QR, no web booking, no invented address) · red circles · melodic/instrumental music · glow, decorative
+no QR, no invented address; round 13: web booking only as the REAL page chairo.app/book/<code> with the site's own bs copy, no
+browser brand marks) · red circles · melodic/instrumental music · glow, decorative
 gradients, pill chips · wrong hands (left fingers on a right forearm), phone frame drawn over the fingers ·
 1-frame leftovers / double exposures between scenes · a zoomed phone pushed against the top edge.
 
@@ -145,3 +147,29 @@ frame 0 (sign + code card) → 0 · v01 messenger → 2.9 · v02 Chairo → 7.6 
 v03 typing MICA → 10.50 / 10.66 / 10.82 / 10.98 · Nastavi → 11.49 · confirm sheet → 11.7–12.9 · Pridruži se → 12.94 · Početna →
 13.22 · push → 13.66–14.46 · v04 stripe on Zakaži termin → 15.8 · v06b Zakazano → 24.0 · v07 reminder → 27.0 · v08 Pomjeri / Otkaži →
 31.5 / 32.6 · v09 closing shot with the sign → 33.8 · end card → 36.15, lock "{shop} × Chairo" → 36.79, end → 39.05.
+
+## Round 13 — web booking (2026-11-30, template Zile; the other shops after approval)
+Source of truth for the page: `bsaas-landing` (read only) — copy = `src/content/book.ts` (`bs`, word for word); look =
+`components/auth-card.tsx` (near-black page, "chairo." wordmark, card #181818 r 28 + top radial highlight + inset 1 px ring),
+`booking/booking-ui.tsx` (StepHeader: back arrow from step 2, shop name 14 px bold 65 %, 4 px bar white/10, cream fill = step/5;
+StepTitle 28 px bold −0.03em; OptionRow rounded-2xl white/8), `booking-steps.tsx`, `booking-summary.tsx`, `booking-flow.tsx`;
+dates as `lib/booking-time.ts` writes them; font Geist (`assets/fonts/geist-latin*.woff2`).
+  v08b  (unchanged) Termini, stripes on Pomjeri / otkaži.
+  w01   VO "Nemaš aplikaciju? Zakaži preko našeg linka." (shared by every shop; the URL is on screen only, never spoken; STAND-IN edge-tts
+        Goran until the user records it). One continuous phone-led scene on the app stage (same camera language, no hands, no titles):
+        app switch (Termini out left, a GENERIC browser in from the right: dark toolbar, one plain rounded address bar with a lock, no
+        Safari / Chrome marks) → a new tab, the bar focused above the keyboard, empty, on "Nemaš aplikaciju?" → `chairo.app/book/{code
+        lower case}` typed letter by letter over "Zakaži preko našeg" (key light + pop-up + soft key click) → "Idi" on "linka" → the
+        keyboard drops, the bar rides on it to the bottom (the link stays readable), the page fades up 6 px (animate-fade-up) →
+        Izaberi frizera → tap Kenan · Izaberi uslugu → tap Fade + brada (45 min, 20 KM) · Izaberi dan i vrijeme → tap pet 11 → tap 17:30
+        (fills cream) · ("Tvoji podaci" + "Upiši kod iz emaila" skipped: a clean eased swap) → "Termin je zakazan" + "Potvrdu s linkom za
+        otkazivanje poslali smo na mirza@email.com." (a clearly generic demo address) + the summary card (Broj rezervacije K7M2QX demo ·
+        Kada petak, 11. decembar 2026. u 17:30 · Frizer Kenan · Usluga Fade + brada · 20 KM · Salon = the shop's name; no address /
+        phone: config has none) → white stripe over "Termin je zakazan". The montage runs on into the gap before v09 (v09 gap 3.5 s).
+        Sound: key clicks, a tap click per pick, a light payoff (the chime at 0.5; Zakazano 1.15).
+  v09   (unchanged) the shop. End card: the small line = `chairo.app/book/{code lower case}` (was chairo.app).
+  maxLength 36 (target ≤ ~35 s).
+QA — real seconds (build 13, Zile, film 34.93 s; snapshots snaps/v13/, contact sheet snaps/v13/contact-sheet-1.jpg):
+v08b Termini → 22.6 · app switch → 22.83–23.33 · empty focused bar → 24.3 · URL typing 25.05–26.13 · "Idi" → 26.29 · page → 26.53 ·
+Kenan → 27.03 · Fade + brada → 27.65 · pet 11 → 28.25 · 17:30 → 28.65 · "Termin je zakazan" → 29.10, stripe 29.40 · cut to v09 → 30.21 ·
+end card with chairo.app/book/zile → 34.5.

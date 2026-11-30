@@ -187,6 +187,8 @@ Scribe, which was spot on. It costs a few cents a run.
 - One continuous smooth move. Stepped or "wait, then jump" motion reads as lag.
 - Shorten a scene by cutting actions, not by speeding them up.
 - Effects dissolve, they never vanish in one frame. Never two copies of a character on screen.
+- A tap is answered at once: the next screen starts moving ≤ 0.05 s after the press, the finger dot lands only ≈ 0.1 s before
+  it and lifts right after (kako-radi round 17: a dot resting 0.3 s on the button before anything moved read as a pause/lag).
 - No leftover frames: after a cut, nothing from the old scene shows for even one frame; no double exposures. Hands hold the phone with fingers OVER the frame. A character's face parts move as one with the head. An object that grows/moves keeps the same render the whole way (no look switch). Check every frame (frame diff) before a render goes to review.
 
 **Sound**

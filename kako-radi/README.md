@@ -189,6 +189,8 @@ Scribe, which was spot on. It costs a few cents a run.
 - Effects dissolve, they never vanish in one frame. Never two copies of a character on screen.
 - Phones in story shots float in the centre with no hand (kako-radi round 4: drawn hands kept reading wrong): full phone with
   margin, a soft shadow, the scene behind it blurred (CSS blur on an untransformed wrapper; rack focus as the phone comes forward).
+- A tap is answered at once: the next screen starts moving ≤ 0.05 s after the press, the finger dot lands only ≈ 0.1 s before
+  it and lifts right after (kako-radi round 17: a dot resting 0.3 s on the button before anything moved read as a pause/lag).
 - No leftover frames: after a cut, nothing from the old scene shows for even one frame; no double exposures. Hands hold the phone with fingers OVER the frame. A character's face parts move as one with the head. An object that grows/moves keeps the same render the whole way (no look switch). Check every frame (frame diff) before a render goes to review.
 
 **Sound**
@@ -203,7 +205,8 @@ Scribe, which was spot on. It costs a few cents a run.
 - Generic messenger only (no WhatsApp/Viber/iMessage look). No logo in a corner. No emoji in titles.
 - Films a shop posts are made **per shop** (kako-radi round 5): the shop's name + its join CODE from the admin panel live in
   `config.js → shops` and are swapped everywhere (a sign in the shop, app screens, the end card "{shop} × Chairo"); a shop with no
-  logo file gets its name as a wordmark. Never invent an address. There is **no web booking and no QR**: clients join with the code.
+  logo file gets its name as a wordmark. Never invent an address. **No QR**: clients join the app with the code. (Round 13: **web booking exists** at `chairo.app/book/<code>`, the same
+  code; show only the real page with its own `bs` copy from bsaas-landing `src/content/book.ts`.)
   Names and codes are auto-fitted (measured glyph widths, `lib/fit.js`), never measured in the page (fonts load after the timeline is built).
 
 ---

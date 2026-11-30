@@ -72,7 +72,7 @@ window.Z = {
     c.musicIn = c.phoneIn; // the synth bed starts here (before: voice + room only)
     // 3. the app: a new booking lands in the schedule
     c.tap = L.w("v04", "zakaže") - 0.05;
-    c.rowIn = c.tap + 0.35;
+    c.rowIn = c.tap + 0.04;
     c.wave = L.w("v04", "rasporedu.") - 0.1; // the white stripe passes over the new row
     // 4. end card
     c.endIn = L.e("v04") + L.endHold;
@@ -89,7 +89,7 @@ window.Z = {
   sfx: [
     ["phoneIn", "whoosh-short.mp3", 0.1, 0.45, 0.162],
     ["tap", "click-soft.mp3", 0, 0.7, 0.073], ["tap", "haptic.wav", 0, 0.5, 0],
-    ["rowIn", "notification.mp3", 0, 0.3, 0.229],
+    // (no sound on rowIn: the row answers the tap at once, so the tap click is that beat; never stack)
     ["wave", "sparkle.mp3", 0, 0.25, 0.1],
   ],
   // looping room tone under a stretch: [file, from cue, to cue, volume]

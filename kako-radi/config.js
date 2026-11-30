@@ -102,14 +102,25 @@ window.Z = {
     { id: "v03b", gap: 0.2, shop: true },                // "Unesi naš kod {KOD} i odmah si kod nas." (the code typed ON the spoken code)
     { id: "v04", noCap: true, gap: 0.55, file: "snimak/ja/r01.m4a", from: 3.54, to: 5.36, say: "Dodirni Zakaži termin." },  // from 3.54: a lip click at 3.47–3.50
     { id: "v05", noCap: true, gap: 0.2, file: "snimak/ja/r01.m4a", from: 5.52, to: 7.85, say: "Odaberi frizera, uslugu i vrijeme." }, // round 10: ONE piece, exactly as he said it
-    { id: "v06a", noCap: true, gap: 0.2, file: "snimak/ja/r01.m4a", from: 7.88, to: 8.85, say: "I to je to." },
-    { id: "v06b", noCap: true, gap: 0.3, file: "snimak/ja/r01.m4a", from: 8.93, to: 9.95, say: "Zakazano." },           // gap = tap → Zakazano slides in → the check
+    { id: "v06a", noCap: true, gap: 0.05, file: "snimak/ja/r01.m4a", from: 7.88, to: 8.85, say: "I to je to." },
+    { id: "v06b", noCap: true, gap: 0.1, file: "snimak/ja/r01.m4a", from: 8.93, to: 9.95, say: "Zakazano." },           // gap = tap → Zakazano slides in → the check
     { id: "v07", noCap: true, gap: 0.15, file: "snimak/ja/r01.m4a", from: 10.06, to: 12.15, say: "Uveče prije termina stiže podsjetnik." },
     { id: "v08a", noCap: true, gap: 0.25, file: "snimak/ja/r01.m4a", from: 12.25, to: 13.08, say: "Ne stižeš?" },        // to 13.08: an inhale follows
     { id: "v08b", noCap: true, gap: 0.4, file: "snimak/ja/r01.m4a", from: 13.38, to: 15.12, say: "Pomjeri ili otkaži u terminima." }, // gap = the app opens → Termini
-    { id: "v09", gap: 0.22, file: "snimak/ja/r01.m4a", from: 15.465, to: 17.08, say: "Vidimo se u stolici." }, // from 15.465: a lip click at 15.45; to: a sound at 17.13
+    /* round 13: WEB BOOKING (chairo.app/book/<code>, the same code as the join code). One line shared by every shop; the URL is only
+       on screen, never spoken. STAND-IN: edge-tts bs-BA-GoranNeural +10 % (free), snimak/stand-in/w01.mp3 + w01.json (word times,
+       Scribe format). When the user records it: put his file in snimak/ja/ (e.g. w01.m4a), node tools/transcribe.mjs <file>, then
+       change ONLY this line's file / from / to (the silences around the sentence) and say (what he said). The web montage is cued on
+       "linka" + the line's end (cues below), so the picture re-times itself; if his line is much shorter, lower v09's gap. */
+    // round 14: the user's own take (Downloads "74260 8.m4a" → snimak/ja/r09.m4a, Scribe r09.json); speech 0.08–2.86, silent after
+    // round 15: his re-take with a better tone (Downloads "74260 12.m4a" → snimak/ja/r10.m4a); speech 1.25–4.30. r10.json word times
+    // are ESTIMATED from the loudness envelope (ElevenLabs STT quota out, no local Whisper) — re-run transcribe.mjs when credits reset.
+    { id: "w01", noCap: true, gap: 0.3, file: "snimak/ja/r10.m4a", from: 1.2, to: 4.42, say: "Nemaš aplikaciju? Zakaži preko našeg linka." },
+    // round 13: gap 0.22 → 3.5: the web montage (Kenan → Fade + brada → Pet 11. 17:30 → "Termin je zakazan") runs on after his
+    // sentence into this gap (house rule: the picture adapts to the voice, never silence inside a sentence)
+    { id: "v09", gap: 3.5, file: "snimak/ja/r01.m4a", from: 15.465, to: 17.08, say: "Vidimo se u stolici." }, // from 15.465: a lip click at 15.45; to: a sound at 17.13
   ],
-  maxLength: 32,   // round 8: a fast Reel (~28–30 s, hard max 32)
+  maxLength: 36,   // round 8: a fast Reel (~28–30 s, hard max 32) · round 13: + the web booking beat (target ≤ ~35 s, hard max 36)
   endHold: 0.2,    // after "stolici." before the end card
   endSeconds: 2.7, // round 9: 2.2 → 2.7 (his voice left the time: each closing line reads ≥ 2 s). end card: the chair draws, "Chairo", two lines, chairo.app (the full groove under it, one hit as the draw completes)
 
@@ -158,38 +169,41 @@ window.Z = {
       c.keys = Array.from({ length: n }, (_, i) => b - (n - 1 - i) * step);
     }
     c.tapNext = c.keys[c.keys.length - 1] + 0.22;  // "Nastavi" right after the last letter
-    c.sheet = c.tapNext + 0.16;                    // the keyboard goes down, "Je li ovo tvoj salon?" comes up
+    // round 17: every screen answers its tap at once (≤ 0.04 s; was 0.1–0.2 s and read as a pause after each click)
+    c.sheet = c.tapNext + 0.04;                     // the keyboard goes down, "Je li ovo tvoj salon?" comes up
     // 4. Početna → Zakaži termin: the stripe runs on the spoken "Zakaži termin"; the join → push → stage chain is laid out BACK
     //    from it (the stage has landed ≥ 0.55 s before the stripe), the confirm sheet reads ≥ 0.8 s (longer when his line leaves time)
     c.zWord = L.w("v04", "Zakaži") - 0.05;
     c.pushD = 0.6;
     c.push = Math.max(c.sheet + 0.8 + 0.45, c.zWord - 0.55 - c.pushD); // the camera pushes into the phone (ONE eased move)
     c.join = c.push - 0.45;                        // tap "Pridruži se: <shop>"
-    c.homeIn = c.join + 0.2;                       // Početna: "Dobro došli u salon <shop>"
+    c.homeIn = c.join + 0.04;                      // Početna: "Dobro došli u salon <shop>"
     c.stage = c.push + c.pushD;                    // the app stage has slid up over the (blurred) shop behind the phone
     c.stageIn = 0.5;                               // v4: no hand to wait for — the stage wipes up DURING the push, in step with it
     c.zStripe = Math.max(c.zWord, c.stage + 0.45); // guard: never before the stage camera has settled on Početna
     c.tapZ = L.w("v04", "termin") + 0.28;
-    c.frIn = c.tapZ + 0.14;                        // 1/3 Frizer slides in
+    c.frIn = c.tapZ + 0.04;                        // 1/3 Frizer slides in
     // 5. the picks
     // round 10: his sentence runs on without a pause ("frizera" → "uslugu" 0.72 s → "vrijeme" 0.44 s), so the chain is tighter:
     // quick taps (the dot lifts 0.06 s after the press, film.js), service roll 0.36 s, drum rolls 0.4 s. One finger dot at a time:
-    // a tap holds the dot [t − 0.2, t + 0.14], a flick [t − 0.18, t + 0.7·roll + 0.1].
+    // a tap holds the dot [t − 0.1, t + 0.14], a flick [t − 0.18, t + 0.7·roll + 0.1].
     c.tapKenan = L.w("v05", "frizera") - 0.12;     // the press on Kenan's name as "frizera" starts
     c.n1 = c.tapKenan + 0.36;                      // Nastavi
-    c.usIn = c.n1 + 0.1;                           // 2/3 Usluga (push 0.34 s, power3.out)
+    c.usIn = c.n1 + 0.04;                          // 2/3 Usluga (push 0.34 s, power3.out)
     c.rollS = 0.36; c.rollD = 0.4;                 // round 10: 0.42 / 0.45 → 0.36 / 0.4 s
     c.swipeS = Math.max(L.w("v05", "uslugu") - 0.13, c.usIn + 0.3);  // the service drum: Fade → Fade + brada LANDS on "uslugu" (screen landed)
     c.n2 = c.swipeS + 0.7 * c.rollS + 0.1 + 0.2;   // Nastavi as the flick dot has lifted (≈ on "vrijeme")
-    c.vrIn = c.n2 + 0.1;                           // 3/3 Vrijeme comes in on "vrijeme"
+    c.vrIn = c.n2 + 0.04;                          // 3/3 Vrijeme comes in on "vrijeme"
     // he says "uslugu i vrijeme" (no "dan"): the day drum (Danas → Pet 11.) rolls once 3/3 has landed, then the time drum
     // (15:30 → 17:30); both run on after his sentence, into the gap before "I to je to."
     c.swipeD = c.vrIn + 0.28;
     c.swipeT = c.swipeD + 0.7 * c.rollD + 0.1 + 0.18; // never two finger dots at once
     // 6. Zakazano (the payoff): "I to je to." over the full sentence → tap → Zakazano slides in → the check pops → "Zakazano."
-    c.tapBook = Math.max(L.e("v06a") - 0.08, c.swipeT + 0.62); // "Zakaži · 20 KM" as "I to je to." ends, after the time drum + "u 17:30" (haptic only)
-    c.zakIn = c.tapBook + 0.12;
-    c.check = Math.max(L.s("v06b") - 0.08, c.zakIn + 0.22);                 // the check pops as he starts "Zakazano."
+    // round 18: "big pause between the click and the appointment": 17:30 landed ~0.7 s before the Zakaži tap and the check then waited
+    // for the voice. Now the tap follows the time drum at once and Zakazano + check + chime answer it immediately; v06a/v06b gaps tightened.
+    c.tapBook = c.swipeT + 0.5;                    // "Zakaži · 20 KM" right after 17:30 lands + "u 17:30"
+    c.zakIn = c.tapBook + 0.04;
+    c.check = c.zakIn + 0.2;                       // the check pops as the Zakazano screen lands, never waiting for the voice
     c.build2 = c.check + 0.12;                     // chime + the music's biggest section land on the same frame, under the word
     c.zlStripe = L.w("v06b", "Zakazano") + 0.02;   // v4: stripe over the "Zakazano" label ON the spoken word
     c.zhStripe = c.zlStripe + 0.36;                // then the headline "Vidimo se u petak u 17:30." (round 8: the Dan stripe is cut: the headline has the day)
@@ -200,13 +214,37 @@ window.Z = {
     // 8. move or cancel
     c.unlock = L.s("v08a");                        // round 6: he taps the reminder → the app opens out of the notification (Početna with the booking)
     c.tapNf = c.unlock + 0.06;                     // the tap on the notification (dot + soft click)
-    c.openApp = c.tapNf + 0.1;                     // the app grows out of the notification
+    c.openApp = c.tapNf + 0.04;                    // the app grows out of the notification
     // round 9: he says "Pomjeri ili otkaži u terminima." — Pomjeri comes first, so Termini is open BEFORE it (the tab is tapped in
     // the gap after "Ne stižeš?") and the stripes run on "Pomjeri" / "otkaži"
     c.tapTab = Math.max(c.openApp + 0.45, L.w("v08b", "Pomjeri") - 0.62); // the calendar tab in the bottom menu
-    c.tmIn = c.tapTab + 0.12;                      // Termini (the card stays where it is, the header slides)
+    c.tmIn = c.tapTab + 0.04;                      // Termini (the card stays where it is, the header slides)
     c.pStripe = Math.max(L.w("v08b", "Pomjeri") - 0.1, c.tmIn + 0.35);
     c.oStripe = Math.max(L.w("v08b", "otkaži") - 0.12, c.pStripe + 0.4);
+    // 8b. (round 13) WEB BOOKING: "Nemaš aplikaciju? Zakaži preko našeg linka." — the phone switches from Termini to a generic mobile
+    //     browser (a new tab: the address bar focused above the keyboard, empty) → the URL chairo.app/book/<code> is typed letter by
+    //     letter over "Zakaži preko našeg" → "Idi" on "linka" → the booking page fades up → Izaberi frizera (Kenan) → Izaberi uslugu
+    //     (Fade + brada) → Izaberi dan i vrijeme (Pet 11 → 17:30) → "Termin je zakazan" + the summary card, a white stripe over it
+    c.webIn = Math.max(c.oStripe + 0.5, L.s("w01") - 0.3);   // the app-switch slide: Termini out left, the browser in from the right
+    c.webInD = 0.5;
+    {
+      // the URL, one key per character, the last one just before "linka" (≤ 0.075 s apart); then "Idi" ON "linka"
+      const url = "chairo.app/book/" + String(window.Z.shop.code).toLowerCase(), n = url.length;
+      c.webGo = L.w("w01", "linka") - 0.04;                  // "Idi" (the keyboard's return key)
+      const b = c.webGo - 0.16, a = Math.max(c.webIn + c.webInD + 0.3, L.w("w01", "Zakaži") - 0.05);
+      const step = n > 1 ? Math.min(0.075, (b - a) / (n - 1)) : 0;
+      c.urlKeys = Array.from({ length: n }, (_, i) => b - (n - 1 - i) * step);
+    }
+    c.webLoad = c.webGo + 0.24;                              // the keyboard drops, the page fades up (the site's animate-fade-up)
+    c.wKenan = Math.max(c.webLoad + 0.5, L.e("w01") - 0.05);  // 1/5 Izaberi frizera → tap Kenan as the sentence ends
+    c.wUs = c.wKenan + 0.04;                                 // 2/5 Izaberi uslugu fades up
+    c.wService = c.wUs + 0.5;                                // tap Fade + brada
+    c.wVr = c.wService + 0.04;                               // 3/5 Izaberi dan i vrijeme
+    c.wDay = c.wVr + 0.48;                                   // tap "pet 11"
+    c.wTime = c.wDay + 0.4;                                  // tap 17:30 (it fills cream)
+    c.wDone = c.wTime + 0.25;                                // (Tvoji podaci + the email code are skipped) "Termin je zakazan"
+    c.wStripe = c.wDone + 0.3;                               // the stripe over "Termin je zakazan"
+    c.wPay = c.wDone + 0.04;                                 // a light payoff (smaller than the in-app Zakazano chime)
     // 9. back in the shop
     c.shop2 = L.s("v09") - 0.2;                    // cut: same mirror, Mirza already in Kenan's chair, Kenan's hand on his shoulder
     c.smile = L.w("v09", "stolici") - 0.35;        // Kenan smiles
@@ -222,7 +260,8 @@ window.Z = {
     c.endLine2 = c.lock + 0.07;                     // "Kod salona: <code>"
     c.endUrl = c.lock + 0.11;                      // chairo.app
     // one tap sound per tap (click + haptic), one soft key click per typed letter, one soft click per drum landing
-    c.taps = [c.tapNext, c.join, c.tapZ, c.tapKenan, c.n1, c.n2, c.tapNf, c.tapTab];
+    c.taps = [c.tapNext, c.join, c.tapZ, c.tapKenan, c.n1, c.n2, c.tapNf, c.tapTab, c.wKenan, c.wService, c.wDay, c.wTime];
+    c.webKeys = [...c.urlKeys, c.webGo];           // round 13: one soft key click per URL character + "Idi"
     c.haptics = [c.tapBook];
     c.ticks = [c.swipeS + 0.77 * c.rollS, c.swipeD + 0.77 * c.rollD, c.swipeT + 0.77 * c.rollD]; // the landing frame of each roll
     return c;
@@ -235,6 +274,7 @@ window.Z = {
     ["whoosh", "whoosh-short.mp3", 0, 0.38, 0.161],   // v02: the phone glides out (peak on its fastest frame)
     ["build2", "chime.mp3", 0, 1.15, 0.416],          // v06: the payoff, on the same frame as the music accent (v4: 1.7 → 1.15, it sits under "Zakazano!")
     ["notif", "notification.mp3", 0.1, 0.42, 0.227],  // v07: the reminder
+    ["wPay", "chime.mp3", 0, 0.5, 0.416],             // round 13: "Termin je zakazan" on the web — the same chime, ≈ 7 dB smaller than Zakazano
   ],
   // looping room tone under a stretch: [file, from cue, to cue, volume]
   // v4: the hook's room tone + clipper −4 dB (they sat only 3.4 dB under the first line)
@@ -244,7 +284,8 @@ window.Z = {
   // one sound repeated at a list of cue times: [cue array name, file, volume, peak]
   // round 5: "keys" = one soft key click per typed letter of the code (key-press.mp3 peaks at 0.072 s and has decayed to −50 dB
   // before the next key, so the clicks never stack)
-  sfxLists: [["keys", "key-press.mp3", 0.34, 0.072], ["buzzes", "buzz-1.59.wav", 0.3, 0.046],["taps", "click-soft.mp3", 0.62, 0.051], ["taps", "haptic.wav", 0.4, 0.002],
+  // round 13: "webKeys" = the URL typed fast (≈ 0.06 s apart): the same key click, a little softer so the run never builds up
+  sfxLists: [["keys", "key-press.mp3", 0.34, 0.072], ["webKeys", "key-press.mp3", 0.24, 0.072], ["buzzes", "buzz-1.59.wav", 0.3, 0.046],["taps", "click-soft.mp3", 0.62, 0.051], ["taps", "haptic.wav", 0.4, 0.002],
     ["haptics", "haptic.wav", 0.5, 0.002], ["ticks", "tick.wav", 0.7, 0.001]],
 
   /* ---------- 6. look + copy ---------- */
@@ -271,15 +312,67 @@ window.Z = {
     services: [["Fade", "15 KM", "30 min"], ["Fade + brada", "20 KM", "45 min"], ["Skin fade"], ["Klasično"], ["Makaze"]],
     days: ["Danas", "Sutra", "Pet 11.", "Sub 12.", "Pon 14."], // "Danas" = srijeda 9. decembar 2026
     times: ["15:30", "16:30", "17:30", "18:00", "18:30"], // the first slot matches Početna "danas u 15:30" / Kenan "danas od 15:30"
+    /* round 13: the WEB booking page chairo.app/book/<code> (bsaas-landing: src/content/book.ts `bs` strings, word for word;
+       layout from components/auth-card.tsx + booking/booking-ui.tsx, booking-steps.tsx, booking-summary.tsx, booking-flow.tsx;
+       dates as lib/booking-time.ts writes them). Same booking as the app part: Kenan · Fade + brada (20 KM, 45 min) · Pet 11. u 17:30.
+       The page shows only the barbers / services the film already has (no invented names or prices). The steps "Tvoji podaci" and
+       "Upiši kod iz emaila" are skipped in the montage. email = a clearly generic demo address (not a real-looking one). */
+    web: {
+      url: "chairo.app/book/{code}",           // {code} = the shop's code, lower case (the route upper-cases it)
+      barberTitle: "Izaberi frizera", serviceTitle: "Izaberi uslugu", timeTitle: "Izaberi dan i vrijeme",
+      barbers: ["Kenan"],                      // the in-app "Kod koga ćeš?" has only Kenan (+ "Bilo ko")
+      services: [["Fade", "30 min", "15 KM"], ["Fade + brada", "45 min", "20 KM"]], pickService: 1,
+      month: "decembar 2026.",                  // monthLabel (first letter upper-cased by CSS, as on the site)
+      days: [["sri", "9", "srijeda, 9. decembar"], ["čet", "10", "četvrtak, 10. decembar"], ["pet", "11", "petak, 11. decembar"],
+        ["sub", "12", "subota, 12. decembar"], ["pon", "14", "ponedjeljak, 14. decembar"]], pickDay: 2,
+      pickTime: "17:30",
+      doneTitle: "Termin je zakazan", doneBody: "Potvrdu s linkom za otkazivanje poslali smo na {email}.", email: "mirza@email.com",
+      reference: "Broj rezervacije", ref: "K7M2QX",  // demo: 6 capitals/digits like appointments.reference (^[A-Z0-9]{6}$)
+      when: "Kada", whenValue: "petak, 11. decembar 2026. u 17:30", barber: "Frizer", service: "Usluga", shop: "Salon",
+    },
   },
   // the printed card on the mirror: "Kod salona" + the code (big) + the chair mark + "Chairo" (round 5: no QR anywhere;
   // round 6: "Zakaži preko Chairo" → just the brand: "preko Chairo" is ungrammatical and "u aplikaciji Chairo" does not fit the card)
   mirrorCard: { label: "Kod salona", foot: "Chairo" },
   // end card = a collaboration lockup: "{shop}" wordmark × the Chairo chair + "Chairo", then two lines + chairo.app
   // round 6: "Termine sad zakazuješ u aplikaciji Chairo" (never declines the name; "preko Chairo" was ungrammatical)
-  endCard: { word: "Chairo", lines: ["Termine sad zakazuješ u aplikaciji Chairo", "Kod salona: {code}"], url: "chairo.app", drawDuration: 0.46, drawStagger: 0.04 },
+  // round 13: the small line is the shop's web booking link (was "chairo.app"); {code} lower case
+  endCard: { word: "Chairo", lines: ["Termine sad zakazuješ u aplikaciji Chairo", "Kod salona: {code}"], url: "chairo.app/book/{code}", drawDuration: 0.46, drawStagger: 0.04 },
 
   // lib/screens.js reads window.CHAIRO when it loads (kept for the template; this film uses lib/dz.js, lifted from dizajn.html)
   booking: { appFont: "Plus Jakarta Sans", statusTime: "12:07", barbers: [], days: [], timesPick: [], done: { rows: [] } },
 };
 window.CHAIRO = { colors: { bg: "#141414", bgDeep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", black: "#000" }, booking: window.Z.booking };
+
+/* ---------- round 16 (2026-11-30): NARRATOR SWITCH ----------
+   "sara" = ElevenLabs "Sara - Sharp & Professional" (Eleven v4), made by the user on the website: one file per line in snimak/sara/
+   (named s<mmss> by generation time), word times by Parakeet (hyperframes) in <file>.json, text = the script line. "Prvi put?" was
+   made once and is shared by every shop. "ja" = his own recorded voice (v12–v15, everything above). Missing takes point at a
+   MISSING-… file so that shop's build stops with a clear error instead of mixing two voices. */
+window.Z.narrator = "sara";
+if (window.Z.narrator === "sara") (function (Z) {
+  const S = (id) => `snimak/sara/${id}.mp3`;
+  const shared = { v01: "s2649", v04: "t2851", v05: "s2827", v06a: "s2859", v06b: "s2933", v07: "s3025", v08a: "s3046", v08b: "s3104", w01: "s3119", v09: "s3155" };
+  Z.vo = Z.vo.map((l) => (shared[l.id] ? { ...l, file: S(shared[l.id]), from: undefined, to: undefined } : l));
+  Z.vo.find((l) => l.id === "v06b").duck = -2.5;   // "Zakazano." sits on the music's build: +9.5 dB over it without this (house min 10)
+  // a clean TTS take needs no de-noise / room EQ: high-pass + a gentle compressor only
+  // tempo 1.12: Sara reads ~20 % slower than his own voice (film 38.7 s at 1.0); pitch kept (atempo). maxLength 36 → 37 (Still).
+  Z.maxLength = 37;
+  Z.voice = { ...Z.voice, tempo: 1.12, af: "highpass=f=70:poles=2,acompressor=threshold=-22dB:ratio=2:attack=8:release=150:knee=4:makeup=1" };
+  const prvi = { file: S("s3558"), say: "Prvi put?" };
+  const set = (id, v02, v02say, v03b, v03bsay) => {
+    Z.shops[id].voice = { file: S(v02), kod: Z.shops[id].voice?.kod,
+      v02: { file: v02.startsWith("MISSING") ? `snimak/sara/${v02}.mp3` : S(v02), say: v02say },
+      v03a: prvi,
+      v03b: { file: v03b.startsWith("MISSING") ? `snimak/sara/${v03b}.mp3` : S(v03b), say: v03bsay } };
+  };
+  const t = (name) => `Termine kod ${name} sad zakazuješ u aplikaciji Čairo.`, u = (kod) => `Unesi naš kod ${kod} i odmah si kod nas.`;
+  // round 19 (2026-11-30 18:21–18:28): new "[joyful] … barberšop … Čeiro" takes for every shop (t<mmss>) + a new v04 "Dodirni Zakaži termin." (t2851)
+  set("stefan", "t2702", t("Barbershop Stefan"), "t2723", u("Mica"));
+  set("still", "t2627", t("frizerski salon Stil"), "t2643", u("Stil"));
+  set("eman", "t2552", t("Barbershop Eman"), "t2609", u("Eman"));
+  set("kila", "t2511", t("Barbershop Kila"), "t2533", u("Lazar"));
+  set("beli", "t2432", t("Barbershop Beli"), "t2452", u("Beli"));                 // v03b made later (12:03)
+  set("harun", "t2355", t("Barbershop Harun"), "t2413", u("Harun"));              // v02 made later (12:04)
+  set("zile", "t2141", t("Barbershop Zile"), "t2218", u("Zile"));                 // two v02 takes: s3913 and s3932 (the retake, used)
+})(window.Z);

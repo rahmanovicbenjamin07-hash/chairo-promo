@@ -47,7 +47,8 @@ try {
       execFileSync("ffmpeg", ["-v", "error", "-y", ...inp, "-filter_complex", fc, "-q:v", "3", P("snaps/shops", `${id}.jpg`)]);
       done.push(`snaps/shops/${id}.jpg`);
     } else {
-      const raw = P("renders", `kako-radi-${id}.mp4`), fin = P("renders", `kako-radi-${id}-final.mp4`);
+      const TAG = process.env.TAG ? `-${process.env.TAG}` : ""; // TAG=v17 → kako-radi-<id>-v17.mp4 (a new name when an old file is locked open)
+      const raw = P("renders", `kako-radi-${id}${TAG}.mp4`), fin = P("renders", `kako-radi-${id}${TAG}-final.mp4`);
       keepOld(raw); keepOld(fin);
       run("npx", [...HF, "render", "-o", path.relative(ROOT, raw)]);
       run("node", ["tools/final.mjs", raw]);

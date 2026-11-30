@@ -57,10 +57,10 @@
     tl.fromTo(ph.root, { y: 900, scale: 1.5, rotate: -4 }, { y: 60, scale: 1.75, rotate: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, c.phoneIn);
     tl.to(ph.root, { scale: 1.85, duration: c.wave - c.phoneIn, ease: "sine.inOut" }, c.phoneIn + 0.8);
     // the tap (a soft finger dot) → the new booking slides into the schedule
-    tl.set(touch, { x: 195, y: 560 }, c.tap - 0.24);
-    tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, c.tap - 0.24);
+    tl.set(touch, { x: 195, y: 560 }, c.tap - 0.1);
+    tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.08, ease: "power2.out", immediateRender: false }, c.tap - 0.1);
     tl.to(touch, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1 }, c.tap);
-    tl.to(touch, { opacity: 0, duration: 0.2 }, c.tap + 0.2);
+    tl.to(touch, { opacity: 0, duration: 0.08 }, c.tap + 0.04); // the screen answers at once (README §5)
     tl.fromTo("#newrow", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, c.rowIn);
     // the white stripe passes over the key text
     tl.fromTo("#wave", { opacity: 1, x: -90 }, { x: 400, duration: 0.7, ease: "power2.inOut", immediateRender: false }, c.wave);

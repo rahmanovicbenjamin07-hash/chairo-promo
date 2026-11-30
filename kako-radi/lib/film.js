@@ -7,6 +7,8 @@
       typed into "Kod salona" → Nastavi → "Je li ovo tvoj salon?" → Pridruži se → Početna ("Dobro došli u salon …"); the camera pushes in
    S5–S8 match cut to the app stage (same phone, same spot): Zakaži termin → Kenan → Fade + brada → Pet 9. → 17:30 →
       Zakazano → lock screen, the reminder the evening before → Termini: Pomjeri / Otkaži
+   S8b (round 13) web booking: app switch to a generic browser → chairo.app/book/<code> typed → the booking page (frizer → usluga →
+      dan i vrijeme → "Termin je zakazan")
    S9 back in the shop, the same mirror: Mirza sits down in Kenan's chair, Kenan smiles
    end card (round 5): a collaboration lockup "{shop} × Chairo" (the two marks meet and lock, the chair draws itself), then
       "Kod salona: {code}", "Termine sad zakazuješ u aplikaciji Chairo", chairo.app (round 6: the shop's sign plate × the mark)
@@ -421,9 +423,9 @@
   const pNf = P("#nf"), pDan = P("#dz-dan"), pPom = P("#dz-pomjeri"), pOtk = P("#dz-otkazi"), pSband = P("#dz-sband"), pTband = P("#dz-tband");
 
   /* ---------------- taps, swipes, stripes ---------------- */
-  function tap(p, t, out = 0.1, outD = 0.1) { // out / outD: when (after the press) and how fast the dot lifts off
-    tl.set(touch, { x: p.x, y: p.y }, t - 0.2); // round 8: the finger lands 0.2 s before the press (was 0.26)
-    tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, t - 0.2);
+  function tap(p, t, out = 0.04, outD = 0.08) { // round 17: 0.1 / 0.1 → 0.04 / 0.08: the screen now moves at once, the dot must not ride along; // out / outD: when (after the press) and how fast the dot lifts off
+    tl.set(touch, { x: p.x, y: p.y }, t - 0.1); // round 17: the finger lands 0.1 s before the press (was 0.2: with the late screen it read as a pause)
+    tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.08, ease: "power2.out", immediateRender: false }, t - 0.1);
     tl.to(touch, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, t);
     tl.to(touch, { opacity: 0, duration: outD, ease: "power1.in" }, t + out);
   }
@@ -707,6 +709,11 @@
       [c.sleep + 0.08, 0.65, stageF(pNf, 1.98, 1.5)],                                 // lock screen: in on the reminder
       [c.unlock + 0.05, 0.5, stageF(null, 1.55, 0)],                                  // Početna with the booking: the menu in frame
       [c.tmIn + 0.04, 0.68, stageF(midY(pPom, pOtk), 1.92, -1.5)],                   // Termini: in on Pomjeri / Upute / Otkaži (round 8: 0.85 → 0.68 s, one eased move)
+      // round 13 (web booking): back out a little with the app switch, the focused address bar + keyboard around the frame centre ·
+      // the page: the card's steps in the middle of the frame, the link bar at the bottom of the phone (≤ y 1450, above the Reels band; the slow creep adds ≈ 2 %) · done: a turn to face the camera
+      [c.webIn, c.webInD + 0.1, stageF({ x: 195 }, 1.7, 1.5)],
+      [c.webLoad - 0.02, 0.6, stageF({ x: 195 }, 1.6, -1.2)],
+      [c.wDone - 0.04, 0.7, stageF({ x: 195 }, 1.62, 0)],
     ];
     const ease = gsap.parseEase("sine.inOut"), keys = ["x", "y", "scale", "rotationY"];
     /* v4: between two moves the camera never stops dead (the audit found 0.6 s still holds on the lock screen and at the end of
@@ -852,6 +859,146 @@
   stripe("#dz-pomjeri", c.pStripe, 0.42);
   stripe("#dz-otkazi", c.oStripe, 0.42);
 
+  /* ---- round 13 (w01): WEB BOOKING — "Nemaš aplikaciju? Zakaži preko našeg linka." ----
+     The phone switches from Termini to a GENERIC mobile browser (no Safari / Chrome marks): a new tab, its one rounded address bar
+     (a lock + the URL) focused above the keyboard, empty, caret blinking → chairo.app/book/<code> typed letter by letter over "Zakaži
+     preko našeg" (key light + pop-up + one soft click each) → "Idi" ON "linka" → the keyboard drops, the bar settles at the bottom (the
+     link stays readable there the whole beat), the booking page fades up like the site (animate-fade-up: 6 px, 0.4 s) → the real steps
+     (bsaas-landing: AuthCard, StepHeader with the 5-step bar, StepTitle, OptionRow…, the `bs` copy word for word): Izaberi frizera →
+     Kenan · Izaberi uslugu → Fade + brada · Izaberi dan i vrijeme → pet 11 → 17:30 · ("Tvoji podaci" + the email code skipped) →
+     "Termin je zakazan" + the summary card, the white stripe over the title. Every box is placed here in screen points (390 × 844). */
+  {
+    const W = A.web, url = W.url.replaceAll("{code}", CODE.toLowerCase());
+    const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    const ab = (x, y, w, h, cls, html, st = "") => `<div class="ab ${cls}" style="left:${x}px;top:${y}px;${w != null ? `width:${w}px;` : ""}${h != null ? `height:${h}px;` : ""}${st}">${html}</div>`;
+    const ico = (d, sz, col, sw = 2) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><g fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+    const ARROW_L = '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>', CHEV_R = '<path d="m9 18 6-6-6-6"/>', CHEV_L = '<path d="m15 18-6-6 6-6"/>';
+    const LOCK = '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>';
+    // the card's content box: AuthCard (main px-4, card px-6 py-10) → x 40, y 206, 310 wide; StepHeader (h-9 row, mt-3 bar, mb-7) → panes at y 286
+    const X0 = 40, CW = 310, PY = 286;
+    const title = (t) => ab(X0, PY, CW, 31, "h1", esc(t));
+    // pane 1 · Izaberi frizera: one OptionRow per barber (avatar initial, name bold, chevron)
+    const ROW1 = PY + 31 + 24;
+    const p1 = title(W.barberTitle) + W.barbers.map((b, i) => ab(X0, ROW1 + i * 88, CW, 76, "row", `<span class="avt">${esc(b.charAt(0).toUpperCase())}</span><span class="b16" style="flex:1">${esc(b)}</span>${ico(CHEV_R, 20, "rgba(242,239,230,.4)")}`, "", ) ).join("").replace('class="ab row"', 'class="ab row" id="wb-kenan"');
+    // pane 2 · Izaberi uslugu (body = the barber): name bold + "45 min" at 60 % + the price right
+    const ROW2 = PY + 31 + 12 + 24 + 24;
+    const p2 = title(W.serviceTitle) + ab(X0, PY + 43, CW, 24, "bd", esc(W.barbers[0])) +
+      W.services.map(([n, m, p], i) => ab(X0, ROW2 + i * 86, CW, 74, "row", `<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="b16">${esc(n)}</span><span class="s14">${esc(m)}</span></span><span class="b16">${esc(p)}</span>`).replace('class="ab row"', `class="ab row" id="wb-sv${i}"`)).join("");
+    // pane 3 · Izaberi dan i vrijeme: month + ‹ ›, the day strip (w-14, gap 2, rounded-2xl), the long day, a 3-column grid of times
+    const MY = PY + 31 + 12 + 24 + 24, SY = MY + 32 + 8, LY = SY + 64 + 8 + 20, GY = LY + 20 + 8;
+    const p3 = title(W.timeTitle) + ab(X0, PY + 43, CW, 24, "bd", `${esc(W.barbers[0])} · ${esc(W.services[W.pickService][0])}`) +
+      ab(X0, MY + 6, 200, 20, "sn", esc(cap1(W.month))) +
+      ab(X0 + CW - 68, MY, 32, 32, "circ", ico(CHEV_L, 16, "#F2EFE6"), "opacity:.3") + ab(X0 + CW - 32, MY, 32, 32, "circ", ico(CHEV_R, 16, "#F2EFE6")) +
+      W.days.map(([wd, dn], i) => ab(X0 + i * 64, SY, 56, 64, `day${i === 0 ? " on" : ""}`, `<span class="wd">${esc(wd)}</span><span class="dn">${esc(dn)}</span>`).replace('class="ab day', `id="wb-d${i}" class="ab day`)).join("") +
+      ab(X0, LY, CW, 20, "sn", esc(cap1(W.days[0][2])), "font-weight:400").replace('class="ab sn"', 'id="wb-ld0" class="ab sn"') +
+      ab(X0, LY, CW, 20, "sn", esc(cap1(W.days[W.pickDay][2])), "font-weight:400;opacity:0").replace('class="ab sn"', 'id="wb-ld1" class="ab sn"') +
+      A.times.map((t, i) => ab(X0 + (i % 3) * 106, GY + Math.floor(i / 3) * 56, 98, 48, "slot", esc(t)).replace('class="ab slot"', `id="wb-t${i}" class="ab slot"`)).join("");
+    // pane 4 · done: "Termin je zakazan" + the email line (2 lines) + BookingSummaryCard (reference, Kada, Frizer, Usluga, Salon)
+    const bodyLines = Math.ceil(Fit.w(sub(W.doneBody).replace("{email}", W.email), "Inter|400", 16, 0) / (CW * 0.97));
+    const SC = PY + 31 + 12 + bodyLines * 24 + 24;
+    const rowsS = [[W.when, W.whenValue], [W.barber, W.barbers[0]], [W.service, `${W.services[W.pickService][0]} · ${W.services[W.pickService][2]}`], [W.shop, SHOP.name]];
+    const p4 = ab(X0, PY, CW, 31, "h1", esc(W.doneTitle)).replace('class="ab h1"', 'id="wb-done" class="ab h1"') +
+      ab(X0, PY + 43, CW, bodyLines * 24, "bd", esc(W.doneBody.replace("{email}", W.email))) +
+      ab(X0, SC, CW, 16 + 20 + 2 + 32 + 16 + 1 + 16 + rowsS.length * 46 + (rowsS.length - 1) * 12 + 16, "sum", "") +
+      ab(X0 + 20, SC + 16, 270, 20, "sn", esc(W.reference), "font-weight:400") +
+      ab(X0 + 20, SC + 38, 270, 32, "", esc(W.ref), "font-size:24px;line-height:32px;font-weight:800;letter-spacing:.12em") +
+      ab(X0 + 20, SC + 86, CW - 40, 1, "", "", "background:rgba(255,255,255,.08)") +
+      rowsS.map(([k, v], i) => { const y = SC + 103 + i * 58; return ab(X0 + 20, y, CW - 40, 20, "s14", esc(k), "color:rgba(242,239,230,.5)") + ab(X0 + 20, y + 22, CW - 40, 24, "", esc(v), `font-size:${Math.min(16, fit(v, "Inter|400", 16, CW - 40))}px;line-height:24px`); }).join("");
+    // the toolbar: rest = at the bottom (y 772); focused = right above the keyboard (y 491)
+    const TB_REST = 772, TB_UP = KB.top - 62;
+    const ufs = Math.min(19, fit(url, "Inter|500", 19, 300, -0.01));
+    // the keyboard: the film's own (v03b) layout in lower case; the bottom row carries the URL keys "/" and "." beside the space bar
+    const WK = {};
+    let wk = "";
+    const row = (letters, x0, y) => [...letters].forEach((ch, i) => { const x = x0 + i * KB.pitch; WK[ch] = { x, y, w: KB.kw, el: `wk-${ch}` }; wk += `<div class="k" id="wk-${ch}" style="left:${x}px;top:${y - KB.top}px;width:${KB.kw}px">${ch}</div>`; });
+    row("qwertyuiop", 5, KB.top + 8); row("asdfghjkl", 5 + KB.pitch / 2, KB.top + 62); row("zxcvbnm", (390 - (7 * KB.pitch - 5.2)) / 2, KB.top + 116);
+    wk += `<div class="k fn" style="left:5px;top:116px;width:42px"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4 L20 12 H15.5 V20 H8.5 V12 H4 Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>`;
+    wk += `<div class="k fn" style="left:343px;top:116px;width:42px"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5 H20 V19 H8 L2 12 Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 9 L16 15 M16 9 L11 15" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>`;
+    wk += `<div class="k fn" id="wk-123" style="left:5px;top:170px;width:52px">123</div><div class="k" id="wk-sl" style="left:63px;top:170px;width:42px">/</div>` +
+      `<div class="k" style="left:111px;top:170px;width:132px;font-size:16px">razmak</div><div class="k" id="wk-dot" style="left:249px;top:170px;width:42px">.</div><div class="k fn" id="wk-go" style="left:297px;top:170px;width:88px">Idi</div>`;
+    WK["/"] = { x: 63, y: KB.top + 170, w: 42, el: "wk-sl" }; WK["."] = { x: 249, y: KB.top + 170, w: 42, el: "wk-dot" };
+    for (const ch of "0123456789-") WK[ch] = { x: 5, y: KB.top + 170, w: 52, el: "wk-123", alt: true };
+    const hdr = `<div class="ab" id="wb-back" style="left:${X0 - 8}px;top:206px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;opacity:0">${ico(ARROW_L, 20, "rgba(242,239,230,.7)")}</div>` +
+      `<div class="ab sn" id="wb-name" style="left:${X0}px;top:214px;width:${CW}px;font-size:${Math.min(14, fit(SHOP.name, "Inter|700", 14, CW - 44))}px">${esc(SHOP.name)}</div>` +
+      `<div class="ab trk" style="left:${X0}px;top:254px;width:${CW}px"><div class="fill" id="wb-fill"></div></div>`;
+    ph.content.insertAdjacentHTML("beforeend", `<div class="lay" id="L-web"><div class="wb">
+      <div class="pg" id="wb-pg"><div class="wm">chairo<i></i></div><div class="cd"></div>${hdr}
+        <div class="ab" id="wb-p1" style="left:0;top:0;width:390px;height:844px">${p1}</div>
+        <div class="ab" id="wb-p2" style="left:0;top:0;width:390px;height:844px;opacity:0">${p2}</div>
+        <div class="ab" id="wb-p3" style="left:0;top:0;width:390px;height:844px;opacity:0">${p3}</div>
+        <div class="ab" id="wb-p4" style="left:0;top:0;width:390px;height:844px;opacity:0">${p4}</div></div>
+      <div class="tb" id="wb-tb" style="top:${TB_REST}px;z-index:2"><div class="pill">${ico(LOCK, 15, "rgba(242,239,230,.7)", 2.2)}<span id="wb-url" style="font-size:${ufs}px">${[...url].map((ch, i) => `<span id="wu${i}" style="display:none">${esc(ch)}</span>`).join("")}<span id="wcaret"></span></span></div></div>
+      <div id="wkb" style="z-index:1">${wk}</div></div></div>`);
+    $("#black").parentNode.appendChild($("#black")); // the sleep veil stays on top
+    gsap.set("#wb-fill", { scaleX: 1 / 5 });
+    gsap.set("#wb-tb", { y: TB_UP - TB_REST });
+
+    // the app switch: Termini slides out left, the browser in from the right (opaque, side by side, one eased move)
+    show("#L-web", c.webIn, null);
+    $("#L-web").style.boxShadow = "-12px 0 30px rgba(0,0,0,.45)";
+    move("#L-web", { x: 390 }, { x: 0 }, c.webIn, c.webInD, "power3.inOut");
+    move("#L-tm", { x: 0 }, { x: -390 }, c.webIn, c.webInD, "power3.inOut");
+    tl.set("#L-tm", { autoAlpha: 0 }, c.webIn + c.webInD + 0.02);
+    // typing (like v03b): the key lights + its pop-up, the character lands in the bar on the same frame; one pop-up at a time
+    const K = c.urlKeys;
+    [...url].forEach((ch, i) => {
+      const t = K[i], k = WK[ch];
+      tl.set(`#wu${i}`, { display: "inline" }, t);
+      if (!k) return;
+      const el = $(`#${k.el}`), base = k.alt ? "#3C3C3F" : "#5B5B5E";
+      tl.fromTo(el, { backgroundColor: base }, { backgroundColor: "#8C8C91", duration: 0.02, ease: "none", immediateRender: false }, t - 0.02);
+      tl.to(el, { backgroundColor: base, duration: 0.05, ease: "power1.in" }, t + Math.min(0.06, (K[i + 1] ?? t + 0.2) - t - 0.02));
+      if (k.alt) return;
+      const pop = document.createElement("div"); pop.className = "kpop"; pop.textContent = ch;
+      const pw = k.w + 20, px = clamp(k.x - 10, 2, 388 - pw);
+      pop.style.cssText = `left:${px}px;top:${k.y - KB.top - 60}px;width:${pw}px`; $("#wkb").appendChild(pop);
+      const off = Math.min(t + 0.1, (K[i + 1] ?? Infinity) - 0.025);
+      tl.fromTo(pop, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0, immediateRender: false }, t - 0.02);
+      tl.fromTo(pop, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0, immediateRender: false }, off);
+    });
+    tl.fromTo("#wk-go", { backgroundColor: "#3C3C3F" }, { backgroundColor: "#8C8C91", duration: 0.03, ease: "none", immediateRender: false }, c.webGo - 0.03);
+    tl.to("#wk-go", { backgroundColor: "#3C3C3F", duration: 0.08, ease: "power1.in" }, c.webGo + 0.07);
+    // the caret: blinking while the bar is empty, solid while typing, gone once the page opens
+    bake("#wcaret", c.webIn, c.webGo + 0.1, (t) => { if (t >= c.webGo + 0.04) return { opacity: 0 };
+      const last = [c.webIn, ...K].filter((k) => k <= t + 1e-6).pop(), u = t - last; return { opacity: u < 0.45 ? 1 : clamp(0.5 + 3 * Math.cos(2 * Math.PI * (u - 0.45) / 1.05), 0, 1) }; }, 15);
+    // "Idi": the keyboard goes down, the bar settles at the bottom with the link, the page fades up (animate-fade-up: 6 px, 0.4 s)
+    // round 13 audit: the bar rides DOWN ON the keyboard's top edge (drawn over it, same ease + duration), never behind it
+    move("#wkb", { y: 0 }, { y: KB.h + 2 }, c.webGo + 0.05, 0.34, "power2.inOut");
+    tl.set("#wkb", { autoAlpha: 0 }, c.webGo + 0.42); // (it has left the screen; hidden so nothing of it stays in the layout)
+    move("#wb-tb", { y: TB_UP - TB_REST }, { y: 0 }, c.webGo + 0.05, 0.34, "power2.inOut");
+    tl.fromTo("#wb-pg", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, c.webLoad);
+    // a step: the pressed row lightens, the old step goes (2 frames), the next fades up 6 px; the progress bar fills (ease-smooth 0.5 s)
+    const press = (sel, t) => tl.to(sel, { backgroundColor: "rgba(255,255,255,0.15)", scale: 0.985, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, t);
+    const next = (from, to, t, fill) => {
+      // (audit: the old step is gone exactly as the next one starts at 25 %: never an empty card frame, never both at once)
+      tl.to(from, { opacity: 0, duration: 0.05, ease: "power1.in" }, t - 0.05);
+      tl.fromTo(to, { opacity: 0.25, y: 6 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out", immediateRender: false }, t);
+      tl.to("#wb-fill", { scaleX: fill, duration: 0.5, ease: "power3.out" }, t);
+    };
+    tap({ x: 262, y: ROW1 + 38 }, c.wKenan, 0.06, 0.08); press("#wb-kenan", c.wKenan);
+    next("#wb-p1", "#wb-p2", c.wUs, 2 / 5);
+    // the back arrow comes with step 2 (StepHeader onBack): it fades in, the shop's name makes room for it
+    tl.fromTo("#wb-back", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, c.wUs);
+    tl.fromTo("#wb-name", { x: 0 }, { x: 40, duration: 0.28, ease: "power3.out", immediateRender: false }, c.wUs);
+    tap({ x: 262, y: ROW2 + 86 * W.pickService + 37 }, c.wService, 0.06, 0.08); press(`#wb-sv${W.pickService}`, c.wService);
+    next("#wb-p2", "#wb-p3", c.wVr, 3 / 5);
+    // the day: the cream fill moves from the first bookable day to "pet 11" (duration-200), the long day swaps, then 17:30 fills
+    const dx = X0 + W.pickDay * 64 + 28;
+    tap({ x: dx, y: SY + 32 }, c.wDay, 0.06, 0.08);
+    tl.to("#wb-d0", { backgroundColor: "rgba(255,255,255,0.08)", color: "#F2EFE6", duration: 0.2, ease: "power1.inOut" }, c.wDay);
+    tl.to(`#wb-d${W.pickDay}`, { backgroundColor: "#F2EFE6", color: "#141414", duration: 0.2, ease: "power1.inOut" }, c.wDay);
+    tl.to("#wb-ld0", { opacity: 0, duration: 0.07, ease: "power1.in" }, c.wDay + 0.04);
+    tl.fromTo("#wb-ld1", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power1.out", immediateRender: false }, c.wDay + 0.09);
+    const ti = A.times.indexOf(W.pickTime);
+    tap({ x: X0 + (ti % 3) * 106 + 49, y: GY + Math.floor(ti / 3) * 56 + 24 }, c.wTime, 0.06, 0.08);
+    tl.to(`#wb-t${ti}`, { backgroundColor: "#F2EFE6", color: "#141414", duration: 0.2, ease: "power1.inOut" }, c.wTime);
+    // done (the steps "Tvoji podaci" / the email code are skipped): no back arrow, the bar full, the title + the summary card
+    next("#wb-p3", "#wb-p4", c.wDone, 1);
+    tl.to("#wb-back", { opacity: 0, duration: 0.05, ease: "power1.in" }, c.wDone - 0.05);
+    tl.to("#wb-name", { x: 0, duration: 0.28, ease: "power3.out" }, c.wDone);
+    stripe("#wb-done", c.wStripe, 0.45, { pad: true });
+  }
+
   /* ---- S9: back in the shop, the same mirror (round 2: tighter, the counter ≤ 20 % of the frame) ---- */
   {
     const V0 = frame({ x: 580, y: 760 }, { x: 540, y: 1052 }, 1.35), V1 = frame({ x: 574, y: 752 }, { x: 540, y: 1052 }, 1.4);
@@ -902,7 +1049,8 @@
     const e1 = $("#e-l1"); e1.innerHTML = `<span class="lab" style="font-size:${(cfs * kL).toFixed(1)}px">${esc(lab)}: </span><span class="code" style="font-size:${cfs}px">${esc(codeTxt)}</span>`;
     e1.style.top = `${at[6]}px`;
     const e0 = $("#e-l0"); e0.style.fontSize = `${l0fs}px`; e0.innerHTML = l0.map((l) => `<div>${esc(l)}</div>`).join(""); e0.style.top = `${at[8]}px`;
-    const eu = $("#e-url"); eu.textContent = E.url; eu.style.top = `${at[10]}px`; eu.style.fontSize = "34px";
+    // round 13: the small line is the shop's web booking link chairo.app/book/<code> (lower case, as the user wrote it)
+    const eu = $("#e-url"); eu.textContent = E.url.replaceAll("{code}", CODE.toLowerCase()); eu.style.top = `${at[10]}px`; eu.style.fontSize = "34px";
     // the chair draws itself stroke by stroke while the Chairo mark travels up; the last stroke lands on the lock
     const strokes = [...document.querySelectorAll("#e-logo path")];
     const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);

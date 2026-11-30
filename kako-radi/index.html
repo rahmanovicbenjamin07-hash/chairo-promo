@@ -25,6 +25,11 @@
       @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
       @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
       @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+      /* round 13: Geist (variable 300–800), the web booking page's own font (bsaas-landing public/fonts, same unicode ranges as its fonts.css) */
+      @font-face { font-family: "Geist"; font-weight: 300 800; src: url(assets/fonts/geist-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Geist"; font-weight: 300 800; src: url(assets/fonts/geist-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #C4683F; }
@@ -109,16 +114,47 @@
       #caret { display: inline-block; width: 2.5px; height: 33px; margin-left: 1px; border-radius: 1.5px; background: #F2EFE6; }
       .dk .jnote { position: absolute; left: 19px; right: 19px; top: 266px; display: flex; gap: 10px; font-size: 13px; line-height: 19px; color: rgba(242, 239, 230, 0.7); }
       #j-next { position: absolute; left: 18px; right: 18px; top: 489px; width: auto; background: #515151; color: #fff; }
-      #kb { position: absolute; left: 0; right: 0; bottom: 0; height: 291px; background: #2B2B2D; box-shadow: 0 -0.5px 0 rgba(255, 255, 255, 0.12); }
-      #kb .k { position: absolute; height: 42px; border-radius: 6px; background: #5B5B5E; color: #fff; font-family: "Inter", system-ui, sans-serif; font-size: 22px; font-weight: 400;
+      #kb, #wkb { position: absolute; left: 0; right: 0; bottom: 0; height: 291px; background: #2B2B2D; box-shadow: 0 -0.5px 0 rgba(255, 255, 255, 0.12); }
+      #kb .k, #wkb .k { position: absolute; height: 42px; border-radius: 6px; background: #5B5B5E; color: #fff; font-family: "Inter", system-ui, sans-serif; font-size: 22px; font-weight: 400;
         display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); }
-      #kb .k.fn { background: #3C3C3F; font-size: 16px; }
-      #kb .kpop { position: absolute; height: 62px; border-radius: 10px; background: #8C8C91; color: #fff; font-family: "Inter", system-ui, sans-serif; font-size: 34px;
+      #kb .k.fn, #wkb .k.fn { background: #3C3C3F; font-size: 16px; }
+      #kb .kpop, #wkb .kpop { position: absolute; height: 62px; border-radius: 10px; background: #8C8C91; color: #fff; font-family: "Inter", system-ui, sans-serif; font-size: 34px;
         display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); visibility: hidden; opacity: 0; z-index: 2; }
       #sheet-dim { position: absolute; inset: 0; background: #000; opacity: 0; }
       #sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 470px; border-radius: 30px 30px 0 0; background: #1B1B1C; box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.1);
         padding: 12px 18px 0; font-family: "Inter", system-ui, sans-serif; color: #F2EFE6; }
       #sheet .grab { width: 38px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); margin: 0 auto 16px; }
+      /* round 13: a GENERIC mobile browser (no Safari / Chrome marks: a dark toolbar with one plain rounded address bar + a lock) showing
+         the real web booking page chairo.app/book/<code> (bsaas-landing AuthCard + booking steps, Geist). Every box is placed absolutely
+         from film.js (nothing depends on font metrics: the timeline is built before the web fonts load). */
+      .wb { position: absolute; inset: 0; background: #161618; overflow: hidden; font-family: "Geist", "Inter", system-ui, sans-serif; color: #F2EFE6; }
+      .wb .pg { position: absolute; left: 0; top: 0; width: 390px; height: 1100px; background: linear-gradient(180deg, #141414, #0b0b0b); opacity: 0; }
+      .wb .wm { position: absolute; left: 0; right: 0; top: 94px; height: 32px; display: flex; justify-content: center; align-items: center; gap: 2px;
+        font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -0.04em; }
+      .wb .wm i { width: 7.2px; height: 7.2px; margin-top: 8px; border-radius: 50%; background: currentColor; }
+      .wb .cd { position: absolute; left: 16px; width: 358px; top: 166px; height: 900px; border-radius: 28px; background-color: #181818;
+        background-image: radial-gradient(70% 120% at 50% 0%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+      .wb .ab { position: absolute; white-space: nowrap; }
+      .wb .sn { font-size: 14px; line-height: 20px; font-weight: 700; color: rgba(242, 239, 230, 0.65); }
+      .wb .trk { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+      .wb .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 2px; background: #F2EFE6; transform-origin: 0 50%; }
+      .wb .h1 { font-size: 28px; line-height: 30.8px; font-weight: 700; letter-spacing: -0.03em; white-space: normal; }
+      .wb .bd { font-size: 16px; line-height: 24px; color: rgba(242, 239, 230, 0.65); white-space: normal; }
+      .wb .row { border-radius: 16px; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; gap: 16px; padding: 0 16px; }
+      .wb .avt { width: 48px; height: 48px; flex: none; border-radius: 50%; background: rgba(255, 255, 255, 0.10); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+      .wb .b16 { font-size: 16px; line-height: 24px; font-weight: 700; }
+      .wb .s14 { font-size: 14px; line-height: 20px; color: rgba(242, 239, 230, 0.6); }
+      .wb .day { border-radius: 16px; background: rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .wb .day .wd { font-size: 12px; line-height: 16px; opacity: 0.7; text-transform: capitalize; }
+      .wb .day .dn { font-size: 18px; line-height: 28px; font-weight: 700; }
+      .wb .on { background: #F2EFE6; color: #141414; }
+      .wb .slot { border-radius: 12px; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .wb .circ { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; }
+      .wb .sum { border-radius: 16px; background: rgba(255, 255, 255, 0.08); }
+      .wb .tb { position: absolute; left: 0; right: 0; height: 72px; background: rgba(30, 30, 32, 0.97); box-shadow: 0 -0.5px 0 rgba(255, 255, 255, 0.14); }
+      .wb .pill { position: absolute; left: 12px; right: 12px; top: 8px; height: 46px; border-radius: 23px; background: rgba(255, 255, 255, 0.13); display: flex; align-items: center; padding: 0 16px; gap: 9px;
+        font-size: 19px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; color: #F2EFE6; }
+      #wcaret { display: inline-block; width: 2px; height: 24px; margin-left: 1px; border-radius: 1px; background: #F2EFE6; vertical-align: middle; }
       .btn { width: 100%; height: 50px; border-radius: 25px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; letter-spacing: -0.2px; }
 
       /* lock screen, Thursday evening */
@@ -160,7 +196,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="27.943" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.579" data-width="1080" data-height="1920">
       <section class="scene" id="sc-shop"><div class="focus" id="shopfocus"><div id="shopcam"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div></section>
       <section class="scene" id="sc-room">
         <div class="focus" id="roomfocus"><div id="roomcam"><svg id="room-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
@@ -190,7 +226,7 @@
       </section>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="27.943" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="35.579" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 
