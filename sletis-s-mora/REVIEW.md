@@ -3,6 +3,32 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## v11 · Phase 7 · 2026-11-30 · renders/v10.mp4 → renders/v11.mp4
+
+**Change:** the real narrator. The owner generated her lines in ElevenLabs v3 (Katie, prompts in `TTS-PROMPTS.md`); files in `snimak/tts/` (v01, v02, v03, v04, v05a, v05b, v06, v07, v08). Clients q1–q5 are still the edge-tts stand-ins (real takes come later), v6 mix (vol/pan/lp) unchanged.
+
+**Changed** (v11 = `renders/v11.mp4`):
+- `config.js` voice → `{ provider: "recording", lines: "snimak/tts/{id}.mp3", tempo: { nar: 1.08 } }`. Word times: `node tools/transcribe.mjs snimak/tts/<id>.mp3` (ElevenLabs Scribe) → `snimak/tts/<id>.json`.
+- v01 / v04 / v06 are one take each. The parts keep their ids (v01a/b, v04a/b/c, v06a/b) and are cut inside the take's own pauses, just before the next word's onset (cut points 1.70 / 1.40 + 2.54 / 1.95 s in the file; the pauses sit at −85 dB, so no click), then `join` plays the take straight through: no gap added, no fades at the seams, one shared level. So `L.s("v01b")` = 0.04 s before her "A", `L.s("v04b")` / `L.s("v04c")` = just before each "I".
+- v02: the take opens with a 0.75 s [sighs] then ~0.2 s silence; `from: 0.98` skips it (it was dead air before "Pola"). Easy to bring back as an overlap under the pile-up if wanted.
+- `tools/build.mjs` (this film only): `line.standIn = true` keeps a line on its TTS stand-in inside recording mode (spoken, cached and laid out as before, same hash → nothing re-spoken); `line.atAfter = [id, s]` starts it s after that line's end (the clients now follow the hook's real length: q1 0.38 s after "zovu", same offsets as v10); `tail: "to"` cuts exactly at `line.to`; word alignment for a part only looks at the words inside its own window (v04b had grabbed the second "I opet").
+- Tempo ×1.08 (atempo, pitch kept): at ×1.0 the film was 34.56 s and the hook ended at 3.59 s (v10: 2.74). ×1.08 → hook ends 3.34 s, film 33.45 s. Kept below poziv's ×1.12 so she still sounds natural.
+- Re-timed from her real words (all cues are word/line based, nothing hand-typed): "A KLIJENTI" slams at 1.46 (her "A" starts 1.48), "OPET ZOVU." at 2.41 ("opet" 2.44). Clients beat: panels land 15.96 / 16.38 / 16.81 on "Klijenti" 15.92 / "zakažu" 16.34 / "sami" 16.77; line ends 17.26 → wipe 17.38–17.78 (no hold, read-only `hold` 0.25 s); "Ti ne podigneš…" at 17.68. Brand close (beat-snapped) 30.00 s; film 31.78 → **33.45 s**. Music re-synthesized from the new cues.
+
+**Words vs script** (Scribe): all lines match. Spelling differences only: "Ah, klijenti" (a short breathy "A", 0.2 s), "Ćero" for Chairo, "frizeru komentar" (= "frizer u komentar"), "dobije" (= "dobij je"), "puna." / "besplatno." with different end punctuation. Subtitles unchanged (they are the script).
+
+**Built / measured:**
+- `npm run build` 33.45 s (≤ 40), mix −14.1 LUFS / −1.4 dBTP. `npm run check`: 0 errors; 4 `line_unread` warnings, all in the owner-paced clients beat (three booking lines + the "Klijenti zakažu sami." box 0.97 s vs 1.05 s floor) — same class as v10, accepted.
+- Narrator vs stand-in clients (vo.wav, integrated LUFS per window): her hook −18.3, v02 −19.1, v03–v05 −18.5, v06–v08 −18.8; q1 alone −20.6; the five-voice pile-up −17.8 (+0.5…1.3 dB over her, because five voices sum). In v10 the pile-up was −17.8 against Vesna at −19.8 / −21.4, so the clients jump out less than before. In the mix: hook −13.7, pile-up −13.2, v02 −14.6.
+- `renders/v11-raw.mp4` (11.9 MB) → `renders/v11.mp4` (H.264 High, yuv420p, scale 1080:1920 + setsar 1, 30 fps, AAC 192k, faststart): 33.47 s · 6.4 MB · `h264 High · 1080x1920 · SAR 1:1 · yuv420p · 30/1`. −14.2 LUFS, sample peak −1.3 dB, no clipping.
+- Snapshots 0, 1.2, 1.5, 2.5 (hook), 10.3 (split), 16.2, 16.95 (clients), 18.4 (sleep), 20.3 (shop), 22.6 (Raspored), 25.9, 28.2 (CTA), 31.6 (brand): all correct. Render strip 5 fps 15.2–17.8 s: black → panels one by one → wipe, no leftovers. ffmpeg scene scan (> 0.25): no hard cuts.
+
+**Not verified:** not listened to at full speed. Whether ×1.08 still sounds like Katie's natural pace; whether the joined parts (v01 / v04 / v06) sound seamless (by construction they are the untouched take). Whether "Ah" is really "A" (by ear). Scribe word times not checked against the waveform beyond the onsets above. Her v3 timbre next to the edge stand-in clients may sound mismatched until the real client takes arrive. The CTA ("Hoćeš li je…" / FRIZER) is only re-timed — a separate CTA component is being built in `_template/`.
+
+**Weakest shot:** the hook is 0.6 s longer than v10 (her "Frizer na moru." has a natural 0.25 s pause before "A klijenti"). If it drags, next: tempo 1.1–1.12 for v01 only (`line.tempo`), or cut the v01 pause shorter (`to` earlier — but then it's no longer the untouched take).
+
+**Edit points:** `config.js` voice.tempo, per-line `from` / `to` / `tail: "to"` / `join`, q `atAfter`; `tools/build.mjs` recording-lines branch (`standIn`, alignment window).
+
 ## v10 · Round 8 · 2026-11-30 · renders/v9.mp4 → renders/v10.mp4
 
 **Your note** (on v9): "on \"klijenti zakazu sami\" the scene now has even more wait after she is done talking?? it should be fast paced, like whole scene is unraveling while she talks, and as soon as she is done we go next scene"

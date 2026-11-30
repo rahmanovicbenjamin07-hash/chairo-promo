@@ -30,11 +30,15 @@ const clean = (say) => say.split("|").map((s) => s.trim()).join(" ");
 mkdirSync(P("assets/vo"), { recursive: true });
 /* Per-speaker voices: a line's voice is Z.voice merged with Z.voices[line.who] (edge / elevenlabs). Recording mode
    ignores voices{} and reads the one take in Z.voice.file (all speakers, in script order). */
-const voiceOf = (line) => (Z.voice.provider === "recording" ? Z.voice : { ...Z.voice, ...((Z.voices && Z.voices[line.who]) || {}) });
+/* v11 (sletis-s-mora): line.standIn = true keeps that line on its TTS stand-in voice (voices[line.who]) while the rest of the
+   film is in "recording" mode (e.g. the narrator's real takes are in, the client voices come later). It is spoken, cached and
+   laid out exactly like a TTS line (line.at / gap, alignment from the TTS), so its timing and mix don't change. */
+const isTTS = (line) => Z.voice.provider !== "recording" || line.standIn;
+const voiceOf = (line) => (!isTTS(line) ? Z.voice : { ...(Z.voice.provider === "recording" ? {} : Z.voice), ...((Z.voices && Z.voices[line.who]) || {}) });
 /* Recording mode: voice.file + voice.words = one take with every speaker in script order (film keeps its pauses), or
    voice.files = { <who>: { file, words }, … } = one take per speaker (lines cut out of each, laid out with gap), or
    voice.lines = "snimak/tts/{id}.mp3" = one file per line (trimmed to its speech, laid out with gap). */
-for (const line of Z.voice.provider === "recording" ? [] : Z.vo) {
+for (const line of Z.vo.filter(isTTS)) {
   const text = clean(line.say);
   const V = voiceOf(line);
   const { tempo: _t, ...voiceKey } = V; // tempo is applied afterwards, so changing it does not re-speak
@@ -78,9 +82,10 @@ const fold = (ch) => ch.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").r
    per-letter times (on the recording's clock) and its first/last spoken word. Edit distance (Needleman–Wunsch), so a
    transcriber that splits, merges or mishears words ("Zam si" for "Zamisli") still lands every script word on the right
    moment. A line whose letters mostly don't match stops the build. */
-function alignTake(vlines, wordsFile, label) {
+function alignTake(vlines, wordsFile, label, win = [-Infinity, Infinity]) {
   const wj = JSON.parse(readFileSync(P(wordsFile), "utf8"));
-  const words = (Array.isArray(wj) ? wj : wj.words).filter((w) => !w.type || w.type === "word");
+  // win = [from, to] seconds in the take: only words whose middle falls inside (v11: a take cut into parts, "I opet. I opet.")
+  const words = (Array.isArray(wj) ? wj : wj.words).filter((w) => (!w.type || w.type === "word") && (w.start + w.end) / 2 >= win[0] && (w.start + w.end) / 2 <= win[1]);
   // transcript letters, each with a time spread across its word
   const tc = [];
   words.forEach((w, wi) => {
@@ -141,6 +146,7 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   const thr = 10 ** (-50 / 20);
   let prevLine = null;
   for (const line of Z.vo) {
+    if (line.standIn) { layTTS(line); continue; }
     const file = line.file ?? Z.voice.lines.replaceAll("{id}", line.id);
     const wfile = line.file ? line.file.replace(/\.[^.]+$/, ".json") : Z.voice.words ? Z.voice.words.replaceAll("{id}", line.id) : file.replace(/\.[^.]+$/, ".json");
     if (!existsSync(P(file))) throw new Error(`${line.id}: missing ${file}`);
@@ -151,12 +157,15 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
     // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
     let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;
     let i1 = Math.min(audio.n, Math.round(((line.to ?? Infinity) / tempo) * SR)) - 1; while (i1 > i0 && !loud(i1)) i1--;
-    const [x0] = alignTake([line], wfile, file);
+    const pj0 = line.join ? lines[prevLine?.id] : null;
+    const [x0] = alignTake([line], wfile, file, [pj0 ? pj0.trim1 * tempo : (line.from ?? 0), line.to ?? Infinity]);
     const x = { ...x0, s0: x0.s0 / tempo, e1: x0.e1 / tempo, times: x0.times.map((v) => v / tempo) };
-    const head = line.head ?? 0.015, tail = line.tail ?? 0.06;
+    // v11: tail "to" = cut exactly at line.to (a pause inside one take, just before the next part's first word), so the next
+    // part (join) starts on its own onset and its L.s() is the word, not the start of the pause
+    const head = line.head ?? 0.015, tail = line.tail === "to" ? 0 : line.tail ?? 0.06;
     const pj = line.join ? lines[prevLine?.id] : null;
     if (line.join && (!pj || (prevLine.file ?? "") !== (line.file ?? ""))) throw new Error(`${line.id}: join needs the previous line on the same file`);
-    const trim0 = pj ? pj.trim1 : Math.max(0, i0 / SR - head), trim1 = Math.min(audio.dur, (i1 + 1) / SR + tail);
+    const trim0 = pj ? pj.trim1 : Math.max(0, i0 / SR - head), trim1 = Math.min(audio.dur, line.tail === "to" ? line.to / tempo : (i1 + 1) / SR + tail);
     t += pj ? 0 : (line.gap ?? 0.3);
     const start = pj ? pj.endExact : t;
     t = start + (trim1 - trim0);
@@ -219,7 +228,8 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
     lines[x.line.id] = { id: x.line.id, start: r3(trim0), end: r3(trim1), text: x.text, times: x.times.map(r3), trim0, trim1, audio: rec };
     t = trim1;
   });
-} else for (const line of Z.vo) {
+} else for (const line of Z.vo) layTTS(line);
+function layTTS(line) {
   const meta = JSON.parse(readFileSync(P("assets/vo", `${line.id}.json`), "utf8"));
   const al = meta.alignment, chars = al.characters;
   const tempo = voiceOf(line).tempo || 1;
@@ -229,7 +239,8 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   let last = chars.length - 1; while (last > 0 && chars[last].trim() === "") last--;
   const trim0 = Math.max(0, st[first] - 0.06), trim1 = Math.min(audio.dur, en[last] + 0.22);
   // v2: line.at = absolute start (s); else gap after the previous line's end (negative gap = overlap)
-  if (Number.isFinite(line.at)) t = line.at; else t += line.gap ?? 0.3;
+  // v11: line.atAfter = [id, s] = start s after that line's end (follows the real voice when its length changes)
+  if (line.atAfter) t = lines[line.atAfter[0]].end + line.atAfter[1]; else if (Number.isFinite(line.at)) t = line.at; else t += line.gap ?? 0.3;
   const start = t;
   t = start + (trim1 - trim0);
   // the cache is keyed on the clean text, the times index into the same string

@@ -10,7 +10,7 @@ AUDIENCE:
 Barbers and salon owners in BiH on Instagram/TikTok. Bosnian (ijekavica, casual). Sound often off: hook box + subtitles on the story part; the app part speaks for itself.
 
 OUTPUT:
-HyperFrames, 1080 × 1920, 30 fps, ≤ 40 s (config maxLength 40; v1 = 30.67 s, v2 = 31.78 s, v8 = 32.34 s, v9 = 33.45 s, v10 = 31.78 s; owner wants ~31–34 s, fast). All times from the voice (config.js → cues).
+HyperFrames, 1080 × 1920, 30 fps, ≤ 40 s (config maxLength 40; v1 = 30.67 s, v2 = 31.78 s, v8 = 32.34 s, v9 = 33.45 s, v10 = 31.78 s, v11 = 33.45 s (real narrator); owner wants ~31–34 s, fast). All times from the voice (config.js → cues).
 
 ONE SELLING POINT:
 Automatic bookings while you're away: clients book in the app, the barber's phone shows the lock-screen push "Novi termin" (`Mirza: Fade, pet 23.10. u 17:00`),
@@ -51,7 +51,7 @@ SHOTS (by voice line):
   v07/v08  CTA (FRIZER pill → big FRIZER → comment stream) → brand close
 
 SOUND:
-Voice (edge stand-ins; narrator + 5 overlapping clients). v6 client mix (config `vo[]`): q1 lead vol 1.0 pan −0.1; q2 0.7 / +0.4 (starts 3.78 so q1's first words are clear); q3 0.62 / −0.45; q4 0.45 / +0.8 + low-pass 2.8 kHz; q5 0.5 / −0.75 + low-pass 3.2 kHz. Music synthesized 108 BPM from frame 0, lift at the split, big at the Raspored and CTA, ducked under voice, never drops at a cut.
+Voice (v11: narrator = ElevenLabs v3 Katie, one file per line in `snimak/tts/`, ×1.08, v01/v04/v06 one take each cut at its own pauses; the 5 overlapping clients are still edge stand-ins, `standIn: true`, starting 0.38–2.26 s after the hook line ends). v6 client mix (config `vo[]`): q1 lead vol 1.0 pan −0.1; q2 0.7 / +0.4 (starts 3.78 so q1's first words are clear); q3 0.62 / −0.45; q4 0.45 / +0.8 + low-pass 2.8 kHz; q5 0.5 / −0.75 + low-pass 3.2 kHz. Music synthesized 108 BPM from frame 0, lift at the split, big at the Raspored and CTA, ducked under voice, never drops at a cut.
 One soft real SFX per beat: haptic (buzz), pop (bubbles/ticks), notification (pushes), whoosh (split, grow, CTA), chime (Raspored, logo), click-soft (day flips), key-press (typing). Sea ambience on the beach shots: CC0 `assets/sfx/sea-waves.mp3` (freesound.org/people/blukotek/sounds/276535). Door bell `door-bell.mp3` (repo, video2/) on the shop.
 
 BANNED:
@@ -59,5 +59,5 @@ House list (memory.md): titles over the phone in the app part, WhatsApp/Viber lo
 Film-specific (owner): a phone standing upright on the towel; the phone lifting/"popping out" of the towel over a blurred beach (v7); phone frames with stacked rims/borders (v7); hook type that differs from the voice; a cut before the current beat finishes; "Novi termin" said 3×; labels on the split frame; a front-facing figure sliding without a walk.
 
 QA:
-0 hook frame · 1.3 / 2.1 punch 2 · 2.8–3.6 push + dissolve · 4.5 pile-up · 6.5 sunset · 9.3 split · 10.8 floats · 11.1–12.1 crane to top-down · 12.6 / 13.8 pushes · 14.26–14.66 fade to black · 14.98 / 15.35 / 15.80 client panels land (pops 15.00 / 15.37 / 15.82) · 16.51–16.91 wipe · 16.9 asleep · 18.5–19.7 walk · 20.4 Raspored · 24.1 FRIZER · 28.33 brand · end 31.78.
+(v11) 0 hook frame · 1.46 "A KLIJENTI" / 2.41 "OPET ZOVU." · 3.42–5.6 push + figure swap · 4.0–5.6 pile-up bubbles · 6.5 sunset · 9.17 split · 11.08 / 11.63 floats · 12.13–13.13 crane to top-down · 12.47 / 13.68 / 14.73 pushes · 15.24–15.64 fade to black · 15.96 / 16.38 / 16.81 client panels land (pops 15.98 / 16.40 / 16.83) · 17.38–17.78 wipe · 17.8 asleep · 19.57 shop / walk · 21.3 Raspored · 23.33 CTA · 25.55 FRIZER · 30.00 brand · end 33.45.
 Check every cut for 1-frame leftovers; hands (phone at ear, forehead hand, client scenes: two thumbs on the front bezel).

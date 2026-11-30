@@ -4,7 +4,9 @@
    No hand-typed seconds for the picture: the voice decides the timing; cues(L) below hangs the picture on the words. */
 window.Z = {
   /* ---------- 1. voices: edge-tts stand-ins (animatic). Narrator + five client voices that talk over each other (koliko-je-fade set) ---------- */
-  voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+12%" },
+  // v11: the narrator is real (ElevenLabs v3, Katie, prompts in TTS-PROMPTS.md), one file per line; tempo speeds her up
+  // after the fact (atempo, pitch kept) like poziv. Edge stand-in fallback: voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+12%" }
+  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", tempo: { nar: 1.08 } },
   voices: {
     nar: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+12%" },
     goran: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+12%" },
@@ -22,22 +24,28 @@ window.Z = {
      dull (lp = one-pole low-pass in Hz, build.mjs), like voices further away. The real takes (snimak/tts/q1.mp3 …) keep these settings. v04/v05/v06 are split into short lines
      (same words) so each beat gets its own cue and the pauses stay tiny. */
   vo: [
-    { id: "v01a", who: "nar", gap: 0, say: "Frizer na moru.", noCap: true },
-    { id: "v01b", who: "nar", gap: 0.1, say: "A klijenti opet zovu.", noCap: true },
-    { id: "q1", who: "goran", at: 3.12, pan: -0.1, vol: 1.0, say: "Kenane, ima li šta u petak?", noCap: true },
-    { id: "q2", who: "srecko", at: 3.78, pan: 0.4, vol: 0.7, say: "Jesi li otvoren u subotu?", noCap: true },
-    { id: "q3", who: "nicholas", at: 4.16, pan: -0.45, vol: 0.62, say: "Možeš li me ubaciti sutra?", noCap: true },
-    { id: "q4", who: "gabrijela", at: 4.56, pan: 0.8, vol: 0.45, lp: 2800, say: "Brate, kad se vraćaš?", noCap: true },
-    { id: "q5", who: "goranLow", at: 5.0, pan: -0.75, vol: 0.5, lp: 3200, say: "Ima li termin za bradu?", noCap: true },
-    { id: "v02", who: "nar", gap: -0.5, say: "Pola godišnjeg potrošiš na dogovaranje termina." },
+    // v11: narrator = ElevenLabs v3 (Katie) takes, one file per line (snimak/tts/{id}.mp3, words from Scribe → {id}.json).
+    // v01 / v04 / v06 are ONE take each (two glued takes sounded disconnected in poziv): the parts are cut in the take's own
+    // pauses (`to` = cut point in the file, just before the next word's onset; `tail: "to"` cuts exactly there) and the next part `join`s, so the take
+    // plays through untouched with its natural spacing while each part keeps its own cue (L.s / L.e / L.w).
+    { id: "v01a", who: "nar", gap: 0, file: "snimak/tts/v01.mp3", from: 0.15, head: 0.005, to: 1.70, tail: "to", say: "Frizer na moru.", noCap: true },
+    { id: "v01b", who: "nar", file: "snimak/tts/v01.mp3", join: true, say: "A klijenti opet zovu.", noCap: true }, // Scribe hears "Ah, klijenti" (short breathy "A")
+    // clients: still the edge-tts stand-ins (standIn), v6 mix unchanged (vol/pan/lp); `atAfter` = v01b end + the v10 offsets (q1 0.38 s after the hook line)
+    { id: "q1", who: "goran", standIn: true, atAfter: ["v01b", 0.38], pan: -0.1, vol: 1.0, say: "Kenane, ima li šta u petak?", noCap: true },
+    { id: "q2", who: "srecko", standIn: true, atAfter: ["v01b", 1.04], pan: 0.4, vol: 0.7, say: "Jesi li otvoren u subotu?", noCap: true },
+    { id: "q3", who: "nicholas", standIn: true, atAfter: ["v01b", 1.42], pan: -0.45, vol: 0.62, say: "Možeš li me ubaciti sutra?", noCap: true },
+    { id: "q4", who: "gabrijela", standIn: true, atAfter: ["v01b", 1.82], pan: 0.8, vol: 0.45, lp: 2800, say: "Brate, kad se vraćaš?", noCap: true },
+    { id: "q5", who: "goranLow", standIn: true, atAfter: ["v01b", 2.26], pan: -0.75, vol: 0.5, lp: 3200, say: "Ima li termin za bradu?", noCap: true },
+    // v02: the take opens with a 0.75 s [sighs]; from 0.98 skips it (it would be dead air before "Pola")
+    { id: "v02", who: "nar", gap: -0.5, from: 0.98, say: "Pola godišnjeg potrošiš na dogovaranje termina." },
     { id: "v03", who: "nar", gap: 0.05, say: "Ili se odmaraš, a Chairo zakazuje za tebe." },
-    { id: "v04a", who: "nar", gap: 0.05, say: "Novi termin.", noCap: true },
-    { id: "v04b", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
-    { id: "v04c", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
+    { id: "v04a", who: "nar", gap: 0.05, file: "snimak/tts/v04.mp3", to: 1.40, tail: "to", say: "Novi termin.", noCap: true },
+    { id: "v04b", who: "nar", file: "snimak/tts/v04.mp3", join: true, to: 2.54, tail: "to", say: "I opet.", noCap: true },
+    { id: "v04c", who: "nar", file: "snimak/tts/v04.mp3", join: true, say: "I opet.", noCap: true },
     { id: "v05a", who: "nar", gap: 0.12, say: "Klijenti zakažu sami.", noCap: true },
     { id: "v05b", who: "nar", gap: 0.42, say: "Ti ne podigneš ni slušalicu.", capY: 1400, capAt: "capSleep" },
-    { id: "v06a", who: "nar", gap: 0.08, say: "Vratiš se odmoran.", capAt: "capShop" },
-    { id: "v06b", who: "nar", gap: 0.22, say: "A sedmica već puna.", noCap: true },
+    { id: "v06a", who: "nar", gap: 0.08, file: "snimak/tts/v06.mp3", to: 1.95, tail: "to", say: "Vratiš se odmoran.", capAt: "capShop" },
+    { id: "v06b", who: "nar", file: "snimak/tts/v06.mp3", join: true, say: "A sedmica već puna.", noCap: true },
     { id: "v07", who: "nar", gap: 0.3, say: "Hoćeš li je za svoj salon?", noCap: true },
     { id: "v08", who: "nar", gap: 0.15, say: "Napiši frizer u komentar… | i dobij je besplatno!", noCap: true },
   ],
