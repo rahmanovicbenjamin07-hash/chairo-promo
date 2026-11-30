@@ -3,6 +3,34 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## v5 · Round 4 · 2026-11-30 · renders/v4.mp4 → renders/v5.mp4
+
+**Your notes** (on v4):
+1. "at 00:19 the hat is glitching through guys head"
+2. "phone on towel still looks stretched and just plain bad, make it smaller or something simpler, so it looks nicer in the scene"
+3. The owner will record the final voices in ElevenLabs v3; the prompts are in `TTS-PROMPTS.md`.
+
+**Changed** (v5 = `renders/v5.mp4`):
+- Note 1 · Cause (frames 17.8–18.3 s of v4): the hat faded in (opacity 0 → 1 over its whole 0.5 s drop), so for ~15 frames a half-transparent hat slid down over the hair and glasses with the head showing through it. It then landed as a thin disc tilted −24° across the middle of the face with the quiff sticking out above the brim, so it still read as a brim stuck through the head up to the shop wipe (~19.2 s). Fix: the hat is now drawn inside Kenan's head group (`#kr-hat` in `faceX` extra, head-local coords), so it can't drift off the head. The crown is wider and taller than the quiff and covers all of the hair. The brim covers the eyes, glasses and ears. Nose, smile and beard stay visible, so it reads as a hat pulled down over his eyes. The hat is fully opaque within 0.1 s while it is still ~200 px above the hair. It then drops in one eased move (power2.in, 0.46 s, −14° → −5°) and settles with a small squash (back.out). The glasses hide once it covers them.
+- Note 2 · The towel phone has left the 3D tilt, which caused the skew/stretch (in v4 it was a parallelogram). It is now a plain flat 2D phone with correct 390:844 proportions: dark body, a lighter rim, one highlight strip, an island and a flat contact shadow. It is never squashed or skewed. It is smaller (scale 0.3 → 0.14: ~125 × 60 px, about the width of Kenan's head). It lies across the towel (landscape, −78°) just past his feet, the flat-illustration way to draw a phone lying down. Only the towel and the screen glow stay in the tilted ground plane (the glow's perspective matches the towel's).
+- Note 2 · Camera: the close shots now roll the camera instead of turning the phone. `cam()` in `lib/film.js` bakes `#Rs` (x, y, scale, rotation) so the phone travels in a straight eased line while the camera rolls +78°. Match move (2.84 s): push + roll, so the phone comes up upright and fills the frame at the cut to stressed Kenan's ear. The lift is a small scale-up of the phone while its contact shadow slides away and fades. Crane (11.06 s): split top → top-down with the roll; the phone lands upright at 1.9× (same on-screen size as v4, so the "Novi termin" pushes read the same, copy verbatim). The dive keeps the roll. The towel (`#rtw`) keeps its own scale `TW` 0.3, so it looks exactly as in v4. Vibration arcs moved to the new phone; the buzz shake is scaled up so it still reads at the small size.
+- Script, voice, timing: unchanged (no rebuild needed; `timing.js` / `mix.wav` as v4).
+
+**Built / measured:**
+- `renders/v5-raw.mp4` (HyperFrames render, 11.5 MB) → `renders/v5.mp4` delivery re-encode (same ffmpeg line as Round 2): 32.37 s · 7.7 MB · ffprobe `h264 High · 1080x1920 · SAR 1:1 · yuv420p · 30/1` · AAC 48 kHz 194 kb/s · faststart. Loudness −14.2 LUFS, true peak −1.4 dBTP (= v4).
+- check: 0 errors (warnings as v4: safe-zone / z-index notices).
+- Snapshots looked at: 0, 1.5, 2.9, 3.05, 9.5, 10.9, 11.5, 12.2, 14.0, 17.9, 18.3, 18.6 s.
+- Frame audit (render, every frame at 30 fps): 17.0–20.5 s (wipe to the beach → hat drop → zzz/buzz → shop wipe → walk). The hat is opaque before it touches the head, nothing shows through it, and no hair sticks out above it after it lands. No 1-frame leftovers or flashes. Also every frame of 2.6–3.8 s (match move), 10.9–12.3 s (crane + roll) and 13.9–14.8 s (dive): smooth, no skewed phone in any frame. ffmpeg scene scan (>0.25): only 3.2 s (the intended match cut).
+
+**Not verified:** sound unchanged and not re-heard. Whether the camera roll on the crane (78° over 1.0 s) feels natural at full speed: it reads well frame by frame, but no one has watched it in real time. The phone is small in the wide shots, so the lit screen reads as "a lit phone", not as text. That is intended: the readable copies are the floats in the split and the top-down push.
+
+**Weakest shot:** the match move (2.84–3.2 s) now rolls the whole beach 78° in 0.36 s. It is fast and power2.in, so it reads as a whip, but if it feels dizzy, the next step is to roll only part of the way (e.g. ROLL·0.5 on the match, the phone itself turning the rest). Second: the zzz still overlap the umbrella pole a little.
+
+**Edit points:**
+- Hat look → `lib/film.js` R section `hat` (`#kr-hat` / `#kr-hat-i`, head-local coords); drop → section 3 (`c.hat`, y −360 → 0, settle).
+- Phone size / angle → `PH` / `YAW` (film.js towel phone section); towel scale → `TW`; phone spot → `#rphone, #rtw` in `index.html` + `PX/PY`; body → `.fbody`; shadow → `#rpsh` (offset y 46); arcs → `#r-vib`.
+- Camera → `cam()` / `camAt()` / `ROLL`; scales `ZS`, `MS`, `ZS2`.
+
 ## Round 3 · 2026-11-29 · renders/v3.mp4 → renders/v4.mp4
 
 **Your notes** (on v3):

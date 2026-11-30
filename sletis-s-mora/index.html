@@ -46,12 +46,13 @@
       #towel { position: absolute; border-radius: 30px; background: repeating-linear-gradient(90deg, #E9525C 0 170px, #F5EEDD 170px 340px); }
       #towel::after { content: ""; position: absolute; inset: 0; border-radius: 30px; box-shadow: inset 0 0 0 14px rgba(255,255,255,.18); }
       /* flat contact shadow (no blur, low opacity, like the umbrella's) + a soft clean screen glow on the towel */
-      #rpsh { position: absolute; left: -207px; top: -436px; width: 414px; height: 872px; border-radius: 66px; background: rgba(60,20,10,.18); }
+      /* v5: the phone itself is NOT in the towel's 3D tilt any more (no skew): a plain flat 2D phone lying across the towel; only the glow lies in the towel plane */
+      #rpsh { position: absolute; left: -211px; top: -438px; width: 422px; height: 876px; border-radius: 70px; background: rgba(60,20,10,.2); }
       #rpglow { position: absolute; left: -420px; top: -700px; width: 840px; height: 1400px; border-radius: 50%; opacity: 0;
         background: radial-gradient(closest-side, rgba(255,250,232,.75), rgba(255,250,232,.32) 55%, rgba(255,250,232,0)); }
       /* the flat phone body (people.js style: one dark fill, a lighter rim tone, one soft highlight strip; no bevel, no glare) */
-      .fbody { position: absolute; left: -16px; top: -16px; right: -16px; bottom: -16px; border-radius: 66px; background: #26262B; box-shadow: inset 0 0 0 5px #3A3A41; }
-      .fbody i { position: absolute; left: 9px; top: 90px; bottom: 90px; width: 9px; border-radius: 5px; background: rgba(255,255,255,.14); }
+      .fbody { position: absolute; left: -18px; top: -18px; right: -18px; bottom: -18px; border-radius: 68px; background: #26262B; box-shadow: inset 0 0 0 9px #44444C; }
+      .fbody i { position: absolute; left: 12px; top: 110px; bottom: 110px; width: 12px; border-radius: 6px; background: rgba(255,255,255,.16); }
       #rph-host .iph.bare .iph-scr { border-radius: 50px; clip-path: inset(0 round 50px); }
       .fisl { position: absolute; left: 50%; top: 13px; width: 110px; height: 32px; margin-left: -55px; border-radius: 16px; background: #0b0b0b; z-index: 50; }
       #rpwrap { position: absolute; left: 540px; top: 960px; width: 0; height: 0; }
@@ -137,7 +138,7 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="32.339" data-width="1080" data-height="1920">
       <div id="R" class="cont"><div id="Rs" class="sc"><svg id="r-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
         <div id="rtw"><div class="tilt" id="rtowel"><div id="towel"></div></div></div><svg id="r-svg2" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
-        <div id="rphone"><div class="tilt" id="rpshadow"><div id="rpglow"></div><div id="rpsh"></div></div><div class="tilt" id="rptilt"><div class="host" id="rph-host"></div></div></div><div id="rfloat"></div></div></div>
+        <div id="rphone"><div class="tilt" id="rpshadow"><div id="rpglow"></div></div><div class="tilt" id="rptilt"><div id="rpsh"></div><div class="host" id="rph-host"></div></div></div><div id="rfloat"></div></div></div>
       <div id="S" class="cont"><div id="Ss" class="sc"><svg id="s-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="s-bub"></div></div></div>
       <div id="M" class="cont"><div class="pan" id="m0" style="top:0"></div><div class="pan" id="m1" style="top:640px"></div><div class="pan" id="m2" style="top:1280px"></div><div class="mseam" id="ms0" style="top:640px"></div><div class="mseam" id="ms1" style="top:1280px"></div><div id="mcap"><div class="cap">Klijenti zakažu sami.</div></div></div>
       <div id="SH" class="cont"><svg id="sh-svg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0"></svg></div>

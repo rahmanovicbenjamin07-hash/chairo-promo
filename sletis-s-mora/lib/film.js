@@ -99,11 +99,16 @@
     // head tilted back with sunglasses + a relaxed smile
     const glasses = `<g id="kr-gl"><rect x="-52" y="-12" width="44" height="30" rx="13" fill="#141414"/><rect x="8" y="-12" width="44" height="30" rx="13" fill="#141414"/>
       <path d="M-8 -2 Q0 -8 8 -2 M-52 -2 L-74 -10 M52 -2 L74 -10" stroke="#141414" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-44 -6 l14 -4 M16 -6 l14 -4" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/></g>`;
-    s += `<g id="kr-hg">${faceX(Object.assign({ id: "kr", cx: 168, cy: 972, s: 0.98, mouth: "smile", neck: 120 }, KEN), glasses)}</g>`;
-    // sleeping hat (drops over the face later)
-    s += `<g id="kr-hat" opacity="0"><g transform="translate(168 940) rotate(-24)"><ellipse cx="0" cy="40" rx="150" ry="34" fill="#E9D08C"/><path d="M-84 36 C-84 -40 84 -40 84 36 Z" fill="#F0DA9C"/><path d="M-86 30 Q0 50 86 30 L86 14 Q0 34 -86 14 Z" fill="#D8483F"/><ellipse cx="-30" cy="-6" rx="24" ry="9" fill="#fff" opacity=".25"/></g></g>`;
+    // v5 sleeping hat (owner: "the hat is glitching through the guy's head"; v4 faded in semi-transparent while it slid down, then sat as a thin disc
+    // across the middle of the face with the hair sticking out above it, so it read as passing THROUGH the head). Now it lives INSIDE the head group
+    // (head-local coords: hair top -124, ears ±96, eyes y 4), is opaque before it reaches the head, and is pulled down over the eyes:
+    // the crown is wider + taller than the quiff (covers all the hair), the brim covers the eyes, glasses and ears; nose, smile and beard stay visible.
+    const hat = `<g id="kr-hat" opacity="0"><g id="kr-hat-i"><ellipse cx="0" cy="8" rx="164" ry="32" fill="#E2C47E"/><ellipse cx="0" cy="2" rx="160" ry="28" fill="#EDD496"/>
+      <path d="M-96 6 C-100 -178 100 -178 96 6 Z" fill="#F0DA9C"/><path d="M-60 -20 C-58 -110 -20 -128 0 -130" stroke="#fff" stroke-opacity=".28" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M-97 -8 Q0 14 97 -8 L96 -34 Q0 -12 -95 -34 Z" fill="#D8483F"/><path d="M-60 14 Q0 22 60 14" stroke="#000" stroke-opacity=".08" stroke-width="6" fill="none" stroke-linecap="round"/></g></g>`;
+    s += `<g id="kr-hg">${faceX(Object.assign({ id: "kr", cx: 168, cy: 972, s: 0.98, mouth: "smile", neck: 120 }, KEN), glasses + hat)}</g>`;
     // vibration arcs around the phone
-    s += `<g id="r-vib" opacity="0" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"><path d="M731 1222 q-18 30 0 60 M705 1210 q-30 42 0 84 M989 1222 q18 30 0 60 M1015 1210 q30 42 0 84"/></g>`;
+    s += `<g id="r-vib" opacity="0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M780 1226 q-12 24 0 48 M760 1214 q-22 36 0 72 M940 1226 q12 24 0 48 M960 1214 q22 36 0 72"/></g>`;
     s += `<g id="r-zzz" opacity="0" fill="#fff" stroke="#141414" stroke-opacity=".35" stroke-width="3" font-family="Plus Jakarta Sans" font-weight="800"><text x="236" y="900" font-size="64">z</text><text x="290" y="840" font-size="50">z</text><text x="330" y="790" font-size="38">z</text></g>`;
     $("#r-svg2").innerHTML = s;
   }
@@ -179,12 +184,18 @@
   // the yaw (turn on the towel) lives on an inner element so it happens in the towel's plane.
   // v4: smaller (a phone next to a man, not a slab), a flatter ground (tilt 63°, like the scene's low eye line), gentler perspective;
   // the towel is big and lies under the lounger (it reaches left under the umbrella + lounger and a bit past the phone on the right)
-  const TILT = 63, YAW = -24, TYAW = -4, PERSP = 4200, PH = 0.3;
-  gsap.set(["#rphone", "#rtw"], { scale: PH });
-  gsap.set(["#rtowel", "#rpshadow", "#rptilt"], { transformPerspective: PERSP, rotationX: TILT });
-  { const u0 = -775 / PH, u1 = 175 / PH, v0 = -270 / PH, v1 = 310 / PH;   // towel rectangle in the towel plane (R px / PH), phone at (0, 0)
+  // v5 (owner, round 4: "phone on towel still looks stretched … make it smaller or something simpler"): the phone is NO LONGER in the 3D tilt.
+  // It is a plain flat 2D phone (correct 390:844 proportions, never skewed or squashed), smaller (PH 0.3 → 0.14: ~125 x 60 px, about the width of
+  // Kenan's head), lying ACROSS the towel (YAW −78°, landscape), the flat-illustration way of drawing a phone lying down. Only the towel and the
+  // screen glow lie in the tilted ground plane. For the top-down shots the CAMERA rolls +78° while it cranes (see cam()), so the phone ends upright.
+  const TILT = 63, YAW = -78, TYAW = -4, PERSP = 4200, TW = 0.3, PH = 0.14;
+  gsap.set("#rtw", { scale: TW }); gsap.set("#rphone", { scale: PH });
+  gsap.set("#rtowel", { transformPerspective: PERSP, rotationX: TILT });
+  gsap.set("#rpshadow", { transformPerspective: PERSP * TW / PH, rotationX: TILT });   // the glow's ground plane = the towel's (same perspective in R px)
+  gsap.set("#rptilt", { rotationX: 0 });
+  { const u0 = -775 / TW, u1 = 175 / TW, v0 = -270 / TW, v1 = 310 / TW;   // towel rectangle in the towel plane (R px / TW), phone at (0, 0)
     gsap.set("#towel", { left: u0, top: v0, width: u1 - u0, height: v1 - v0, rotation: TYAW, transformOrigin: `${-u0}px ${-v0}px` }); }
-  gsap.set("#rph-host", { rotation: YAW }); gsap.set(["#rpsh", "#rpglow"], { rotation: YAW }); gsap.set("#rpsh", { x: 14, y: 22 });
+  gsap.set("#rph-host", { rotation: YAW }); gsap.set(["#rpsh", "#rpglow"], { rotation: YAW }); gsap.set("#rpsh", { x: 0, y: 46 });
   PUSH.forEach((_, i) => gsap.set(`#nf${i}`, { y: 0 }));
 
   /* ---------- the stress bubbles (calls + messages), around Kenan ---------- */
@@ -389,9 +400,17 @@
   /* ================= timeline ================= */
   tl.set("#S", { clipPath: "inset(0px 0px 0px 0px)" }, 0);
   const PX = 860, PY = 1250;   // towel phone centre (R coords); its scale inside R is PH (see the towel phone)
-  const ZS = 1.9 / PH, ZX = 540 - ZS * PX, ZY = 1000 - ZS * PY;   // top-down push: the phone at 1.9× (full phone, margin, pushes near the centre)
-  const MS = 2.3 / PH, MX = 540 - MS * PX, MY = 960 - MS * PY;    // match move: the lifted phone fills the frame
-  const ZS2 = ZS * 1.7, ZX2 = 540 - ZS2 * PX, ZY2 = 1000 - ZS2 * PY; // the dive into the screen before the black cards
+  const ZS = 1.9 / PH;    // top-down push: the phone at 1.9× (full phone, margin, pushes near the centre)
+  const MS = 2.3 / PH;    // match move: the lifted phone fills the frame
+  const ZS2 = ZS * 1.7;   // the dive into the screen before the black cards
+  // v5 camera on #Rs (transform origin 0 0): put the towel phone's centre at screen (sx, sy) with scale sc and camera roll rot (deg).
+  // The roll (+78° = −YAW) turns the landscape phone upright for the close shots; cam() bakes it so the phone travels in a straight eased line.
+  const ROLL = -YAW;
+  const camAt = (sx, sy, sc, rot) => { const r = rot * Math.PI / 180, co = Math.cos(r), si = Math.sin(r); return { x: sx - sc * (PX * co - PY * si), y: sy - sc * (PX * si + PY * co), scale: sc, rotation: rot }; };
+  function cam(t0, d, A, B, ease) {
+    const E = gsap.parseEase(ease);
+    bake("#Rs", t0, t0 + d, (tt) => { const p = E(Math.min(1, Math.max(0, (tt - t0) / d))); return camAt(lerp(A[0], B[0], p), lerp(A[1], B[1], p), lerp(A[2], B[2], p), lerp(A[3], B[3], p)); }, 30);
+  }
 
   /* ---- 0. hook on frame 0: beach, relaxed Kenan, the phone flat on the towel, "FRIZER NA MORU." already up ---- */
   {
@@ -411,7 +430,7 @@
     tl.to("#rpglow", { opacity: 0.5, duration: 0.15, ease: "power1.out" }, c.punch2);   // v4: a soft clean glow on the towel while the screen is lit
     c.buzz.forEach((t) => {
       tl.fromTo("#rpglow", { opacity: 0.5 }, { opacity: 0.9, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
-      bake("#rph-host", t, t + 0.4, (tt) => { const q = tt - t, d = Math.exp(-q * 5); return { rotation: YAW + Math.sin(q * 110) * 2.6 * d, x: Math.sin(q * 130) * 14 * d }; }, 30);
+      bake("#rph-host", t, t + 0.4, (tt) => { const q = tt - t, d = Math.exp(-q * 5); return { rotation: YAW + Math.sin(q * 110) * 3 * d, x: Math.sin(q * 130) * 30 * d }; }, 30);
       tl.fromTo("#r-vib", { opacity: 0 }, { opacity: 1, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.out", immediateRender: false }, t);
     });
     // life: umbrella sways, sea moves, clouds drift, chest breathes (finite loops)
@@ -424,16 +443,18 @@
     loop("#kr-hg", [{ rotation: -0.8, svgOrigin: "200 1060" }, { rotation: 0.9, svgOrigin: "200 1060" }], 1.5, 0, c.stress);
     // the hook has finished → one camera move: push into the phone while it lifts off the towel (Kenan picks it up) …
     const D = c.matchD;
-    tl.fromTo("#Rs", { x: 0, y: 0, scale: 1 }, { x: MX, y: MY, scale: MS, duration: D, ease: "power2.in", immediateRender: false }, c.matchIn);
-    tl.to("#rptilt", { rotationX: 0, duration: D, ease: "power2.in" }, c.matchIn);
-    tl.to("#rph-host", { rotation: 0, duration: D, ease: "power2.in" }, c.matchIn);
+    // v5: the camera pushes in and rolls so the phone comes up upright (it fills the frame at the cut, like the phone at stressed Kenan's ear);
+    // the lift = the phone grows a touch off the towel while its contact shadow slides away and fades
+    cam(c.matchIn, D, [PX, PY, 1, 0], [540, 960, MS, ROLL], "power2.in");
+    tl.to("#rptilt", { scale: 1.08, duration: D, ease: "power2.in" }, c.matchIn);
+    tl.to("#rpsh", { y: 140, duration: D, ease: "power2.in" }, c.matchIn);
     tl.to(["#rpsh", "#rpglow"], { opacity: 0, duration: D * 0.6, ease: "power1.in" }, c.matchIn);
     tl.to("#r-svg2", { x: -260, duration: D, ease: "power2.in" }, c.matchIn);   // parallax: the lounger + Kenan slide out of the push (above the ground plane)
     // … match cut on the phone → pull out from the phone at stressed Kenan's ear (see 1.)
     at("#R", { autoAlpha: 0 }, c.stress);
     // reset R (hidden) for the split: phone flat on the towel again, lock screen
     const r0 = c.stress + 0.04;
-    at("#Rs", { x: 0, y: 0, scale: 1 }, r0); at("#rptilt", { rotationX: TILT }, r0); at("#rph-host", { rotation: YAW, x: 0 }, r0); at("#rpsh", { opacity: 1 }, r0); at("#rpglow", { opacity: 0.45 }, r0); at("#r-svg2", { x: 0 }, r0);
+    at("#Rs", { x: 0, y: 0, scale: 1, rotation: 0 }, r0); at("#rptilt", { scale: 1 }, r0); at("#rph-host", { rotation: YAW, x: 0 }, r0); at("#rpsh", { opacity: 1, y: 46 }, r0); at("#rpglow", { opacity: 0.45 }, r0); at("#r-svg2", { x: 0 }, r0);
     at("#L-lock", { opacity: 1 }, r0); at("#L-call", { opacity: 0 }, r0);
   }
 
@@ -483,9 +504,8 @@
     // the top half takes the frame; the camera cranes over the towel: towel + phone go flat to the lens (top-down), phone at 1.9×
     const g = c.grow, gd = c.growD, e2 = "power2.inOut";
     tl.to("#R", { clipPath: "inset(0px 0px 0px 0px)", duration: gd, ease: e2 }, g);
-    tl.to("#Rs", { y: ZY, x: ZX, scale: ZS, duration: gd, ease: e2 }, g);
-    tl.to(["#rtowel", "#rptilt", "#rpshadow"], { rotationX: 0, duration: gd, ease: e2 }, g);
-    tl.to(["#rph-host", "#rpsh", "#rpglow"], { rotation: 0, duration: gd, ease: e2 }, g);
+    cam(g, gd, [PX, PY - 480, 1, 0], [540, 1000, ZS, ROLL], e2);   // v5: crane + roll: the phone ends upright, full phone at 1.9×
+    tl.to(["#rtowel", "#rpshadow"], { rotationX: 0, duration: gd, ease: e2 }, g);
     tl.to("#r-svg2", { x: -300, duration: gd, ease: e2 }, g);   // the camera rises over the towel: the lounger + Kenan slide out to the left
     tl.to("#towel", { rotation: -3, duration: gd, ease: e2 }, g);
     tl.to("#S", { y: 1920, duration: gd, ease: e2 }, g);
@@ -500,7 +520,7 @@
       tl.fromTo("#rphone", { scale: PH * 1.035 }, { scale: PH, duration: 0.4, ease: "power2.out", immediateRender: false }, t);
     });
     // the dive: into the phone's dark screen → black (the cards scene)
-    tl.to("#Rs", { x: ZX2, y: ZY2, scale: ZS2, duration: c.diveD, ease: "power2.in" }, c.dive);
+    { const k = camAt(540, 1000, ZS2, ROLL); tl.to("#Rs", { x: k.x, y: k.y, scale: k.scale, duration: c.diveD, ease: "power2.in" }, c.dive); }
   }
 
   /* ---- 3. black: clients slide in one by one, each books on their own phone; then Kenan asleep ---- */
@@ -524,12 +544,17 @@
     tl.fromTo("#mcap", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, c.mcap);
     // back to the beach, wide: the black wipes up, Kenan is asleep and the phone lights up unanswered on the towel
     const s0 = c.sleep - 0.05;
-    at("#Rs", { x: 0, y: 0, scale: 1 }, s0); at("#R", { y: 0, clipPath: "inset(0px 0px 0px 0px)" }, s0);
-    at(["#rtowel", "#rptilt", "#rpshadow"], { rotationX: TILT }, s0); at("#rph-host", { rotation: YAW, x: 0 }, s0); at(["#rpsh", "#rpglow"], { rotation: YAW }, s0); at("#r-svg2", { x: 0 }, s0); at("#towel", { rotation: TYAW }, s0);
+    at("#Rs", { x: 0, y: 0, scale: 1, rotation: 0 }, s0); at("#R", { y: 0, clipPath: "inset(0px 0px 0px 0px)" }, s0);
+    at(["#rtowel", "#rpshadow"], { rotationX: TILT }, s0); at("#rph-host", { rotation: YAW, x: 0 }, s0); at(["#rpsh", "#rpglow"], { rotation: YAW }, s0); at("#r-svg2", { x: 0 }, s0); at("#towel", { rotation: TYAW }, s0);
     tl.to("#M", { clipPath: "inset(0px 0px 1920px 0px)", duration: 0.42, ease: "power3.inOut" }, c.sleep);
     at("#M", { autoAlpha: 0 }, c.sleep + 0.45);
     tl.fromTo("#Rs", { scale: 1.0, x: 0, y: 0 }, { scale: 1.1, x: 540 * (1 - 1.1), y: 1150 * (1 - 1.1), duration: 5, ease: "sine.inOut", immediateRender: false }, c.sleep);
-    tl.fromTo("#kr-hat", { opacity: 0, y: -160, rotation: -10 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "power3.in", immediateRender: false }, c.hat);
+    // v5 hat: opaque within 0.1 s while it is still well ABOVE the head (its brim starts 200 px over the quiff), then drops onto the face in one eased
+    // move (head-local coords, so it can't drift off the head) and settles with a small squash; it is in front of every face part the whole way
+    gsap.set("#kr-hat-i", { svgOrigin: "0 8" });
+    tl.fromTo("#kr-hat", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power1.out", immediateRender: false }, c.hat);
+    tl.fromTo("#kr-hat-i", { y: -360, rotation: -14 }, { y: 0, rotation: -5, duration: 0.46, ease: "power2.in", immediateRender: false }, c.hat);
+    tl.fromTo("#kr-hat-i", { scaleY: 0.9, scaleX: 1.04 }, { scaleY: 1, scaleX: 1, duration: 0.3, ease: "back.out(2.2)", immediateRender: false }, c.hat + 0.46);
     tl.to("#kr-gl", { opacity: 0, duration: 0.05 }, c.hat + 0.46);
     tl.fromTo("#r-zzz", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, c.hat + 0.45);
     tl.to("#r-zzz", { y: -26, duration: 1.4, ease: "sine.inOut" }, c.hat + 0.7);
