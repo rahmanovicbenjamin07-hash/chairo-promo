@@ -3,7 +3,7 @@
      R  relaxed Kenan on the beach, phone buzzing on the towel      S  stressed Kenan, phone at his ear, calls + messages piling up
      split frame (R on top, S below) → R grows to full frame and pushes into the towel phone (Novi termin pushes stack)
      M  three strips: clients booking on their own phones           SH Kenan walks into the shop, tanned      RP full Raspored, week full
-     CTA + brand close copied from poziv/.
+     CTA + brand close: the shared component lib/cta.js (v12).
    Seek-safe: no Math.random / Date.now; hash(n) for "random"; only finite repeats. */
 (function () {
   const Z = window.Z, T = Z.T, c = T.cues, DZ = window.DZ;
@@ -160,8 +160,7 @@
 
   /* ---------- the towel phone: lock screen with Novi termin pushes (+ a generic incoming call for the hook) ---------- */
   const st = document.createElement("style"); st.textContent = DZ.css; document.head.appendChild(st);
-  const CHAIR = [...document.querySelectorAll("#e-logo path")].map((p) => p.getAttribute("d"));
-  const chairSvg = (size, color, sw) => `<svg width="${size}" height="${size * 0.893}" viewBox="232 262 560 500" fill="none" stroke="${color}" stroke-width="${sw || 45}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CHAIR.map((d) => `<path d="${d}"/>`).join("")}</svg>`;
+  const chairSvg = (size, color, sw) => ChairoCTA.chairSvg(size, color, sw);   // the chair logo (lib/cta.js)
   // v4 (owner, round 3: "a real bad image pasted onto the canvas"): the towel phone is drawn in the flat illustrated style:
   // one dark body + a lighter rim tone + one soft highlight strip (like stressed Kenan's phone), a flat island; no titanium, bevel, glare or drop shadow.
   $("#rph-host").innerHTML = `<div class="fbody"></div>`;
@@ -291,7 +290,7 @@
     Z.cards.forEach(([name, line], i) => {
       const id = ["mz", "ad", "dn"][i];
       $(`#m${i}`).innerHTML = `<svg width="1080" height="${MP}" viewBox="0 0 1080 ${MP}">${M_ART[i](M_LOOK[i])}</svg>
-        <div class="zn" id="zn${i}" style="right:${ZPOS[i][0]}px;top:${ZPOS[i][1]}px"><span class="zi">${ckSvg}</span><div><div class="zt">Zakazano</div><div class="zb">${line}</div></div></div>`;
+        <div class="zn" id="zn${i}" data-layout-allow-overlap style="right:${ZPOS[i][0]}px;top:${ZPOS[i][1]}px"><span class="zi">${ckSvg}</span><div><div class="zt">Zakazano</div><div class="zb">${line}</div></div></div>`;
     });
     $("#mcap .cap").textContent = Z.vo.find((v) => v.id === "v05a").say;
   }
@@ -626,80 +625,9 @@
     tl.set("#chip2", { backgroundColor: "rgba(255,255,255,.08)", color: "#F2EFE6" }, 0);
   }
 
-  /* ---- 6. dark ground, CTA, brand close (copied from poziv/) ---- */
-  tl.fromTo("#dark", { opacity: 0 }, { opacity: 1, duration: c.free - c.cta - 0.05, ease: "power1.inOut", immediateRender: false }, c.cta);
-  {
-    const E = Z.endCard;
-    show("#brand", c.brand);
-    $("#e-word").textContent = E.word; $("#e-l0").textContent = E.lines[0]; $("#e-l1").textContent = E.lines[1]; $("#e-url").textContent = E.url;
-    const strokes = [...document.querySelectorAll("#e-logo path")];
-    const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);
-    const t0 = c.logoDraw, span = E.drawDuration - E.drawStagger * (strokes.length - 1);
-    const ease = gsap.parseEase("power3.inOut");
-    strokes.forEach((p, i) => {
-      const d = span * (0.55 + 0.45 * lens[i] / maxLen), ts = t0 + i * E.drawStagger;
-      let u = 0; while (u < 1 && lens[i] * ease(u) < 60) u += 0.005;
-      gsap.set(p, { strokeDasharray: `${lens[i]} ${lens[i] + 50}`, strokeDashoffset: lens[i], opacity: 0 });
-      tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.07, ease: "none", immediateRender: false }, ts + u * d);
-      tl.to(p, { strokeDashoffset: 0, duration: d, ease: "power3.inOut" }, ts);
-    });
-    tl.fromTo("#e-logo", { scale: 0.86, y: 14 }, { scale: 1, y: 0, duration: E.drawDuration + 0.35, ease: "expo.out", immediateRender: false }, t0);
-    fadeIn("#e-word", c.endWord, 0.45, 28); fadeIn("#e-l0", c.endLines, 0.45, 28); fadeIn("#e-l1", c.endLine2, 0.45, 28); fadeIn("#e-url", c.endUrl, 0.45, 20);
-  }
-  {
-    const S = {
-      chair: (size, color, sw) => chairSvg(size, color, sw),
-      av: (l, col, s) => `<span class="av" style="width:${s}px;height:${s}px;background:${col};font-size:${Math.round(s * 0.42)}px">${l}</span>`,
-    };
-    show("#cta", c.cta + 0.1);
-    gsap.set("#k-free", { transformPerspective: 1200, transformOrigin: "50% 100%" });
-    tl.fromTo("#k-free", { opacity: 0, rotationX: -80, scale: 0.7 }, { opacity: 1, rotationX: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)", immediateRender: false }, c.free);
-    $("#pill-av").innerHTML = S.chair(46, "#141414", 52);
-    $("#pill-go").innerHTML = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
-    $("#pill-tx").innerHTML = "FRIZER".split("").map((ch, i) => `<span id="pk${i}" style="display:none">${ch}</span>`).join("");
-    tl.fromTo("#pill", { opacity: 0, y: 80, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, c.pill);
-    tl.fromTo("#pill-car", { opacity: 1 }, { opacity: 0, duration: 0.28, yoyo: true, repeat: 3, ease: "steps(1)", immediateRender: false }, c.pill + 0.2);
-    at("#pill-ph", { opacity: 0 }, c.keys[0]);
-    c.keys.forEach((t, i) => { at(`#pk${i}`, { display: "inline-block" }, t); tl.fromTo(`#pk${i}`, { y: 8 }, { y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, t); });
-    tl.fromTo("#pill-go", { scale: 1 }, { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, c.post - 0.05);
-    tl.to("#pill", { y: -260, scale: 0.8, duration: 0.45, ease: "power3.in" }, c.post + 0.05);
-    tl.to("#pill", { opacity: 0, duration: 0.3, ease: "none" }, c.final - 0.3);
-    tl.to("#k-free", { y: -70, opacity: 0, duration: 0.3, ease: "power2.in" }, c.post - 0.05);
-    {
-      const N = 16; let h = "";
-      for (let k = N; k >= 0; k--) { const p = k / N, col = k ? `rgb(${Math.round(lerp(220, 92, p))},${Math.round(lerp(168, 58, p))},${Math.round(lerp(78, 24, p))})` : "#F2EFE6"; h += `<div class="L" style="color:${col};transform:translateZ(${-k * 3}px)">FRIZER</div>`; }
-      $("#big").innerHTML = h;
-      gsap.set("#bigw", { opacity: 0 });
-      tl.fromTo("#bigw", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, c.final);
-      tl.fromTo("#big", { rotationX: -75, scale: 0.6 }, { rotationX: 0, scale: 1, duration: 0.65, ease: "back.out(1.5)", immediateRender: false }, c.final);
-      bake("#big", c.final + 0.65, c.brand + 0.5, (t) => ({ rotationY: 13 * Math.sin((t - c.final - 0.65) * 2.1), rotationX: 5 * Math.sin((t - c.final) * 1.3) }), 30);
-      [["#k-nap", c.final + 0.05], ["#k-kom", c.final + 0.18], ["#k-chip", c.chip]].forEach(([q, t]) => tl.fromTo(q, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, t));
-      tl.fromTo("#k-chip span", { scale: 1 }, { scale: 1.06, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, c.chip + 0.15);
-      tl.to(["#big", "#k-nap", "#k-kom", "#k-chip"], { y: -110, duration: 0.45, ease: "power3.in" }, c.brand - 0.05);
-      tl.to(["#bigw", "#k-nap", "#k-kom", "#k-chip"], { opacity: 0, duration: 0.45, ease: "power1.out" }, c.brand - 0.05);
-      tl.to("#stream", { opacity: 0, duration: 0.4, ease: "power1.out" }, c.brand - 0.05);
-    }
-    {
-      const NAMES = ["Brko Barber", "salon.ena", "Studio Amar", "barber_mirza", "salon.lejla", "Kod Sende", "fade.house", "Damir Barber", "salon_hana", "frizer.edo", "barbershop.tz", "Beauty Ajla", "kenan.cuts", "Salon Lana"];
-      const COLS = ["#E8C46A", "#9FC2B8", "#E39A6E", "#B9A8D6", "#8FB3E0", "#F2EFE6", "#C89B6D"];
-      const WORDS = ["FRIZER", "FRIZER", "FRIZER!", "frizer", "FRIZER"];
-      let h = "";
-      NAMES.forEach((n, i) => { h += `<div class="cm" id="cm${i}" data-layout-ignore>${S.av(n[0].toUpperCase(), COLS[i % COLS.length], 58)}<div><div class="n">${n}</div><div class="w">${WORDS[i % WORDS.length]}</div></div></div>`; });
-      $("#stream").innerHTML = h;
-      const RISE = 2.4, Y0 = 1960, Y1 = 1300, GAPT = 0.9, OFF = [0, 0.3, 0.6];
-      let k = 0;
-      for (let n = 0; n < 6 && k < NAMES.length; n++) for (let lane = 0; lane < 3 && k < NAMES.length; lane++) {
-        const t0 = c.post + 0.1 + OFF[lane] + n * GAPT;
-        if (t0 > c.brand - 0.5) continue;
-        const el = $(`#cm${k}`), w = el.offsetWidth, x = lane === 0 ? 40 : lane === 1 ? 540 - w / 2 : 1040 - w;
-        gsap.set(el, { x, y: Y0 });
-        tl.to(el, { y: Y1, duration: RISE, ease: "none" }, t0);
-        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, t0);
-        tl.to(el, { opacity: 0, duration: 0.5 }, t0 + RISE - 0.55);
-        k++;
-      }
-    }
-  }
+  /* ---- 6. the end CTA + brand close: the shared component (lib/cta.js, _template README §4b), comment mode ---- */
+  ChairoCTA.mount($("#root"), Z.cta);
+  ChairoCTA.animate(tl, c, Z.cta);
 
   /* ---- subtitles: dark box. Over the beach scenes they sit in the sky (y 330); on the seam while split ---- */
   {

@@ -3,25 +3,19 @@
      node tools/build.mjs   → speaks the voice, writes timing.js, mixes assets/audio/mix.wav
    No hand-typed seconds for the picture: the voice decides the timing; cues(L) below hangs the picture on the words. */
 window.Z = {
-  /* ---------- 1. voices: edge-tts stand-ins (animatic). Narrator + five client voices that talk over each other (koliko-je-fade set) ---------- */
+  /* ---------- 1. voices: all ElevenLabs v3 takes (v12): narrator Katie + five client voices that talk over each other ---------- */
   // v11: the narrator is real (ElevenLabs v3, Katie, prompts in TTS-PROMPTS.md), one file per line; tempo speeds her up
   // after the fact (atempo, pitch kept) like poziv. Edge stand-in fallback: voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+12%" }
-  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", tempo: { nar: 1.08 } },
-  voices: {
-    nar: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+12%" },
-    goran: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+12%" },
-    srecko: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+16%" },
-    nicholas: { provider: "edge", id: "sr-RS-NicholasNeural", rate: "+14%" },
-    gabrijela: { provider: "edge", id: "hr-HR-GabrijelaNeural", rate: "+14%" },
-    goranLow: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+20%", pitch: "-9Hz" },
-  },
+  // v12: the five clients are real too (ElevenLabs v3 takes by the owner, snimak/tts/q1–q5.mp3, who "kl"), tempo kl; the CTA lines
+  // (who "cta", the shared Katie takes in assets/vo/cta/ = the v11 v07/v08 files) keep her ×1.08 so the close sounds like the rest of her
+  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", tempo: { nar: 1.08, kl: 1.1, cta: 1.08 } },
 
   /* ---------- 2. the script (readable copy in NARACIJA.md; keep identical) ----------
      v2: the hook is two lines (v01a/v01b) so each big-type punch has its own cue. q1..q5 overlap with `at` (absolute start, s):
      they start right after the hook line ends (~2.74 s) as Kenan swaps to sitting up on the phone; v02 cuts through with a negative gap.
      v6 (owner: "they should be in different volumes, some louder, some quieter"): a real pile-up, not five equal voices. q1 is the lead
      (loudest, near the centre, q2 enters a bit later so "Kenane, ima li šta u petak?" reads); q2/q3 medium, left/right; q4/q5 quiet, wide and
-     dull (lp = one-pole low-pass in Hz, build.mjs), like voices further away. The real takes (snimak/tts/q1.mp3 …) keep these settings. v04/v05/v06 are split into short lines
+     dull (lp = one-pole low-pass in Hz, build.mjs), like voices further away. v12: the real takes (snimak/tts/q1.mp3 …) keep this idea, all ×0.84 so the pile-up sits under her. v04/v05/v06 are split into short lines
      (same words) so each beat gets its own cue and the pauses stay tiny. */
   vo: [
     // v11: narrator = ElevenLabs v3 (Katie) takes, one file per line (snimak/tts/{id}.mp3, words from Scribe → {id}.json).
@@ -30,12 +24,13 @@ window.Z = {
     // plays through untouched with its natural spacing while each part keeps its own cue (L.s / L.e / L.w).
     { id: "v01a", who: "nar", gap: 0, file: "snimak/tts/v01.mp3", from: 0.15, head: 0.005, to: 1.70, tail: "to", say: "Frizer na moru.", noCap: true },
     { id: "v01b", who: "nar", file: "snimak/tts/v01.mp3", join: true, say: "A klijenti opet zovu.", noCap: true }, // Scribe hears "Ah, klijenti" (short breathy "A")
-    // clients: still the edge-tts stand-ins (standIn), v6 mix unchanged (vol/pan/lp); `atAfter` = v01b end + the v10 offsets (q1 0.38 s after the hook line)
-    { id: "q1", who: "goran", standIn: true, atAfter: ["v01b", 0.38], pan: -0.1, vol: 1.0, say: "Kenane, ima li šta u petak?", noCap: true },
-    { id: "q2", who: "srecko", standIn: true, atAfter: ["v01b", 1.04], pan: 0.4, vol: 0.7, say: "Jesi li otvoren u subotu?", noCap: true },
-    { id: "q3", who: "nicholas", standIn: true, atAfter: ["v01b", 1.42], pan: -0.45, vol: 0.62, say: "Možeš li me ubaciti sutra?", noCap: true },
-    { id: "q4", who: "gabrijela", standIn: true, atAfter: ["v01b", 1.82], pan: 0.8, vol: 0.45, lp: 2800, say: "Brate, kad se vraćaš?", noCap: true },
-    { id: "q5", who: "goranLow", standIn: true, atAfter: ["v01b", 2.26], pan: -0.75, vol: 0.5, lp: 3200, say: "Ima li termin za bradu?", noCap: true },
+    // clients (v12): the owner's ElevenLabs v3 takes, one file each (Scribe words in snimak/tts/qN.json), trimmed to the speech,
+    // ×1.1; v6 mix idea kept (q1 lead loudest + near the centre, q2/q3 medium, q4/q5 quieter, wide, low-passed), levels re-measured
+    { id: "q1", who: "kl", atAfter: ["v01b", 0.38], pan: -0.1, vol: 0.84, say: "Kenane, ima li šta u petak?", noCap: true },
+    { id: "q2", who: "kl", atAfter: ["v01b", 1.04], pan: 0.4, vol: 0.59, say: "Jesi li otvoren u subotu?", noCap: true },  // Scribe: "otvoreno"
+    { id: "q3", who: "kl", atAfter: ["v01b", 1.42], pan: -0.45, vol: 0.52, say: "Možeš li me ubaciti sutra?", noCap: true },
+    { id: "q4", who: "kl", atAfter: ["v01b", 1.82], pan: 0.8, vol: 0.38, lp: 2800, say: "Brate, kad se vraćaš?", noCap: true },
+    { id: "q5", who: "kl", atAfter: ["v01b", 2.04], to: 2.0, pan: -0.75, vol: 0.42, lp: 3200, say: "Ima li termin za bradu?", noCap: true },
     // v02: the take opens with a 0.75 s [sighs]; from 0.98 skips it (it would be dead air before "Pola")
     { id: "v02", who: "nar", gap: -0.5, from: 0.98, say: "Pola godišnjeg potrošiš na dogovaranje termina." },
     { id: "v03", who: "nar", gap: 0.05, say: "Ili se odmaraš, a Chairo zakazuje za tebe." },
@@ -46,12 +41,14 @@ window.Z = {
     { id: "v05b", who: "nar", gap: 0.42, say: "Ti ne podigneš ni slušalicu.", capY: 1400, capAt: "capSleep" },
     { id: "v06a", who: "nar", gap: 0.08, file: "snimak/tts/v06.mp3", to: 1.95, tail: "to", say: "Vratiš se odmoran.", capAt: "capShop" },
     { id: "v06b", who: "nar", file: "snimak/tts/v06.mp3", join: true, say: "A sedmica već puna.", noCap: true },
-    { id: "v07", who: "nar", gap: 0.3, say: "Hoćeš li je za svoj salon?", noCap: true },
-    { id: "v08", who: "nar", gap: 0.15, say: "Napiši frizer u komentar… | i dobij je besplatno!", noCap: true },
+    // v12: the CTA lines (ctaAsk "Hoćeš li je za svoj salon?", ctaLine "Napiši frizer u komentar… i dobij je besplatno!") come from
+    // lib/cta.js (shared component, _template README §4b), appended after this object: window.Z.vo.push(...ChairoCTA.vo(Z.cta))
   ],
+  // the shared end CTA + brand close (lib/cta.js): comment mode, this film's close lines, brand close snapped to the music's beat
+  cta: { mode: "comment", ask: true, closeLines: ["Termini idu i kad ti odmaraš.", "Chairo zakazuje za tebe."], bpm: 108 },
   maxLength: 40,
-  endHold: 1.4,
-  endSeconds: 3.45,
+  endHold: 0,     // the film length comes from the CTA's filmEnd cue
+  endSeconds: 0,
 
   music: { synth: true, bpm: 108, volume: 0.46, bigAtRowIn: true },
 
@@ -111,17 +108,8 @@ window.Z = {
     c.stripe = c.rasp + 0.5;
     // sea ambience windows (the beach shots)
     c.sea0 = 0; c.sea1 = c.stress + 0.2; c.sea2 = c.splitIn; c.sea3 = c.dive + c.diveD; c.sea4 = c.sleep; c.sea5 = c.shop + 0.3;
-    // 7. CTA
-    c.cta = snap(L.e("v06b") + 0.25, L.e("v06b") + 0.1);
-    c.free = Math.max(c.cta + 0.3, L.s("v07") + 0.05);
-    c.pill = L.s("v08") - 0.25;
-    c.keysAt = L.w("v08", "frizer") - 0.05;
-    c.keys = [0, 1, 2, 3, 4, 5].map((i) => c.keysAt + i * 0.085);
-    c.post = Math.max(L.w("v08", "i dobij") - 0.1, c.keys[5] + 0.3);
-    c.final = c.post + 0.45;
-    c.chip = Math.max(L.w("v08", "besplatno") - 0.05, c.final + 0.45);
-    c.brand = snap(Math.max(L.e("v08") + L.endHold, c.final + 2.8, c.chip + 0.45 + 2.0), L.e("v08"));
-    c.endLogo = c.brand + 0.15; c.logoDraw = c.brand + 0.4; c.endWord = c.brand + 0.75; c.endLines = c.brand + 1.0; c.endLine2 = c.brand + 1.2; c.endUrl = c.brand + 1.35;
+    // 7. CTA + brand close: the shared component (lib/cta.js). The dark comes down on the beat after "A sedmica već puna."
+    Object.assign(c, window.ChairoCTA.cues(L, window.Z.cta, { start: snap(L.e("v06b") + 0.25, L.e("v06b") + 0.1) }));
     return c;
   },
 
@@ -132,12 +120,15 @@ window.Z = {
     ["grow", "whoosh-short.mp3", 0.05, 0.22, 0.162],
     ["rowIn", "chime.mp3", 0, 0.4, 0.42],
     ["cta", "whoosh-short.mp3", 0.1, 0.3, 0.162],
-    ["post", "pop.mp3", 0, 0.35, 0.12],
+    ["ctaPost", "pop.mp3", 0, 0.35, 0.12],
     ["endWord", "chime.mp3", 0, 0.42, 0.42],
   ],
   // sea: CC0, freesound.org/people/blukotek/sounds/276535 ("sea waves beach Poland Sopot"), via Openverse
-  ambience: [["sea-waves.mp3", "sea0", "sea1", 0.55], ["sea-waves.mp3", "sea2", "sea3", 0.45], ["sea-waves.mp3", "sea4", "sea5", 0.55]],
-  sfxLists: [["buzz", "haptic.wav", 0.3, 0], ["qs", "pop.mp3", 0.12, 0.12], ["pushA", "notification.mp3", 0.4, 0], ["pushes", "notification.mp3", 0.5, 0], ["ticks", "pop.mp3", 0.3, 0.12], ["days", "click-soft.mp3", 0.25, 0.073], ["keys", "key-press.mp3", 0.3, 0]],
+  // v12 (owner on v11: "water waves are too loud and kill the narrator sometimes"): a soft bed only. Lower (v11: 0.55 / 0.45 / 0.55)
+  // and ducked under every narrator line (build.mjs, ambienceDuck: from the voice layout, look-ahead so it is down at her first syllable)
+  ambience: [["sea-waves.mp3", "sea0", "sea1", 0.3], ["sea-waves.mp3", "sea2", "sea3", 0.25], ["sea-waves.mp3", "sea4", "sea5", 0.3]],
+  ambienceDuck: { db: -12, attack: 0.08, release: 0.45, look: 0.12, who: ["nar", "cta"] },
+  sfxLists: [["buzz", "haptic.wav", 0.3, 0], ["qs", "pop.mp3", 0.12, 0.12], ["pushA", "notification.mp3", 0.4, 0], ["pushes", "notification.mp3", 0.5, 0], ["ticks", "pop.mp3", 0.3, 0.12], ["days", "click-soft.mp3", 0.25, 0.073], ["ctaKeys", "key-press.mp3", 0.3, 0]],
 
   /* ---------- 6. look + copy ---------- */
   colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", warm: "#AFC4A3" },
@@ -151,7 +142,7 @@ window.Z = {
   ],
   push: { title: "Novi termin" },
   bubbles: [["msg", "Mirza", "Kenane, ima li šta u petak?"], ["call", "Senad"], ["msg", "Adnan", "Možeš li me ubaciti sutra?"], ["call", "Edin"], ["msg", "Tarik", "Ima li termin za bradu?"]],
-  endCard: { word: "Chairo", lines: ["Termini idu i kad ti odmaraš.", "Chairo zakazuje za tebe."], url: "chairo.app", drawDuration: 1.0, drawStagger: 0.07 },
   booking: { appFont: "Plus Jakarta Sans", statusTime: "13:00", barbers: [], days: [], timesPick: [], done: { rows: [] } },
 };
+window.Z.vo.push(...window.ChairoCTA.vo(window.Z.cta));   // the CTA voice lines (ctaAsk, ctaLine), last
 window.CHAIRO = { colors: { bg: "#141414", bgDeep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", black: "#000" }, booking: window.Z.booking };

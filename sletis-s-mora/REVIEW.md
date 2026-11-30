@@ -3,6 +3,46 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## v12 · Phase 7 · 2026-11-30 · renders/v11.mp4 → renders/v12.mp4
+
+**Owner notes on v11:** "this is mostly good its just water waves are too loud and kill the narrator sometimes" (apply together with the real client takes).
+
+**Changed** (v12 = `renders/v12.mp4`):
+1. **Real client voices.** q1–q5 are the owner's ElevenLabs v3 takes (`snimak/tts/q1–q5.mp3`, Scribe words → `qN.json`; Scribe hears "otvoreno" for "otvoren", letter match is fine). They are file lines now (`who: "kl"`, no more `standIn`), trimmed to their speech by the build, tempo **×1.1** (`voice.tempo.kl`; atempo, pitch kept). q5's take has ~0.25 s of breath after "bradu" that pushed v02 (and the beat-snapped brand close) one beat later: `to: 2.0` cuts it 0.1 s after the word and q5 starts at hook end + 2.04 s (v11: 2.26). Other offsets unchanged (q1 +0.38, q2 +1.04, q3 +1.42, q4 +1.82). Pile-up 3.72–7.13 s, v02 at 6.63 s (v11 6.57). v6 mix idea kept (q1 lead centre-left, q2/q3 medium L/R, q4/q5 quiet, wide, low-passed). All five ×0.84 (−1.5 dB) after measuring: q1 0.84, q2 0.59, q3 0.52, q4 0.38, q5 0.42.
+2. **Quieter sea.** `config.js ambience` 0.55 / 0.45 / 0.55 → **0.3 / 0.25 / 0.3** (−5.3 dB), and the sea now has its own bus in `tools/build.mjs` ducked **−12 dB under every narrator line** (`ambienceDuck`: sidechain envelope from the voice layout, who nar + cta, 0.12 s look-ahead so it is down by her first syllable, 0.08 s attack, 0.45 s release). It only comes back up in the gaps between her lines. New stem `assets/audio/amb.wav` (the ducked sea at mix gain) for measuring.
+3. **Shared CTA component.** The film's own CTA and brand close (film.js §6, the `#dark` / `#brand` / `#cta` markup and CSS, `#e-logo`, `endCard`) are replaced by `lib/cta.js` (copied from `_template/`), as in README §4b. The `cta` config is `{ mode: "comment", ask: true, closeLines: ["Termini idu i kad ti odmaraš.", "Chairo zakazuje za tebe."], bpm: 108 }`. The lines come from `ChairoCTA.vo` (`ctaAsk`, `ctaLine`): v07/v08 are dropped, and the takes are byte-identical (md5) and copied to `assets/vo/cta/`. They play at ×1.08 (`tempo.cta`) like the rest of her. Cues come from `ChairoCTA.cues(L, Z.cta, { start: <the beat after "A sedmica već puna."> })`. In `film.js`: `ChairoCTA.mount` + `animate`. The push-card chair icon now uses `ChairoCTA.chairSvg`. SFX renamed to the component cues (`ctaPost` pop, `ctaKeys` key presses, `cta` whoosh, `endWord` chime). Visible differences from v11: the component's sender stream (names drift up across the whole frame and step back behind the copy), the comment pill's caret blink, and the chair drawing 0.25 s after the brand cut (v11: 0.4).
+   `tools/build.mjs` merged from the template: loads `lib/cta.js` into the vm before `config.js`, and the `filmEnd` cue sets the film length (`endHold` / `endSeconds` are now 0). Kept from v11: per-line cuts (`tail: "to"`, alignment window), `vol` / `pan` / `lp`, `standIn` (unused now). Also new: `at` / `atAfter` for file lines.
+   Also: `data-layout-allow-overlap` on the three "Zakazano" cards. The check flagged a `content_overlap` against a Raspored row that is hidden at that time (16.58 s; the frame shows no overlap).
+
+**Timing:** brand close still on the beat at **30.00 s**, film **33.35 s** (v11 33.45; filmEnd = the component's endUrl + 2.1). CTA dark at 23.33, kicker 23.63, pill 24.77, FRIZER typed 25.61–26.04, sent 26.92, big FRIZER 27.37, chip 27.82. Nothing after the hook moved more than 0.06 s compared with v11.
+
+**Built / measured** (integrated LUFS per window, `vo.wav` / `amb.wav` stems; the narrator window for v02 starts after q5 ends):
+
+| window | voice | sea (ducked) | sea under her | mix |
+|---|---|---|---|---|
+| hook v01a+b | −18.3 | −45.9 | 27.6 dB | −13.8 |
+| **pile-up** q1 → v02 (3.72–6.63) | **−19.7** | −49.8 | — | −14.7 |
+| q1 alone (3.72–4.38) | −19.4 | — | — | −14.4 |
+| v02 | −19.2 | (no sea: sunset/split) | — | −14.4 |
+| v03 | −17.9 | −47.3 | 29.4 dB | −13.1 |
+| v04a / b / c | −18.1 / −23.0 / −17.5 | −43.9 / −55.8 / −58.4 | 25.8 / 32.8 / 40.9 dB | −12.9 / −16.1 / −13.0 |
+| v05a | −18.0 | — | — | −13.0 |
+| v05b (sleep) | −19.2 | −44.0 | 24.8 dB | −14.6 |
+| v06a / v06b | −19.4 / −18.1 | −68.7 / — | 49.3 dB | −14.2 / −13.0 |
+| ctaAsk / ctaLine | −17.7 / −18.6 | — | — | −12.6 / −13.6 |
+
+- The pile-up is now **at or below her** (−19.7 vs her −17.5…−19.4; only the short "I opet." measures lower). In v11 it was 0.5–1.3 dB above her. The first pass, with the v11 volumes on the real takes, measured −18.2, so all five were lowered ×0.84.
+- Sea vs narrator: ≥ **24.8 dB** under her in every line window (target ≥ 15). Momentary (400 ms) check: the loudest sea moment inside each line is still 19.5–55 dB under her median momentary level. In v11 the sea was ~17 dB louder than now during her lines.
+- `npm run build` 33.35 s, mix −14.1 LUFS / −1.4 dBTP. `npm run check`: **0 errors**. Warnings are the same class as v11: `line_unread` in the owner-paced clients beat, the 21 px Raspored dates (texture), two low-contrast bubble names, and container overflow infos (`#cc-free` 11 px is the component's kicker).
+- Snapshots at 0, 1.5, 2.6 (hook), 4.0, 4.8, 5.6 (pile-up), 10.3 (split), 16.2, 16.58, 16.95 (clients), 18.3 (sleep), 20.2 (shop), 22.5 (Raspored), 24.3, 25.8, 27.7, 29.2 (CTA), 30.6, 32.0, 33.3 (brand): all correct. Strips at 10 fps, 23.0–24.4 s (Raspored → dark → kicker) and 29.7–31.1 s (CTA lifts → chair draws → "Chairo" → line 1): clean, no leftovers.
+- `renders/v12-raw.mp4` (13.0 MB) → `renders/v12.mp4` (same re-encode as v11: H.264 High, yuv420p, scale 1080:1920 + setsar 1, 30 fps, AAC 192k, faststart): 33.37 s · 7.0 MB · `h264 High · 1080x1920 · SAR 1:1 · yuv420p · 30/1`. −14.1 LUFS, sample peak −1.4 dB. ffmpeg scene scan (> 0.25): no hard cuts.
+
+**Not verified (nothing heard by a human):** whether ×1.1 keeps the client takes natural, and whether "Kenane, ima li šta u petak?" still reads clearly as the lead over the four others (only measured). Whether q5 sounds clipped at its new cut (0.1 s after "bradu"). Whether the −12 dB duck "pumps" audibly when the sea comes back up between lines (0.45 s release), and whether the sea at 0.3 is now too faint to register as a beach at all: under the music it may be nearly gone. The client takes have Scribe words only; the bubbles still pop on line starts (+0.04), not on words.
+
+**Weakest moment:** the pile-up start. q1 has 0.66 s alone before q2 comes in. With the real takes' slower delivery, q1's "ima li šta u petak" overlaps q2 + q3 more than the stand-in did. If q1 doesn't read: q2 +1.15, or q1 vol back to 1.0 with the others at −1 dB.
+
+**Edit points:** `config.js` `voice.tempo.kl`, q `atAfter` / `to` / `vol` / `pan` / `lp`, `ambience` volumes, `ambienceDuck` (db / attack / release / look), `cta` (mode, closeLines, bpm); `tools/build.mjs` ambience bus + `filmEnd`.
+
 ## v11 · Phase 7 · 2026-11-30 · renders/v10.mp4 → renders/v11.mp4
 
 **Change:** the real narrator. The owner generated her lines in ElevenLabs v3 (Katie, prompts in `TTS-PROMPTS.md`); files in `snimak/tts/` (v01, v02, v03, v04, v05a, v05b, v06, v07, v08). Clients q1–q5 are still the edge-tts stand-ins (real takes come later), v6 mix (vol/pan/lp) unchanged.
