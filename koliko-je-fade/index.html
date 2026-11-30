@@ -90,6 +90,11 @@
       .wave { position: absolute; top: 0; bottom: 0; left: 0; width: 140px; z-index: -1; border-radius: 999px; opacity: 0; pointer-events: none;
         background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0));
         -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%); }
+      /* v8/v9: the highlight is a soft sheen that passes once (owner R7, R8): .hl clips it to the item's radius, .sheen is the band */
+      .hl { position: absolute; z-index: 5; box-sizing: border-box; overflow: hidden; opacity: 0; pointer-events: none; isolation: isolate; }
+      .sheen { position: absolute; left: 0; top: -30%; bottom: -30%; pointer-events: none; will-change: transform;
+        /* v9 (owner R8: "too thin"): a wide Gaussian falloff, peak 0.25 white, 21 stops so no edge is ever visible */
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.000) 0%, rgba(255, 255, 255, 0.001) 5%, rgba(255, 255, 255, 0.003) 10%, rgba(255, 255, 255, 0.008) 15%, rgba(255, 255, 255, 0.021) 20%, rgba(255, 255, 255, 0.044) 25%, rgba(255, 255, 255, 0.083) 30%, rgba(255, 255, 255, 0.134) 35%, rgba(255, 255, 255, 0.190) 40%, rgba(255, 255, 255, 0.233) 45%, rgba(255, 255, 255, 0.250) 50%, rgba(255, 255, 255, 0.233) 55%, rgba(255, 255, 255, 0.190) 60%, rgba(255, 255, 255, 0.134) 65%, rgba(255, 255, 255, 0.083) 70%, rgba(255, 255, 255, 0.044) 75%, rgba(255, 255, 255, 0.021) 80%, rgba(255, 255, 255, 0.008) 85%, rgba(255, 255, 255, 0.003) 90%, rgba(255, 255, 255, 0.001) 95%, rgba(255, 255, 255, 0.000) 100%); }
       .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 43;
         background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
       /* question bubbles: generic speech bubbles (no messenger look) */
@@ -153,7 +158,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="39.511" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
       <div id="cam">
         <div id="shop"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
         <div id="rig"><div id="rigw">
@@ -197,16 +202,7 @@
       <div id="caps"></div>
 
       <div id="dark"></div>
-      <div id="brand">
-        <div id="e-wrap">
-          <svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
-            <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
-            <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" />
-          </svg>
-          <div id="e-word"></div><div class="e-line" id="e-l0"></div><div class="e-line" id="e-l1"></div><div id="e-url"></div>
-        </div>
-      </div>
+      <!-- v14: no brand close on this film (owner R13: end at 0:30) -->
 
       <div id="cta">
         <div id="stream" data-layout-allow-overlap></div>
@@ -223,7 +219,7 @@
       </div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="39.511" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="30" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 

@@ -3,7 +3,7 @@
    lock screen, the camera pushes in and shakes, Kenan's face in the mirror gets stressed) → the narrator cuts through, hard
    release → push into Kenan's phone: Raspored, every question bubble flies into its real price and pops → whip to a CLIENT's
    phone (another hand, another case, another room): "Usluge i cijene", service step with the KM price, "Zakazano" → whip back
-   to Kenan's lock screen: "Novi termin" → pull back, the shop is calm, Kenan smiles → DM CTA (FRIZER) → brand close last.
+   to Kenan's lock screen: "Novi termin" → pull back, the shop is calm, Kenan smiles → DM CTA (FRIZER), the last shot (v14: no brand close, the film ends at 30.0 s).
 
    Seek-safe rules (HyperFrames renders frames out of order): no Math.random / Date.now, no setTimeout,
    nothing that depends on the previous frame. Use hash(n) for "random" and tl.* for everything that moves. */
@@ -31,6 +31,12 @@
     tl.to(target, { keyframes: kf, ease: "none" }, t0);
   }
   // smooth "random" shake: a few incommensurate sines (seek-safe)
+  // v7: the tape-stop into the release — hook time slows to a halt with the sound (same curve as tools/build.mjs), so the shake
+  // and the head shake wind down instead of cutting
+  // v10 (owner R9): the DJ rewind (c.rew → c.release) replaces the tape-stop: the shake (camera, bubbles, Kenan's head) dies
+  // out smoothly over the rewind instead of slowing down
+  const damp = (t) => { if (!(c.rew < c.release) || t <= c.rew) return 1; const u = clamp((t - c.rew) / (c.release - c.rew), 0, 1); return 1 - u * u * (3 - 2 * u); };
+  const tw = (t) => t;
   const wob = (t, k) => 0.55 * Math.sin(t * 21.3 + k * 1.7) + 0.3 * Math.sin(t * 34.9 + k * 4.1) + 0.15 * Math.sin(t * 53.1 + k * 2.3);
 
   /* ================= the shop (flat illustration, direction A) + Kenan in the mirror ================= */
@@ -188,23 +194,39 @@
     tl.to(touch, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, t);
     tl.to(touch, { opacity: 0, duration: 0.14, ease: "power1.in" }, t + 0.14);
   }
-  /* the white stripe: soft-edged white band BEHIND the text (z −1 inside an isolated card), the text keeps its colour */
-  /* v4 (owner: "too sharp, a rectangle band on a rounded button"): the band lives in a HOST with a corner radius and
-     overflow hidden, so it always follows the element's rounding (o.host = the rounded card around a square row; an element with
-     no radius of its own gets one). Its top/bottom are feathered with a mask, its ends with the gradient: no hard edge anywhere. */
-  let nWave = 0;
+  /* v8 (owner R7: "no outline rings; the thin white gradient line that sweeps quickly from one side to the other, as in
+     earlier versions, but faded, clean, small"): a slim slanted sheen passes left → right over the item once (0.55 s,
+     power2.inOut) and is gone. The band is a 5-stop gradient (transparent → 0.22 white → transparent, no visible edge), skewed,
+     and clipped to the item's own corner radius by an overflow-hidden wrapper (.hl). Nothing is held. Same call as before:
+     stripe(sel, t, d, o): d is unused (kept for the call sites); o.host = the rounded card around a square row (the sheen then
+     runs on the row, inset, with the card's radius); o.fitText = clip to the words; o.dur = pass length. */
+  let nHl = 0;
   function stripe(sel, t, d, o = {}) {
-    const el = typeof sel === "string" ? $(sel) : sel, host = o.host || el, w = document.createElement("span"), BW = o.w || 140;
+    const el = typeof sel === "string" ? $(sel) : sel, host = o.host || el, w = document.createElement("span");
     if (getComputedStyle(host).position === "static") host.style.position = "relative";
-    if (!parseFloat(getComputedStyle(host).borderTopLeftRadius)) host.style.borderRadius = `${o.r || 16}px`;
-    host.style.isolation = "isolate"; host.style.overflow = "hidden";
-    w.className = "wave"; w.id = `wave${nWave++}`; w.style.width = `${BW}px`; host.appendChild(w);
-    if (host !== el) { const H = host.getBoundingClientRect(), E = el.getBoundingClientRect(), k = H.height / host.offsetHeight; w.style.top = `${(E.top - H.top) / k - 4}px`; w.style.bottom = "auto"; w.style.height = `${E.height / k + 8}px`; }
-    if (o.solid) w.style.background = "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.3) 7%, rgba(255,255,255,.3) 93%, rgba(255,255,255,0))"; // v3: a held full-row band
-    const W = host.offsetWidth, x0 = (o.from ?? -BW / 2) - BW / 2, x1 = (o.to ?? W + BW / 2) - BW / 2, hold = o.hold || 0;
-    tl.fromTo(w, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, t);
-    tl.fromTo(w, { x: x0 }, { x: x1, duration: d, ease: o.ease || "sine.inOut", immediateRender: false }, t);
-    tl.to(w, { opacity: 0, duration: 0.22, ease: "power1.in" }, t + d + hold - 0.22);
+    const hr = parseFloat(getComputedStyle(host).borderTopLeftRadius) || 0, IN = o.inset ?? 0, IY = o.insetY ?? IN;
+    w.className = "hl"; w.id = `hl${nHl++}`; host.appendChild(w);
+    if (host !== el) {
+      const H = host.getBoundingClientRect(), E = el.getBoundingClientRect(), k = H.height / host.offsetHeight;
+      Object.assign(w.style, { left: `${IN}px`, right: `${IN}px`, top: `${(E.top - H.top) / k + IY}px`, height: `${E.height / k - 2 * IY}px`, bottom: "auto" });
+    } else if (o.fitText) {
+      const rg = document.createRange(); rg.selectNodeContents(el);
+      const R = rg.getBoundingClientRect(), E = el.getBoundingClientRect(), k = E.height / el.offsetHeight;
+      Object.assign(w.style, { left: `${(R.left - E.left) / k + IN}px`, width: `${R.width / k - 2 * IN}px`, top: `${(R.top - E.top) / k + IY}px`, height: `${R.height / k - 2 * IY}px` });
+      // no box around plain text: the band's ends fade out top and bottom (no hard clip edge in the air)
+      const m = "linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%)"; w.style.webkitMaskImage = m; w.style.maskImage = m;
+    } else Object.assign(w.style, { left: `${IN}px`, right: `${IN}px`, top: `${IY}px`, bottom: `${IY}px` });
+    w.style.borderRadius = `${Math.max(6, (o.r ?? (hr || 16)) - Math.max(0, Math.min(IN, IY)))}px`;
+    const sh = document.createElement("span"); sh.className = "sheen"; w.appendChild(sh); gsap.set(sh, { skewX: -20 });
+    // v9 (owner R8: "too thin, too fast"): the band element is 0.85 × the item; its Gaussian core (half-max width ≈ 0.32 of
+    // the element) is ≈ 27 % of the item. The visible part (alpha > 0.005) is ±0.375 of the element around its centre, so the
+    // centre travels from 0.4·BW (+ the skew) before the left edge to 0.4·BW after the right edge: no dead time at the ends.
+    const W = w.offsetWidth, H = w.offsetHeight, BW = o.bw ?? Math.round(W * 0.85);
+    sh.style.width = `${BW}px`;
+    const sk = H * 0.8 * Math.tan(20 * Math.PI / 180) + 2, D = o.dur ?? 1.0;   // fully outside the clip at both ends (skew included)
+    at(w, { opacity: 1 }, t);
+    tl.fromTo(sh, { x: -0.9 * BW - sk }, { x: W - 0.1 * BW + sk, duration: D, ease: "power2.inOut", immediateRender: false }, t);
+    at(w, { opacity: 0 }, t + D);
   }
 
   /* ================= camera: never stops ================= */
@@ -222,12 +244,12 @@
   // with the pile-up; the narrator's line is the hard release (shake gone in 0.3 s); then a slow drift until the lights go out.
   const hookCam = (t) => {
     const p = clamp(t / c.release, 0, 1), s = 1 + 0.15 * Math.pow(p, 1.5), a = Math.pow(p, 2.2);
-    return { scale: s, x: -120 * (1 - s) + 9 * a * wob(t, 1), y: -380 * (1 - s) + 9 * a * wob(t, 2), rotation: 0.7 * a * wob(t, 3) };
+    const w = tw(t); return { scale: s, x: -120 * (1 - s) + 9 * a * wob(w, 1), y: -380 * (1 - s) + 9 * a * wob(w, 2), rotation: 0.7 * a * wob(w, 3) };
   };
-  bake("#cam", 0, c.release, hookCam, 30);
+  bake("#cam", 0, c.rew, hookCam, 30);
   const REL = { scale: 1.11, x: -120 * -0.11, y: -380 * -0.11, rotation: 0 };
-  move("#cam", hookCam(c.release), REL, c.release, 0.32, "power3.out");
-  move("#cam", REL, { scale: 1.13, x: 15.6, y: 49.4, rotation: 0 }, c.release + 0.32, c.nightUp - c.release - 0.32);
+  move("#cam", hookCam(c.rew), REL, c.rew, c.release - c.rew, "power2.out");   // v10: settles over the rewind
+  move("#cam", REL, { scale: 1.13, x: 15.6, y: 49.4, rotation: 0 }, c.release, c.nightUp - c.release);
   // whip back from the client's phone to Kenan's (in the shop): the client's room pans out left as the shop comes in from the right
   const WX = 760;
   move("#client", { x: 1080 }, { x: 0 }, c.whipIn, c.whipD, "power3.inOut");
@@ -248,17 +270,15 @@
   // v6: on "dođe" the bell rings and we turn LEFT to the door: the shop pans out right as the door comes in from the left
   move("#cam", NP, { x: NP.x + WX }, c.door, c.doorD, "power2.inOut");
   move("#entry", { x: -1080 }, { x: 0 }, c.door, c.doorD, "power2.inOut");
-  show("#entry", c.door, c.toChair + c.doorD + 0.02);
-  // …and back RIGHT to the chair: Dino sits in it now; then a slow push toward Kenan in the mirror + Dino (keeps ≈ (360, 520) still)
-  const PAY = { scale: 1.04, x: (360 - 540) * (1 - 1.04), y: (520 - 900) * (1 - 1.04), rotation: 0 }, PAYm = { scale: 1.08, x: (360 - 540) * (1 - 1.08), y: (520 - 900) * (1 - 1.08) },
+  show("#entry", c.door, c.deskIn + c.deskD + 0.02);
+  // v7 (owner R6): on "Bez pitanja." tilt straight DOWN from the door onto the counter in front of us (the door scene moves up
+  // out, the counter top rises from below: the phone with Dino's booking); then back UP to the chair for "Ti samo šišaš."
+  const PAYm = { scale: 1.08, x: (360 - 540) * (1 - 1.08), y: (520 - 900) * (1 - 1.08), rotation: 0 },
     PAY2 = { scale: 1.16, x: (360 - 540) * (1 - 1.16), y: (520 - 900) * (1 - 1.16) };
-  move("#entry", { x: 0 }, { x: -1080 }, c.toChair, c.doorD, "power2.inOut");
-  move("#cam", Object.assign({}, PAY, { x: PAY.x + WX }), PAY, c.toChair, c.doorD, "power2.inOut");
-  move("#cam", PAY, PAYm, c.toChair + c.doorD, c.deskIn - c.toChair - c.doorD);
-  // the calm: tilt DOWN to the counter (the shop moves up out, the counter rises from below), and back up on the payoff
   const TY = 760;
-  move("#cam", PAYm, { y: PAYm.y - TY }, c.deskIn, c.deskD, "power2.inOut");
+  move("#entry", { y: 0 }, { y: -1920 }, c.deskIn, c.deskD, "power2.inOut");
   move("#desk", { y: 1920 }, { y: 0 }, c.deskIn, c.deskD, "power2.inOut");
+  at("#cam", Object.assign({}, PAYm, { y: PAYm.y - TY }), c.deskIn + c.deskD + 0.05);   // the shop, framed for the tilt up (hidden)
   show("#desk", c.deskIn, c.pullBack + c.pullD + 0.02);
   move("#desk", { y: 0 }, { y: 1920 }, c.pullBack, c.pullD, "power2.inOut");
   move("#cam", Object.assign({}, PAYm, { y: PAYm.y - TY }), PAYm, c.pullBack, c.pullD, "power2.inOut");
@@ -272,19 +292,20 @@
   const PS = 3.1, PU = { x: -PS * (pR.x - 195), y: 900 - 960 - PS * (pR.y - 422), rotation: 0, scale: PS };
   move("#rig2", CF0, CF0b, c.whipIn, c.punch - c.whipIn);
   move("#rig2", CF0b, PU, c.punch, c.punchD, "power2.inOut");
-  move("#rig2", PU, CF1, c.punchOut, 0.45, "power2.inOut");
-  move("#rig2", CF1, CF2, c.punchOut + 0.45, c.whipBack + c.whipD - c.punchOut - 0.45);
+  move("#rig2", PU, CF1, c.punchOut, c.punchOutD, "power2.inOut");
+  move("#rig2", CF1, CF2, c.punchOut + c.punchOutD, c.whipBack + c.whipD - c.punchOut - c.punchOutD);
 
   // the clippers keep working (mid-cut): through the hook, again after the pull-back
   const buzz = (a, b) => { const n = Math.max(1, Math.floor((b - a) / 0.26)); tl.fromTo("#clip-arm", { x: 0, y: 0 }, { x: -6, y: 10, duration: (b - a) / n, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: false }, a); };
-  buzz(0, c.release); buzz(c.cutOn, c.snip - 0.05); buzz(c.snip + 0.45, c.cta + 0.6);
+  buzz(0, c.rew); buzz(c.cutOn, c.snip - 0.05); buzz(c.snip + 0.45, c.cta + 0.6);
   // v3: on "šišaš" one clean clipper pass up the side of Mirza's head
   tl.fromTo("#clip-arm", { x: 0, y: 0 }, { keyframes: [{ x: 26, y: 34, duration: 0.16, ease: "power2.out" }, { x: -10, y: -26, duration: 0.24, ease: "power2.inOut" }, { x: 0, y: 0, duration: 0.12, ease: "power1.out" }], immediateRender: false }, c.snip - 0.05);
   // Mirza's eyes dart after the voices, then settle
   // v4: they flick up-left to the mirror when Kenan answers, then to the voice that asks again
-  const lastDart = [[0.95, 6, -2], [1.7, -5, -3], [2.35, 6, 0], [2.95, -6, -2], [3.45, 5, -3], [3.9, -4, 1], [c.kenan + 0.05, -7, -5], [c.qs[7] + 0.05, 6, -2], [c.qs[9] + 0.05, -5, 0]]
+  // v7: seven voices (c.qs[1…6]), Kenan last-but-one, q10 asks over his tail
+  const lastDart = [[c.qs[1], 6, -2], [c.qs[2], -5, -3], [c.qs[3], 6, 0], [c.qs[4], -6, -2], [c.qs[5], 5, -3], [c.kenan + 0.05, -7, -5], [c.qs[6] + 0.05, 6, -2]]
     .reduce((prev, [t, x, y]) => { move(".mz-iris", prev, { x, y }, t, 0.16, "power2.out"); return { x, y }; }, { x: 0, y: 0 });
-  move(".mz-iris", lastDart, { x: 0, y: 0 }, c.release + 0.1, 0.4, "power2.inOut");
+  move(".mz-iris", lastDart, { x: 0, y: 0 }, c.rew + 0.1, 0.4, "power2.inOut");
 
   /* ================= Kenan's face in the mirror: stress builds, release, calm smile ================= */
   {
@@ -292,17 +313,17 @@
     const MU = { n: "M-15 63 Q0 66 15 63", f: "M-15 68 Q0 58 15 68", s: "M-17 60 Q0 71 17 60" };
     const ML = { n: "M-10 65.5 Q0 72.5 10 65.5 Q0 68.5 -10 65.5 Z", f: "M-10 68 Q0 73.5 10 68 Q0 70 -10 68 Z", s: "M-12 63.5 Q0 74 12 63.5 Q0 69 -12 63.5 Z" };
     const mouth = (from, to, t, d) => { tl.fromTo(up, { attr: { d: MU[from] } }, { attr: { d: MU[to] }, duration: d, ease: "power2.inOut", immediateRender: false }, t); tl.fromTo(lo, { attr: { d: ML[from] } }, { attr: { d: ML[to] }, duration: d, ease: "power2.inOut", immediateRender: false }, t); };
-    mouth("n", "f", 1.5, 0.6);
-    move("#kn-brows", { y: 0 }, { y: 8 }, 1.4, 1.2, "power2.inOut");
+    mouth("n", "f", 1.2, 0.6);   // v7: the hook is 5.0 s (was 6.1): his stress builds a bit sooner
+    move("#kn-brows", { y: 0 }, { y: 8 }, 1.1, 1.1, "power2.inOut");
     gsap.set("#kn-eyes", { svgOrigin: "0 4" }); // local coords (the eyes sit inside the translate+scale group)
-    move("#kn-eyes", { scaleY: 1 }, { scaleY: 0.78 }, 2.2, 0.8, "power2.inOut");
-    move("#kn-sweat", { opacity: 0, y: -6 }, { opacity: 1, y: 0 }, 3.1, 0.35, "power2.out");
-    move("#kn-sweat", { y: 0 }, { y: 12 }, 3.45, c.release - 3.45, "power1.in");
+    move("#kn-eyes", { scaleY: 1 }, { scaleY: 0.78 }, 1.8, 0.8, "power2.inOut");
+    move("#kn-sweat", { opacity: 0, y: -6 }, { opacity: 1, y: 0 }, 2.5, 0.35, "power2.out");
+    move("#kn-sweat", { y: 0 }, { y: 12 }, 2.85, c.release - 2.85, "power1.in");
     // he shakes his head a little as it piles up
     gsap.set("#kn-head", { svgOrigin: "262 440" });
     // v4: he holds still while he answers ("Petnaest."), then shakes harder when they ask again
     const still = (t) => { const a = clamp((t - (c.kenan - 0.2)) / 0.2, 0, 1), b = clamp((c.kenanEnd - 0.05 - t) / 0.2, 0, 1); return 1 - Math.min(a, b); };
-    bake("#kn-head", 2.6, c.release, (t) => ({ rotation: (3.2 + 1.6 * clamp((t - c.kenanEnd) / 0.6, 0, 1)) * clamp((t - 2.6) / 1.5, 0, 1) * still(t) * Math.sin((t - 2.6) * 11) }), 30);
+    bake("#kn-head", 2.0, c.release, (t) => ({ rotation: (3.2 + 1.6 * clamp((t - c.kenanEnd) / 0.6, 0, 1)) * clamp((t - 2.0) / 1.2, 0, 1) * still(t) * damp(t) * Math.sin((tw(t) - 2.0) * 11) }), 30);
     // v4: Kenan speaks: the mouth opens on each syllable of "Pet-na-est." (from the voice's letter times), flat and tired
     {
       const kt = T.lines.kenan.times, txt = T.lines.kenan.text.toLowerCase();
@@ -317,8 +338,8 @@
       tl.fromTo("#kn-eyes", { scaleY: 0.78 }, { keyframes: [{ scaleY: 0.45, duration: 0.18, ease: "power2.inOut" }, { scaleY: 0.78, duration: 0.3, ease: "power2.inOut" }], immediateRender: false }, c.kenan);
     }
     // release: a long blink (sigh), then he stays tired until the push
-    tl.fromTo("#kn-eyes", { scaleY: 0.78 }, { scaleY: 0.08, duration: 0.12, ease: "power2.in", immediateRender: false }, c.release + 0.05);
-    tl.fromTo("#kn-eyes", { scaleY: 0.08 }, { scaleY: 0.85, duration: 0.3, ease: "power2.out", immediateRender: false }, c.release + 0.45);
+    tl.fromTo("#kn-eyes", { scaleY: 0.78 }, { scaleY: 0.08, duration: 0.12, ease: "power2.in", immediateRender: false }, c.rew + 0.05);   // v10: with the rewind
+    tl.fromTo("#kn-eyes", { scaleY: 0.08 }, { scaleY: 0.85, duration: 0.3, ease: "power2.out", immediateRender: false }, c.rew + 0.45);
     // calm at the payoff: smiling, brows back, no sweat
     // v6: when we turn back from the door (a later day) he is calm: no sweat, brows back, eyes open (set while the shop is off
     // screen); he nods to Dino ("Fade i brada, zakazao sam."), then smiles on the payoff
@@ -334,8 +355,9 @@
   const nQ = Math.min(c.qs.length, Z.bubbles.length);
   {
     // [centre x, centre y, rotation, dark?, tail right?, hero?] — Kenan's face (≈ 160–360 × 220–450) and Mirza's eyes stay clear
+    // v7: seven bubbles (q1 q2 q4 q5 q6 q9 q10)
     const SLOTS = [[560, 850, -2, 0, 0, 1], [835, 245, 3, 1, 1], [195, 640, -4, 1, 0], [855, 560, -2, 0, 1], [215, 1050, 3, 0, 0],
-      [865, 1000, -3, 1, 1], [600, 120, 2, 0, 0], [205, 1340, -3, 1, 0], [875, 1330, 3, 0, 1], [210, 1610, -2, 0, 0]];
+      [865, 1000, -3, 1, 1], [875, 1330, 3, 0, 1]];
     let h = "";
     for (let i = 0; i < nQ; i++) { const S = SLOTS[i]; h += `<div class="bub${S[3] ? " dk" : ""}${S[4] ? " r" : ""}${S[5] ? " hero" : ""}" id="bub${i}"><span>${Z.bubbles[i][0]}</span></div>`; }
     $("#bubbles").innerHTML = h;
@@ -361,15 +383,15 @@
     const { SLOTS } = window.__BUB;
     for (let i = 0; i < nQ; i++) {
       const el = $(`#bub${i}`), [x, y, r] = SLOTS[i], t0 = c.qs[i];
-      const shake = (t) => 7 * Math.pow(clamp(t / c.release, 0, 1), 2) * (t < c.release ? 1 : 0);
-      const pos = (t) => ({ x: x + shake(t) * wob(t, 10 + i), y: y + 6 * Math.sin((t - t0) * 2.4 + i) + shake(t) * wob(t, 20 + i), rotation: r + 1.2 * Math.sin((t - t0) * 1.7 + i * 2) });
+      const shake = (t) => 7 * Math.pow(clamp(t / c.rew, 0, 1), 2) * damp(t);
+      const pos = (t) => ({ x: x + shake(t) * wob(tw(t), 10 + i), y: y + 6 * Math.sin((t - t0) * 2.4 + i) + shake(t) * wob(tw(t), 20 + i), rotation: r + 1.2 * Math.sin((t - t0) * 1.7 + i * 2) });
       gsap.set(el, Object.assign({ xPercent: -50, yPercent: -50, opacity: t0 <= 0.01 ? 1 : 0 }, pos(t0)));
       if (t0 <= 0.01) tl.fromTo(el, { scale: 0.9 }, { scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, 0);   // frame 0: mid-pop
       else tl.fromTo(el, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, t0);
       bake(el, t0, c.nightUp, pos, 30);
       // the release: everything dims and steps back (the ones around the "Deseti put danas." caption step right back)
       const dimTo = y > 760 && y < 1200 ? 0.14 : 0.42;
-      tl.to(el, { opacity: dimTo, scale: 0.86, duration: 0.3, ease: "power2.out" }, c.release);
+      tl.to(el, { opacity: dimTo, scale: 0.86, duration: 0.3, ease: "power2.out" }, c.rew);
       tl.to(el, { opacity: 0, scale: 0.8, duration: 0.3, ease: "power1.in" }, c.nightIn);
     }
   }
@@ -386,30 +408,30 @@
     gsap.set(el, Object.assign({ xPercent: -50, yPercent: -50, opacity: 0 }, pos(c.kenan)));
     tl.fromTo(el, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, c.kenan + 0.08);
     bake(el, c.kenan + 0.08, c.nightUp, pos, 30);
-    tl.to(el, { opacity: 0.42, scale: 0.86, duration: 0.3, ease: "power2.out" }, c.release);
+    tl.to(el, { opacity: 0.42, scale: 0.86, duration: 0.3, ease: "power2.out" }, c.rew);
     tl.to(el, { opacity: 0, scale: 0.8, duration: 0.3, ease: "power1.in" }, c.nightIn);
   }
 
   /* ================= 4. the client's phone: what the client sees (home → service step → "Zakazano") ================= */
   const slideIn = (id, t, d) => tl.fromTo(id, { x: 390 }, { x: 0, duration: d || 0.42, ease: "power3.out", immediateRender: false }, t);
-  { const card = uslRow.parentElement; stripe(uslRow, c.homeStripe, 0.8, { host: card, w: 170 }); } // v5: a light pass left → right (owner: the held full-row band was too much), clipped to the card radius
+  { const card = uslRow.parentElement; stripe(uslRow, c.hlHome[0], 0, { host: card, dur: c.hlHome[1] }); } // v8: a sheen passes over the "Usluge i cijene" row
   tap(touch2, pZakazi, c.tapZakazi, 0.4);
   tl.to("#dz-zakazi-btn", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.tapZakazi);
   slideIn("#L-svc", c.service);
   {
     const card = [...$("#L-svc").querySelectorAll("div")].find((d) => d.style.top === "341px" && d.style.height === "108px");
-    stripe(card, c.svcStripe, 0.75, { w: 170 });                       // Fade + brada · 20 KM
+    stripe(card, c.hlSvc[0], 0, { dur: c.hlSvc[1] });                                    // Fade + brada · 20 KM (the sheen runs inside the card's radius)
   }
   tap(touch2, pNastavi, c.tapNastavi, 0.4);
   tl.to("#dz-nastavi", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.tapNastavi);
   slideIn("#L-done", c.done);
-  stripe("#dz-dhead", c.doneStripe, 0.65, { w: 150 });                 // "Zakazano · Vidimo se u petak u 17:30"
+  stripe("#dz-dhead", c.hlDone[0], 0, { dur: c.hlDone[1], fitText: true, inset: -12, insetY: -3, r: 12 });   // "Vidimo se u petak u 17:30." (clipped around the text)
 
   /* ================= 5. back on Kenan's phone: his lock screen, "Novi termin" drops in ================= */
   at("#L-lock", { opacity: 1 }, c.nightUp + 0.1);                       // v6: swapped while the night covers the shop
   at("#L-dms", { opacity: 0 }, c.nightUp + 0.1);
   tl.fromTo("#nf-card", { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, c.notif);
-  stripe("#nf-card", c.notifStripe, 0.7, { w: 150 });
+  stripe("#nf-card", c.hlNotif[0], 0, { dur: c.hlNotif[1] });
 
   /* ================= v6 · THE COST: the lights go out, Kenan at home at 22:41, the same questions again ================= */
   {
@@ -463,16 +485,20 @@
       <div style="position:absolute;left:0;right:0;top:152px;text-align:center;font-size:12.5px;color:rgba(242,239,230,.45)">Danas ${N.clock}</div>
       <div class="mb in" style="top:182px">${N.first}</div>
       <div class="mb out" id="n-out" style="top:244px">${N.type}</div>
-      <div id="n-comp" style="position:absolute;left:12px;right:12px;bottom:30px;height:52px;display:flex;gap:10px;align-items:center">
-        <div style="flex:1;height:52px;border-radius:26px;background:#2C2C2F;display:flex;align-items:center;padding:0 18px;font-size:19px;font-weight:600">
-          <span id="n-ph" style="color:rgba(242,239,230,.42);font-weight:500">Poruka…</span><span id="n-tx">${[...N.type].map((ch, i) => `<span id="nk${i}" style="display:none;white-space:pre">${ch}</span>`).join("")}</span></div>
-        <span id="n-go" style="width:48px;height:48px;border-radius:50%;background:#E8C46A;display:flex;align-items:center;justify-content:center;flex:none">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
-      <div class="kb" id="n-kb">${keyRows.map((r) => `<div class="kr">${[...r].map((k) => `<span class="kk">${k}</span>`).join("")}</div>`).join("")}
-        <div class="kr"><span class="kk" style="width:84px;font-size:15px">123</span><span class="kk" style="width:190px;font-size:15px">razmak</span><span class="kk" style="width:84px;font-size:15px">↵</span></div></div>
+      <!-- v8 (owner R7: "a normal messenger"): one dock at the bottom = composer bar + keyboard, rounded top, flush to the
+           bottom like iOS. The input is a rounded pill, the typed text is left-aligned with a caret. -->
+      <div id="n-dock" style="position:absolute;left:0;right:0;bottom:0;height:372px;background:#1C1C1F;border-radius:20px 20px 0 0;box-shadow:0 -1px 0 rgba(242,239,230,.07)">
+        <div id="n-comp" style="height:72px;display:flex;gap:10px;align-items:center;padding:0 12px 0 14px;box-sizing:border-box">
+          <div style="position:relative;flex:1;height:46px;border-radius:23px;background:#2C2C2F;box-shadow:inset 0 0 0 1px rgba(242,239,230,.06);display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:0 16px;font-size:19px;font-weight:500;overflow:hidden">
+            <span id="n-ph" style="position:absolute;left:21px;top:0;bottom:0;display:flex;align-items:center;color:rgba(242,239,230,.42)">Poruka…</span>
+            <span id="n-tx" style="white-space:pre">${[...N.type].map((ch, i) => `<span id="nk${i}" style="display:none">${ch}</span>`).join("")}</span><span id="n-caret" style="display:inline-block;width:2px;height:23px;margin-left:1px;border-radius:1px;background:#E8C46A;opacity:0"></span></div>
+          <span id="n-go" style="width:42px;height:42px;border-radius:50%;background:#E8C46A;display:flex;align-items:center;justify-content:center;flex:none">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+        <div class="kb" id="n-kb" style="position:relative;bottom:auto;height:300px;background:transparent;padding-top:6px">${keyRows.map((r) => `<div class="kr">${[...r].map((k) => `<span class="kk">${k}</span>`).join("")}</div>`).join("")}
+          <div class="kr"><span class="kk" style="width:84px;font-size:15px">123</span><span class="kk" style="width:190px;font-size:15px">razmak</span><span class="kk" style="width:84px;font-size:15px">↵</span></div></div></div>
       ${ban("nb0", N.banners[0], "#E39A6E")}${ban("nb1", N.banners[1], "#B9A8D6")}${ban("nb2", N.reply, "#8FB3E0")}
       <div class="hi" style="background:#F2EFE6"></div></div>`;
-    gsap.set("#n-kb", { y: 300 });
+    gsap.set("#n-dock", { y: 280 }); gsap.set("#n-kb", { opacity: 0 });   // only the composer bar shows (above the home indicator) until he starts typing
     const R3 = { x: 0, y: 0, rotation: -2, scale: 1.14 };
     move("#rig3", R3, { x: 6, y: -8, rotation: -2.6, scale: 1.15 }, c.nightUp, c.sigh - c.nightUp);
     move("#rig3", { x: 6, y: -8, rotation: -2.6, scale: 1.15 }, { x: 14, y: 40, rotation: 1.5, scale: 1.15 }, c.sigh, c.whipIn + c.whipD - c.sigh, "power2.inOut");   // he lets the phone sink
@@ -480,16 +506,17 @@
     const bans = ["#nb0", "#nb1", "#nb2"], bt = [c.nDms[0], c.nDms[1], c.nReply];
     bans.forEach((q, i) => {
       tl.fromTo(q, { opacity: 0, y: -90 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out", immediateRender: false }, bt[i]);
-      if (i < 2) tl.to(q, { y: -90, opacity: 0, duration: 0.3, ease: "power2.in" }, i === 0 ? bt[1] : c.nKeys[0] - 0.45);
+      if (i < 2) tl.to(q, { y: -90, opacity: 0, duration: 0.26, ease: "power2.in" }, bt[i + 1] - 0.04);   // v7: the next one pushes it out
       tl.fromTo("#rigw3", { x: 0, rotation: 0 }, { keyframes: [{ x: 4, rotation: 0.6, duration: 0.04 }, { x: -4, rotation: -0.6, duration: 0.05 }, { x: 3, rotation: 0.4, duration: 0.05 }, { x: 0, rotation: 0, duration: 0.05 }], immediateRender: false }, bt[i]);
     });
     // he types the same answer again (keyboard up, letter by letter), sends it
-    tl.fromTo("#n-kb", { y: 300 }, { y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, c.nKeys[0] - 0.4);
-    tl.fromTo("#n-comp", { y: 0 }, { y: -270, duration: 0.35, ease: "power3.out", immediateRender: false }, c.nKeys[0] - 0.4);
+    tl.fromTo("#n-dock", { y: 280 }, { y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, c.nKeys[0] - 0.32);   // keyboard + composer rise as one
+    tl.fromTo("#n-kb", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power1.out", immediateRender: false }, c.nKeys[0] - 0.32);
+    at("#n-caret", { opacity: 1 }, c.nKeys[0] - 0.32);
     at("#n-ph", { opacity: 0 }, c.nKeys[0]);
     c.nKeys.forEach((t, i) => { at(`#nk${i}`, { display: "inline" }, t); });
     tl.fromTo("#n-go", { scale: 1 }, { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, c.nSend - 0.08);
-    at("#n-tx", { opacity: 0 }, c.nSend); at("#n-ph", { opacity: 1 }, c.nSend);
+    c.nKeys.forEach((_, i) => { at(`#nk${i}`, { display: "none" }, c.nSend); }); at("#n-ph", { opacity: 1 }, c.nSend);   // the field empties, the caret goes back to the start
     tl.fromTo("#n-out", { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, c.nSend);
     // his face: tired, eyes on the phone; a blink; on the next one he closes his eyes and sighs (head drops, shoulders sink)
     gsap.set(".kh-iris", { y: 4 }); gsap.set("#kh-brows", { y: 5 });
@@ -544,7 +571,7 @@
       if (qx > 0) { const st2 = (t - c.dinoExit) * 3.6; return { x: lerp(W1.x, 1420, qx), y: W1.y - 9 * Math.abs(Math.sin(st2 * Math.PI / 2)), scale: W1.s, rotation: 1.2 * Math.sin(st2 * Math.PI / 2) }; }
       return { x: lerp(W0.x, W1.x, q), y: lerp(W0.y, W1.y, q) - (walking ? 9 * Math.abs(Math.sin(step * Math.PI / 2)) : 0) + 2 * Math.sin(t * 1.7), scale: lerp(W0.s, W1.s, q), rotation: walking ? 1.2 * Math.sin(step * Math.PI / 2) : 0.4 * Math.sin(t * 1.3) };
     };
-    bake("#dw", c.door, c.toChair + c.doorD, wpos, 30);
+    bake("#dw", c.door, c.deskIn + c.deskD, wpos, 30);
     // he talks: the mouth opens on each vowel of his line
     {
       gsap.set("#dw-head", { svgOrigin: "0 120" });
@@ -562,7 +589,7 @@
     }
     // his line as a bubble (customer speech), up-left of his head, the tail pointing at him
     const bub = $("#dino-bub"); bub.classList.add("r"); bub.querySelector("span").textContent = Z.dinoSays;
-    bub.style.maxWidth = "560px"; bub.style.fontSize = "56px";
+    bub.style.maxWidth = "620px"; bub.style.fontSize = "64px";   // v10: the shorter line gets a bigger bubble
     const bpos = (t) => ({ x: 400, y: 330 + 5 * Math.sin((t - c.dinoSays) * 2.1), rotation: -2 + 0.8 * Math.sin((t - c.dinoSays) * 1.5) });
     gsap.set(bub, Object.assign({ xPercent: -50, yPercent: -50, opacity: 0 }, bpos(c.dinoSays)));
     tl.fromTo(bub, { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)", immediateRender: false }, c.dinoSays + 0.05);
@@ -603,7 +630,7 @@
       if (!row) return;
       gsap.set(row, { opacity: 0, y: 14, scale: 0.96, transformOrigin: "50% 50%" });
       tl.fromTo(row, { opacity: 0, y: 14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.5)", immediateRender: false }, c.rows[i]);
-      if (n === "Dino") { const card = row.children[1]; stripe(card, c.rows[i] + 0.2, 0.7, { w: 170 }); }   // light pass on Dino's booking
+      if (n === "Dino") { const card = row.children[1]; stripe(card, c.hlDino[0], 0, { dur: c.hlDino[1] }); }   // v8: a sheen passes over Dino's booking
     });
     // the day goes by: the clock moves on with each row, the sun patch slides across the counter, the shop gets warmer
     {
@@ -619,30 +646,8 @@
   /* ================= 6. the dark ground for the CTA ================= */
   tl.fromTo("#dark", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.inOut", immediateRender: false }, c.cta);
 
-  /* ================= 7. brand close, LAST: the chair draws itself, "Chairo", two lines, chairo.app ================= */
-  {
-    const E = Z.endCard;
-    show("#brand", c.logoDraw - 0.05);
-    $("#e-word").textContent = E.word; $("#e-l0").textContent = E.lines[0]; $("#e-l1").textContent = E.lines[1]; $("#e-url").textContent = E.url;
-    const strokes = [...document.querySelectorAll("#e-logo path")];
-    const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);
-    const t0 = c.logoDraw, span = E.drawDuration - E.drawStagger * (strokes.length - 1);
-    // v8: a zero-length dash with round caps shows as a dot, so each stroke stays invisible until its dash is ≥ 60 units long
-    // (then a quick 0.07 s fade-in): the first visible frame is already a short stroke, never a loose dot
-    const ease = gsap.parseEase("power3.inOut");
-    strokes.forEach((p, i) => {
-      const d = span * (0.55 + 0.45 * lens[i] / maxLen), ts = t0 + i * E.drawStagger;
-      let u = 0; while (u < 1 && lens[i] * ease(u) < 60) u += 0.005;
-      gsap.set(p, { strokeDasharray: `${lens[i]} ${lens[i] + 50}`, strokeDashoffset: lens[i], opacity: 0 });
-      tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.07, ease: "none", immediateRender: false }, ts + u * d);
-      tl.to(p, { strokeDashoffset: 0, duration: d, ease: "power3.inOut" }, ts);
-    });
-    tl.fromTo("#e-logo", { scale: 0.86, y: 14 }, { scale: 1, y: 0, duration: E.drawDuration + 0.35, ease: "expo.out", immediateRender: false }, t0);
-    fadeIn("#e-word", c.endWord, 0.45, 28);
-    fadeIn("#e-l0", c.endLines, 0.45, 28);
-    fadeIn("#e-l1", c.endLine2, 0.45, 28);
-    fadeIn("#e-url", c.endUrl, 0.45, 20);
-  }
+  /* v14 (owner R13: "end at 0:30, no Chairo closer"): the brand close (logo draw, "Chairo", two lines, chairo.app) is gone;
+     the film ends on the FRIZER CTA at c.filmEnd */
 
   /* ================= 7. the call to action: a DM to Chairo (generic thread, no messenger branding) ================= */
   {
@@ -675,15 +680,19 @@
       for (let k = N; k >= 0; k--) { const p = k / N, col = k ? `rgb(${Math.round(lerp(220, 92, p))},${Math.round(lerp(168, 58, p))},${Math.round(lerp(78, 24, p))})` : "#F2EFE6"; h += `<div class="L" style="color:${col};transform:translateZ(${-k * 3}px)">FRIZER</div>`; }
       $("#big").innerHTML = h;
       gsap.set("#bigw", { opacity: 0 });
+      // v11 (owner R10: "FRIZER glitches flat in the centre on its first frame"): #bigw fades in 0.2 s before the 3D move
+      // starts, and #big sat flat (CSS pose) in that window. Its start pose is now applied before it can be seen: at build
+      // time, and again as a set when the fade-in starts (seek-safe from any frame)
+      gsap.set("#big", { rotationX: -75, scale: 0.6 });
+      tl.set("#big", { rotationX: -75, scale: 0.6 }, c.final - 0.2);
       tl.fromTo("#bigw", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, c.final - 0.2); // v3: overlaps the panel's exit (no dark dip)
       tl.fromTo("#big", { rotationX: -75, scale: 0.6 }, { rotationX: 0, scale: 1, duration: 0.65, ease: "back.out(1.5)", immediateRender: false }, c.final);
-      bake("#big", c.final + 0.65, c.brand + 0.5, (t) => ({ rotationY: 13 * Math.sin((t - c.final - 0.65) * 2.1), rotationX: 5 * Math.sin((t - c.final) * 1.3) }), 30);
+      bake("#big", c.final + 0.65, c.filmEnd, (t) => ({ rotationY: 13 * Math.sin((t - c.final - 0.65) * 2.1), rotationX: 5 * Math.sin((t - c.final) * 1.3) }), 30);
       [["#k-nap", c.final + 0.05], ["#k-kom", c.final + 0.18], ["#k-chip", c.chip]].forEach(([q, t]) => tl.fromTo(q, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", immediateRender: false }, t));
       tl.fromTo("#k-chip span", { scale: 1 }, { scale: 1.06, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, c.chip + 0.15);
-      // v3: no black gap — FRIZER clears just before the chair starts drawing, the salon cards (lower band) stay into the draw
-      tl.to(["#big", "#k-nap", "#k-kom", "#k-chip"], { y: 60, duration: 0.28, ease: "power2.in" }, c.logoDraw - 0.3);
-      tl.to(["#bigw", "#k-nap", "#k-kom", "#k-chip"], { opacity: 0, duration: 0.24, ease: "power1.in" }, c.logoDraw - 0.3);
-      tl.to("#stream", { opacity: 0, duration: 0.45, ease: "power1.out" }, c.logoDraw - 0.1);   // v4: gone as the chair draws (no clutter under it)
+      // v14: no brand close: FRIZER, the copy and the chip stay to the last frame; the chip keeps breathing after its pulse
+      // (with #big's sway and the rising pills, the end is never a still frame)
+      bake("#k-chip span", c.chip + 1.05, c.filmEnd, (t) => ({ scale: 1 + 0.025 * Math.sin((t - c.chip - 1.05) * 3.4) }), 30);
     }
     // v4 (owner: "floating pills of people who sent us a message, like before"): the komentar/poziv stream — many small pills
     // (avatar + handle + FRIZER) float up through the whole frame at different depths, drifting sideways, BEHIND the big FRIZER:
@@ -697,10 +706,10 @@
       let h = "";
       NAMES.forEach((n, i) => { h += `<div class="cm" id="cm${i}" data-layout-ignore>${av(n[0].toUpperCase(), COLS[i % COLS.length], 58)}<div><div class="n">${n}</div><div class="w">${WORDS[i % WORDS.length]}</div></div></div>`; });
       $("#stream").innerHTML = h;
-      const RISE = 3.6, GAPT = 0.17, END = c.brand + 0.55;
+      const RISE = 3.6, GAPT = 0.17, END = c.filmEnd;   // v14: rise to the film end (was c.brand + 0.55)
       NAMES.forEach((_, i) => {
         const t0 = c.post + 0.05 + i * GAPT;
-        if (t0 > c.brand - 0.4) return;
+        if (t0 > c.filmEnd - 0.4) return;
         const el = $(`#cm${i}`), w = el.offsetWidth;
         // lanes spread across the width (seek-safe hash), alternate sides so neighbours never stack
         const lane = (i * 7) % 5, x0 = clamp(30 + lane * 215 + (hash(i + 5) - 0.5) * 90, 20, 1060 - w), z = -320 + hash(i + 11) * 320;

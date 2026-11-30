@@ -23,6 +23,7 @@ const ctx = { window: {} };
 vm.runInNewContext(readFileSync(P("config.js"), "utf8"), ctx);
 const Z = ctx.window.Z;
 const SR = 48000;
+const TAU0 = Math.PI * 2;
 const r3 = (v) => Math.round(v * 1000) / 1000;
 const clean = (say) => say.split("|").map((s) => s.trim()).join(" ");
 
@@ -33,10 +34,15 @@ mkdirSync(P("assets/vo"), { recursive: true });
 const voiceOf = (line) => (Z.voice.provider === "recording" ? Z.voice : { ...Z.voice, ...((Z.voices && Z.voices[line.who]) || {}) });
 /* Recording mode: voice.file + voice.words = one take with every speaker in script order (film keeps its pauses), or
    voice.files = { <who>: { file, words }, … } = one take per speaker (lines cut out of each, laid out with gap), or
-   voice.lines = "snimak/tts/{id}.mp3" = one file per line (trimmed to its speech, laid out with gap). */
+   voice.lines = "snimak/tts/{id}.mp3" = one file per line (trimmed to its speech, laid out with gap).
+   v12 (koliko-je-fade) MIXED: a single speaker can be switched to one-file-per-line recordings while the others stay TTS:
+   voices.<who> = { provider: "recording", lines: "snimak/tts/{id}.mp3", tempo? } (each line handled on its own; the TTS
+   cache keeps working for every other speaker). */
+const isRecLine = (line) => { const V = voiceOf(line); return V.provider === "recording" && !!(V.lines || line.file); };
 for (const line of Z.voice.provider === "recording" ? [] : Z.vo) {
   const text = clean(line.say);
   const V = voiceOf(line);
+  if (V.provider === "recording") continue;   // v12: this speaker's lines come from files (layout below)
   const { tempo: _t, ...voiceKey } = V; // tempo is applied afterwards, so changing it does not re-speak
   const hash = createHash("sha1").update(JSON.stringify([voiceKey, text])).digest("hex").slice(0, 12);
   const jf = P("assets/vo", `${line.id}.json`), mf = P("assets/vo", `${line.id}.mp3`);
@@ -128,44 +134,55 @@ function speechFrames(a) {
   for (let f = 0; f < nf;) { if (!on[f]) { f++; continue; } let g = f; while (g < nf && on[g]) g++; if (g - f < 4) on.fill(0, f, g); f = g; }
   return on;
 }
-if (Z.voice.provider === "recording" && Z.voice.lines) {
-  /* One file per line (v6: ElevenLabs v3 takes made by hand): voice.lines = "snimak/tts/{id}.mp3" ({id} = line id), words
-     next to each file as <same name>.json (node tools/transcribe.mjs <file>; or voice.words = "snimak/tts/{id}.json").
-     Each file is trimmed to its speech: first/last sample over −50 dBFS (TTS files have a clean −100 dB floor, so this is
-     the voice itself), + a short head/tail (line.head / line.tail override) and fades so cuts don't click. Lines are then
-     laid out on the film's clock with config gap, like TTS. voice.tempo (a number, or { <who>: number }) / line.tempo speeds a
-     file up after the fact (ffmpeg atempo, pitch kept); its word times are scaled to match. */
-  /* v9: line.file = this line's own take (instead of the {id} pattern). line.join = true: the line is the next stretch of the
-     PREVIOUS line's take (same file): it starts exactly where that line's audio ends (gap ignored), no fades at the seam and
-     one shared level, so the two read as one uninterrupted take (set the previous line's to + tail: 0 at a pause). */
-  const thr = 10 ** (-50 / 20);
-  let prevLine = null;
-  for (const line of Z.vo) {
-    const file = line.file ?? Z.voice.lines.replaceAll("{id}", line.id);
-    const wfile = line.file ? line.file.replace(/\.[^.]+$/, ".json") : Z.voice.words ? Z.voice.words.replaceAll("{id}", line.id) : file.replace(/\.[^.]+$/, ".json");
-    if (!existsSync(P(file))) throw new Error(`${line.id}: missing ${file}`);
-    if (!existsSync(P(wfile))) throw new Error(`${line.id}: missing ${wfile} (node tools/transcribe.mjs ${file})`);
-    const vt = Z.voice.tempo, tempo = line.tempo ?? (typeof vt === "object" ? vt[line.who] : vt) ?? 1;
-    const audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
-    const loud = (i) => Math.abs(audio.L[i]) > thr || Math.abs(audio.R[i]) > thr;
-    // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
-    let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;
-    let i1 = Math.min(audio.n, Math.round(((line.to ?? Infinity) / tempo) * SR)) - 1; while (i1 > i0 && !loud(i1)) i1--;
-    const [x0] = alignTake([line], wfile, file);
-    const x = { ...x0, s0: x0.s0 / tempo, e1: x0.e1 / tempo, times: x0.times.map((v) => v / tempo) };
-    const head = line.head ?? 0.015, tail = line.tail ?? 0.06;
-    const pj = line.join ? lines[prevLine?.id] : null;
-    if (line.join && (!pj || (prevLine.file ?? "") !== (line.file ?? ""))) throw new Error(`${line.id}: join needs the previous line on the same file`);
-    const trim0 = pj ? pj.trim1 : Math.max(0, i0 / SR - head), trim1 = Math.min(audio.dur, (i1 + 1) / SR + tail);
-    t += pj ? 0 : (line.gap ?? 0.3);
-    const start = pj ? pj.endExact : t;
-    t = start + (trim1 - trim0);
-    if (pj) pj.fadeOut = 0;
-    lines[line.id] = { id: line.id, start: r3(start), end: r3(t), endExact: t, text: x.text, times: x.times.map((v) => r3(start + Math.max(0, v - trim0))),
-      trim0, trim1, audio, fadeIn: pj ? 0 : Math.max(0.003, Math.min(0.008, head)), fadeOut: 0.05, joinOf: pj ? pj.id : null };
-    prevLine = line;
-    process.stdout.write(`${line.id.padEnd(5)} ${(line.who || "").padEnd(6)} file ${trim0.toFixed(3)}–${trim1.toFixed(3)} (speech ${(i0 / SR).toFixed(3)}–${((i1 + 1) / SR).toFixed(3)}, words ${x.s0.toFixed(2)}–${x.e1.toFixed(2)}) → film ${start.toFixed(2)}–${t.toFixed(2)}${tempo !== 1 ? ` ×${tempo}` : ""}  ${x.text}\n`);
+/* One file per line (v6: ElevenLabs v3 takes made by hand): voice.lines = "snimak/tts/{id}.mp3" ({id} = line id), words
+   next to each file as <same name>.json (node tools/transcribe.mjs <file>; or voice.words = "snimak/tts/{id}.json").
+   Each file is trimmed to its speech: first/last sample over −50 dBFS (TTS files have a clean −100 dB floor, so this is
+   the voice itself), + a short head/tail (line.head / line.tail override) and fades so cuts don't click. Lines are then
+   laid out on the film's clock with config gap, like TTS. voice.tempo (a number, or { <who>: number }) / line.tempo speeds a
+   file up after the fact (ffmpeg atempo, pitch kept); its word times are scaled to match. */
+/* v9: line.file = this line's own take (instead of the {id} pattern). line.join = true: the line is the next stretch of the
+   PREVIOUS line's take (same file): it starts exactly where that line's audio ends (gap ignored), no fades at the seam and
+   one shared level, so the two read as one uninterrupted take (set the previous line's to + tail: 0 at a pause).
+   v12 (koliko-je-fade): join + from = a jump cut inside the same take: the line starts at its own speech (from), `gap` after
+   the previous line's end (default 0), still one shared level; use it to take a pause out of a take. Also: line.at and
+   line.snapWord work here as for TTS lines. recLine() lays out one line (used by all-recording and mixed setups). */
+const REC_THR = 10 ** (-50 / 20);
+let recPrev = null;
+const recFileOf = (line, V) => line.file ?? V.lines.replaceAll("{id}", line.id);
+function recLine(line, V) {
+  const file = recFileOf(line, V);
+  const wfile = line.file ? line.file.replace(/\.[^.]+$/, ".json") : V.words ? V.words.replaceAll("{id}", line.id) : file.replace(/\.[^.]+$/, ".json");
+  if (!existsSync(P(file))) throw new Error(`${line.id}: missing ${file}`);
+  if (!existsSync(P(wfile))) throw new Error(`${line.id}: missing ${wfile} (node tools/transcribe.mjs ${file})`);
+  const vt = V.tempo, tempo = line.tempo ?? (typeof vt === "object" ? vt[line.who] : vt) ?? 1;
+  const audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
+  const loud = (i) => Math.abs(audio.L[i]) > REC_THR || Math.abs(audio.R[i]) > REC_THR;
+  // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
+  let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;
+  let i1 = Math.min(audio.n, Math.round(((line.to ?? Infinity) / tempo) * SR)) - 1; while (i1 > i0 && !loud(i1)) i1--;
+  const [x0] = alignTake([line], wfile, file);
+  const x = { ...x0, s0: x0.s0 / tempo, e1: x0.e1 / tempo, times: x0.times.map((v) => v / tempo) };
+  const head = line.head ?? 0.015, tail = line.tail ?? 0.06;
+  const pj = line.join ? lines[recPrev?.line.id] : null;
+  if (line.join && (!pj || recPrev.file !== file)) throw new Error(`${line.id}: join needs the previous line on the same file`);
+  const jump = !!pj && line.from != null;
+  const trim0 = pj && !jump ? pj.trim1 : Math.max(0, i0 / SR - head), trim1 = Math.min(audio.dur, (i1 + 1) / SR + tail);
+  if (pj) t = pj.endExact + (jump ? line.gap ?? 0 : 0);
+  else if (Number.isFinite(line.at)) t = line.at; else t += line.gap ?? 0.3;
+  if (line.snapWord && Z.music && Z.music.bpm) {
+    const wi = x.text.indexOf(line.snapWord); if (wi < 0) throw new Error(`${line.id}: snapWord "${line.snapWord}" not in "${x.text}"`);
+    const Bt = 60 / Z.music.bpm, off = x.times[wi] - trim0; t = Math.ceil((t + off - 1e-6) / Bt) * Bt - off;
   }
+  const start = t;
+  t = start + (trim1 - trim0);
+  if (pj) pj.fadeOut = jump ? 0.01 : 0;
+  lines[line.id] = { id: line.id, start: r3(start), end: r3(t), endExact: t, text: x.text, times: x.times.map((v) => r3(start + Math.max(0, v - trim0))),
+    trim0, trim1, audio, fadeIn: pj && !jump ? 0 : Math.max(0.003, Math.min(0.008, head)), fadeOut: 0.05, joinOf: pj ? pj.id : null, jump };
+  recPrev = { line, file };
+  process.stdout.write(`${line.id.padEnd(5)} ${(line.who || "").padEnd(6)} file ${trim0.toFixed(3)}–${trim1.toFixed(3)} (speech ${(i0 / SR).toFixed(3)}–${((i1 + 1) / SR).toFixed(3)}, words ${x.s0.toFixed(2)}–${x.e1.toFixed(2)}) → film ${start.toFixed(2)}–${t.toFixed(2)}${tempo !== 1 ? ` ×${tempo}` : ""}${jump ? " (jump)" : pj ? " (join)" : ""}  ${x.text}\n`);
+}
+if (Z.voice.provider === "recording" && Z.voice.lines) {
+  for (const line of Z.vo) recLine(line, Z.voice);
 } else if (Z.voice.provider === "recording" && Z.voice.files) {
   /* Several takes, one per speaker (voice.files[who] = { file, words }): each speaker's lines, in script order, are matched
      letter by letter against that speaker's transcript only. Each line is cut out of its take at the silences around it
@@ -220,9 +237,11 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
     t = trim1;
   });
 } else for (const line of Z.vo) {
+  if (isRecLine(line)) { recLine(line, voiceOf(line)); continue; }   // v12: mixed setup (this speaker's lines are files)
+  recPrev = null;
   const meta = JSON.parse(readFileSync(P("assets/vo", `${line.id}.json`), "utf8"));
   const al = meta.alignment, chars = al.characters;
-  const tempo = voiceOf(line).tempo || 1;
+  const tempo = line.tempo ?? voiceOf(line).tempo ?? 1;   // v10: line.tempo (ffmpeg atempo, pitch kept; no re-speak)
   const audio = decode(P("assets/vo", `${line.id}.mp3`), tempo !== 1 ? `atempo=${tempo}` : null);
   const st = al.character_start_times_seconds.map((x) => x / tempo), en = al.character_end_times_seconds.map((x) => x / tempo);
   const first = chars.findIndex((c) => c.trim() !== "");
@@ -230,6 +249,12 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   const trim0 = Math.max(0, st[first] - 0.06), trim1 = Math.min(audio.dur, en[last] + 0.22);
   // v2: line.at = absolute start (s); else gap after the previous line's end (negative gap = overlap)
   if (Number.isFinite(line.at)) t = line.at; else t += line.gap ?? 0.3;
+  // v10: line.snapWord = a word of the line that must land on a beat of the music (Z.music.bpm): the line starts at least
+  // `gap` after the previous one, then later until that word sits on the next beat
+  if (line.snapWord && Z.music && Z.music.bpm) {
+    const wi = meta.text.indexOf(line.snapWord); if (wi < 0) throw new Error(`${line.id}: snapWord "${line.snapWord}" not in "${meta.text}"`);
+    const Bt = 60 / Z.music.bpm, off = st[wi] - trim0; t = Math.ceil((t + off - 1e-6) / Bt) * Bt - off;
+  }
   const start = t;
   t = start + (trim1 - trim0);
   // the cache is keyed on the clean text, the times index into the same string
@@ -249,7 +274,8 @@ const L = {
 const cues = Z.cues(L);
 for (const [k, v] of Object.entries(cues)) cues[k] = Array.isArray(v) ? v.map(r3) : r3(v);
 // v3: the brand close starts at cues.brand when the cues set it (beat-snapped, CTA readable ≥ 2.8 s); else last word + endHold
-const TOTAL = r3((Number.isFinite(cues.brand) ? cues.brand : t + Z.endHold) + Z.endSeconds);
+// v14: cues.filmEnd = a fixed end (no brand close): the film ends exactly there
+const TOTAL = Number.isFinite(cues.filmEnd) ? r3(cues.filmEnd) : r3((Number.isFinite(cues.brand) ? cues.brand : t + Z.endHold) + Z.endSeconds);
 if (Z.maxLength && TOTAL > Z.maxLength) throw new Error(`film is ${TOTAL} s, over the ${Z.maxLength} s limit: cut a line, shorten gaps, or raise voice.tempo`);
 
 // subtitles: one chunk per "|" part, from its first spoken letter to the next chunk
@@ -279,8 +305,15 @@ const N = Math.ceil((TOTAL + 0.05) * SR);
 const idx = (s) => Math.round(s * SR);
 const buf = () => [new Float32Array(N), new Float32Array(N)];
 const [voL, voR] = buf(), [fxL, fxR] = buf(), [muL, muR] = buf(), [rvL, rvR] = buf();
+/* v7 (koliko-je-fade): the PILE bus. Everything that starts before the release (the hook's voices, effects, beds and music,
+   each in its own stem) goes to a second set of buffers, so the release can treat the pile-up as one thing (v7–v9: a
+   tape-stop; v10: a DJ rewind, below). */
+/* v10 (owner R9): the tape-stop is replaced by a DJ rewind (spin-back) of the same pile bus, from cues.rew over cues.rewD;
+   the pile is everything that starts before cues.rew (the narrator starts AT cues.rew, so she stays on the main bus). */
+const TAPE = Number.isFinite(cues.rew) && Number.isFinite(cues.rewD), REL = TAPE ? cues.rew - 1e-4 : -Infinity;
+let ROUTE = null;   // music: "pile" / "main" forces the bus for a whole section (else by start time)
+const [pvL, pvR] = buf(), [pfL, pfR] = buf(), [pmL, pmR] = buf(), [prL, prR] = buf(), [pxL, pxR] = buf();   // pxL/R: far voices' reverb send
 const F1 = 1 / 30; // a sound lands one frame after its picture
-const TAU0 = Math.PI * 2;
 
 // ---- voice: each line trimmed, levelled to the same speech RMS, 10 ms fades ----
 const TARGET_RMS = 10 ** (-19 / 20);
@@ -303,16 +336,24 @@ for (const ln of Object.values(lines)) {
   const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), G = grp(ln);
   let n = i1 - i0;
   const g = gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1;
-  const o = ln.joinOf ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01);
+  const o = ln.joinOf && !ln.jump ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01);
   let fo = idx(ln.fadeOut ?? 0.01);
   // v3 (koliko-je-fade): line.cutAt = a cue name; the line is hard-faded there (60 ms), e.g. the client voices at the release
   const cfg = Z.vo.find((v) => v.id === ln.id) || {};
   if (cfg.cutAt && Number.isFinite(cues[cfg.cutAt])) { const cut = idx(cues[cfg.cutAt] + 0.06) - o; if (cut < n) { n = Math.max(1, cut); fo = idx(0.06); } }
   endAt[ln.id] = o + n;
+  const [tL, tR] = ln.start < REL ? [pvL, pvR] : [voL, voR];   // v7: hook lines go to the pile bus
+  // v10 (owner R9: "some near, some far"): line.far = { lp, verb }: a far voice is darker (two-pole low-pass) and sends to a
+  // short room reverb (pile bus); the dry level is line.vol
+  const far = cfg.far, fc = far ? 1 - Math.exp(-TAU0 * far.lp / SR) : 0;
+  let y1L = 0, y2L = 0, y1R = 0, y2R = 0, ss = 0;
   for (let k = 0; k < n && o + k < N; k++) {
     const env = Math.min(1, fi ? k / fi : 1, fo ? (n - k) / fo : 1);
-    voL[o + k] += a.L[i0 + k] * g * env * ln.gl; voR[o + k] += a.R[i0 + k] * g * env * ln.gr;
+    let xl = a.L[i0 + k] * g * env * ln.gl, xr = a.R[i0 + k] * g * env * ln.gr;
+    if (far) { y1L += fc * (xl - y1L); y2L += fc * (y1L - y2L); y1R += fc * (xr - y1R); y2R += fc * (y1R - y2R); xl = y2L; xr = y2R; pxL[o + k] += xl * far.verb; pxR[o + k] += xr * far.verb; }
+    tL[o + k] += xl; tR[o + k] += xr; ss += (xl * xl + xr * xr) / 2;
   }
+  if (ln.start < REL) process.stdout.write(`hook voice ${ln.id.padEnd(6)} ${(10 * Math.log10(ss / Math.max(1, n) + 1e-12)).toFixed(1)} dB RMS (pre-master)${far ? `  far: lp ${far.lp} Hz, verb ${far.verb}` : ""}\n`);
   const dk = cfg.duck ?? -11; // v3: per-line music duck (dB), default −11
   for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) voActive[b] = Math.min(voActive[b], dk);
 }
@@ -348,6 +389,7 @@ for (const ln of Object.values(lines)) {
 const sfxCache = {};
 function place(file, at, vol, maxDur = Infinity, fadeOut = 0.05, bufL = fxL, bufR = fxR, loop = false, rate = 1) {
   const a = (sfxCache[file] ??= decode(P(file.includes("/") ? file : `assets/sfx/${file}`)));
+  if (bufL === fxL && at < REL) { bufL = pfL; bufR = pfR; }   // v7: hook effects + beds go to the pile bus
   const o = idx(at), n = loop ? idx(maxDur) : Math.min(Math.floor(a.n / rate), idx(maxDur)), fo = idx(fadeOut), fi = idx(loop ? 0.3 : 0.004);
   for (let k = 0; k < n; k++) {
     const i = o + k; if (i < 0) continue; if (i >= N) break;
@@ -372,11 +414,13 @@ let seed = 7310; // seeded, so every build sounds the same
 const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let q = Math.imul(seed ^ (seed >>> 15), 1 | seed); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296 * 2 - 1; };
 function add(t0, dur, fn, gain = 1, pan = 0, send = 0) {
   const i0 = Math.max(0, idx(t0)), i1 = Math.min(N, idx(t0 + dur));
+  const pile = ROUTE ? ROUTE === "pile" : t0 < REL;
+  const [oL, oR, sL, sR] = pile ? [pmL, pmR, prL, prR] : [muL, muR, rvL, rvR];   // v7: hook music goes to the pile bus (v10: by section)
   const gl = gain * Math.cos((pan + 1) * Math.PI / 4) * Math.SQRT2, gr = gain * Math.sin((pan + 1) * Math.PI / 4) * Math.SQRT2;
   for (let i = i0; i < i1; i++) {
     const v = fn((i - idx(t0)) / SR, i / SR);
-    muL[i] += v * gl; muR[i] += v * gr;
-    if (send) { rvL[i] += v * gl * send; rvR[i] += v * gr * send; }
+    oL[i] += v * gl; oR[i] += v * gr;
+    if (send) { sL[i] += v * gl * send; sR[i] += v * gr * send; }
   }
 }
 const lp = () => { let y = 0; return (x, fc) => { const a = 1 - Math.exp(-TAU * fc / SR); y += a * (x - y); return y; }; };
@@ -475,8 +519,9 @@ if (M.synth) {
   const B = 60 / (M.bpm || 108), SW = 0.52;
   const nb = (t) => Math.round(t / B);
   // v6: K (break) runs release → nightIn, N (night: filtered, softer, still moving) nightIn → drop (the whip into the fix)
-  const relB = nb(cues.release ?? 0), nightB = nb(cues.nightIn ?? cues.release ?? 0), dropB = nb(cues.drop ?? cues.phoneIn ?? cues.release ?? 0), liftB = nb(cues.rowIn ?? Infinity), ctaB = nb(cues.cta ?? Infinity);
-  const endB = Number.isFinite(cues.brand) ? nb(cues.brand) : Math.floor(TOTAL / B);
+  const relB = nb(cues.breakIn ?? cues.release ?? 0), nightB = nb(cues.nightIn ?? cues.release ?? 0), dropB = nb(cues.drop ?? cues.phoneIn ?? cues.release ?? 0), liftB = nb(cues.rowIn ?? Infinity), ctaB = nb(cues.cta ?? Infinity);
+  // v14: cues.musicEnd = the ending hit when there is no brand close (the groove stops on the beat before, with a fill)
+  const endB = Number.isFinite(cues.brand) ? nb(cues.brand) : Number.isFinite(cues.musicEnd) ? nb(cues.musicEnd) : Math.floor(TOTAL / B);
   const fills = [cues.whipBack].filter(Number.isFinite).map((w) => w + (cues.whipD ?? 0.42) * 0.55); // the whips "land" here
   const HOOK_CH = [[38, [62, 65, 69]], [34, [62, 65, 70]], [33, [61, 64, 69]]]; // Dm Bb A
   const CH = [[41, [65, 69, 72]], [38, [62, 65, 69]], [34, [62, 65, 70]], [36, [64, 67, 72]]];   // F Dm Bb C
@@ -486,6 +531,7 @@ if (M.synth) {
   const RIFF = [0, null, 12, 0, null, 7, 12, 10];   // bass 8ths over the root
   for (let b = 0; b < endB; b++) {
     const tt = b * B;
+    ROUTE = TAPE ? (b < relB ? "pile" : "main") : null;     // v10: the whole hook section is spun back by the rewind, the rest never
     if (b < relB) {                                         // ---- H: the pile-up, building
       const p = b / Math.max(1, relB), bar = Math.floor(b / 4), pos = b % 4, [root, notes] = HOOK_CH[Math.min(bar, 2)];
       const cut = 260 + 2400 * p * p;                       // the filter opens
@@ -540,15 +586,19 @@ if (M.synth) {
       // fills: toms down over the beat before each whip lands; a snare roll into the payoff
       fills.forEach((f) => { if (tt >= f - B - 0.05 && tt < f - 0.05) [0, 1, 2, 3].forEach((k) => tom(f - B + k * B / 4, [196, 165, 131, 110][k], 0.75 + 0.1 * k, 0.3 - 0.2 * k)); });
       if (preLift) for (let k = 0; k < 4; k++) snare(tt + k * B / 4, 0.35 + 0.65 * ((b - (liftB - 2)) * 4 + k) / 8);
+      // v14: the last beat before the ending hit: a tom run down into the button
+      if (Number.isFinite(cues.musicEnd) && !Number.isFinite(cues.brand) && b === endB - 1) [0, 1, 2, 3].forEach((k) => tom(tt + k * B / 4, [196, 165, 131, 110][k], 0.7 + 0.1 * k, 0.3 - 0.2 * k));
     }
   }
+  ROUTE = null;
   // resolve on the brand close: kick + crash, a marimba roll on F, bells with the logo, a held pad + bass under it to the end
-  if (Number.isFinite(cues.brand)) {
+  // v14: or, with no brand close, the same resolve as a short button on cues.musicEnd that rings into the film's end
+  if (Number.isFinite(cues.brand) || Number.isFinite(cues.musicEnd)) {
     const rest0 = endB * B, hold = Math.max(0.5, TOTAL - rest0), G = 1.2;
     kick(rest0, 0.8); crash(rest0, 0.55);
     [65, 69, 72, 77, 81].forEach((m, i) => marimba(rest0 + i * 0.06, m, G, (i - 2) * 0.2));
     pluck(rest0 + 0.36, 89, 0.6, 0.2);
-    [72, 76, 79, 84].forEach((m, i) => bell((cues.endLogo ?? rest0) + 0.15 + i * 0.13, m, 0.75 * G, (i - 1.5) * 0.3));
+    [72, 76, 79, 84].forEach((m, i) => bell((cues.endLogo ?? rest0 - 0.08) + 0.15 + i * 0.08, m, 0.75 * G, (i - 1.5) * 0.3));
     upright(rest0, hold, 29, 0.9 * G);
     pad(rest0, hold, [53, 57, 60, 65, 69], 1600, 1.3 * G, 0.25, 0.8);
   }
@@ -567,17 +617,64 @@ function reverb(inp, out, tweak) {
     out[n] += s * 0.1;
   }
 }
-if (M.synth) { reverb(rvL, muL, 0); reverb(rvR, muR, 23); }
+if (M.synth) { reverb(rvL, muL, 0); reverb(rvR, muR, 23); if (TAPE) { reverb(prL, pmL, 0); reverb(prR, pmR, 23); } }
+reverb(pxL, pvL, 0); reverb(pxR, pvR, 23);   // v10: the far client voices' room
 // duck the music under the voice (v2: −11 dB — the busier groove needs more room; 120 ms attack, 350 ms release)
 {
   let g = 1; const aA = 1 - Math.exp(-1 / (0.12 * SR)), aR = 1 - Math.exp(-1 / (0.35 * SR));
-  const look = idx(0.08);
+  const look = idx(0.08), iRew = TAPE ? idx(cues.rew) - look : Infinity;
+  let gPile = 1;
   for (let i = 0; i < N; i++) {
     const dk = voActive[Math.floor((i + look) / 480)], tgt = dk ? 10 ** (dk / 20) : 1;
     g += (tgt - g) * (tgt < g ? aA : aR);
-    muL[i] *= g; muR[i] *= g;
+    if (i < iRew) gPile = g;   // v10: the hook music keeps its hook duck into the rewind (the narrator's duck does not pull it down)
+    muL[i] *= g; muR[i] *= g; pmL[i] *= gPile; pmR[i] *= gPile;
   }
 }
+/* v10 (owner R9: "the tape-stop sounds weird; a DJ rewind / spin-back that triggers Deseti put danas"): a DJ rewind of the
+   pile bus (voices, hook music, shop + clipper beds, haptics), from cues.rew over cues.rewD. A real rewind is the record
+   itself pulled backwards by hand, so it is the pile-up's own audio read with a moving playhead:
+     velocity v(u) = 1 − (1 + VMAX)·(1 − (1 − u)^1.6): the hand grabs the platter (forward → stop in ≈ 0.07 s), then pulls it
+     back faster and faster (to −VMAX × at the end): the already-played pile-up runs backwards with its pitch sweeping UP;
+   the read is box-filtered over the span each output sample covers (prefix sums = no aliasing at 4×), a high-pass opens with
+   the speed (thin, "wheel-up" top), the level is pushed through the grab and the fader is cut over the last 30 %.
+   After cues.rew + rewD the pile is silent; the narrator (main bus) started at cues.rew, on top of it. */
+if (TAPE) {
+  const i0 = idx(cues.rew), D = idx(cues.rewD), i1 = i0 + D, VMAX = 4.2;
+  const ss = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  // playhead (in samples, relative to i0) for each output sample
+  const pos = new Float64Array(D + 1);
+  for (let k = 1; k <= D; k++) { const u = (k - 0.5) / D; pos[k] = pos[k - 1] + (1 - (1 + VMAX) * (1 - (1 - u) ** 1.6)); }
+  process.stdout.write(`rewind ${cues.rew}–${r3(cues.rew + cues.rewD)} s: playhead back to ${(cues.rew + Math.min(...pos) / SR).toFixed(2)} s, end speed −${VMAX}×\n`);
+  for (const ch of [pvL, pvR, pfL, pfR, pmL, pmR]) {
+    const mus = ch === pmL || ch === pmR;
+    const C = new Float64Array(i1 + 2); for (let i = 0; i <= i1; i++) C[i + 1] = C[i] + ch[i];   // prefix sums of the source
+    const at = (x) => { const k = Math.floor(x), f = x - k; return C[k] + (C[k + 1] - C[k]) * f; };   // ∫ source, linear
+    let hp = 0;
+    for (let k = 0; k < D; k++) {
+      const u = k / D, a = i0 + pos[k], b = i0 + pos[k + 1], w = Math.abs(b - a);
+      const x = w > 1 ? (at(Math.max(a, b)) - at(Math.min(a, b))) / w : (() => { const j = Math.floor(i0 + pos[k]); return C[j + 1] - C[j]; })();
+      const v = Math.abs(1 - (1 + VMAX) * (1 - (1 - u) ** 1.6));
+      hp += (1 - Math.exp(-TAU0 * (40 + 260 * Math.min(1, v / VMAX)) / SR)) * (x - hp);   // the low end thins as it speeds up
+      const y = x - hp;
+      const g = (1.25 + 0.45 * ss(u / 0.2)) * (mus ? 1.3 : 1) * (u < 0.7 ? 1 : 0.5 + 0.5 * Math.cos(Math.PI * (u - 0.7) / 0.3));
+      ch[i0 + k] = y * g;
+    }
+    for (let i = i1; i < N; i++) ch[i] = 0;
+  }
+}
+if (TAPE) {   // v10: how loud the rewind sits against the narrator in its window (pre-master, music at its bus volume)
+  const MV = Z.music ? (M.volume ?? 0.5) : 0, w0 = idx(cues.rew), w1 = idx(cues.release), db = (f) => { let s = 0; for (let i = w0; i < w1; i++) { const v = f(i); s += v * v; } return (10 * Math.log10(s / (w1 - w0) + 1e-12)).toFixed(1); };
+  process.stdout.write(`rewind window: pile (rewind) ${db((i) => (pvL[i] + pvR[i] + 0.9 * (pfL[i] + pfR[i]) + MV * (pmL[i] + pmR[i])) / 2)} dB · narrator ${db((i) => (voL[i] + voR[i]) / 2)} dB\n`);
+  // v12: the same, only over the part of the window where the narrator speaks (her first syllable on the rewind's tail)
+  const ln = Object.values(lines).find((l) => l.start >= cues.rew - 1e-6 && l.start < cues.release);
+  if (ln) {
+    const t0 = ln.times.find((v, i) => /\p{L}/u.test(ln.text[i])) ?? ln.start, x0 = idx(t0);
+    const db2 = (f) => { let s = 0; for (let i = x0; i < w1; i++) { const v = f(i); s += v * v; } return (10 * Math.log10(s / Math.max(1, w1 - x0) + 1e-12)).toFixed(1); };
+    if (x0 < w1) process.stdout.write(`  while ${ln.id} speaks (${t0.toFixed(2)}–${cues.release.toFixed(2)}): pile ${db2((i) => (pvL[i] + pvR[i] + 0.9 * (pfL[i] + pfR[i]) + MV * (pmL[i] + pmR[i])) / 2)} dB · narrator ${db2((i) => (voL[i] + voR[i]) / 2)} dB\n`);
+  }
+}
+for (let i = 0; i < N; i++) { voL[i] += pvL[i]; voR[i] += pvR[i]; fxL[i] += pfL[i]; fxR[i] += pfR[i]; muL[i] += pmL[i]; muR[i] += pmR[i]; }
 
 // ---- master ----
 const MUSIC = Z.music ? (M.volume ?? 0.5) : 0, FX = 0.9, VO = 1.0;
@@ -586,8 +683,10 @@ for (let i = 0; i < N; i++) {
   outL[i] = Math.tanh((muL[i] * MUSIC + fxL[i] * FX + voL[i] * VO) * 1.1) / 1.1;
   outR[i] = Math.tanh((muR[i] * MUSIC + fxR[i] * FX + voR[i] * VO) * 1.1) / 1.1;
 }
-const fadeFrom = idx(TOTAL - 1.0);
-for (let i = fadeFrom; i < N; i++) { const f = Math.max(0, 1 - (i - fadeFrom) / (N - fadeFrom)); outL[i] *= f; outR[i] *= f; }
+// v14: with a fixed end (cues.filmEnd) the button rings ~0.3 s, then a 0.25 s cosine tail to silence AT the end (not a chop);
+// else the old 1 s linear fade over the brand close
+const fadeEnd = Number.isFinite(cues.filmEnd) ? idx(TOTAL - 0.01) : N, fadeFrom = Number.isFinite(cues.filmEnd) ? idx(TOTAL - 0.26) : idx(TOTAL - 1.0);
+for (let i = fadeFrom; i < N; i++) { const q = Math.min(1, (i - fadeFrom) / (fadeEnd - fadeFrom)), f = Number.isFinite(cues.filmEnd) ? 0.5 + 0.5 * Math.cos(Math.PI * q) : Math.max(0, 1 - q); outL[i] *= f; outR[i] *= f; }
 function wav(file, Lc, Rc, gain = 1) {
   const pcm = Buffer.alloc(44 + N * 4);
   for (let i = 0; i < N; i++) {
