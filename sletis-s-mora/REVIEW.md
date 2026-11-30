@@ -3,6 +3,38 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## v10 · Round 8 · 2026-11-30 · renders/v9.mp4 → renders/v10.mp4
+
+**Your note** (on v9): "on \"klijenti zakazu sami\" the scene now has even more wait after she is done talking?? it should be fast paced, like whole scene is unraveling while she talks, and as soon as she is done we go next scene"
+
+**v9 was a misread** of the v8 note: it added a 1.43 s hold after the line. v10 goes the other way: the whole beat happens inside the line, no hold.
+
+**Changed** (v10 = `renders/v10.mp4`):
+- Fade to black moved earlier and shorter: it starts during the end of v04c's "I opet." (`dive` = max(last push landed, v04c end − 0.5) = 14.26 s; `diveD` 0.5 → 0.4 s), fully black at 14.66 s, so the first panel is not waiting for it.
+- Panels faster and punchier: `panelD` 0.5 → 0.32 s, ease power3.out → power4.out; one panel per word (`cards` = word − panelD + 0.04, ≥ 0.34 s apart), so each lands ~0.04 s after its word starts. "Zakazano" pops 0.02 s after each landing (`ticks`), pop 0.36 → 0.30 s (back.out). Separator lines 0.12 s.
+- No hold: the wipe to the sleep shot starts at line end + 0.12 s (`sleep` = 16.51 s, now from v05a's end, not v05b's start), `sleepD` 0.62 → 0.4 s (sine.inOut). v05b `gap` 1.8 → 0.42 s, so "Ti ne podigneš ni slušalicu." starts at 16.81 s, 0.1 s before the wipe finishes; its subtitle waits for the wipe to clear the band (`capSleep` = sleep + 0.6·sleepD = 16.75 s).
+- `hold` is now read-only = 0.39 s (last pop settled → wipe start), filled by the 1 → 1.035 drift and head tilts — no static frame.
+- Everything after shifts −1.38 s via cues; brand close (beat-snapped) 30.00 → 28.33 s; film 33.45 → 31.78 s.
+
+| word (v05a) | word starts | panel slides | panel lands | "Zakazano" pop (settled) |
+|---|---|---|---|---|
+| Klijenti → Mirza | 14.94 | 14.66 | 14.98 | 15.00 (15.30) |
+| zakažu → Adnan | 15.31 | 15.03 | 15.35 | 15.37 (15.67) |
+| sami → Dino | 15.76 | 15.48 | 15.80 | 15.82 (16.12) |
+
+"sami" ends ~16.27, line end 16.39 → wipe 16.51–16.91.
+
+**Built / measured:**
+- `npm run build` 31.78 s (≤ 40), mix −14.1 LUFS / −1.5 dBTP. `npm run check`: 0 errors; 3 `line_unread` warnings on the "Zakazano" booking lines (1.46 / 1.10 / 0.63 s on screen vs 1.7–1.95 s floor) — accepted: the owner asked for this pace; the name + "Zakazano" read, the date line is texture.
+- `renders/v10-raw.mp4` (12.3 MB) → `renders/v10.mp4` (same re-encode as Round 2): 31.80 s · 4.9 MB · `h264 High · 1080x1920 · SAR 1:1 · yuv420p · 30/1` · AAC · faststart. −14.2 LUFS, peak −1.4 dB.
+- Frames: 10 fps 14.2–17.2 s, every frame 14.60–15.13 s and 16.45–16.98 s, plus a 30 fps strip 13.5–18.5 s. The black is up before Mirza enters; each panel slides in fully within ~0.15 s (power4.out) and its pop follows; Dino's pop is settled by 15.9; the wipe rises bottom → top over 12 frames with no leftovers; subtitle appears only on the beach. ffmpeg scene scan (> 0.25): no hard cuts.
+
+**Not verified:** not watched/heard at full speed. With power4.out each panel is visually ~90 % in about 0.12 s before its nominal landing, so it may read as arriving just before its word rather than on it. Whether 0.32 s slides with three pops in 1.2 s feel snappy or busy. Word times are the TTS alignment, not checked against the waveform. Music not listened to at the new brand time (28.33 s).
+
+**Weakest shot:** the 0.39 s between Dino's pop settling and the wipe (16.12–16.51): only drift + tilts while she finishes "sami."; if it still feels like waiting, next: start the wipe at line end (sleep = L.e − 0.05) or drop v05b gap to 0.3.
+
+**Edit points:** `config.js` cues `dive` / `diveD`, `panelD`, `cards` (word − panelD + 0.04, 0.34 spacing), `ticks` (+0.02), `sleep` (line end + 0.12) / `sleepD`, `capSleep`; vo `v05b.gap`; film.js section 3 (slide ease, pop duration, `#M` drift, wipe).
+
 ## v9 · Round 7 · 2026-11-30 · renders/v8.mp4 → renders/v9.mp4
 
 **Your note** (on v8): "\"Klijenti zakazu sami\" as she is saying that the scenes pop in, she finishes sentence new scene"

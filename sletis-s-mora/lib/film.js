@@ -542,17 +542,17 @@
     c.cards.forEach((t, i) => {
       const id = ["mz", "ad", "dn"][i], tk = c.ticks[i], dir = i % 2 ? -1 : 1;
       gsap.set(`#m${i}`, { x: 1080 * dir });
-      tl.fromTo(`#m${i}`, { x: 1080 * dir }, { x: 0, duration: PD, ease: "power3.out", immediateRender: false }, t);
-      if (i) tl.fromTo(`#ms${i - 1}`, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, t + PD - 0.15);
+      tl.fromTo(`#m${i}`, { x: 1080 * dir }, { x: 0, duration: PD, ease: "power4.out", immediateRender: false }, t);   // v10: short, punchy ease-out (panelD 0.32)
+      if (i) tl.fromTo(`#ms${i - 1}`, { opacity: 0 }, { opacity: 1, duration: 0.12, immediateRender: false }, t + PD - 0.12);
       // the phone hand gives a small nudge as he confirms (hand + phone move as one group)
       tl.fromTo(`#mh${i}`, { y: 0 }, { y: -8, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, tk - 0.14);
-      tl.fromTo(`#zn${i}`, { opacity: 0, scale: 0.7, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.7)", immediateRender: false }, tk);
+      tl.fromTo(`#zn${i}`, { opacity: 0, scale: 0.7, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.7)", immediateRender: false }, tk);
       // life: the head tilts a touch about the neck (the whole head group, face parts move with it)
       const hy = i === 1 ? 170 : 190;
-      const reps = Math.ceil((c.sleep + c.sleepD - t) / 0.55);   // v9: keeps tilting through the hold until the wipe is done
+      const reps = Math.ceil((c.sleep + c.sleepD - t) / 0.55);   // keeps tilting until the wipe is done
       tl.fromTo(`#${id}-head`, { rotation: -1.5, svgOrigin: `330 ${hy + 140}` }, { rotation: 1.5, svgOrigin: `330 ${hy + 140}`, duration: 0.55, repeat: reps, yoyo: true, ease: "sine.inOut", immediateRender: false }, t);
     });
-    // v9 hold: the whole 3-panel frame drifts gently closer from the first slide until the wipe (one slow eased move, never static)
+    // the whole 3-panel frame drifts gently closer from the first slide until the wipe (one eased move, never static; v10: no hold)
     tl.fromTo("#M", { scale: 1 }, { scale: 1.035, transformOrigin: "50% 50%", duration: c.sleep + c.sleepD - c.cards[0], ease: "sine.inOut", immediateRender: false }, c.cards[0]);
     tl.fromTo("#mcap", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, c.mcap);
     // back to the beach, wide: the black wipes up, Kenan is asleep and the phone lights up unanswered on the towel
@@ -561,7 +561,7 @@
     at("#rph-host", { rotation: YAW, x: 0 }, s0); at("#rphone", { x: 0, y: 0, scale: PH }, s0); at("#rpsh", { opacity: 1 }, s0); at("#rpglow", { opacity: 0.45 }, s0);
     at(["#rtowel", "#rpshadow"], { rotationX: TILT }, s0); at("#towel", { rotation: TYAW }, s0); at(["#rpsh", "#rpglow"], { rotation: YAW }, s0);
     at("#rpsh", { y: 46 }, s0); at("#r-svg2", { x: 0 }, s0);
-    // v9: softer, slower wipe (sleepD, sine.inOut) that starts only after the hold
+    // v10: the wipe starts as soon as she finishes the line (sleepD 0.4, sine.inOut: quick but smooth)
     tl.to("#M", { clipPath: "inset(0px 0px 1920px 0px)", duration: c.sleepD, ease: "sine.inOut" }, c.sleep);
     at("#M", { autoAlpha: 0 }, c.sleep + c.sleepD + 0.03);
     tl.fromTo("#Rs", { scale: 1.0, x: 0, y: 0 }, { scale: 1.1, x: 540 * (1 - 1.1), y: 1150 * (1 - 1.1), duration: 5, ease: "sine.inOut", immediateRender: false }, c.sleep);
