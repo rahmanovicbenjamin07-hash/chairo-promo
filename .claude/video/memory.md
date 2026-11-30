@@ -5,6 +5,9 @@ If this file conflicts with the playbook's reference files, this file wins.
 
 ## Never do (user dislikes)
 <!-- YYYY-MM-DD: what — context -->
+- 2026-11-30: highlights that are blurry blobs with rough, visible gradient edges (v6) or a static outline ring around the item (v7). Highlight = a thin white gradient line that sweeps quickly left → right across the item, well-faded soft ends, small, clipped to the radius, clean — koliko-je-fade.
+- 2026-11-30: "end at 0:30 / cut the last seconds" answered with a rebuild that removed the brand close and Chairo logos. A trim request = trim the approved render with ffmpeg (short audio fade); never rebuild or touch other scenes — koliko-je-fade v14.
+- 2026-11-30: SFX meant as a transition button (tape-stop on a release) mixed so quietly it barely registers. A button effect must be clearly audible over the bed — koliko-je-fade v7.
 - 2026-11-28: anatomically wrong hands (left-hand fingers on a right forearm, two right arms). Decide which hand holds what, then draw thumb, finger wrap and forearm direction to match, in every framing — poziv.
 - 2026-11-28: a zoomed-in phone pushed up against the top edge (header cut, action low) — the eye goes to the top and gets lost. Full phone in frame with margin, the active rows near the frame centre — poziv.
 - 2026-11-28: a single leftover frame of the old scene after a cut (1-frame flash), ghosting/double exposures, a phone frame drawn over the fingers holding it, face parts (eyes, glasses, hair) not moving with the head, an object switching render/look before it animates — all read as glitches. Audit every frame before showing a render — poziv.
@@ -31,7 +34,18 @@ If this file conflicts with the playbook's reference files, this file wins.
 - 2026-11-29: a big title that says something different from the voice — on-screen hook type must be the spoken words, word for word (sletis-s-mora).
 - 2026-11-29: a phone standing upright on a towel/flat surface; hard insta-cuts that start the next scene before the current one finishes; repeating the same line 3× ("Novi termin" ×3 → "Novi termin. I opet. I opet.") — sletis-s-mora v1.
 
+- 2026-11-30: a phone lying on a surface drawn with fake perspective (stretched/skewed device, "just plain bad") — keep props in the scene's flat style, small and simple, correct proportions; objects (hats etc.) must never pass through a head — sletis-s-mora v4.
+
+- 2026-11-30: camera zooming into a phone with a roll + snap/match cut ("I get so lost and overwhelmed") — transitions must be calm and easy to follow: gentle push, same-place action, or a soft dissolve; never roll/zoom-through — sletis-s-mora v5.
+- 2026-11-30: overlapping client voices all at the same volume — mix them at different levels/placements (one lead loud, others quieter/further) — sletis-s-mora v5.
+
+- 2026-11-30: phone frames drawn with several stacked rims/outlines ("multiple borders, looks weird") — one clean bezel; and a phone "popping out" of the scene (lifting/turning/growing over a blurred bg) — sletis-s-mora v7.
+
+- 2026-11-30: a scene that keeps waiting after the line is done (holds/pauses after the voice) — fast pace: the scene unravels WHILE the voice speaks (one element per word) and the next scene starts as soon as the line ends — sletis-s-mora v9 (a 1.4 s hold was a misread of "scenes pop in as she talks").
+
+- 2026-11-30: ambience (sea waves) loud enough to mask the narrator — keep beds well under the voice and duck them on every line — sletis-s-mora v11.
 ## Keep doing (user likes)
+- 2026-11-30: camera pushing down into a phone lying on a surface (top-down, towel/table visible around it) to watch notifications arrive — without roll — sletis-s-mora v4.
 <!-- YYYY-MM-DD: what — context -->
 - 2026-11-29: hooks open with FRIZER as the first word ("FRIZER NA MORU. / A KLIJENTI OPET ZOVU.") so barbers self-identify in the first second; big type slams in in sync with the voice — sletis-s-mora.
 - 2026-11-29: full-screen illustrated scenes for client moments (each client in their own place, scene pushes in over the last after they book) beat small cards on black — sletis-s-mora v3.
@@ -86,7 +100,7 @@ Use these directly; don't search for them again. Paths are relative to the repo 
 - `_template/lib/screens.js` — client screens: lock, booking flow (barber → day → time drums), "Zakazano", portraits `kenan/long/curly/short`.
 - `_template/lib/people.js` — illustrated people (also in `stalni/`, `zakazivanje/`, `pomjeranje*/`).
 - `_template/lib/film.js` — whole film on one paused GSAP timeline, timed from `timing.js`.
-- `_template/lib/cta.js` — **the end CTA + brand close, one component**: `cta: { mode: "comment" | "dm" }` in config.js; `ChairoCTA.vo / cues / mount / animate` (README §4b). Kicker, comment pill or DM thread, typed FRIZER, big 3D FRIZER, yellow chip, sender-pill stream, logo draw. Shared CTA voice (ElevenLabs v3, Katie): `_template/assets/vo/cta/cta-ask.mp3` ("Hoćeš li je za svoj salon?"), `cta-comment.mp3` ("Napiši frizer u komentar… i dobij je besplatno!") + Scribe `.json`; `cta-dm.mp3` not recorded yet (prompt in README §4b). `new-video.sh` copies them.
+- `_template/lib/cta.js` — **the end CTA + brand close, one component**: `cta: { mode: "comment" | "dm" }` in config.js; `ChairoCTA.vo / cues / mount / animate` (README §4b). Kicker, comment pill or DM thread, typed FRIZER, big 3D FRIZER, yellow chip, sender-pill stream, logo draw. Shared CTA voice (ElevenLabs v3, Katie): `_template/assets/vo/cta/cta-ask.mp3` ("Hoćeš li je za svoj salon?"), `cta-comment.mp3` ("Napiši frizer u komentar… i dobij je besplatno!") + Scribe `.json`; `cta-dm.mp3` ("Pošalji nam frizer u DM… i dobij je besplatno!", from koliko-je-fade v07). `new-video.sh` copies them.
 - `_template/tools/` — `build.mjs` (VO + timing + synthesized music), `transcribe.mjs` (`--free` local Whisper, else ElevenLabs Scribe), `tts.py` (edge-tts), `voice-change.mjs`, `final.mjs` (mux + loudness), `env.mjs` (reads root `.env`).
 - `_template/assets/sfx/` — click-soft, haptic, buzz, chime, notification, pop, tick, thud, whoosh-short, riser, sparkle, impact-bass-1, flip, tear, scratch, scrape, clipper, key-press, room-night, shop-ambience. More in `kosa-raste/assets/sfx` and `chairo-307/assets/sfx`.
 
