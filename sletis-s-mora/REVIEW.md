@@ -3,6 +3,21 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## v7 · 2026-11-30 · renders/v6.mp4 → renders/v7.mp4 (internal check, before the owner saw v6)
+
+**Note** (orchestrator, v6 at 3.25 s): the dissolve showed two half-transparent Kenans (lying + sitting) plus a ghosted lounger/towel, which reads as a glitch. Never cross-fade the two Kenans over each other.
+
+**Changed:**
+- The beach no longer fades at all. Relaxed Kenan, his lounger, the towel and the towel phone are now one character layer (`#r-fig` + `#rtw` + `#rphone`). Stressed Kenan and his lounger are `#s-fig`. The umbrella and beach stay outside both layers.
+- Swap, in sequence: the relaxed layer fades out with a 14 px sink (3.12–3.30 s, 0.18 s, power2.in). Then R is hidden and S is shown, which is invisible because S's beach and umbrella are the same drawing under the same push. Then stressed Kenan fades and pops in from 0.96 (3.30–3.55 s, 0.25 s, power2.out). The first bubble ("Kenane, ima li šta u petak?") lands at 3.40 s, as he appears.
+- The gentle push (1 → 1.1) is unchanged. Cues: `xfade` (swap start), `outD` 0.18, `inD` 0.25.
+
+**Measured:** build 32.34 s; check 0 errors, 0 warnings. `renders/v7-raw.mp4` → `renders/v7.mp4` (same re-encode): 32.37 s · 7.7 MB · −14.2 LUFS / −1.4 dBTP. Every frame 2.8–3.8 s (30 fps strip): the two figures never appear together. Kenan fades to ~30 % at 3.27 s, then 1–2 frames show the empty beach (the new figure under ~5 %), then stressed Kenan fades in. The background is solid throughout. Scene scan (>0.2): no cuts.
+
+**Not verified:** not watched at full speed. The ~1–2 frames of empty beach between the two figures could read as a blink; if so, overlap the fades by one frame (both still under 10 %).
+
+**Edit points:** `config.js cues` `xfade / outD / inD`; layers `#r-fig` / `#s-fig` (film.js R and S sections); swap tweens in film.js section 0 (out) and section 1 (in).
+
 ## v6 · Round 5 · 2026-11-30 · renders/v5.mp4 → renders/v6.mp4
 
 **Your notes** (on v5):

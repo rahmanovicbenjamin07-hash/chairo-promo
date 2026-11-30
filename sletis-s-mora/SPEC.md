@@ -31,7 +31,7 @@ OBJECTS:
 - Hook type (two punches), subtitle box, FRIZER CTA (pill, big 3D FRIZER, chip, comment stream), brand close.
 
 MOTION:
-- Cuts on voice beats, never before a beat has finished; wipes (clip-path) between worlds. Hook → pile-up (v6) = no cut, no roll: the type lifts, one slow push toward Kenan (1 → 1.1, 2.2 s, sine.inOut, shared by R and S), he lifts his head and pushes his sunglasses up, and the same beach (S uses R's umbrella spot) dissolves in 0.55 s into him sitting up with the phone at his ear; the push eases back to 1 inside the split move. Split frame = R slides in from above, S compresses below in one 0.55 s move. Top half grows to full frame while the towel phone lifts, turns upright and grows to the centre (1.0 s, power2.inOut), beach blurs (9 px) + darkens (55 %) behind it. Pushes → a soft 0.5 s fade to black (the phone drifts 5 % closer) → the 3-panel clients. No camera rolls, whips or zoom-throughs anywhere.
+- Cuts on voice beats, never before a beat has finished; wipes (clip-path) between worlds. Hook → pile-up (v6) = no cut, no roll: the type lifts, one slow push toward Kenan (1 → 1.1, 2.2 s, sine.inOut, shared by R and S), he lifts his head and pushes his sunglasses up, then (v7) only the character layer swaps over a solid, identical beach: relaxed Kenan + lounger + towel fade out with a tiny sink (0.18 s), then stressed Kenan with the phone at his ear fades/pops in from 0.96 (0.25 s), never both at once; the push eases back to 1 inside the split move. Split frame = R slides in from above, S compresses below in one 0.55 s move. Top half grows to full frame while the towel phone lifts, turns upright and grows to the centre (1.0 s, power2.inOut), beach blurs (9 px) + darkens (55 %) behind it. Pushes → a soft 0.5 s fade to black (the phone drifts 5 % closer) → the 3-panel clients. No camera rolls, whips or zoom-throughs anywhere.
 - Everything eased (no linear/stepped), nothing static: waves, clouds, umbrella, breathing, phone buzz, bobbing clients.
 - Pushes land one per cue ("Novi termin." "I opet." "I opet."); older cards slide down; the device bumps (frame, not content). Client scenes (v3) push in from the right one over the other (0.44 s, power3.inOut, ~0.65 s apart; the previous drifts 320 px left under it); tap ripple on "Zakaži" right after each lands, "Zakazano" covers the screen at once (no crossfade), the last holds ~0.6 s before the wipe to the beach.
 - Raspored: header first, rows land, white stripe cascades down the rows, week chips flip.
@@ -39,7 +39,7 @@ MOTION:
 SHOTS (by voice line):
   v01a  frame 0 full light: beach, Kenan relaxed, phone flat + dark on the towel, "FRIZER NA MORU." up  ·  NAR
   v01b  "A KLIJENTI" / "OPET ZOVU." slam in on their words, the phone lights up with the call and buzzes (arcs)  ·  NAR + haptic
-  move  gentle push toward Kenan, he looks up + shades off, soft dissolve to him on the phone (same beach)  ·  no whoosh
+  move  gentle push toward Kenan, he looks up + shades off, relaxed figure fades out → stressed figure pops in (beach stays solid)  ·  no whoosh
   q1–q5  each client voice pops a bubble/call; mouth talks, head jitters, sweat  ·  overlapping voices
   v02  sunset fades in, still on the phone  ·  NAR
   v03  the SPLIT (no labels): top relaxed + two pushes float big, bottom stressed  ·  whoosh

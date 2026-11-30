@@ -16,7 +16,7 @@ window.Z = {
 
   /* ---------- 2. the script (readable copy in NARACIJA.md; keep identical) ----------
      v2: the hook is two lines (v01a/v01b) so each big-type punch has its own cue. q1..q5 overlap with `at` (absolute start, s):
-     they start right after the hook line ends (~2.74 s) as the beach dissolves to Kenan on the phone; v02 cuts through with a negative gap.
+     they start right after the hook line ends (~2.74 s) as Kenan swaps to sitting up on the phone; v02 cuts through with a negative gap.
      v6 (owner: "they should be in different volumes, some louder, some quieter"): a real pile-up, not five equal voices. q1 is the lead
      (loudest, near the centre, q2 enters a bit later so "Kenane, ima li šta u petak?" reads); q2/q3 medium, left/right; q4/q5 quiet, wide and
      dull (lp = one-pole low-pass in Hz, build.mjs), like voices further away. The real takes (snimak/tts/q1.mp3 …) keep these settings. v04/v05/v06 are split into short lines
@@ -61,9 +61,10 @@ window.Z = {
     // dissolves (0.55 s) into him sitting up with the phone at his ear; the push keeps going through the dissolve
     c.hookOut = L.e("v01b") + 0.08;
     c.wake = c.hookOut; c.camIn = c.hookOut; c.camD = 2.2;
-    c.xfade = c.hookOut + 0.15; c.xfadeD = 0.55;
+    // v7 (no double exposure): the beach stays solid; the relaxed figure fades out (outD), THEN the stressed one fades/pops in (inD)
+    c.xfade = c.hookOut + 0.3; c.outD = 0.18; c.inD = 0.25; c.xfadeD = c.outD + c.inD;
     c.stress = c.xfade;
-    c.qs = Q.map((id) => L.s(id) + 0.04); c.qs[0] = Math.max(c.qs[0], c.xfade + c.xfadeD - 0.2);   // the first bubble waits for the dissolve
+    c.qs = Q.map((id) => L.s(id) + 0.04); c.qs[0] = Math.max(c.qs[0], c.xfade + c.xfadeD - 0.15);   // the first bubble lands as he appears
     c.sunset = L.s("v02") - 0.1; c.sunsetD = Math.max(1.2, L.e("v02") - L.s("v02") - 0.2);
     // 3. the split frame: top relaxed + Chairo, bottom stressed
     c.splitIn = L.s("v03") - 0.15; c.splitD = 0.55;

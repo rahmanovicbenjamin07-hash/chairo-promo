@@ -78,7 +78,8 @@
     // v4: two layers: the beach (r-svg), then the towel spread on the sand (#rtw, DOM, 3D-tilted with the phone's plane),
     // then the umbrella, lounger and Kenan (r-svg2) standing ON the towel, then the flat phone lying on the towel by the lounger's foot end
     $("#r-svg").innerHTML = beach("r", 340);
-    let s = `<ellipse cx="420" cy="1335" rx="360" ry="34" fill="#3C140A" opacity=".1"/>` + umbrella("r", 340);
+    // v7: everything but the umbrella lives in #r-fig, so the hook swap can fade the character out while the beach stays solid
+    let s = umbrella("r", 340) + `<g id="r-fig"><ellipse cx="420" cy="1335" rx="360" ry="34" fill="#3C140A" opacity=".1"/>`;
     // lounger: wooden legs, frame, striped cushions (backrest raised on the left)
     s += `<path d="M300 1285 L270 1350 M700 1285 L730 1350 M470 1285 L470 1350" stroke="#7A5236" stroke-width="14" stroke-linecap="round"/>
       <path d="M330 1250 L150 1010" stroke="#7A5236" stroke-width="22" stroke-linecap="round"/>
@@ -110,13 +111,13 @@
     // vibration arcs around the phone
     s += `<g id="r-vib" opacity="0" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"><path d="M780 1226 q-12 24 0 48 M760 1214 q-22 36 0 72 M940 1226 q12 24 0 48 M960 1214 q22 36 0 72"/></g>`;
     s += `<g id="r-zzz" opacity="0" fill="#fff" stroke="#141414" stroke-opacity=".35" stroke-width="3" font-family="Plus Jakarta Sans" font-weight="800"><text x="236" y="900" font-size="64">z</text><text x="290" y="840" font-size="50">z</text><text x="330" y="790" font-size="38">z</text></g>`;
-    $("#r-svg2").innerHTML = s;
+    $("#r-svg2").innerHTML = s + `</g>`;
   }
 
   /* ---------- S: the stressed side ---------- */
   {
     let s = beach("s", 340) + umbrella("s", 340);   // v6: same umbrella spot as R, so the dissolve R → S keeps the same beach
-    s += `<rect id="s-warm" width="1080" height="1920" fill="#FF8A3D" opacity="0"/>`;
+    s += `<rect id="s-warm" width="1080" height="1920" fill="#FF8A3D" opacity="0"/><g id="s-fig">`;   // v7: the character layer (swapped in on the hook)
     s += `<ellipse cx="540" cy="1400" rx="460" ry="40" fill="#000" opacity=".1"/>`;
     // lounger seen from the side: he sits on its seat, backrest behind him
     s += `<path d="M300 1340 L270 1420 M820 1340 L850 1420" stroke="#7A5236" stroke-width="14" stroke-linecap="round"/>
@@ -151,7 +152,7 @@
     const handFh = `<g id="ks-fh"><path d="M640 834 C690 834 704 896 690 944 C676 970 640 964 626 936 L618 862 C620 846 628 836 640 834 Z" fill="${sd}"/>
       ${fing(640, 846, 548, 840, 23)}${fing(642, 868, 540, 866, 24)}${fing(642, 890, 546, 892, 23)}${fing(640, 910, 566, 914, 20)}
       ${capsule(650, 912, 632, 962, 26, sl)}</g>`;
-    s += `<g id="ks-hg">${face}${phoneEar}${handFh}</g>`;
+    s += `<g id="ks-hg">${face}${phoneEar}${handFh}</g></g>`;
     $("#s-svg").innerHTML = s;
     gsap.set("#ks-hg", { svgOrigin: "540 1060" });
     gsap.set("#ks-mo", { svgOrigin: "0 68", scaleY: 0.3 });
@@ -440,9 +441,13 @@
     tl.fromTo(["#R", "#S"], { scale: 1 }, { scale: PUSH_K, duration: c.camD, ease: "sine.inOut", immediateRender: false }, c.camIn);
     tl.to("#kr-hg", { rotation: 6, svgOrigin: "200 1060", duration: 0.5, ease: "power2.out" }, c.wake);
     tl.to("#kr-gl", { y: -44, opacity: 0, duration: 0.4, ease: "power2.out" }, c.wake + 0.05);
-    at("#R", { autoAlpha: 0 }, c.xfade + c.xfadeD + 0.02);
+    // v7 (no double exposure): the beach never fades. Only the character layer swaps, one after the other: relaxed Kenan + lounger + towel + phone
+    // fade out with a tiny sink, then (S's beach is identical, so R → S is invisible) stressed Kenan pops in from 0.96 (section 1)
+    tl.to(["#r-fig", "#rtw", "#rphone"], { opacity: 0, y: 14, duration: c.outD, ease: "power2.in" }, c.xfade);
+    at("#R", { autoAlpha: 0 }, c.xfade + c.outD);
     // reset R (hidden) for the split: relaxed again, phone flat on the towel, lock screen
-    const r0 = c.xfade + c.xfadeD + 0.06;
+    const r0 = c.xfade + c.outD + 0.04;
+    at(["#r-fig", "#rtw", "#rphone"], { opacity: 1, y: 0 }, r0);
     at("#rph-host", { rotation: YAW, x: 0 }, r0); at("#rpglow", { opacity: 0.45 }, r0);
     at("#kr-hg", { rotation: 0, svgOrigin: "200 1060" }, r0); at("#kr-gl", { y: 0, opacity: 1 }, r0);
     at("#L-lock", { opacity: 1 }, r0); at("#L-call", { opacity: 0 }, r0);
@@ -451,7 +456,9 @@
   /* ---- 1. the pile-up: stressed Kenan answering; each client voice pops a call / message ---- */
   {
     // v6: a soft dissolve over the same beach (S has R's umbrella spot); the shared push (section 0) keeps drifting in through it
-    tl.fromTo("#S", { autoAlpha: 0 }, { autoAlpha: 1, duration: c.xfadeD, ease: "sine.inOut", immediateRender: false }, c.xfade);
+    at("#S", { autoAlpha: 1 }, c.xfade + c.outD);   // v7: S's beach = R's beach (same drawing, same push): an invisible swap; only the figure fades in
+    gsap.set("#s-fig", { svgOrigin: "540 1420" });
+    tl.fromTo("#s-fig", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: c.inD, ease: "power2.out", immediateRender: false }, c.xfade + c.outD);
     c.qs.forEach((t, i) => {
       const el = `#bb${i}`;
       tl.fromTo(el, { opacity: 0, scale: 0.55, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.6)", immediateRender: false }, t);
