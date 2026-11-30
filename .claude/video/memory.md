@@ -72,7 +72,7 @@ Use these directly; don't search for them again. Paths are relative to the repo 
 
 **Fonts** — `_template/assets/fonts/`: Plus Jakarta Sans 400–800 and Inter 400–700, woff2, latin + latin-ext (load latin-ext with `unicode-range: U+0100-02AF` for č/ć/š/ž/đ). Instrument Serif (400 + italic) in `dm-deleted-vo-b/assets/fonts/`.
 
-**Logo** — Chairo chair: inline SVG `#e-logo` in `_template/index.html` (5 stroke paths, viewBox `232 262 560 500`, stroke-width 45, round caps, cream stroke). Stroke-by-stroke draw animation in `_template/lib/film.js` (end card section). Older standalone end cards: `*/compositions/endcard.html` (e.g. `kosa-raste/compositions/endcard.html`).
+**Logo** — Chairo chair: 5 stroke paths, viewBox `232 262 560 500`, stroke-width 45, round caps, cream stroke: `ChairoCTA.CHAIR` / `ChairoCTA.chairSvg(size, color, sw)` in `_template/lib/cta.js` (also inline as `#e-logo` in older films' `index.html`). Stroke-by-stroke draw (no round-cap dot on the first frame) in `_template/lib/cta.js` → brand close. Older standalone end cards: `*/compositions/endcard.html` (e.g. `kosa-raste/compositions/endcard.html`).
 
 **Design / frames (app screens source of truth)**
 - `Dizajn.dc.html` — design board v1, whole app (7 sections: 1 Klijent — zakazivanje, 2 Prekidač klijent ⇄ salon, 3 Salon — svaki dan, 4 Salon — analitika, 5 Profil, 6 Profil — uređivanje i nalog, 7 Početna kad nema termina). Uses `{{g1}} {{g2}} {{cr}} {{acc}} {{onacc}}` tokens resolved by its script at the bottom.
@@ -86,6 +86,7 @@ Use these directly; don't search for them again. Paths are relative to the repo 
 - `_template/lib/screens.js` — client screens: lock, booking flow (barber → day → time drums), "Zakazano", portraits `kenan/long/curly/short`.
 - `_template/lib/people.js` — illustrated people (also in `stalni/`, `zakazivanje/`, `pomjeranje*/`).
 - `_template/lib/film.js` — whole film on one paused GSAP timeline, timed from `timing.js`.
+- `_template/lib/cta.js` — **the end CTA + brand close, one component**: `cta: { mode: "comment" | "dm" }` in config.js; `ChairoCTA.vo / cues / mount / animate` (README §4b). Kicker, comment pill or DM thread, typed FRIZER, big 3D FRIZER, yellow chip, sender-pill stream, logo draw. Shared CTA voice (ElevenLabs v3, Katie): `_template/assets/vo/cta/cta-ask.mp3` ("Hoćeš li je za svoj salon?"), `cta-comment.mp3` ("Napiši frizer u komentar… i dobij je besplatno!") + Scribe `.json`; `cta-dm.mp3` not recorded yet (prompt in README §4b). `new-video.sh` copies them.
 - `_template/tools/` — `build.mjs` (VO + timing + synthesized music), `transcribe.mjs` (`--free` local Whisper, else ElevenLabs Scribe), `tts.py` (edge-tts), `voice-change.mjs`, `final.mjs` (mux + loudness), `env.mjs` (reads root `.env`).
 - `_template/assets/sfx/` — click-soft, haptic, buzz, chime, notification, pop, tick, thud, whoosh-short, riser, sparkle, impact-bass-1, flip, tear, scratch, scrape, clipper, key-press, room-night, shop-ambience. More in `kosa-raste/assets/sfx` and `chairo-307/assets/sfx`.
 

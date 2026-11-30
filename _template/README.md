@@ -163,6 +163,53 @@ If that gets annoying, an ElevenLabs API key in `.env` lets `node tools/transcri
 Scribe, which was spot on. It costs a few cents a run.
 (`tools/voice-change.mjs` still does a Voice Changer swap from the command line, but see above: not for Bosnian.)
 
+## 4b. End CTA (lib/cta.js)
+
+Every film ends the same way, so it is one component: dark ground → kicker **"Besplatno / za tvoj salon"** →
+FRIZER typed (a comment pill, or a DM thread with "Chairo") → big 3D **FRIZER** with the two lines and the yellow
+**"besplatno za tvoj salon"** chip → a stream of people who sent it floating up behind (social proof) → it lifts away →
+the chair draws itself stroke by stroke, "Chairo", two lines, `chairo.app`. Every time comes from the CTA voice lines.
+
+**Switch the mode** with one field in `config.js`:
+```js
+cta: { mode: "comment", ask: true, closeLines: ["Šišaj.", "Ne dopisuj se."] },   // or mode: "dm"
+```
+| mode | voice line | on screen |
+|---|---|---|
+| `comment` | "Napiši frizer u komentar… i dobij je besplatno!" (`assets/vo/cta/cta-comment.mp3`) | "Dodaj komentar…" pill → FRIZER → "Napiši / FRIZER / u komentar" |
+| `dm` | "Pošalji nam frizer u DM… i dobij je besplatno!" (`assets/vo/cta/cta-dm.mp3`) | DM thread "Chairo", "Poruka…" → sent bubble + "Poslano" → "Pošalji nam / FRIZER / u DM" |
+
+`ask: true` puts "Hoćeš li je za svoj salon?" (`cta-ask.mp3`) first. Other options: `names` / `words` (the stream),
+`lines: { l1, l2 }` (above / below FRIZER), `kicker`, `chip`, `bpm` (snap the close to the beat), `hold` (min seconds after the last word),
+`word`, `url`, `zIndex`. The defaults are the copy from poziv / sletis-s-mora / koliko-je-fade; don't invent new UI copy.
+
+**The voice is shared**: the owner's final ElevenLabs v3 takes (narrator **Katie**) live in `assets/vo/cta/` with their Scribe
+word times (`<name>.json`), and `./new-video.sh` copies them into every new film. The lines carry `file:`, so
+`tools/build.mjs` places them from those files in **every** voice mode (edge / ElevenLabs / recordings); the rest of the film
+can stay a stand-in. A line whose file doesn't exist yet is spoken by the stand-in voice in TTS modes (the build says so).
+
+**The DM line has no recording yet.** Make it on elevenlabs.io → Text to Speech → *Eleven v3*, voice **Katie**, 3–4 takes, keep the best:
+```
+[excited] Pošalji nam frizer u DM... [emphatic] [joyful] i dobij je besplatno!
+```
+Save it as `_template/assets/vo/cta/cta-dm.mp3`, run `node tools/transcribe.mjs assets/vo/cta/cta-dm.mp3` (Scribe) from `_template/`,
+commit both, and copy them into any DM film's `assets/vo/cta/`. If the take says "DM" and the script says "di-em", the build still
+matches (letter by letter); the send lands on that word.
+
+**API** (`lib/cta.js`, loaded before `config.js` in `index.html`; `build.mjs` loads it too):
+```js
+// config.js
+window.Z.vo.push(...window.ChairoCTA.vo(window.Z.cta));                          // the CTA lines (ids ctaAsk, ctaLine), last
+cues: (L) => { …; Object.assign(c, window.ChairoCTA.cues(L, window.Z.cta, { start: L.e("v04") + 0.15 })); return c; }
+//   → cta, ctaFree, ctaIn, ctaKeys[], ctaPost, ctaFinal, ctaChip, brand, endIn, endLogo, endWord, endLines, endLine2, endUrl,
+//     filmEnd (build.mjs sets the film length from it, so endHold / endSeconds stay 0). start = when the dark comes down.
+// lib/film.js
+ChairoCTA.mount($("#root"), Z.cta);   // injects its DOM + CSS (ids/classes prefixed cc-, brand colours from window.CHAIRO)
+ChairoCTA.animate(tl, c, Z.cta);      // adds everything to the film's one paused timeline
+```
+Sounds hang off its cues in `config.js` (`cta` whoosh, `ctaKeys` key presses, `ctaPost` pop, `endWord` chime). The scene before it
+can end at `c.ctaFree` (the dark is fully down by then). The CTA runs ~9–10 s after its first line, so `maxLength` is 40.
+
 ---
 
 ## 5. House rules (learned from earlier films; add to these)
@@ -200,7 +247,7 @@ Scribe, which was spot on. It costs a few cents a run.
 
 **Brand**
 - Ink `#141414`, deep `#0b0b0b`, cream `#F2EFE6`, accent `#515151`. Plus Jakarta Sans 600–800, tight tracking.
-- End card: dark, the chair logo draws itself stroke by stroke, "Chairo", two short lines, `chairo.app`.
+- End: the CTA (§4b, `lib/cta.js`): FRIZER + floating pills of the people who sent it, then dark, the chair logo draws itself stroke by stroke, "Chairo", two short lines, `chairo.app`. The logo draw always closes.
 - Generic messenger only (no WhatsApp/Viber/iMessage look). No logo in a corner. No emoji in titles.
 
 ---
@@ -227,12 +274,13 @@ lib/film.js      the whole film on one paused GSAP timeline, timed from timing.j
 lib/iphone.js    iPhone 16 Pro frame: IPhone.create(host, {time, battery}); scale ph.root with GSAP only
 lib/screens.js   stock Chairo client screens (lock, booking flow, Zakazano) + portraits
 lib/people.js    illustrated faces (People.face) used in stalni/pomjeranje
+lib/cta.js       the end CTA + brand close (comment | dm), §4b
 tools/build.mjs  voice → timing.js → mix.wav (+ stems) → index.html
 tools/final.mjs  newest render + the exact mix.wav → …-final.mp4, prints loudness (older CLIs rendered audio ~4 dB quiet)
 tools/tts.py, voice-change.mjs, transcribe.mjs, env.mjs   voice helpers (§4)
 assets/fonts     Plus Jakarta Sans + Inter (latin + latin-ext for č ć š ž đ)
 assets/sfx       the shared sound library (clicks, haptic, pops, whoosh, buzz, chime, page flip, ambiences…)
-assets/vo        GENERATED voice cache · assets/audio  GENERATED mix + stems · snimak/  your recordings
+assets/vo        GENERATED voice cache (+ assets/vo/cta/: the shared CTA voice, §4b) · assets/audio  GENERATED mix + stems · snimak/  your recordings
 ```
 
 **Commands**

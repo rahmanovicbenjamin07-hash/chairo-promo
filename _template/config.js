@@ -46,11 +46,18 @@ window.Z = {
     { id: "v03", gap: 0.45, say: "Chairo je tu da pomogne.", noCap: true },
     // ---- 3. the app: one selling point ----
     { id: "v04", gap: 0.35, say: "Klijent sam zakaže termin… | a ti ga samo vidiš u rasporedu.", noCap: true },
-    // ---- 4. end card: no voice ----
+    // ---- 4. the CTA lines are added below from lib/cta.js (ChairoCTA.vo): shared recordings in assets/vo/cta/ ----
   ],
-  maxLength: 30,  // the build fails if the film would run longer (seconds)
-  endHold: 0.6,   // pause after the last line before the end card
-  endSeconds: 4.2, // how long the end card stays (0 = no end card)
+  maxLength: 40,  // the build fails if the film would run longer (seconds); 30 s story + the CTA (owner OK past 30 for the CTA)
+  endHold: 0,     // the CTA sets the film length itself (cues.filmEnd = the brand close's last frame)
+  endSeconds: 0,
+
+  /* ---------- the end: CTA + brand close (lib/cta.js, README → "End CTA") ----------
+     mode   "comment": "Napiši frizer u komentar… i dobij je besplatno!" (comment pill)
+            "dm":      "Pošalji nam frizer u DM… i dobij je besplatno!" (DM thread; stand-in voice until assets/vo/cta/cta-dm.mp3 exists)
+     ask    true: "Hoćeš li je za svoj salon?" first · closeLines: the two lines under "Chairo" on the brand close
+     more:  names / words (the sender stream), lines { l1, l2 }, kicker, chip, bpm (snap the close to the beat), hold */
+  cta: { mode: "comment", ask: true, closeLines: ["Šišaj.", "Ne dopisuj se."] },
 
   /* ---------- 3. music ----------
      false                                  voice + sound effects only
@@ -74,12 +81,9 @@ window.Z = {
     c.tap = L.w("v04", "zakaže") - 0.05;
     c.rowIn = c.tap + 0.35;
     c.wave = L.w("v04", "rasporedu.") - 0.1; // the white stripe passes over the new row
-    // 4. end card
-    c.endIn = L.e("v04") + L.endHold;
-    c.endLogo = c.endIn + 0.15;
-    c.endLines = c.endIn + 1.0;
-    c.endLine2 = c.endIn + 1.4;
-    c.endUrl = c.endIn + 1.85;
+    // 4. CTA + brand close: all its cues come from the CTA voice lines (cta, ctaFree, ctaIn, ctaKeys, ctaPost, ctaFinal,
+    //    ctaChip, brand, endIn, endLogo, endWord, endLines, endLine2, endUrl, filmEnd); start = when the dark comes down
+    Object.assign(c, window.ChairoCTA.cues(L, window.Z.cta, { start: L.e("v04") + 0.15 }));
     return c;
   },
 
@@ -91,11 +95,15 @@ window.Z = {
     ["tap", "click-soft.mp3", 0, 0.7, 0.073], ["tap", "haptic.wav", 0, 0.5, 0],
     ["rowIn", "notification.mp3", 0, 0.3, 0.229],
     ["wave", "sparkle.mp3", 0, 0.25, 0.1],
+    // the CTA (lib/cta.js cues)
+    ["cta", "whoosh-short.mp3", 0.1, 0.3, 0.162],
+    ["ctaPost", "pop.mp3", 0, 0.35, 0.12],
+    ["endWord", "chime.mp3", 0, 0.42, 0.42],
   ],
   // looping room tone under a stretch: [file, from cue, to cue, volume]
   ambience: [["shop-ambience.mp3", "hookIn", "phoneIn", 0.24]],
   // one sound repeated at a list of cue times: [cue array name, file, volume, peak]
-  sfxLists: [["pings", "pop.mp3", 0.32, 0.12]],
+  sfxLists: [["pings", "pop.mp3", 0.32, 0.12], ["ctaKeys", "key-press.mp3", 0.3, 0]],
 
   /* ---------- 6. look + copy ---------- */
   colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", warm: "#AFC4A3" },
@@ -105,9 +113,10 @@ window.Z = {
     rows: [["09:00", "Haris", "Fade"], ["10:30", "Emir", "Brada"], ["13:00", "Adnan", "Fade + brada"]],
     newRow: ["17:30", "Mirza", "Fade · novi termin"],
   },
-  endCard: { word: "Chairo", lines: ["Šišaj.", "Ne dopisuj se."], url: "chairo.app", drawDuration: 1.0, drawStagger: 0.07 },
 
   // lib/screens.js reads window.CHAIRO when it loads (portrait() and the stock booking screens)
   booking: { appFont: "Plus Jakarta Sans", statusTime: "16:44", barbers: [], days: [], timesPick: [], done: { rows: [] } },
 };
+// the CTA voice lines go last (lib/cta.js is loaded before this file, in index.html and in tools/build.mjs)
+window.Z.vo.push(...window.ChairoCTA.vo(window.Z.cta));
 window.CHAIRO = { colors: { bg: "#141414", bgDeep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", black: "#000" }, booking: window.Z.booking };

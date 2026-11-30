@@ -7,7 +7,9 @@ slug="${1:?usage: ./new-video.sh <slug> [\"Name\"]}"
 name="${2:-$slug}"
 [ -e "$slug" ] && { echo "$slug/ already exists"; exit 1; }
 rsync -a --exclude .hyperframes --exclude renders --exclude snaps --exclude 'assets/vo/*' --exclude 'assets/audio/*' --exclude timing.js _template/ "$slug/"
-mkdir -p "$slug/renders" "$slug/snaps"
+mkdir -p "$slug/renders" "$slug/snaps" "$slug/assets/vo"
+# the shared CTA voice (lib/cta.js): Katie's v3 takes + word timings, used as vo lines by every film
+rsync -a _template/assets/vo/cta/ "$slug/assets/vo/cta/"
 today="$(date -u +%Y-%m-%dT%H:%M:%S.000Z)"
 sed -i '' "s/\"chairo-template\"/\"chairo-$slug\"/; s/\"Chairo Template\"/\"Chairo $name\"/; s/\"createdAt\": \"[^\"]*\"/\"createdAt\": \"$today\"/" "$slug/meta.json"
 sed -i '' "s/\"name\": \"chairo-template\"/\"name\": \"chairo-$slug\"/" "$slug/package.json"
