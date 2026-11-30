@@ -35,7 +35,7 @@ window.Z = {
     { id: "v04b", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
     { id: "v04c", who: "nar", gap: 0.12, say: "I opet.", noCap: true },
     { id: "v05a", who: "nar", gap: 0.12, say: "Klijenti zakažu sami.", noCap: true },
-    { id: "v05b", who: "nar", gap: 1.1, say: "Ti ne podigneš ni slušalicu.", capY: 1400, capAt: "capSleep" },
+    { id: "v05b", who: "nar", gap: 1.8, say: "Ti ne podigneš ni slušalicu.", capY: 1400, capAt: "capSleep" },
     { id: "v06a", who: "nar", gap: 0.08, say: "Vratiš se odmoran.", capAt: "capShop" },
     { id: "v06b", who: "nar", gap: 0.22, say: "A sedmica već puna.", noCap: true },
     { id: "v07", who: "nar", gap: 0.3, say: "Hoćeš li je za svoj salon?", noCap: true },
@@ -79,14 +79,19 @@ window.Z = {
     c.dive = L.e("v04c") - 0.42; c.diveD = 0.5;
     // v4 (owner mockup photo-143): a vertical 3-panel split; the panels slide into their slots top → middle → bottom with the voice,
     // a "Zakazano" card pops next to each client as his panel lands; all three hold together (~0.9 s after the last card) before the wipe
-    c.sleep = L.s("v05b") - 0.12;
+    // v9 (owner on v8: "as she is saying that the scenes pop in, she finishes sentence new scene"): the panels land on the words
+    // ("Klijenti" / "zakažu" / "sami", ≥ 0.5 s apart so each "Zakazano" pop reads), then all three HOLD ~1.3 s (slow drift, heads
+    // still tilting) and only then the black wipes softly (sleepD) to the sleep shot. The hold comes from the v05b gap (1.1 → 1.8 s).
+    c.sleep = L.s("v05b") - 0.12; c.sleepD = 0.62;
     c.panelD = 0.5;
-    { const a = c.dive + c.diveD - 0.12; c.cards = [a, a + 0.6, a + 1.2]; }
+    { const a = c.dive + c.diveD - 0.12, w = ["Klijenti", "zakažu", "sami"].map((x) => L.w("v05a", x) - 0.38);
+      c.cards = [Math.max(a, w[0])]; for (let i = 1; i < 3; i++) c.cards.push(Math.max(w[i], c.cards[i - 1] + 0.5)); }
     c.ticks = c.cards.map((t) => t + c.panelD + 0.06);   // "Zakazano" pops (+ the pop sound)
+    c.hold = c.sleep - (c.ticks[2] + 0.36);                   // how long all three sit together after the last pop has landed
     c.mcap = c.cards[1] + c.panelD;                           // "Klijenti zakažu sami." box on the middle panel
-    c.hat = c.sleep + 0.45;
+    c.hat = c.sleep + c.sleepD + 0.03;
     c.zzz = [c.hat + 0.35, c.hat + 1.15];
-    c.capSleep = c.sleep + 0.32; // the subtitle waits until the black has wiped off (never over the cards)
+    c.capSleep = c.sleep + 0.3;  // v9: the wipe has cleared the caption band (y 1400) by ~0.25 s into sleepD; the subtitle waits until the black has wiped off (never over the cards)
     // 6. back at the shop: Kenan walks in through the door toward us; then the full Raspored
     c.shop = L.s("v06a") - 0.12;
     c.door = c.shop + 0.12;

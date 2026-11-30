@@ -549,8 +549,11 @@
       tl.fromTo(`#zn${i}`, { opacity: 0, scale: 0.7, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.7)", immediateRender: false }, tk);
       // life: the head tilts a touch about the neck (the whole head group, face parts move with it)
       const hy = i === 1 ? 170 : 190;
-      tl.fromTo(`#${id}-head`, { rotation: -1.5, svgOrigin: `330 ${hy + 140}` }, { rotation: 1.5, svgOrigin: `330 ${hy + 140}`, duration: 0.55, repeat: 5, yoyo: true, ease: "sine.inOut", immediateRender: false }, t);
+      const reps = Math.ceil((c.sleep + c.sleepD - t) / 0.55);   // v9: keeps tilting through the hold until the wipe is done
+      tl.fromTo(`#${id}-head`, { rotation: -1.5, svgOrigin: `330 ${hy + 140}` }, { rotation: 1.5, svgOrigin: `330 ${hy + 140}`, duration: 0.55, repeat: reps, yoyo: true, ease: "sine.inOut", immediateRender: false }, t);
     });
+    // v9 hold: the whole 3-panel frame drifts gently closer from the first slide until the wipe (one slow eased move, never static)
+    tl.fromTo("#M", { scale: 1 }, { scale: 1.035, transformOrigin: "50% 50%", duration: c.sleep + c.sleepD - c.cards[0], ease: "sine.inOut", immediateRender: false }, c.cards[0]);
     tl.fromTo("#mcap", { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, c.mcap);
     // back to the beach, wide: the black wipes up, Kenan is asleep and the phone lights up unanswered on the towel
     const s0 = c.sleep - 0.05;
@@ -558,8 +561,9 @@
     at("#rph-host", { rotation: YAW, x: 0 }, s0); at("#rphone", { x: 0, y: 0, scale: PH }, s0); at("#rpsh", { opacity: 1 }, s0); at("#rpglow", { opacity: 0.45 }, s0);
     at(["#rtowel", "#rpshadow"], { rotationX: TILT }, s0); at("#towel", { rotation: TYAW }, s0); at(["#rpsh", "#rpglow"], { rotation: YAW }, s0);
     at("#rpsh", { y: 46 }, s0); at("#r-svg2", { x: 0 }, s0);
-    tl.to("#M", { clipPath: "inset(0px 0px 1920px 0px)", duration: 0.42, ease: "power3.inOut" }, c.sleep);
-    at("#M", { autoAlpha: 0 }, c.sleep + 0.45);
+    // v9: softer, slower wipe (sleepD, sine.inOut) that starts only after the hold
+    tl.to("#M", { clipPath: "inset(0px 0px 1920px 0px)", duration: c.sleepD, ease: "sine.inOut" }, c.sleep);
+    at("#M", { autoAlpha: 0 }, c.sleep + c.sleepD + 0.03);
     tl.fromTo("#Rs", { scale: 1.0, x: 0, y: 0 }, { scale: 1.1, x: 540 * (1 - 1.1), y: 1150 * (1 - 1.1), duration: 5, ease: "sine.inOut", immediateRender: false }, c.sleep);
     // v5 hat: opaque within 0.1 s while it is still well ABOVE the head (its brim starts 200 px over the quiff), then drops onto the face in one eased
     // move (head-local coords, so it can't drift off the head) and settles with a small squash; it is in front of every face part the whole way

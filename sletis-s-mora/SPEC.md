@@ -10,7 +10,7 @@ AUDIENCE:
 Barbers and salon owners in BiH on Instagram/TikTok. Bosnian (ijekavica, casual). Sound often off: hook box + subtitles on the story part; the app part speaks for itself.
 
 OUTPUT:
-HyperFrames, 1080 × 1920, 30 fps, ≤ 40 s (config maxLength 40; v1 = 30.67 s, v2 = 31.78 s; owner wants ~31–34 s, fast). All times from the voice (config.js → cues).
+HyperFrames, 1080 × 1920, 30 fps, ≤ 40 s (config maxLength 40; v1 = 30.67 s, v2 = 31.78 s, v8 = 32.34 s, v9 = 33.45 s; owner wants ~31–34 s, fast). All times from the voice (config.js → cues).
 
 ONE SELLING POINT:
 Automatic bookings while you're away: clients book in the app, the barber's phone shows the lock-screen push "Novi termin" (`Mirza: Fade, pet 23.10. u 17:00`),
@@ -31,7 +31,7 @@ OBJECTS:
 - Hook type (two punches), subtitle box, FRIZER CTA (pill, big 3D FRIZER, chip, comment stream), brand close.
 
 MOTION:
-- Cuts on voice beats, never before a beat has finished; wipes (clip-path) between worlds. Hook → pile-up (v6) = no cut, no roll: the type lifts, one slow push toward Kenan (1 → 1.1, 2.2 s, sine.inOut, shared by R and S), he lifts his head and pushes his sunglasses up, then (v7) only the character layer swaps over a solid, identical beach: relaxed Kenan + lounger + towel fade out with a tiny sink (0.18 s), then stressed Kenan with the phone at his ear fades/pops in from 0.96 (0.25 s), never both at once; the push eases back to 1 inside the split move. Split frame = R slides in from above, S compresses below in one 0.55 s move. Top half grows to full frame while the camera cranes down over the towel to top-down (v8, 1.0 s, power2.inOut: #Rs push to 1.9× on the phone, towel tilt 63° → 0, phone straightens on the towel, lounger slides out left). Pushes → a soft 0.5 s fade to black (the camera drifts 5 % closer) → the 3-panel clients. No camera rolls, whips or zoom-throughs anywhere; the v04 crane is the owner-approved exception to the ≤1.2× push (v4/v8: "i liked the zoom into phone … towel in bg").
+- Cuts on voice beats, never before a beat has finished; wipes (clip-path) between worlds. Hook → pile-up (v6) = no cut, no roll: the type lifts, one slow push toward Kenan (1 → 1.1, 2.2 s, sine.inOut, shared by R and S), he lifts his head and pushes his sunglasses up, then (v7) only the character layer swaps over a solid, identical beach: relaxed Kenan + lounger + towel fade out with a tiny sink (0.18 s), then stressed Kenan with the phone at his ear fades/pops in from 0.96 (0.25 s), never both at once; the push eases back to 1 inside the split move. Split frame = R slides in from above, S compresses below in one 0.55 s move. Top half grows to full frame while the camera cranes down over the towel to top-down (v8, 1.0 s, power2.inOut: #Rs push to 1.9× on the phone, towel tilt 63° → 0, phone straightens on the towel, lounger slides out left). Pushes → a soft 0.5 s fade to black (the camera drifts 5 % closer) → the 3-panel clients (v9: panels land with "Klijenti / zakažu / sami", then all three HOLD ~1.4 s after the last "Zakazano" with a slow 1 → 1.035 drift and head tilts, then a soft 0.62 s sine.inOut wipe up to the sleep shot). No camera rolls, whips or zoom-throughs anywhere; the v04 crane is the owner-approved exception to the ≤1.2× push (v4/v8: "i liked the zoom into phone … towel in bg").
 - Everything eased (no linear/stepped), nothing static: waves, clouds, umbrella, breathing, phone buzz, bobbing clients.
 - Pushes land one per cue ("Novi termin." "I opet." "I opet."); older cards slide down; the device bumps (frame, not content). Client scenes (v3) push in from the right one over the other (0.44 s, power3.inOut, ~0.65 s apart; the previous drifts 320 px left under it); tap ripple on "Zakaži" right after each lands, "Zakazano" covers the screen at once (no crossfade), the last holds ~0.6 s before the wipe to the beach.
 - Raspored: header first, rows land, white stripe cascades down the rows, week chips flip.
@@ -44,7 +44,7 @@ SHOTS (by voice line):
   v02  sunset fades in, still on the phone  ·  NAR
   v03  the SPLIT (no labels): top relaxed + two pushes float big, bottom stressed  ·  whoosh
   v04a-c  top grows, the camera cranes down to top-down on the phone lying on the towel (stripes around it), one push per "Novi termin." / "I opet." / "I opet."  ·  notification
-  v05a  soft fade to black → the 3-panel split fills top → middle → bottom, a "Zakazano" card pops next to each client  ·  pop per booking
+  v05a  soft fade to black → the 3-panel split fills top → middle → bottom, a "Zakazano" card pops next to each client, all three hold ~1.4 s (v9) before the soft wipe  ·  pop per booking
   v05b  Kenan asleep under a hat, phone lights up unanswered
   v06a  Kenan walks in through the shop door toward us, tanned  ·  door bell
   v06b  Raspored full, stripe over the rows, days flip Pon→Sub  ·  chime, clicks
@@ -59,5 +59,5 @@ House list (memory.md): titles over the phone in the app part, WhatsApp/Viber lo
 Film-specific (owner): a phone standing upright on the towel; the phone lifting/"popping out" of the towel over a blurred beach (v7); phone frames with stacked rims/borders (v7); hook type that differs from the voice; a cut before the current beat finishes; "Novi termin" said 3×; labels on the split frame; a front-facing figure sliding without a walk.
 
 QA:
-0 hook frame · 1.3 / 2.1 punch 2 · 2.8–3.6 push + dissolve · 4.5 pile-up · 6.5 sunset · 9.3 split · 10.8 floats · 11.1–12.1 crane to top-down · 12.3 / 13.9 pushes · 14.3–14.8 fade to black · 15.1 / 15.8 / 16.4 client scenes · 17.6 asleep · 18.8–19.85 walk · 21.2 Raspored · 25 FRIZER · 30 brand.
+0 hook frame · 1.3 / 2.1 punch 2 · 2.8–3.6 push + dissolve · 4.5 pile-up · 6.5 sunset · 9.3 split · 10.8 floats · 11.1–12.1 crane to top-down · 12.3 / 13.9 pushes · 14.3–14.8 fade to black · 15.2 / 15.7 / 16.2 client panels land (pops 15.28 / 15.78 / 16.28) · 16.6–18.07 hold · 18.07–18.69 wipe · 18.7 asleep · 19.9–21.1 walk · 21.9 Raspored · 25.6 FRIZER · 30.0 brand.
 Check every cut for 1-frame leftovers; hands (phone at ear, forehead hand, client scenes: two thumbs on the front bezel).

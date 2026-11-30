@@ -3,6 +3,28 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## v9 · Round 7 · 2026-11-30 · renders/v8.mp4 → renders/v9.mp4
+
+**Your note** (on v8): "\"Klijenti zakazu sami\" as she is saying that the scenes pop in, she finishes sentence new scene"
+
+**Changed** (v9 = `renders/v9.mp4`):
+- The 3-panel clients beat now breathes. Panels still slide in one per beat (Mirza 14.72, Adnan 15.22, Dino 15.72 s; land 0.5 s later) and the "Zakazano" pops land at 15.28 / 15.78 / 16.28 s, i.e. with "Klijenti" / "zakažu" / just after "sami" (v8: 15.28 / 15.88 / 16.48). Cues now come from the words (`L.w("v05a", …) − 0.38`, ≥ 0.5 s apart, never before the black has faded up), so the last pop lands as she finishes the sentence instead of after it.
+- Hold: all three panels sit together for 1.43 s after the last pop has landed (16.64 → 18.07 s; v8: ~0.5 s). Not static: the whole 3-panel frame drifts 1 → 1.035 (one sine.inOut move from the first slide to the end of the wipe) and the three heads keep tilting (repeat count now derived so they tilt through the hold). New cue `hold` (read-only, measured) in config.js.
+- Transition out: the black-up wipe to the sleep shot starts only after the hold and is softer/longer (new cue `sleepD` 0.62 s, sine.inOut; v8 0.42 s power3.inOut). The hat drop follows the wipe (`hat = sleep + sleepD + 0.03`); the "Ti ne podigneš ni slušalicu." subtitle appears at `sleep + 0.3`, once the wipe has passed its band (y 1400) — 1.55 s on screen.
+- Time comes from `vo[]`: v05b gap 1.1 → 1.8 s. Everything after shifts +0.70 s via cues; the beat-snapped brand close moves 28.89 → 30.00 s. Music is synthesized from the cues (lift/row/CTA/brand), so it follows.
+- "Zakazano" detail line 25 → 28 px (check's type floor; it is on screen longer now).
+
+**Built / measured:**
+- `npm run build` 33.45 s (≤ 40), mix −14.1 LUFS / −1.5 dBTP. `npm run check`: 0 errors (carried safe-zone / negative z-index warnings only; the v8-era `line_unread` on the Dino card and the sleep subtitle are gone).
+- `renders/v9-raw.mp4` (13.2 MB) → `renders/v9.mp4` (same re-encode as Round 2): 33.47 s · 8.2 MB · `h264 High · 1080x1920 · SAR 1:1 · yuv420p · 30/1` · AAC · faststart. −14.2 LUFS, peak −1.3 dB.
+- Snapshots at 14.6, 15.0, 15.35, 15.6, 15.85, 16.1, 16.4, 16.8, 17.3, 17.9, 18.2, 18.45, 18.8, 19.5 s; render strip every frame 17.85–18.85 s and 5 fps over 14.5–18.9 s: panels and pops arrive one at a time, all three cards fully readable 16.6–18.07 s, the wipe rises smoothly bottom → top with no leftovers, subtitle only on the beach. ffmpeg scene scan (>0.25): no hard cuts.
+
+**Not verified:** not watched/heard at full speed. Whether 1.43 s reads as "a moment" or as a stall; whether the 3.5 % drift is visible enough to feel alive (frame by frame it is subtle). The pop for Dino lands ~0.1 s after "sami" ends rather than on the word. Music not listened to at the new brand time.
+
+**Weakest shot:** the hold itself (16.6–18.07 s): only head tilts + a slow drift; if it feels static, next: add a tiny phone-glow or one blink per client, or trim gap 1.8 → 1.6.
+
+**Edit points:** `config.js` v05b `gap` (hold length), cues `cards` (word offsets −0.38 / 0.5 spacing), `sleepD`, `capSleep`, `hat`; film.js section 3 (`#M` drift, head-tilt `reps`, wipe).
+
 ## v8 · Round 6 · 2026-11-30 · renders/v7.mp4 → renders/v8.mp4
 
 **Your notes** (on v7): "at 00:09 i liked the zoom into phone to see notifications coming in and towel in bg, we dont need it popping out like this - also this phone render looks like it has multiple borders looks weird"
