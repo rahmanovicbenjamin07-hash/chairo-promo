@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Ovako zarađuješ · B low-poly night · v7</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js" } }</script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0b0b;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #F2EFE6; -webkit-font-smoothing: antialiased; }
+      #gl, #ui { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      #gl { z-index: 0; } #ui { z-index: 1; pointer-events: none; }
+      /* big type: the spoken words, word for word */
+      /* v3: type sits where the eye is (just under the speaker's face), inside the safe area (top 250, right rail, bottom captions) */
+      .bt { position: absolute; left: 80px; right: 150px; z-index: 2; isolation: isolate; text-align: center; pointer-events: none; }
+      .bt .ln { display: table; margin: 0 auto; font-size: 92px; font-weight: 800; letter-spacing: -3.5px; line-height: 1.0; }
+      .bt .w { display: inline-block; opacity: 0; margin: 0 14px; color: #F2EFE6; text-shadow: 0 6px 30px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.55); }
+      .bt .w.gold { color: #F2C46B; }
+      /* v4: a soft dark backing behind every type block (reads over her hair or the busy shop at 720p); fades in with word 1 */
+      .bt .bk { position: absolute; left: -70px; right: -70px; top: -60px; bottom: -60px; z-index: -1; opacity: 0;
+        background: radial-gradient(closest-side, rgba(6,6,9,.62) 0%, rgba(6,6,9,.48) 55%, rgba(6,6,9,0) 100%); }
+      #hook { top: 725px; left: 110px; right: 185px; }
+      #hook .ln { font-size: 80px; letter-spacing: -3px; }
+      #t3 { top: 430px; left: 440px; right: auto; width: 560px; }   /* v5: beside her face (right of it), on the calm wall: not at the top, not over her hair */
+      #t3 .ln { margin: 0; font-size: 80px; }
+      /* v7 (owner: "put it to the right of the phone, a bit under her lips"): the phone is centred now, so right of it there is no
+         room inside the safe area (≈ 130 px); the type sits LEFT of the phone at the same height: just under her lips, beside the
+         phone's top, with the soft dark backing; never over her mouth or the screen */
+      /* v8 (owner: "move it down a bit, toward the centre"): top 640 → 860 (the block's centre ≈ 915 of 1920), still left of the
+         phone (x ≈ 411–786), above her grip's fingertips (from y ≈ 1030), off her mouth and the screen */
+      #t5 { top: 860px; left: 56px; right: auto; width: 345px; text-align: left; }
+      #t5 .ln { margin: 0; font-size: 56px; letter-spacing: -2px; }
+      #t5 .w { margin: 0 8px 0 0; }
+      #t5 .bk { left: -40px; right: -30px; top: -50px; bottom: -50px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.707" data-width="1080" data-height="1920">
+      <canvas id="gl" width="1080" height="1920" data-layout-allow-overflow></canvas>
+      <canvas id="ui" width="1080" height="1920" data-layout-allow-overflow></canvas>
+      <div class="bt" id="hook"></div>
+      <div class="bt" id="t3"></div>
+      <div class="bt" id="t5"></div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="29.707" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="lib/cta.js"></script>
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/phones.js"></script>
+    <script src="assets/screens/manifest.js"></script>
+    <script src="lib/film.js"></script>
+    <script type="module" src="lib/world.js"></script>
+  </body>
+</html>
