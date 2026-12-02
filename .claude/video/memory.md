@@ -4,7 +4,18 @@ Read at the start of every video. Agents update it as they work. One line per en
 If this file conflicts with the playbook's reference files, this file wins.
 
 ## Never do (user dislikes)
+- 2026-12-02: "NPC" writing: predictable premise → expected joke → app. Safe barber clichés (samo malo sa strane, isto ko prošli put, imaš li šta sad, brate, burek/ćevapi, rođak popust, client shows a footballer photo) and parody formats (nature doc, sports commentary, tier list, dictionary, horror trailer, expectation vs reality) were all called "dogshit… not a single cool word". Every idea must surprise: the next beat must not be guessable, and the lines must be quotable — idea rounds 1–2 of 2026-12-02.
+- 2026-12-02: static staging. Films must be fast: the camera moves a lot, many angles, characters jump and move, something changes every 1–2 s to hold attention.
 <!-- YYYY-MM-DD: what — context -->
+- 2026-12-02: a slow, plain reveal after a strong hook ("…i otkrije Chairo, aplikaciju za frizere": "so slow, so unappealing… a minimal really boring reward"). The payoff after a hook must be big and fun (a hard drop, a gag, a burst of wins), the app named once and casually — qr-dron v1.
+- 2026-12-02: a caption backing sized for the widest word of the whole clip (740×156 bar to hide burned-in English captions: "way too big"). Size it per moment to the text it must hide + small padding — qr-dron v1.
+- 2026-12-02: "fixing" things next to the one the owner pointed at (asked to fix the Mirza tap, also retargeted Haris/Emir: "why the hell did u change… the previous version was so much better"). Change only what's named; frame-diff to prove the rest is identical — out-partying v8.
+- 2026-12-02: an off-centre CTA stack, and a thumb tapping the row below the named client. Measure the line centres on a rendered frame (x = 540 ± 4) and project the thumb tip onto the real row at every tap — out-partying v7.
+- 2026-12-02: SFX sliced to 80–160 ms dry bits with silence around them, plus music ducking on every hit ("so cut and short… sounds low quality, adjusted"). Keep full natural breaths/tails (≥ 300 ms, soft fade-out) and a fixed music level — out-partying v6.
+- 2026-12-02: a character's hand/phone re-posing (tilting the phone toward the lens) to match a camera move — the pose stays as is, only the camera moves — out-partying v5.
+- 2026-12-02: a narrated CTA in a fast trend cut; the owner wants it written out cleanly, line by line, nice type animation, sender bubbles behind, never overwhelming — out-partying v5.
+- 2026-12-02: processing an owner-supplied sound the owner already liked (gate, high-pass, compressor, rate change, truncating, reshuffling the hits): "why did you change the huss ??? completely different… tempo changed". Cut it out raw (full breath + tail, gain and edge fades only) and keep its exact rhythm and positions — out-partying v4.
+- 2026-12-02: an owner's trend clip re-edited into pieces with its bed looped as the background ("repeating constantly sounds bad"), or the owner's music track buried under it. When the owner gives a music track, it IS the background: one continuous unlooped read at full level; clip sounds (e.g. the huss) only as raw segments of the clip at their original positions (see the v4 line above), nothing between them — out-partying v3.
 - 2026-12-01: unnatural 3D poses: a barber in a lunging "running" stance while cutting, arms bent into a Z, wrists bent past natural limits, oversized thumbs, an inverted hand. Pose from a real reference: relaxed stance, elbows down, wrists nearly straight, hand sizes in proportion; the barber's free hand rests on the client's head — ovako-zaradjujes v6.
 - 2026-12-01: barber "cutting" with fingers while scissors pass through the hand pointing at the ceiling — scissors held in the fingers (thumb + ring finger in the loops), blades pointing at the hair, closing on it; also limbs clipping through torsos, phones clipping through hands, transparent hair caps, stray plates on bodies — ovako-zaradjujes v5.
 - 2026-12-01: app screen changes where the new content shows at full opacity / jumps, then blinks to 0 and fades in. Screen content must stagger in element by element from 0 → 100, never a full frame first — ovako-zaradjujes v5.
@@ -51,6 +62,9 @@ If this file conflicts with the playbook's reference files, this file wins.
 
 - 2026-11-30: ambience (sea waves) loud enough to mask the narrator — keep beds well under the voice and duck them on every line — sletis-s-mora v11.
 ## Keep doing (user likes)
+- 2026-12-02: structure for retention: out-of-pocket hook → reward (payoff/joke lands) → new hook → reward → CTA. The app is mentioned once, casually and cool, never a pitch like "Chairo, aplikacija za frizere". Inside jokes / meme formats. Data: in ovako-zaradjujes-b retention held flat ~2 s when the music clip hit, then kept falling → plan a re-hook every few seconds, not one hook then a demo — idea round 2026-12-02 (all 6 problem→feature cards rejected).
+- 2026-12-02: CTA over the continuing scene: the camera pulls back out to the opening wide shot, the scene goes behind a dark overlay + glass blur and keeps playing (character still breathing on the huss), the CTA text centred and shown at a natural fast read — out-partying v6 note.
+- 2026-12-02: every film gets a FRIZER CTA, even trend/meme formats ("just so we have some CTA for everything"); in a fast trend cut, punch it in on the beat, then the logo — out-partying v1.
 - 2026-12-01: low-poly night 3D look (off-the-clock family; cold blue "before", gold light flood when the app takes over) picked over toon/cel and blocky samples — ovako-zaradjujes-b. Owner wants it a bit funny, with inside jokes.
 - 2026-11-30: camera pushing down into a phone lying on a surface (top-down, towel/table visible around it) to watch notifications arrive — without roll — sletis-s-mora v4.
 <!-- YYYY-MM-DD: what — context -->
@@ -81,6 +95,7 @@ If this file conflicts with the playbook's reference files, this file wins.
 - Final voice: the user's own recording, optionally voice-changed in ElevenLabs ("Will"; "Brian"/"Sarah" tried). Drafts use the free edge-tts stand-in.
 - Music is synthesized in code (`tools/build.mjs`); no HeyGen account. SFX: reuse repo sfx, else CC0 (Openverse/Freesound, Kenney), HyperFrames bundled set.
 - Sound is measured, not heard: say so in REVIEW.md.
+- 2026-12-02: the repo-root `ELEVENLABS_API_KEY` has no `text_to_speech` permission (HTTP 401 `missing_permissions`); Scribe (speech-to-text) works. New Katie takes need the owner to enable TTS on the key; until then edge-tts `bs-BA-VesnaNeural` stand-ins (out-partying v3).
 
 ## Chairo
 Use these directly; don't search for them again. Paths are relative to the repo root.
@@ -101,6 +116,9 @@ Use these directly; don't search for them again. Paths are relative to the repo 
 - `chairo-307.html` — early standalone motion prototype.
 - `sletis-s-mora/source/photo-143.jpg` — owner's mockup: 3-panel stacked client split with "Zakazano" notification cards.
 - `ovako-zaradjujes-b/source/daytona.mp3` — owner's 3.66 s Balkan rap clip ("…koliko košta Daytona? …50…", Whisper words in `daytona.json`), hits at 0.81 / 1.229 / 1.631 / 2.021 / 2.447 / 2.925 s, mastered hot (≈ −10 LUFS, +1.6 dBFS).
+- `out-partying/source/trend.mp3` — owner's 5.77 s "while they're out partying btw" trend clip (huss breathing, no words), huss triplets at 0.60/0.80/1.00 · 2.24/2.52/2.70 · 3.66/3.92/4.08 · 4.78/4.96/5.12 s, −15 LUFS. Raw huss segments (v3 positions, source → film seconds, no processing): `out-partying/config.js huss.segs`, mixed by `out-partying/tools/build.mjs` (v4's processed one-shots + tools/huss.mjs deleted in v5).
+- `out-partying/source/music.mp3` — owner's bed track "do i clench my fists (slowed + reverb)", 172 s, −14.4 LUFS (commercial song baked in by the owner's choice); measured 62.4 BPM (beat 0.9615 s, first beat at 0.31 s; double-time 124.8), first ~2.5 s a fade-in from silence.
+- `qr-dron/source/original.mp4` — owner-supplied Instagram ad (QR codes on tanks, Chinese drones scan → Papa Burger), 1080×1920, 36.8 s; white flash ~14.6–15.4 s, burger from ~15.4 s; English burned-in captions at y ≈ 1200–1270. Word times `original-words.json`; shared brief `BRIEF.md` (variants qr-dron / -b / -c, 2026-12-02).
 - These two HTML boards ARE the design frames (user confirmed 2026-11-28); there is no Figma file. New screenshots/recordings the user provides go in `<slug>/source/` — add their paths here.
 
 **Reusable code (copy, don't rewrite)**

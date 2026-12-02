@@ -15,8 +15,8 @@ cards are wanted (default 6). **TEST MODE** in the prompt overrides the numbers 
 | # | Step | Who | Writes |
 |---|---|---|---|
 | 0 | Digest | you | `context.md` |
-| 1 | Brainstorm | 1 subagent, **model: opus** | `pitches.md` |
-| 2 | Council | 4 subagents **in parallel**, **model: sonnet** | `council-<lens>.md` |
+| 1 | Refs + 3 writers | 1 research subagent (sonnet, web), then 3 writers **in parallel**, **model: opus** | `refs.md`, `pitches-a/b/c.md` → `pitches.md` |
+| 2 | Council | 4 subagents **in parallel** (cynic + meme admin: **opus**; motion + barber: sonnet) | `council-<lens>.md` |
 | 3 | Pick | you | `scores.md` |
 | 4 | Cards | you (or 1 sonnet subagent) | `cards.json`, `frames/<slug>.jpg` |
 | 5 | Commit | you | `git commit` + `git push` |
@@ -30,32 +30,38 @@ Read once, summarise for the subagents:
 - Existing films: list the root folders with a `SPEC.md` and grab each GOAL / ONE SELLING POINT line
   (`grep -A2 -m1 GOAL */SPEC.md`), so nothing repeats an existing film.
 
-### 1. Brainstorm (opus)
-Give it only `context.md`. Ask for **15 pitches** (TEST: 5), numbered, each:
-`<who feels what> → <which real app feature fixes it> · hook: "<first line, Bosnian>" · format: <reference film>`.
-Rules for it: real features only (app truth), about 90 % barber-side (the audience is barbers; client-side features only as the barber's win), at least 5 different
-features and 4 different formats (phone-led, flat illustrated, 3D room, paper/beat grid, footage-led,
-comment-bait CTA). Nothing from Never do, nothing that repeats an existing film or a dropped card.
+### 1. Refs + three writers (changed 2026-12-02 after the owner rejected two rounds as "NPC slop")
+- Research (sonnet, web): ~20 current viral short-form references (Balkan TikTok humour, barber content, pattern-break
+  techniques) + 10 transferable mechanisms → `refs.md`. Treat its slang as unverified.
+- Three opus writers in parallel, 5 ideas each, each with its own persona: **A** Bosnian meme-page writer (deadpan,
+  hyper-local, quotable), **B** absurdist (scale jumps, objects with opinions, genre whiplash, played straight),
+  **C** out-of-pocket (a first line nobody expects from an ad; music hits carry it). They read only `context.md` + `refs.md`.
+- Every idea: HOOK (0–1.5 s) → REWARD → RE-HOOK → REWARD → FRIZER CTA, a **shot list with seconds** where something
+  changes every 1–2 s (named camera move / new angle / character action), the exact Bosnian lines with ★ on the quotable
+  one, the app only as a casual part of the joke (real features), and a cynic self-check (rewrite if the end is guessable).
+- `context.md` carries a BANNED list of clichés and formats already used (see memory.md Never do); keep it growing.
 
-### 2. Council (sonnet ×4, in parallel)
-Each reads `context.md` + `pitches.md` only and scores **every** pitch 1–10 from its lens, with one line of
-reasoning for its top 5 and a **VETO** (with reason) for anything that breaks app truth or Never do:
-- **barber**: a Bosnian barber-shop owner. Would I stop, care, and want this in my shop?
-- **client**: someone who books haircuts. Would I book through Chairo after this?
-- **hook**: retention editor. Does it stop the scroll in 1.5 s? Is the payoff clear by 15 s? Is the Bosnian line natural?
-- **build**: producer. Real features only? Buildable from the existing assets, libs and a reference film within a day?
+### 2. Council (4 in parallel)
+Each reads `context.md` + `pitches.md` and scores every pitch 1–10:
+- **cynic** (opus): predicts the ending from title + hook *before* reading on; right guess = 1–3. Quotes NPC lines
+  (ad voice, polite narrator, translated English). Picks the strongest version of duplicated premises.
+- **meme** (opus): a Bosnian meme-page admin. Repost y/n, the ONE line that ends up in comments (none → ≤4), rewrites bad
+  Bosnian, checks slang.
+- **motion** (sonnet): pace (gaps > 2 s with nothing changing) + buildability in 1–2 days; VETO invented features.
+- **barber** (sonnet): a 26-year-old Sarajevo barber. Group chat y/n; does it make barbers look cool, not needy or bad at cutting?
 
-TEST MODE: only **hook** and **build**.
+Strip each pitch's "why nobody sees it coming" line before the cynic reads it (it gives the twist away).
+TEST MODE: only **cynic** and **motion**.
 
 ### 3. Pick
-Total the scores, drop vetoed pitches, take the top N (N = cards wanted) **but keep them different**:
-no two cards on the same feature or the same format. Write `scores.md` (table + one line per pick).
+Total the scores, drop vetoed pitches, merge duplicates as the council advises, take the top N (N = cards wanted) **but keep them different**:
+no two cards on the same premise or the same format (the same feature is OK now that the app is a side detail). Write `scores.md` (table + one line per pick).
 
 ### 4. Cards
 For each pick:
 - `slug`: short kebab-case, usually Bosnian (`otkazivanje`, `zadnji-termin`), not an existing folder.
 - `title`, `pitch`, `hook` (the first line on screen / VO, Bosnian).
-- `script`: 3–5 short VO lines, Bosnian, ≤ 30 s spoken.
+- `script`: 5 beats (hook, reward, re-hook, reward, CTA) with the actual lines and ★ on the quotable one.
 - `look`: the closest existing film to start from, plus one line on what changes.
 - `music`: mood + BPM (energetic is the default, see memory.md).
 - `why`: the council's verdict in one line, with the total score.
