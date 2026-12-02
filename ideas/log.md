@@ -14,3 +14,9 @@ Picked and dropped idea cards. The idea round reads this to learn.
 the video must have a nice hook be fast paces, strong, no pauses in between or really little, similar art style we used like before with the people, maybe at some point the comparison frame barber on beach with app on top, without app stressing below answering everyone
 
 its ok if video is a bit longer than 30s dont stress about that)
+- 2026-12-02 DROPPED di-si-nestao — Brate, di si nestao? (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED baba-je-bolesna — Baba je opet bolesna (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED trideset-prvi — 31. decembar (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED ko-je-bio-prvi — Ko je bio prvi? (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED nova-usluga — Nova usluga, a niko ne zna (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED koliko-si-zaradio — Koliko si zaradio, brate? (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
