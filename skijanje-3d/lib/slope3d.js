@@ -1071,7 +1071,7 @@ function renderAt(tIn) {
     dropFlakes.instanceMatrix.needsUpdate = true;
   } else { dropKey.intensity = 0; phoneGlow.intensity = 0; }
   // v9: the snow thrown over the lens at the slam (camera space: cubes just in front of the lens, bursting out from the middle)
-  lensSnow.visible = S.slam != null;
+  lensSnow.visible = false;   // v14: no snow burst over the lens (read as a glitch frame with the crack); was S.slam != null
   if (lensSnow.visible) {
     const u = S.slam;
     for (let i = 0; i < LSN.n; i++) { const b = LSN.base[i], tt = u - b[6]; if (tt < 0) { lensSnow.setMatrixAt(i, HIDE); continue; }
@@ -1085,7 +1085,7 @@ function renderAt(tIn) {
   // v6: the impact = a hard cut to a 3-frame white flash, then clear (no white-out before the phone)
   grade.uniforms.uFlash.value = t >= c.crash && t < c.flashEnd ? 0.95 * (1 - smooth(c.crash, c.flashEnd, t)) + 0.05 : 0;
   grade.uniforms.uWhite.value = t >= c.crash && t < c.flashEnd ? 0.7 * (1 - smooth(c.crash, c.flashEnd, t)) : S.replay ? 0.55 * smooth(c.brake + 0.45, c.endIn, t) : 0;
-  if (S.slam != null) grade.uniforms.uWhite.value = 0.22 * Math.exp(-S.slam * 16);   // v9: the slam: a pale jolt of snow light
+  // v14: no pale white jolt at the slam any more (part of the "glitch frame")
   grade.uniforms.uBlur.value.set(S.blur ? S.blur[0] : 0, S.blur ? S.blur[1] : 0); grade.uniforms.uSpin.value = S.spin || 0;
   grade.uniforms.uTime.value = Math.floor(tReal * 30);
   // the VHS rewind: in hard over 2 frames, out on the last frame before the run

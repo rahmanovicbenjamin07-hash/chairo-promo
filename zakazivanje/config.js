@@ -9,12 +9,15 @@
    In vo[].say a "|" splits the subtitle into chunks (it is not spoken).
    cap = subtitle text when it should differ from what is said; noCap = no subtitle. */
 window.Z = {
+  /* 2026-12-02: narration = 4 takes the user generated on the ElevenLabs website ("Sara – Sharp & Professional",
+     prompts in ELEVENLABS-PROMPT.md), one per section, in assets/takes/. tools/import-takes.mjs cuts them into
+     assets/vo/<id>.mp3 + .json at the pauses; build.mjs then never calls the API. The old API voice (premade
+     "Sarah", eleven_v4, tempo 1.15) is kept in assets/vo-api-2026-11/. */
   voice: {
-    id: "EXAVITQu4vr4xnSDxMaL", // ElevenLabs premade "Sarah" (soft female). Other samples: video/glasovi/*.mp3
-    model: "eleven_v4",
-    tempo: 1.15, // the voice is sped up after generation (ffmpeg atempo, pitch kept); v4 ignores settings.speed
-    language: "bs",
-    settings: { stability: 0.55, similarity_boost: 0.75 },
+    provider: "takes",
+    name: "Sara – Sharp & Professional (website)",
+    takes: ["assets/takes/1-problem.mp3", "assets/takes/2-turn.mp3", "assets/takes/3-app.mp3", "assets/takes/4-shop.mp3"],
+    tempo: 1.08, // sped up after the fact (ffmpeg atempo, pitch kept)
   },
 
   vo: [
@@ -30,8 +33,8 @@ window.Z = {
     { id: "v09", gap: 0.45, say: "Dvojica dođu u isto vrijeme…" },
     { id: "v10", gap: 0.3, say: "…a treći ode drugom." },
     // ---- 2. the turn ----
-    { id: "v11", gap: 0.5, say: "Ako ti je ovo poznato…", noCap: true },
-    { id: "v12", gap: 0.4, say: "tu smo da pomognemo.", noCap: true },
+    { id: "v11", gap: 0.5, say: "Ako ti se ovo dešava…", noCap: true },
+    { id: "v12", gap: 0.4, say: "Chairo je tu da pomogne.", noCap: true, mark: "Chairo" }, // spoken "Čero"; thin bar under "Chairo"
     // ---- 3. the app ----
     { id: "v13", gap: 0.7, say: "Mušterija otvori tvoj salon — | i zakaže sama." },
     { id: "v14", gap: 0.4, say: "Izabere frizera." },
@@ -47,7 +50,7 @@ window.Z = {
   maxLength: 60, // the build fails if the film would run longer (seconds)
   endHold: 1.1, // Raspored stays on screen this long after the last line
   endSeconds: 3.6, // seconds of end card (no voice)
-  music: "daf", // background: daf (frame drum) only — no melody, no other instruments (user asked for music allowed in Islam). false = none
+  music: false, // 2026-12-02: off — the user rejected the daf (2026-11-26); only voice + sound effects now. "daf" still works
 
   /* Named moments, computed from the voice timing. L.s(id) / L.e(id) = line start / end,
      L.w(id, "word") = when that word starts being spoken. Used by the picture AND the sound. */

@@ -475,19 +475,23 @@
   });
 
   /* ================= 4. the turn ================= */
-  function words(host, id, markLast) {
+  // mark = the word that gets a thin bar BELOW its letters (series rule: under "Chairo", not a highlighter behind it)
+  function words(host, id, mark) {
     const l = T.lines[id], text = l.text, parts = text.split(" ");
-    let off = 0;
-    host.innerHTML = parts.map((p, i) => {
+    let off = 0, markEnd = null;
+    host.innerHTML = parts.map((p) => {
       const t = l.times[off]; off += p.length + 1;
-      const last = markLast && i === parts.length - 1;
-      return `<span class="w" data-t="${t}" style="position:relative;isolation:isolate">${last ? '<span class="ul" style="position:absolute;left:0;right:0;bottom:10px;height:10px;background:#E8C46A;z-index:-1;transform-origin:left center;transform:scaleX(0)"></span>' : ""}${p}</span>`;
+      const hit = mark && p.replace(/[.,!?…]/g, "") === mark;
+      if (hit) markEnd = l.times[Math.min(off, l.times.length - 1)];
+      return `<span class="w" data-t="${t}" style="position:relative">${hit ? '<span class="ul" style="position:absolute;left:4px;right:4px;bottom:-6px;height:7px;border-radius:4px;background:#E8C46A;transform-origin:left center;transform:scaleX(0)"></span>' : ""}${p}</span>`;
     }).join(" ");
     host.querySelectorAll(".w").forEach((w) => fadeIn(w, Number(w.dataset.t) - 0.05, 0.35, 12));
+    return markEnd;
   }
-  words($("#turn-l1"), "v11", false);
-  words($("#turn-l2"), "v12", true);
-  tl.fromTo("#turn-l2 .ul", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut", immediateRender: false }, T.lines.v12.end - 0.2);
+  const v12 = Z.vo.find((v) => v.id === "v12");
+  words($("#turn-l1"), "v11");
+  const markAt = words($("#turn-l2"), "v12", v12.mark);
+  tl.fromTo("#turn-l2 .ul", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.inOut", immediateRender: false }, markAt ?? T.lines.v12.end - 0.2);
   tl.to(["#turn-l1", "#turn-l2"], { opacity: 0, y: -30, duration: 0.4, ease: "power2.in" }, c.demoIn - 0.3);
 
   /* ================= 5. the app ================= */

@@ -70,8 +70,10 @@
   gsap.set("#sc-pov", { autoAlpha: 0 }); show("#sc-pov", c.run0);   // (an initial state, not a set at 0: seek-safe)
   hide("#sc-pov", c.dropCut); show("#sc-pov", c.s8);   // v9: the recording ends at the hard cut to the outside shot
   /* v9: the slam (c.slam → c.dropCut): a crack line shoots across the RECORDED image from the hit point + snow thrown on the lens
-     (soft white clumps). Deterministic (hashed), drawn on in 2 frames, gone with the recording at the cut. */
-  {
+     (soft white clumps). Deterministic (hashed), drawn on in 2 frames, gone with the recording at the cut.
+     v14 (user: the crack drawn over the white snow read as a glitch / a leftover frame): OFF. The thrown phone just lands
+     and cuts to the outside shot. */
+  if (false) {
     const hsh = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
     const IX = 700, IY = 1240; let d = "";
     for (let i = 0; i < 8; i++) {
@@ -159,7 +161,7 @@
      soft pulse, "Mirza" / "mobitel", round red decline + green accept), the banners slide down under it into an iOS stack ================= */
   {
     const PHONE = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>`;
-    $("#callb .dec").innerHTML = PHONE(60); $("#callb .acc").innerHTML = PHONE(60);
+    $("#callb .dec").innerHTML = PHONE(54); $("#callb .acc").innerHTML = PHONE(54);
     const CT = Z.safe.callTop - 40;   // v10: the card sits CT lower (out of the apps' top bar); it still enters from / leaves to the same place
     gsap.set("#callb", { top: Z.safe.callTop, y: -320 - CT, opacity: 0, scale: 0.94 });
     gsap.set(["#callb .cpulse"], { scale: 1, opacity: 0 });
@@ -382,7 +384,7 @@
   {
     const NAMES = ["salon.ena", "Brko Barber", "Studio Amar", "barber_mirza", "kenan.cuts", "fade.house", "Kod Sende", "frizer.edo", "Beauty Ajla", "Damir Barber", "salon_hana", "barbershop.tz", "Salon Lana", "mirza.fade", "adnan_cuts", "Salon Nera"];
     const COLS = ["#E8C46A", "#9FC2B8", "#E39A6E", "#B9A8D6", "#8FB3E0", "#F2EFE6", "#C89B6D"];
-    const LANES = [{ x: 10, op: 0.75, off: 0 }, { x: 866, op: 0.75, off: 0.45 }, { x: 330, op: 0.1, off: 0.2 }, { x: 560, op: 0.1, off: 0.7 }];
+    const LANES = [{ x: 124, op: 0.75, off: 0 }, { x: 750, op: 0.75, off: 0.45 }, { x: 330, op: 0.1, off: 0.2 }, { x: 560, op: 0.1, off: 0.7 }];
     const RISE = 4.2, Y0 = 1980, Y1 = -180, GAP = 0.9, start = c.ctaL0 - 0.3, end = c.filmEnd;
     let k = 0, h = "";
     const plan = [];
@@ -393,13 +395,13 @@
     plan.forEach(([t0, L, i]) => {
       const el = `#dmb${i}`, x = L.x + (hash(i + 3) * 2 - 1) * 6;
       gsap.set(el, { x, y: Y0, opacity: 0 });
-      bake(el, t0, Math.min(t0 + RISE, TOTAL), (t) => { const u = (t - t0) / RISE, y = lerp(Y0, Y1, u); return { y, opacity: L.op * cl01((t - t0) / 0.3) * band(y + 30) }; }, 30);
+      bake(el, t0, Math.min(t0 + RISE, TOTAL), (t) => { const u = (t - t0) / RISE, y = lerp(Y0, Y1, u); return { y, opacity: L.op * cl01((t - t0) / 0.3) * band(y + 30) * cl01((y - 196) / 90) * cl01((1660 - y) / 90) }; }, 30);
     });
   }
 
   // v2: a subtle Christmas sparkle on the end card: a few small gold stars twinkling around the edges (never over the text)
   {
-    const pts = [[150, 300], [930, 250], [96, 760], [990, 690], [210, 1520], [880, 1580], [540, 190], [330, 1720], [770, 1790], [70, 1150], [1020, 1240], [720, 330]];
+    const pts = [[170, 320], [910, 270], [150, 760], [930, 690], [230, 1520], [860, 1580], [540, 240], [330, 1680], [770, 1690], [140, 1150], [940, 1240], [720, 340]];   // v15: inside the Instagram box (x 108–972, y 192–1728)
     $("#sparkle").innerHTML = pts.map((_, i) => `<svg class="spk" id="spk${i}" viewBox="-17 -17 34 34" aria-hidden="true"><path d="M0 -16 L2.6 -2.6 L16 0 L2.6 2.6 L0 16 L-2.6 2.6 L-16 0 L-2.6 -2.6Z" fill="#F2DDA0"/></svg>`).join("");
     pts.forEach(([x, y], i) => {
       gsap.set(`#spk${i}`, { x, y, scale: 0.45 + 0.6 * hash(i + 21), opacity: 0 });

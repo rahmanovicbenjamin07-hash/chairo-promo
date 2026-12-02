@@ -278,7 +278,8 @@ window.Z = {
   buzzGain: [1, 1, 1, 1.1],
   // synthesized snow sounds (tools/build.mjs): the crash crunch (+ the branches snapping), the braking spray (no carving in v2)
   // v6: crunch = the ONE soft snow puff layered on the crash thud (×0.5 in build.mjs); no snap burst, no second/third crunch
-  snowSfx: { carve: 0.07, crunch: 0.25, brake: 0.14 },
+  // v14: land = the phone dropping into the snow on the outside shot (pHit, + ×0.4 on the bounce)
+  snowSfx: { carve: 0.07, crunch: 0.25, brake: 0.14, land: 0.2 },
   // synthesized Christmas in the music (tools/build.mjs): sleigh bells on the groove, a bell melody over the chords
   xmas: { jingle: 0.55, bells: 0.5 },
 
@@ -322,7 +323,7 @@ window.Z = {
      pushY    the replay's Chairo push (v9: 196) · phone [y, scale] of the two app phones while they float (v9: [0 → −14, 1.95 → 1.98]):
               the key rows (Kenan, the drums, Zakaži, Zakazano, Raspored + Mirza's 17:30) then lie in x 210–870, y 205–1495
      phoneIn  the phones' entry pose [y, scale] (v9: rig7 560 / 1.82, rig8 620 / 1.8) · dmW the end card's DM box width (v9: 840 → x 960) */
-  safe: { callTop: 220, stackY: [460, 476, 492], pushY: 232, phone: { y: [-130, -142], scale: [1.74, 1.765] }, phoneIn: { rig7: [430, 1.62], rig8: [490, 1.6] }, dmW: 700 },
+  safe: { callTop: 220, stackY: [460, 476, 492], pushY: 232, phone: { y: [-58, -64], scale: [1.6, 1.62] }, phoneIn: { rig7: [430, 1.62], rig8: [490, 1.6] }, dmW: 700 },
   endCard: { word: "Chairo", lines: ["Pošalji mi u DM:", "Šaljem ti besplatan link."], dmWord: "ODMOR", dmPlaceholder: "Poruka…", url: "chairo.app", drawDuration: 0.5, drawStagger: 0.04 },
 };
 
@@ -334,7 +335,7 @@ window.Z = {
    Word times scale with the tempo (tools/build.mjs divides every word time by voice.tempo), so every cue still lands on its word.
    Nothing is ever cut INSIDE a take: only the silence before / after each take and the gaps between them change.
    v05's gap is computed: it starts v05Lead after the phone settles (still = e(v04) + crossAfter + memeAfter + crashAt + 1.34). */
-window.Z.variant = "normalno";
+window.Z.variant = "brzo";
 (function (Z) {
   const VARIANTS = {
     normalno: { tempo: 1.0, head: 0.04, tail: 0.05, crossAfter: 0.08, memeAfter: 0.1, v05Lead: 0.08,

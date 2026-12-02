@@ -605,3 +605,27 @@ User: don't go backwards; just a quick white flash, then switch to the run.
 - run0 unchanged: nothing later moved.
 Measured: −14.0 LUFS, −1.9 dBTP, 34.97 s. Frames 1.93–2.43 checked in QA snaps and the final mp4. Not heard on a phone.
 Output: renders/v13-brzo-final.mp4 → video/Skijanje Roblox v13 brzo.mp4. v12 (flash + rewind) sources in handoffs/v12-backup/.
+
+## v14 brzo (2026-12-01): no glitch frame before the drop + a landing sound
+User: the glass shatter showed up on top of the effects at the slam (it looked like a glitch / a leftover frame); the phone should just
+drop on the snow and the scene go on as it does after that frame. And the drop animation had no audio cue.
+- slam → dropCut: the DOM crack lines + white snow clumps over the recording (lib/film.js #lslam) are OFF, the 3D lens-snow burst and the
+  pale white jolt (lib/slope3d.js) are OFF. The thrown phone now lands face-down (the blue snow close-up, the jolt stays) and hard-cuts to
+  the outside shot; the screen crack still spreads on the phone itself at pHit (unchanged).
+- Sound: tools/build.mjs `land` synth (muffled packed-snow "pff" + a 78 Hz body thump, 0.4 s) at pHit (config.snowSfx.land 0.2) and ×0.4
+  on the bounce (pHit2). Peaks in the fx stem: crash −9.6, slam −21.3, LAND −14.4, bounce −22.1 dBFS (subtle, ~5 dB under the crash).
+- No cue / voice line moved (timing identical to v13).
+Measured: −14.0 LUFS, −1.8 dBTP, 34.94 s. Frames 14.4–16.0 s checked in the final mp4. The landing sound was measured, not heard.
+Output: renders/v14-brzo-final.mp4 → video/Skijanje Roblox v14 brzo.mp4. v13 sources in handoffs/v13-backup/. Project left on "normalno".
+
+## v15 brzo (2026-12-01): everything inside the Instagram box (tall iPhones crop the sides)
+User: on Instagram (iPhone 17) the corners/edges got cut. Instagram fills the taller screen → ~100 px cut off each side. First try
+(scaled film over a blurred copy, "v14 brzo (Instagram).mp4") rejected: keep the picture full-frame, just move everything into the box.
+Box: x 108–972, y 192–1728. The 3D scene still fills the whole frame; only the overlays moved:
+- REC UI: corners at 120 / 206 px from the edges, REC pill top 226, 4K·30 left 206 / top 245, battery right 214 / top 248.
+- Call card 1008 → 840 wide at x 120 (avatar 124, buttons 106, icons 54); message banners + the replay push 960 → 840 at x 120 (body 33 px).
+- App phones scale 1.74/1.765 → 1.6/1.62, y −130/−142 → −58/−64 (top of the phone ≥ y 195, bottom ~1597 as before).
+- End card: DM bubble lanes x 10 / 866 → 124 / 750, bubbles fade in/out at y 196 / 1660; sparkles pulled inside.
+- config variant switched to "brzo" (left on brzo). No cue / voice line moved.
+Checked in QA stills with the box drawn: REC UI, call + messages, app screens, Zakazano, Raspored ×2, push, end card.
+Output: renders/v15-brzo-final.mp4 → video/Skijanje Roblox v15 brzo.mp4. v14 sources in handoffs/v14-backup/.

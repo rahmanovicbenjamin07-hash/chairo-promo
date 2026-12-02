@@ -607,6 +607,12 @@ if (M.synth) {
   // v6: ONE impact: the thud (config.sfx) + this one soft snow puff on the same instant (v5 had a 9-crack snap burst + 3 crunches
   // + a bass hit + a tumble whoosh + a second thud: heard as the same hit 3–4 times)
   if (Number.isFinite(cues.crash)) { crunch(cues.crash, (SN.crunch ?? 0.5) * 0.5); EVENTS.push([cues.crash + F1, "synth: soft snow puff (crunch)", (SN.crunch ?? 0.5) * 0.5, 0.5]); }
+  // v14: the phone LANDING in the snow (outside shot): a muffled packed-snow "pff" + a small body thump at pHit, a lighter one on the
+  // bounce (pHit2). Short (≈0.3 s), low-passed, no glassy top: subtle, under the voice/music (Z.snowSfx.land)
+  const land = (t0, g) => { const f = lp(), f2 = bp(650, 1.0); fxAdd(t0, 0.4, (q) => { const n = rnd(); const grit = rnd() > 0.95 ? rnd() * 1.5 : 0;
+    const env = Math.min(1, q / 0.004) * Math.exp(-q * 13); return (f(n, 380) * 2.6 + f2(n + grit) * 0.9) * env + Math.sin(2 * Math.PI * 78 * q) * Math.exp(-q * 30) * 0.7; }, g, 0); };
+  if (Number.isFinite(cues.pHit) && SN.land) { land(cues.pHit, SN.land); EVENTS.push([cues.pHit + F1, "synth: phone lands in snow", SN.land, 0.4]); }
+  if (Number.isFinite(cues.pHit2) && SN.land) { land(cues.pHit2, SN.land * 0.4); EVENTS.push([cues.pHit2 + F1, "synth: phone bounce in snow", SN.land * 0.4, 0.4]); }
   if (Number.isFinite(cues.brake)) { brake(cues.brake + 0.15, SN.brake ?? 0.4); EVENTS.push([cues.brake + 0.15 + F1, "synth: brake spray", SN.brake ?? 0.4, 1.1]); }
 }
 if (!M.synth && M.file) {
