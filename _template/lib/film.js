@@ -1,5 +1,5 @@
 /* The whole film on ONE paused root timeline ("main"). Every time comes from timing.js (config.cues), so a new
-   voice take re-times the picture by itself. Replace the example scenes; keep the helpers, subtitles and end card.
+   voice take re-times the picture by itself. Replace the example scenes; keep the helpers, subtitles and the CTA (lib/cta.js).
 
    Seek-safe rules (HyperFrames renders frames out of order): no Math.random / Date.now, no setTimeout,
    nothing that depends on the previous frame. Use hash(n) for "random" and tl.* for everything that moves. */
@@ -22,8 +22,7 @@
 
   /* ---------------- scenes: when each one is on screen ---------------- */
   win("#s-hook", 0, c.phoneIn);
-  win("#s-phone", c.phoneIn, Z.endSeconds > 0 ? c.endIn : TOTAL + 1);
-  if (Z.endSeconds > 0) win("#s-end", c.endIn, TOTAL + 1);
+  win("#s-phone", c.phoneIn, c.ctaFree); // the CTA's dark ground is fully down by ctaFree
 
   /* ================= 1. hook ================= */
   {
@@ -67,24 +66,9 @@
     tl.set("#wave", { opacity: 0 }, c.wave + 0.72);
   }
 
-  /* ================= end card ================= */
-  if (Z.endSeconds > 0) {
-    const E = Z.endCard;
-    $("#e-word").textContent = E.word; $("#e-l0").textContent = E.lines[0]; $("#e-l1").textContent = E.lines[1]; $("#e-url").textContent = E.url;
-    const strokes = [...document.querySelectorAll("#e-logo path")];
-    const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);
-    const t0 = c.endLogo, span = E.drawDuration - E.drawStagger * (strokes.length - 1);
-    strokes.forEach((p, i) => {
-      gsap.set(p, { strokeDasharray: `${lens[i]} ${lens[i] + 50}`, strokeDashoffset: lens[i], opacity: 0 });
-      tl.set(p, { opacity: 1 }, t0 + i * E.drawStagger);
-      tl.to(p, { strokeDashoffset: 0, duration: span * (0.55 + 0.45 * lens[i] / maxLen), ease: "power3.inOut" }, t0 + i * E.drawStagger);
-    });
-    tl.fromTo("#e-logo", { scale: 0.86, y: 14 }, { scale: 1, y: 0, duration: E.drawDuration + 0.35, ease: "expo.out", immediateRender: false }, t0);
-    fadeIn("#e-word", t0 + 0.7, 0.5, 28);
-    fadeIn("#e-l0", c.endLines - 0.05, 0.45, 28);
-    fadeIn("#e-l1", c.endLine2, 0.45, 28);
-    fadeIn("#e-url", c.endUrl, 0.5, 20);
-  }
+  /* ================= the end: CTA + brand close (lib/cta.js; times from config cues, mode from config.cta) ================= */
+  ChairoCTA.mount($("#root"), Z.cta);
+  ChairoCTA.animate(tl, c, Z.cta);
 
   /* ================= subtitles (from timing.js; lines with noCap have none) ================= */
   {

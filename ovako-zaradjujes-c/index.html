@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Ovako zarađuješ · C blocky</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/" } }</script>
+    <style>
+      /* Plus Jakarta Sans, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F2EFE6; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F2EFE6;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+      #world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+      .ov { position: absolute; inset: 0; pointer-events: none; }
+
+      /* ---- hook type: the spoken words, cream with a thick ink outline (toy/game title), under her face ---- */
+      #hook { z-index: 5; }
+      #hook-type { position: absolute; left: 0; right: 0; top: 965px; text-align: center; font-weight: 800; text-transform: uppercase;
+        font-size: 122px; line-height: 0.98; letter-spacing: -3px; color: #F2EFE6;
+        -webkit-text-stroke: 18px #141414; paint-order: stroke fill; }
+      #hook-type .ln { display: block; }
+      #hook-type .w { display: inline-block; opacity: 0; transform-origin: 50% 60%; }
+      #hook-type .w.hot { color: #FFD23F; }
+
+      /* ---- DM bubbles over Kenan's phone (generic messenger: white, ink text) ---- */
+      #dms { z-index: 4; }
+      .dm { position: absolute; padding: 22px 30px; border-radius: 34px; border-bottom-left-radius: 10px; background: #fff; color: #141414;
+        font-size: 40px; font-weight: 700; letter-spacing: -0.8px; white-space: nowrap; box-shadow: 0 14px 30px rgba(20, 20, 20, 0.22); opacity: 0;
+        border: 4px solid #141414; }
+
+      /* ---- Chairo notification cards (app look: dark #141414 card, cream text) ---- */
+      #cards { z-index: 6; }
+      .card { position: absolute; width: 860px; left: 110px; padding: 30px 34px 32px; border-radius: 44px; background: #141414; color: #F2EFE6;
+        display: flex; gap: 26px; align-items: center; opacity: 0; overflow: hidden;
+        box-shadow: 0 24px 60px rgba(20, 20, 20, 0.35), 0 0 0 4px rgba(20, 20, 20, 1); }
+      .card .ic { width: 104px; height: 104px; border-radius: 26px; background: #F2EFE6; flex: none; display: flex; align-items: center; justify-content: center; }
+      .card .tx { min-width: 0; }
+      .card .ap { font-size: 28px; font-weight: 700; color: rgba(242, 239, 230, 0.55); letter-spacing: 0.5px; margin-bottom: 4px; }
+      .card .t { font-size: 50px; font-weight: 800; letter-spacing: -1.4px; line-height: 1.08; }
+      .card .b { font-size: 38px; font-weight: 600; letter-spacing: -0.6px; color: rgba(242, 239, 230, 0.86); margin-top: 6px; white-space: nowrap; }
+      /* the highlight: a thin white line sweeping left → right, soft ends, clipped by the card's radius */
+      .card .sw { position: absolute; top: 0; bottom: 0; left: 0; width: 120px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.32) 45%, rgba(255,255,255,0.32) 55%, rgba(255,255,255,0));
+        transform: skewX(-16deg); opacity: 0; }
+
+      /* ---- brand close ---- */
+      #brand { z-index: 9; opacity: 0; background: #141414; color: #F2EFE6; }
+      #brand .wrap { position: absolute; left: 0; right: 0; top: 600px; display: flex; flex-direction: column; align-items: center; }
+      #brand .word { font-weight: 800; font-size: 112px; letter-spacing: -4px; margin-top: 46px; opacity: 0; }
+      #brand .url { font-weight: 700; font-size: 54px; letter-spacing: -1.2px; color: rgba(242, 239, 230, 0.7); margin-top: 26px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="11.926" data-width="1080" data-height="1920">
+      <canvas id="world" width="1080" height="1920" data-layout-allow-overflow></canvas>
+      <div class="ov" id="dms"></div>
+      <div class="ov" id="hook"><div id="hook-type"></div></div>
+      <div class="ov" id="cards"></div>
+      <div class="ov" id="brand"><div class="wrap" id="brand-wrap"><div id="logo-host"></div><div class="word" id="b-word">Chairo</div><div class="url" id="b-url"></div></div></div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="11.926" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="lib/cta.js"></script>
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/film.js"></script>
+    <script type="module" src="lib/world.js"></script>
+  </body>
+</html>
