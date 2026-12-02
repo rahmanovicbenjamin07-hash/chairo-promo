@@ -1,0 +1,379 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#hook > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 269.66,
+          "y": 1133,
+          "width": 540.68,
+          "height": 161
+        },
+        "time": 0.63,
+        "rect": {
+          "left": 269.66,
+          "top": 1133,
+          "right": 810.34,
+          "bottom": 1294,
+          "width": 540.68,
+          "height": 161
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FRIZERU,",
+        "message": "<span> \"FRIZERU,\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.63,
+        "lastSeen": 1.891,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.63,
+          1.891
+        ]
+      },
+      {
+        "selector": "#hook > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 187.23,
+          "y": 1261,
+          "width": 705.52,
+          "height": 289
+        },
+        "time": 1.891,
+        "rect": {
+          "left": 187.23,
+          "top": 1261,
+          "right": 892.75,
+          "bottom": 1550,
+          "width": 705.52,
+          "height": 289
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "OVAKO ZARAĐUJEŠ",
+        "message": "<span> \"OVAKO ZARAĐUJEŠ\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.891,
+        "lastSeen": 1.891,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.891
+        ]
+      },
+      {
+        "selector": "#hook > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 380.84,
+          "y": 1517,
+          "width": 318.32,
+          "height": 161
+        },
+        "time": 1.891,
+        "rect": {
+          "left": 380.84,
+          "top": 1517,
+          "right": 699.16,
+          "bottom": 1678,
+          "width": 318.32,
+          "height": 161
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "VIŠE.",
+        "message": "<span> \"VIŠE.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.891,
+        "lastSeen": 1.891,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.891
+        ]
+      }
+    ],
+    "duration": 11.346,
+    "samples": [
+      0.63,
+      1.891,
+      3.152,
+      4.412,
+      5.673,
+      6.934,
+      8.194,
+      9.455,
+      10.716
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.1:1; WCAG AA requires 3:1.",
+        "text": "FRIZERU,",
+        "fg": "rgb(242,239,230)",
+        "bg": "rgb(169,166,166)",
+        "ratio": 2.1,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(87,86,83)",
+        "large": true,
+        "selector": "#hw0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 269.65625,
+          "y": 1150,
+          "width": 540.6875,
+          "height": 128
+        },
+        "time": 0.63,
+        "times": [
+          0.63
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.63,
+      3.152,
+      5.673,
+      8.194,
+      10.716
+    ],
+    "checked": 3,
+    "passed": 2
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Chairo\" (1 word) is on screen 1.78 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Chairo",
+        "selector": "#bword",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 355.38,
+          "y": 932.23,
+          "width": 369.24,
+          "height": 153.29999999999995
+        },
+        "time": 9.569,
+        "words": 1,
+        "seconds": 1.781,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 9.226,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.351,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.476,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.6,
+            "opacity": 0.65,
+            "heightPx": 153
+          },
+          {
+            "time": 9.725,
+            "opacity": 0.91,
+            "heightPx": 154
+          },
+          {
+            "time": 9.85,
+            "opacity": 1,
+            "heightPx": 154
+          },
+          {
+            "time": 9.975,
+            "opacity": 1,
+            "heightPx": 154
+          },
+          {
+            "time": 10.847,
+            "opacity": 1,
+            "heightPx": 157
+          },
+          {
+            "time": 10.972,
+            "opacity": 1,
+            "heightPx": 157
+          },
+          {
+            "time": 11.097,
+            "opacity": 1,
+            "heightPx": 157
+          },
+          {
+            "time": 11.221,
+            "opacity": 1,
+            "heightPx": 157
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"chairo.app\" (2 words) is on screen 1.52 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "chairo.app",
+        "selector": "#burl",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 419.14,
+          "y": 1111.44,
+          "width": 241.69999999999993,
+          "height": 58.75999999999999
+        },
+        "time": 9.834,
+        "words": 2,
+        "seconds": 1.516,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 9.476,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.6,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.725,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.85,
+            "opacity": 0.58,
+            "heightPx": 59
+          },
+          {
+            "time": 9.975,
+            "opacity": 0.93,
+            "heightPx": 59
+          },
+          {
+            "time": 10.099,
+            "opacity": 0.99,
+            "heightPx": 59
+          },
+          {
+            "time": 10.224,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 10.847,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 10.972,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 11.097,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 11.221,
+            "opacity": 1,
+            "heightPx": 60
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 91
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

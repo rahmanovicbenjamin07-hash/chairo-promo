@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Template</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F2EFE6; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F2EFE6;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+      .scene { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; }
+
+      /* ---- 1. hook: big type on the warm ground, messages piling up around it ---- */
+      #s-hook { background: #AFC4A3; }
+      #hook-cam { position: absolute; inset: 0; transform-origin: 540px 820px; }
+      #hook-type { position: absolute; left: 140px; right: 140px; top: 740px; font-size: 120px; font-weight: 800; letter-spacing: -5px; line-height: 1.02; }
+      #hook-type .w { display: inline-block; opacity: 0; margin-right: 26px; }
+      .msg { position: absolute; padding: 26px 34px; border-radius: 40px; border-bottom-left-radius: 10px; background: #fff; color: #141414;
+        font-size: 40px; font-weight: 700; letter-spacing: -0.8px; white-space: nowrap; box-shadow: 0 14px 34px rgba(20, 30, 20, 0.18); opacity: 0; }
+
+      /* ---- 2. + 3. the phone ---- */
+      #s-phone { background: #1A1622; color: #F2EFE6; }
+      #phone-grid { position: absolute; left: -40px; top: -40px; width: 1160px; height: 2000px;
+        background-image: linear-gradient(rgba(242, 239, 230, 0.07) 3px, transparent 3px), linear-gradient(90deg, rgba(242, 239, 230, 0.07) 3px, transparent 3px); background-size: 166px 166px; }
+      .host { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+
+      /* app screen (390 × 844 pt, inside the phone) */
+      .ap { position: absolute; inset: 0; background: linear-gradient(180deg, #141414, #0b0b0b); color: #F2EFE6; overflow: hidden; }
+      .ap .hd { position: absolute; left: 22px; top: 70px; }
+      .ap .hd .k { font-size: 14px; font-weight: 600; color: rgba(242, 239, 230, 0.55); }
+      .ap .hd .t { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+      .ap .list { position: absolute; left: 16px; right: 16px; top: 160px; }
+      .ap .row { position: relative; height: 72px; margin-bottom: 10px; border-radius: 20px; background: rgba(255, 255, 255, 0.07); display: flex; align-items: center; gap: 14px; padding: 0 16px; overflow: hidden; }
+      .ap .row .tm { font-size: 17px; font-weight: 800; font-feature-settings: "tnum"; width: 54px; }
+      .ap .row .nm { font-size: 17px; font-weight: 700; line-height: 20px; }
+      .ap .row .sv { font-size: 13px; color: rgba(242, 239, 230, 0.6); }
+      .ap .row.new { background: #F2EFE6; color: #141414; opacity: 0; }
+      .ap .row.new .sv { color: rgba(20, 20, 20, 0.6); }
+      /* the highlight: a clearly visible white stripe moving over the text; the text keeps its colour */
+      .ap .wave { position: absolute; top: -20px; bottom: -20px; left: 0; width: 70px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+        transform: skewX(-18deg); mix-blend-mode: screen; opacity: 0; }
+      .ap .home { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #F2EFE6; }
+
+      /* ---- the end (CTA + brand close) is lib/cta.js: it injects its own DOM + CSS into #root ---- */
+
+      /* subtitles: a solid box just below the centre, clear of TikTok/Reels buttons (right) and caption area (bottom) */
+      #caps { position: absolute; left: 0; right: 0; top: 1070px; height: 260px; z-index: 50; }
+      .capw { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
+      .cap { max-width: 700px; padding: 20px 36px 22px; border-radius: 34px; background: rgba(20, 20, 20, 0.9); color: #F2EFE6; text-align: center;
+        font-size: 52px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.16; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.582" data-width="1080" data-height="1920">
+      <section class="scene" id="s-hook"><div id="hook-cam"><div id="hook-msgs"></div><div id="hook-type"></div></div></section>
+
+      <section class="scene" id="s-phone"><div id="phone-grid"></div><div class="host" id="hA"></div></section>
+
+      <div id="caps"></div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="21.582" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="lib/cta.js"></script>
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/screens.js"></script>
+    <script src="lib/people.js"></script>
+    <script src="lib/film.js"></script>
+  </body>
+</html>

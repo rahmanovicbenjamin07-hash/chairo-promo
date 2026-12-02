@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Poziv</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #AFC4A3; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #AFC4A3;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+
+      /* ---- the shop + the phone in Kenan's hand: ONE continuous camera (#cam) and the rig (phone + hand) ---- */
+      #cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+      #shop { position: absolute; inset: 0; }
+      #shop svg, #hand-back, #hand-front { position: absolute; overflow: visible; }
+      /* polish v7: the gripping fingers sit ABOVE the phone frame (the .iph-ring is z 46 inside the rig) */
+      #hand-front { z-index: 50; }
+      #rig { position: absolute; left: 540px; top: 960px; width: 0; height: 0; }
+      #rig .host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; }
+      .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
+      .callpill { display: inline-block; padding: 1px 9px; border-radius: 12px; background: #34C759; color: #fff; }
+      /* v3: a soft-edged white band BEHIND the text (z −1 inside an isolated card): full row height, the text keeps its colour */
+      .wave { position: absolute; top: -6px; bottom: -6px; left: 0; width: 140px; z-index: -1; border-radius: 14px; opacity: 0; pointer-events: none;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0)); }
+      .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      #kome { position: absolute; inset: 0; z-index: 20; }
+      /* generic iOS incoming-call banner (no messenger look): name only, decline / accept */
+      /* v8: the banner lives in a clip box that starts just under the status bar + Dynamic Island (y 54): it slides out from under the bar, opaque, never over the clock/icons */
+      #callclip { position: absolute; left: 0; right: 0; top: 54px; height: 140px; z-index: 30; overflow: hidden; pointer-events: none; }
+      #callb { position: absolute; left: 10px; right: 10px; top: 6px; height: 78px; z-index: 30; border-radius: 39px; background: #2C2C2E;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); display: flex; align-items: center; gap: 12px; padding: 0 12px 0 12px; font-family: -apple-system, "Inter", system-ui, sans-serif; color: #fff; }
+      #callb .av { width: 54px; height: 54px; border-radius: 50%; background: #8E8E93; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; flex: none; }
+      #callb .nm { flex: 1; font-size: 21px; font-weight: 600; letter-spacing: -0.3px; }
+      #callb .bt { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+
+      /* v2: split screen during the call — Senad at home on top, the shop below (one smooth move in and out) */
+      #senad { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; z-index: 30; overflow: hidden;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); transform: translateY(-900px); }
+      #senad svg { position: absolute; left: 0; top: 0; }
+      /* v2 payoff: the shop dims (muted, not a void), the sveska + pen come to the centre and get struck through */
+      #dim { position: absolute; inset: 0; z-index: 40; background: #141414; opacity: 0; }
+      #svbig { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 61; opacity: 0; } /* v8: full-frame svg, the notebook is an SVG <g> transformed like the counter copy (same render path) */ /* v3: truly centred, above #dim AND #dark (never dimmed) */
+      #svbig svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .dz-caret { display: inline-block; width: 2px; height: 19px; margin-left: 1px; vertical-align: -3px; background: #F2EFE6; border-radius: 1px; opacity: 0; }
+      /* hook box + subtitles: solid dark box just below the centre */
+      #hookbox { position: absolute; left: 0; right: 0; top: 650px; z-index: 50; display: flex; justify-content: center; }
+      #hookbox .bx { padding: 24px 44px 28px; border-radius: 40px; background: rgba(20, 20, 20, 0.92); color: #F2EFE6; text-align: center;
+        font-size: 92px; font-weight: 800; letter-spacing: -3px; line-height: 1.05; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+      #hookbox .ln { white-space: nowrap; }
+      #hookbox .w { display: inline-block; opacity: 0; }
+      #caps { position: absolute; left: 0; right: 0; top: 1070px; height: 260px; z-index: 62; } /* v7: above the rising sveska (z 61) too; no caps during the CTA */
+      .capw { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
+      .cap { max-width: 760px; padding: 20px 36px 22px; border-radius: 34px; background: #141414; color: #F2EFE6; text-align: center;
+        font-size: 52px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.16; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+
+      /* ---- brand beat (house end card, now in the gap before the CTA) + CTA on the same dark ground ---- */
+      #dark { position: absolute; inset: 0; background: #141414; z-index: 60; opacity: 0; }
+      #brand { position: absolute; inset: 0; z-index: 63; color: #F2EFE6; visibility: hidden; }
+      #e-wrap { position: absolute; left: 0; right: 0; top: 520px; display: flex; flex-direction: column; align-items: center; }
+      #e-logo { width: 300px; height: 268px; }
+      #e-word { font-weight: 800; font-size: 104px; letter-spacing: -4px; margin-top: 40px; opacity: 0; }
+      .e-line { font-weight: 700; font-size: 72px; letter-spacing: -2.4px; line-height: 1.12; opacity: 0; }
+      #e-l0 { margin-top: 70px; }
+      #e-url { font-weight: 600; font-size: 42px; letter-spacing: -0.5px; color: rgba(242, 239, 230, 0.85); margin-top: 48px; opacity: 0; }
+
+      /* CTA: copied from komentar/index.html */
+      .av { border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #141414; }
+      #cta { position: absolute; inset: 0; z-index: 62; perspective: 1600px; perspective-origin: 540px 950px; visibility: hidden; color: #F2EFE6; }
+      #stream { position: absolute; inset: 0; z-index: 0; opacity: 0.6; perspective: 1400px; perspective-origin: 540px 1600px; }
+      .cm { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 16px; padding: 16px 26px 16px 16px; border-radius: 36px; background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12); white-space: nowrap; opacity: 0; }
+      .cm .av { width: 58px; height: 58px; font-size: 26px; }
+      .cm .n { font-size: 22px; font-weight: 600; color: rgba(242, 239, 230, 0.6); line-height: 1.1; }
+      .cm .w { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
+      #pill { position: absolute; z-index: 2; left: 90px; top: 1000px; width: 900px; height: 124px; border-radius: 62px; background: #262628; display: flex; align-items: center; gap: 22px; padding: 0 16px 0 18px;
+        box-shadow: 0 0 0 2px rgba(242, 239, 230, 0.16), 0 30px 70px rgba(0, 0, 0, 0.45); opacity: 0; }
+      #pill .av { width: 84px; height: 84px; background: #F2EFE6; }
+      #pill .f { flex: 1; position: relative; height: 70px; display: flex; align-items: center; font-size: 46px; font-weight: 800; letter-spacing: 1px; }
+      #pill .pph { position: absolute; left: 0; color: rgba(242, 239, 230, 0.42); font-weight: 600; letter-spacing: -0.5px; }
+      #pill .car { display: inline-block; width: 5px; height: 54px; background: #E8C46A; margin-left: 4px; border-radius: 3px; }
+      #pill .go { width: 92px; height: 92px; border-radius: 50%; background: #E8C46A; display: flex; align-items: center; justify-content: center; flex: none; }
+      .kt { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; z-index: 2; }
+      #bigw { position: absolute; inset: 0; z-index: 2; perspective: 1600px; perspective-origin: 540px 950px; } /* v8: opacity lives here (flat parent), so #big keeps its 3D extrusion while fading */
+      #big { position: absolute; left: 0; right: 0; top: 720px; height: 240px; transform-style: preserve-3d; }
+      #big .L { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 220px; font-weight: 800; letter-spacing: -6px; line-height: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.006" data-width="1080" data-height="1920">
+      <div id="cam">
+        <div id="shop"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+        <div id="rig">
+          <svg id="hand-back" style="left:0;top:0" width="1" height="1"></svg>
+          <div class="host" id="ph-host"></div>
+          <svg id="hand-front" style="left:0;top:0" width="1" height="1"></svg>
+        </div>
+      </div>
+
+      <div id="senad"><svg id="senad-svg" width="1080" height="860" viewBox="0 0 1080 860"></svg></div>
+      <div id="dim"></div>
+      <div id="svbig"><svg id="svbig-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+
+      <div id="hookbox"><div class="bx" id="hook-bx"></div></div>
+      <div id="caps"></div>
+
+      <div id="dark"></div>
+      <div id="brand">
+        <div id="e-wrap">
+          <svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+            <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+            <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" />
+          </svg>
+          <div id="e-word"></div><div class="e-line" id="e-l0"></div><div class="e-line" id="e-l1"></div><div id="e-url"></div>
+        </div>
+      </div>
+
+      <div id="cta">
+        <div id="stream" data-layout-allow-overlap></div>
+        <div class="kt" id="k-free" style="top:560px"><div style="font-size:150px;font-weight:800;letter-spacing:-6px;line-height:1">Besplatno</div><div style="font-size:58px;font-weight:700;letter-spacing:-1.5px;color:rgba(242,239,230,.75);margin-top:18px">za tvoj salon</div></div>
+        <div id="pill"><span class="av" id="pill-av"></span><div class="f"><span class="pph" id="pill-ph">Dodaj komentar…</span><span id="pill-tx"></span><span class="car" id="pill-car"></span></div><span class="go" id="pill-go"></span></div>
+        <div class="kt" id="k-nap" style="top:580px;font-size:76px;font-weight:700;letter-spacing:-2.5px;color:rgba(242,239,230,.85)">Napiši</div>
+        <div id="bigw" data-layout-allow-overlap><div id="big" data-layout-allow-overlap></div></div>
+        <div class="kt" id="k-kom" style="top:985px;font-size:76px;font-weight:700;letter-spacing:-2.5px;color:rgba(242,239,230,.85)">u komentar</div>
+        <div class="kt" id="k-chip" style="top:1130px"><span style="display:inline-flex;align-items:center;height:84px;padding:0 38px;border-radius:42px;background:#E8C46A;color:#141414;font-size:42px;font-weight:800;letter-spacing:-1px">besplatno za tvoj salon</span></div>
+      </div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="39.006" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/people.js"></script>
+    <script src="lib/dz.js"></script>
+    <script src="lib/film.js"></script>
+  </body>
+</html>

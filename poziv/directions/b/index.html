@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Poziv — B · 3D klijent u stolici</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #AFC4A3; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #AFC4A3; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+      #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      /* the phone screen: HTML pinned onto the 3D glass by scene.js (matrix3d homography) */
+      #scr-ov { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: 0 0; border-radius: 54px; overflow: hidden; }
+      #scr-ov .iph { left: 0 !important; top: 0 !important; margin: 0 !important; }
+      #scr-ov .glass { position: absolute; inset: 0; z-index: 50; background: linear-gradient(118deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 72%, rgba(255,255,255,.04) 100%); }
+      .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
+      .callpill { display: inline-block; padding: 2px 10px; border-radius: 12px; background: #34C759; color: #fff; }
+      #dz-free { overflow: visible; }
+      .wave { position: absolute; top: -14px; bottom: -14px; left: 0; width: 70px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1) 35%, rgba(255, 255, 255, 1) 65%, transparent);
+        transform: skewX(-18deg); mix-blend-mode: screen; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <canvas id="gl" width="1080" height="1920"></canvas>
+      <div id="scr-ov"></div>
+    </div>
+    <script src="iphone.js"></script>
+    <script src="dz.js"></script>
+    <script>
+      const st = document.createElement("style"); st.textContent = DZ.css; document.head.appendChild(st);
+      const ov = document.getElementById("scr-ov");
+      const ph = IPhone.create(ov, { id: "ph", time: "13:22", battery: 64, bare: true });
+      ph.content.innerHTML = DZ.raspored;
+      ph.status.querySelector(".tm").innerHTML = `<span class="callpill">13:22</span>`;
+      ph.screen.insertAdjacentHTML("beforeend", '<div class="iph-isl"></div>');
+      ov.insertAdjacentHTML("beforeend", '<div class="glass"></div>');
+      document.getElementById("dz-free").insertAdjacentHTML("beforeend", '<span class="wave" id="wave"></span>');
+      // the 3D picture is drawn by scene.js on hf-seek; this timeline carries the DOM motion (white stripe)
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#wave", { opacity: 0, x: -60 }, { opacity: 1, duration: 0.15 }, 1.4);
+      tl.fromTo("#wave", { x: -60 }, { x: 190, duration: 0.9, ease: "power1.inOut", immediateRender: false }, 1.4);
+      tl.to("#wave", { opacity: 0, duration: 0.25 }, 2.1);
+      tl.to({}, { duration: 4 }, 0);
+      window.__timelines["main"] = tl;
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.setup = new Promise((resolve) => { window.__setupReady = resolve; });
+    </script>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/" } }
+    </script>
+    <script type="module" src="scene.js"></script>
+  </body>
+</html>
