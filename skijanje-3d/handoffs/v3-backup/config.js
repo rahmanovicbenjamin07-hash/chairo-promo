@@ -1,0 +1,239 @@
+/* config.js — THE source of truth for "Skijanje". Every on-screen string, colour, voice line and sound lives here.
+   The browser loads it with <script src="config.js">; tools/build.mjs loads it with vm (so: plain JS, no imports).
+
+     npm run build     → speaks / reads the voice, writes timing.js, mixes assets/audio/mix.wav
+
+   The film (storyboard.md; 3D v1 2026-11-30: the same story in REAL 3D, lib/slope3d.js, the look of "147 poruka"):
+     1. HOOK     the phone RECORDING (REC ● 00:00) on the summit of Jahorina: the station, the Christmas tree, ridges, stars
+     2. PUSH     straight down the floodlit piste, speed builds
+     3. TINGS    three opaque banners, one at a time; he drifts to the right edge
+     4. STORM    banners pop fast, the list scrolls
+     5. OFF      "Izgubiš kontrolu…": the stack is swiped off, he leaves the piste into the dark forest
+     6. MEME     (Roblox v2) the user's short clip, once, dry (5.75 s): right → LEFT → a zig + the jump → straight at the pine
+     7. CRASH    into a pine's low branches → hit → tumble → white-out
+     8. PHONE    3D: the phone face-up in the snow, the screen = the frozen recording + the crack, one lonely ting
+     9. TURN     grey freeze + "Ne dozvoli da ti / se ovo desi." — the logo on "Koristi", "Chairo" on "Čero"
+    10. HOW 1    the client's phone (the Chairo APP booking) over the big Christmas tree out of focus (3D bokeh)
+    11. HOW 2    the barber's phone: Raspored fills, over the piste out of focus
+    12. REPLAY   the same recording, clean, a hockey stop + a spray at the lens
+    13. CTA      the end card: DM ODMOR */
+window.Z = {
+  /* ---------- 1. the voice ---------- Stand-in: edge-tts Goran (free). "Chairo" is spoken "Čero" (say) / written Chairo (cap). */
+  voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+0%", lufs: -19 },
+  voices: { fast: { rate: "+24%" } },   // v3: the turn line, quicker
+  captions: false,
+  // the one line on the grey freeze, in two lines (one line does not fit 1080 px at a readable size)
+  headline: ["Ne dozvoli da ti", "se ovo desi."],
+  turnLine: "",
+
+  /* ---------- 2. the script ----------  gap = silence BEFORE the line */
+  vo: [
+    // ROBLOX v1 (redirect 2026-11-30): frame 0 is already speeding down the piste (REC running); no summit, no Jahorina
+    // ROBLOX v3 (user, 2026-11-30): a much shorter hook; the pictures carry it (3 tings → the incoming call → he veers off)
+    { id: "v01", gap: 0.3, say: "Ti si frizer na skijanju." },
+    // the MEME (meme-short.wav, 5.75 s) starts at 7.0 s (cues.meme0), the crash on "medooo" (meme0 + 5.22); v05 is said FAST (+24%)
+    // right on the cracked phone: its gap is set so it starts ≈ still + 0.08 (13.25 s); the grey freeze 0.2 s into it
+    { id: "v05", gap: 11.23, who: "fast", say: "Ne dozvoli da ti se ovo desi. Koristi Čero.", cap: "Ne dozvoli da ti se ovo desi. Koristi Chairo." },
+    { id: "v06", gap: 0.7, say: "Klijenti sami zakažu termin u aplikaciji." },
+    { id: "v07", gap: 1.4, say: "Termin ti odmah sjedne u raspored. Bez ijedne poruke." },
+    { id: "v08", gap: 0.6, say: "A ti skijaš na miru." },
+    { id: "v09", gap: 2.3, say: "Pošalji mi u DM riječ odmor, i šaljem ti besplatan link za Čero.", cap: "Pošalji mi u DM riječ ODMOR, i šaljem ti besplatan link za Chairo." },
+  ],
+  /* the meme (ROBLOX v2): the user's SHORT clip assets/sfx/meme-short.wav (5.75 s, −18 LUFS, edited by the user; v1 used the 11.45 s
+     meme-offroad.wav), played ONCE, dry, right after "Izgubiš kontrolu…" (cues.meme0). plays = [offset, gain, ffmpeg filter | null].
+     Word times inside the clip (checked by 50 ms RMS: speech 0.10–1.45, 1.90–2.45, silence 2.50–2.75, 2.80–4.95, 5.00–5.60):
+       0.10–1.45 "Desno ski, Suade!" → swerve RIGHT · 1.90–2.45 "Lijeva!" → hard LEFT · 2.80–4.95 "…ne u basamake, medo je tamo" →
+       one quick zig, the jump over a snow block, straight at the pine · 5.00–5.60 "medooo" (loudest at 5.20) → the crash
+       (cues.crash = meme0 + crashAt) */
+  meme: { file: "meme-short.wav", crashAt: 5.22, plays: [[0.0, 1.0, null]],
+    words: { r1: 0.1, l1: 1.9, straight: 2.8, medo: 5.0 } },
+  maxLength: 48,
+  endHold: 1.2,
+  endSeconds: 2.7,
+
+  /* ---------- 3. music + the wind ---------- */
+  // upbeat synth (kick, claps, 16th hats, offbeat synth bass, chord stabs); cut HARD at the crash, silent through the freeze,
+  // a light bed under the two app scenes, the full groove back at the replay
+  music: { synth: true, bpm: 122, volume: 0.6, sections: [1.0, 0.75, 1.05], floorDb: -40 },
+  // the wind / speed rumble (the sea synth: rumble + breeze, no waves), its level follows cues.windV (0..1)
+  sea: { volume: 0.13, buzzDuckDb: -4, voDuckDb: -8, rumble: 0.55, foam: 0, breeze: 0.5, hushFloor: 0.12 },
+
+  /* ---------- 4. cues: every picture/sound moment, computed from the voice ---------- */
+  cues: (L) => {
+    const c = {};
+    const Z = window.Z;
+    c.hookIn = 0;
+    c.recStart = 0;                                  // REC ● 00:00 on frame 0
+    c.push = 0;                                      // ROBLOX v1: already speeding at frame 0
+    // v3: three single tings right after v01, then the INCOMING CALL; he looks at it, veers off; the meme at 7.0 s
+    c.ting1 = Math.max(1.8, L.e("v01") + 0.05);
+    c.ting2 = c.ting1 + 0.9;
+    c.ting3 = c.ting2 + 0.85;
+    c.call = c.ting3 + 0.8;                          // the call overlay + the ringtone
+    c.storm0 = c.call; c.storm = [];                 // (no storm in v3)
+    c.meme0 = 7.0;
+    c.cross = c.meme0 - 0.12;                        // the swipe: the stack + the call fly off, he is already off the piste
+    c.veer = c.cross;
+    c.memes = Z.meme.plays.map((p) => c.meme0 + p[0]);
+    for (const [k, v] of Object.entries(Z.meme.words)) c["m_" + k] = c.meme0 + v;   // m_r1 m_l1 m_straight m_medo
+    c.crash = c.meme0 + Z.meme.crashAt;
+    c.frozen = c.crash - 0.12;                       // the cracked phone's frozen frame: the pine filling the frame
+    c.tumble = c.crash;                              // 0.8 s of tumbling
+    c.white = c.crash + 0.8;                         // snow covers the lens
+    c.still = c.crash + 0.95;                        // the phone lying face-up in the snow, the screen cracked (brief)
+    c.lastTing = c.still + 0.1;
+    c.buzzes = [c.ting1, c.ting2, c.ting3, ...c.storm, c.lastTing];
+    c.buzzLen = c.buzzes.map(() => 0.3);
+    // the turn: grey + silence, "Ne dozvoli da ti / se ovo desi." then the logo draws on "Koristi", "Chairo" on "Čero"
+    c.freeze = Math.max(c.lastTing + 0.1, L.s("v05") + 0.2);   // v3: a brief cracked-phone hold
+    c.cap1 = c.freeze + 0.02;
+    c.cap2 = L.w("v05", "se ovo") - 0.05;
+    c.brandIn = L.w("v05", "Koristi") - 0.12;
+    c.wordIn = L.w("v05", "Čero") - 0.08;
+    // 7. the client's phone, the Chairo APP: Kod koga ćeš? → Kenan → Nastavi → (Fade + brada) Nastavi → Pet 4. + 17:30 → Zakaži → Zakazano
+    c.color = Math.max(c.wordIn + 0.4, L.e("v05") + 0.02);   // v3: straight to the app once "Čero" lands
+    c.hush = [c.crash, c.color];
+    c.calm = c.color;
+    c.aBarber = Math.max(c.color + 0.72, L.w("v06", "Klijenti"));
+    c.aN1 = c.aBarber + 0.32;
+    c.aUs = c.aN1 + 0.1;
+    c.aN2 = c.aUs + 0.5;
+    c.aVr = c.aN2 + 0.1;
+    c.aDay = Math.max(c.aVr + 0.3, L.w("v06", "termin") - 0.1);
+    c.aTime = c.aDay + 0.45;
+    c.roll = 0.5;
+    c.aZakazi = c.aTime + c.roll + 0.2;
+    c.aDone = c.aZakazi + 0.12;
+    c.aCheck = c.aDone + 0.18;
+    c.aStripe = c.aCheck + 0.25;
+    c.taps = [c.aBarber, c.aN1, c.aN2, c.aZakazi];
+    c.swipes = [c.aDay, c.aTime];
+    // 8. the barber's phone: Raspored fills, silent bell
+    c.s8 = Math.max(L.s("v07") - 0.25, c.aStripe + 0.9);
+    c.up = c.s8;
+    c.upD = 0.55;
+    c.landed = c.up + c.upD;
+    c.silent = c.landed + 0.02;
+    c.lands = [];
+    {
+      const t0 = Math.max(c.landed + 0.12, L.w("v07", "sjedne") - 0.05);
+      const step = Math.max(0.3, Math.min(0.48, (L.w("v07", "poruke") - t0) / 4));
+      for (let k = 0; k < 5; k++) c.lands.push(t0 + k * step);
+    }
+    c.stripe = c.lands[4] + 0.35;
+    // 9. the replay: the same recording, REC from 00:00, a clean run, a braking spray at the lens
+    c.replay = L.s("v08") - 0.4;
+    c.drawn = c.replay;                              // the music's accent: the full groove is back
+    // the end card + CTA
+    c.endIn = L.s("v09") - 0.8;
+    c.brake = c.endIn - 1.05;
+    c.spray = c.endIn - 0.55;
+    c.brand = c.endIn;
+    c.logoDraw = c.endIn + 0.05;
+    c.endWord = c.endIn + 0.3;
+    c.ctaL0 = L.s("v09") - 0.05;
+    c.pill = L.s("v09") + 0.15;
+    c.keys = [];
+    { const k0 = L.w("v09", "odmor") - 0.05; for (let i = 0; i < Z.endCard.dmWord.length; i++) c.keys.push(k0 + i * 0.085); }
+    c.send = c.keys[c.keys.length - 1] + 0.3;
+    c.ctaL1 = Math.max(c.send + 0.25, L.w("v09", "šaljem") - 0.05);
+    c.endUrl = L.e("v09") + 0.05;
+    Z.endSeconds = L.e("v09") + 2.3 - c.endIn;
+    c.filmEnd = c.endIn + Z.endSeconds;
+    c.whips = [c.color, c.s8, c.replay];
+
+    // ---- v2: no carving anywhere (the run and the replay are straight); no carve sfx ----
+    c.turns = [];
+    // the speed (m/s) and the wind level (0..1), sampled every 0.1 s
+    const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+    const vAt = (t) => {
+      if (t < c.crash) {
+        if (t < c.push) return 0;
+        let v = 12.5;                                            // already at speed on frame 0
+        v += 1.5 * ease((t - c.ting1) / 1.5);
+        v += 2.0 * ease((t - c.storm0) / (c.cross - c.storm0));
+        v += 6.0 * ease((t - c.cross) / (c.crash - c.cross));   // the forest: faster and faster
+        return v;
+      }
+      if (t < c.crash + 0.95) return 0;
+      if (t >= c.s8 && t < c.replay) return 2.2;                     // scene 8 background: a slow glide
+      if (t >= c.replay && t < c.endIn) return (6 + 8 * ease((t - c.replay) / 1.1)) * (1 - ease((t - c.brake) / (c.endIn - 0.12 - c.brake)));
+      return 0;
+    };
+    c.spdV = []; c.windV = [];
+    for (let t = 0; t < c.filmEnd + 0.5; t += 0.1) {
+      const v = vAt(t);
+      c.spdV.push(Math.round(v * 100) / 100);
+      const still = t >= c.still && t < c.color ? 0.3 : 0;
+      const s8 = t >= c.s8 && t < c.replay ? 0.25 : 0;
+      c.windV.push(Math.round(Math.max(still, s8, Math.min(1, 0.12 + v / 17)) * (t >= c.color && t < c.s8 ? 0 : 1) * (t >= c.endIn ? 0 : 1) * 100) / 100);
+    }
+    return c;
+  },
+
+  /* ---------- 5. sound effects ---------- [cue, file, offset (s), volume, peak (s into the file)]
+     v2: EVERY effect −6 dB (×0.5) so the voice and the music lead; the crash still lands but is never harsh. */
+  sfx: [
+    ["call", "ringtone.wav", 0.0, 0.12, 0.0],             // v3: the incoming call (synth ringtone, ~2.4 s, fades at the swipe)
+    ["cross", "whoosh-short.mp3", 0.0, 0.15, 0.0],        // the swipe: he looks up, off the piste
+    ["crash", "thud.wav", 0.0, 0.45, 0.0],                // the impact
+    ["crash", "impact-bass-1.mp3", 0.0, 0.07, 0.0],       // (very loud file: keep ≤ 0.15; v2 ≤ 0.08)
+    ["tumble", "whoosh-rev.wav", 0.25, 0.11, 0.0],        // tumbling
+    ["white", "thud.wav", 0.05, 0.27, 0.0],               // the phone lands in the snow
+    ["freeze", "impact-bass-1.mp3", 0.0, 0.06, 0.0],      // the freeze: one deep hit, low
+    ["brandIn", "whoosh-short.mp3", 0.0, 0.11, 0.0],     // the logo draws
+    ["color", "sparkle.mp3", 0.0, 0.13, 0.0],            // the colour comes back
+    ["aCheck", "chime.mp3", 0.0, 0.21, 0.416],           // "Zakazano"
+    ["landed", "flip-a.mp3", -0.4, 0.06, 0.05],          // the barber's phone turning to face us
+    ["stripe", "chime.mp3", 0.0, 0.15, 0.416],           // the full day
+    ["spray", "whoosh-rev.wav", -0.2, 0.1, 0.0],         // the braking spray
+  ],
+  ambience: [],
+  sfxLists: [
+    ["whips", "whoosh-short.mp3", 0.14, 0.0],            // every whip-pan
+    ["taps", "click-soft.mp3", 0.25, 0.0],               // the app taps
+    ["taps", "haptic.wav", 0.17, 0.0],
+    ["swipes", "tick.wav", 0.12, 0.0],                   // the day / time drums roll
+    ["lands", "pop.mp3", 0.11, 0.0],                     // each booking lands in Raspored
+    ["keys", "key-press.mp3", 0.15, 0.0],                // the DM word typed on the end card
+  ],
+  // every *ting* (three single ones, the storm, the lonely last one)
+  buzzSfx: { msg: ["ting.wav", 0.17], call: ["ting.wav", 0.17], ping: null },
+  // per ting: the three single ones clear, the storm under the voice ("Pogledaš samo na sekundu…"), the lonely last one clear
+  buzzGain: [1, 1, 1, 1.1],
+  // synthesized snow sounds (tools/build.mjs): the crash crunch (+ the branches snapping), the braking spray (no carving in v2)
+  snowSfx: { carve: 0.07, crunch: 0.25, brake: 0.14 },
+  // synthesized Christmas in the music (tools/build.mjs): sleigh bells on the groove, a bell melody over the chords
+  xmas: { jingle: 0.55, bells: 0.5 },
+
+  /* ---------- 6. look + copy ---------- */
+  colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151" },
+  // the banners: [0], [1], [2] one at a time, then the storm; the last one lands on the cracked screen. kind msg | call
+  cards: [
+    { kind: "msg", who: "Mirza", text: "Imaš li slobodno sutra?" },
+    { kind: "msg", who: "Amar", text: "Brate, može danas u 5?" },
+    { kind: "msg", who: "Senad", text: "Jel radiš subotom?" },
+    { kind: "msg", who: "Edin", text: "Koliko je brada?" },
+    { kind: "call", who: "Tarik", text: "3 propuštena poziva" },
+    { kind: "msg", who: "Dino", text: "Možeš li me ubaciti danas?" },
+    { kind: "msg", who: "Faruk", text: "Imaš li termin za fade?" },
+    { kind: "msg", who: "Haris", text: "Javi se kad vidiš" },
+    { kind: "msg", who: "Emir", text: "Brate??" },
+    { kind: "call", who: "Adnan", text: "Propušteni poziv" },
+    { kind: "msg", who: "Nedim", text: "Ima li mjesta pred Novu?" },
+    { kind: "msg", who: "Mirza", text: "Halo?" },
+    { kind: "msg", who: "Amar", text: "Jesi li vidio poruku?" },
+    { kind: "msg", who: "Mirza", text: "Jesi li tu?" },
+  ],
+  /* the client's phone: the Chairo APP booking (screens from dizajn.html via kako-radi/lib/dz.js → lib/dzapp.js; app truth:
+     Zakazano shows the service, the price in KM, Dan / Vrijeme / Plaćanje "U salonu", Gdje, "Dodaj u kalendar", "Gotovo").
+     "Danas" = srijeda, 2. decembar 2026; the booking = petak, 4. decembar u 17:30 (Raspored in scene 8 shows that day). */
+  app: { clock: "19:42", date: "Ponedjeljak, 30. novembar",
+    days: ["Danas", "Sutra", "Pet 4.", "Sub 5.", "Pon 7."], pickDay: 2,
+    times: ["15:30", "16:30", "17:30", "18:00", "18:30"], pickTime: 2,
+    services: [["Fade", "15 KM", "30 min"], ["Fade + brada", "20 KM", "45 min"], ["Skin fade"], ["Klasično"], ["Makaze"]], pickService: 1,
+    bookDate: "Petak, 4. decembar",
+    // Raspored (scene 8): the booked day + its week strip (no Sunday, as in the app board)
+    raspDate: "Petak, 4. decembar", raspStrip: [["Pon", "30"], ["Uto", "1"], ["Sri", "2"], ["Čet", "3"], ["Pet", "4"], ["Sub", "5"]], raspPick: 4 },
+  endCard: { word: "Chairo", lines: ["Pošalji mi u DM:", "Šaljem ti besplatan link."], dmWord: "ODMOR", dmPlaceholder: "Poruka…", url: "chairo.app", drawDuration: 0.5, drawStagger: 0.04 },
+};

@@ -3,3 +3,12 @@
 /*/video/
 /*/snaps/
 /pomjeranje-v1-backup/
+
+# Secrets (ElevenLabs key etc.)
+.env
+*/.env
+# HyperFrames local state of the template
+/_template/.hyperframes/
+
+# Video playbook memory (not a render folder)
+!/.claude/video/

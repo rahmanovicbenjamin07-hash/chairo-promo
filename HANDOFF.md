@@ -1,5 +1,7 @@
 # Handoff: Chairo promo videos
 
+> **Update 2026-11-28 (branch `different-path`):** new films start from **`_template/`**: run `./new-video.sh <slug> "Name"`, then follow `_template/README.md` (workflow, SPEC format, revision rounds, voiceover modes, house rules). The folder IS a git repo now (Git LFS for audio/video: `brew install git-lfs && git lfs pull`). The rest of this file describes the older projects.
+
 Paste this into a new Claude Code session opened at `/Users/admin/dev/personal/chairo-promo`, or tell it to "read HANDOFF.md".
 
 ---

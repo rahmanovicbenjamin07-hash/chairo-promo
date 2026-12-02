@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Odmor</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans + Inter, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #E9C88E; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #E9C88E;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+
+      /* ---- the room (one drawing for the whole film): #world shakes on a buzz (part 1), #roomfocus blurs behind the floating
+         phone (part 2, on an UNtransformed wrapper so the blur radius is in frame pixels), #roomcam is the slow camera push ---- */
+      #world { position: absolute; inset: -40px; transform-origin: 580px 1000px; }
+      #roomfocus { position: absolute; left: 40px; top: 40px; width: 1080px; height: 1920px; }
+      #roomcam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1000px; }
+      #room-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+
+      /* ---- the phone: ONE phone, a real 3D object (front = the iPhone frame, back = titanium + camera plateau, four edges) ---- */
+      #rig { position: absolute; left: 580px; top: 1000px; width: 0; height: 0; z-index: 10; transform-style: preserve-3d; }
+      #yaw { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+      #face, #back, .edge { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+      #face { left: -195px; top: -422px; width: 390px; height: 844px; transform: translateZ(17px); }
+      #back { left: -206px; top: -433px; width: 412px; height: 866px; border-radius: 66px; transform: rotateY(180deg) translateZ(17px);
+        background: radial-gradient(120% 70% at 30% 20%, #3a3a3e 0%, #232326 45%, #18181a 100%);
+        box-shadow: inset 0 0 0 4px #5d5d62, inset 0 0 0 6px #1b1b1d, inset 0 2px 0 7px rgba(255,255,255,.06); }
+      #back .cam { position: absolute; left: 26px; top: 26px; width: 178px; height: 186px; border-radius: 52px;
+        background: linear-gradient(150deg, #3b3b40, #26262a); box-shadow: inset 0 0 0 2px rgba(255,255,255,.08), 0 2px 6px rgba(0,0,0,.5); }
+      #back .lens { position: absolute; width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 42% 40%, #2c3a52 0, #0c1018 45%, #050505 62%, #3a3a3e 66%, #1a1a1c 74%);
+        box-shadow: 0 0 0 5px #1d1d20, 0 0 0 7px #4a4a4f; }
+      #back .fl { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle, #f6efdc, #b8ad94 70%); }
+      .edge { background: linear-gradient(90deg, #2a2a2d, #8a8a90 30%, #4a4a4e 60%, #232326); }
+      #glare { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; border-radius: 55px; transform: translateZ(17.5px);
+        background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.10) 46%, rgba(255,255,255,0) 60%); opacity: 0; pointer-events: none; backface-visibility: hidden; }
+      /* the soft shadow the floating phone casts on the blurred room behind it */
+      #fshadow { position: absolute; left: -176px; top: -390px; width: 352px; height: 800px; border-radius: 64px; background: rgba(12, 34, 54, 0.5);
+        filter: blur(36px); transform: translate(20px, 60px) translateZ(-30px); opacity: 0; }
+      #face .iph-rim { box-shadow: 0 0 0 .75px #8b8b90, inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 0 2.5px #1a1a1c; }
+      .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
+      /* the white stripe (house rule): a bright, soft-edged, skewed band that PASSES across, drawn behind the text */
+      .wave { position: absolute; top: -12px; bottom: -12px; left: 0; z-index: -1; opacity: 0; pointer-events: none; transform: skewX(-18deg);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, var(--wo, 0.55)) 38%, rgba(255, 255, 255, var(--wo, 0.55)) 62%, rgba(255, 255, 255, 0)); }
+
+      /* ---- part 1: the lock screen inside the phone (notifications scroll in, newest on top) ---- */
+      #lock { position: absolute; inset: 0; overflow: hidden; color: #fff; font-family: "Inter", system-ui, sans-serif;
+        background: radial-gradient(90% 50% at 70% 30%, #3E9DB0 0%, rgba(62, 157, 176, 0) 70%), linear-gradient(172deg, #0F3B5E 0%, #1B6889 48%, #3E9FB4 78%, #E8D3A6 100%); }
+      #lock .lw { position: absolute; left: -40px; right: -40px; bottom: 120px; height: 160px; background: #2A86A6; border-radius: 50% 50% 0 0; opacity: .45; }
+      #lock .ldate { position: absolute; left: 0; right: 0; top: 74px; text-align: center; font-size: 17px; font-weight: 600; text-shadow: 0 1px 8px rgba(5, 30, 50, .55); }
+      #lock .lclock { position: absolute; left: 0; right: 0; top: 94px; text-align: center; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-size: 88px; font-weight: 700; letter-spacing: -3px; line-height: 1; }
+      .ln { position: absolute; left: 12px; right: 12px; top: 0; height: 74px; border-radius: 20px; display: flex; align-items: center; gap: 11px; padding: 0 14px 0 12px;
+        background: rgba(240, 244, 247, 0.86); color: #14181C; box-shadow: 0 6px 18px rgba(0, 0, 0, .12); opacity: 0; }
+      .ln .ic { width: 38px; height: 38px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center; }
+      .ln .ic.msg { background: linear-gradient(160deg, #FF7A52, #F0502E); }
+      .ln .ic.call { background: linear-gradient(160deg, #6E7480, #474C56); }
+      .ln .tx { flex: 1; min-width: 0; }
+      .ln .h { display: flex; justify-content: space-between; align-items: baseline; }
+      .ln .h b { font-size: 15px; font-weight: 700; letter-spacing: -0.2px; }
+      .ln .h span { font-size: 12px; color: rgba(20, 24, 28, .72); }
+      .ln .m { font-size: 14.5px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(20, 24, 28, .86); }
+      .ln.call .m { color: #C8361C; font-weight: 600; }
+      #rasp { position: absolute; inset: 0; visibility: hidden; }
+      /* the first buzzes: banners pop up over the beach view (before the phone comes up) */
+      #banners { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; pointer-events: none; }
+      .bn { position: absolute; left: 60px; top: 0; width: 960px; height: 150px; border-radius: 40px; display: flex; align-items: center; gap: 26px; padding: 0 38px 0 28px;
+        background: rgba(245, 247, 249, 0.93); box-shadow: 0 20px 50px rgba(10, 40, 70, .25); font-family: "Inter", system-ui, sans-serif; color: #14181C; opacity: 0; }
+      .bn .ic { width: 88px; height: 88px; border-radius: 22px; flex: none; display: flex; align-items: center; justify-content: center; }
+      .bn .ic.msg { background: linear-gradient(160deg, #FF7A52, #F0502E); }
+      .bn .ic.call { background: linear-gradient(160deg, #6E7480, #474C56); }
+      .bn .tx { flex: 1; min-width: 0; }
+      .bn .h { display: flex; justify-content: space-between; align-items: baseline; }
+      .bn .h b { font-size: 37px; font-weight: 700; letter-spacing: -0.6px; }
+      .bn .h span { font-size: 28px; color: rgba(20, 24, 28, .66); }
+      .bn .m { font-size: 35px; letter-spacing: -0.4px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(20, 24, 28, .86); }
+      .bn.call .m { color: #C8361C; font-weight: 600; }
+      /* silent mode: the island opens with the bell struck through */
+      #sil { position: absolute; left: 13px; top: 8px; width: 21px; height: 21px; opacity: 0; }
+
+      /* the freeze: the one big caption, on the grey */
+      #headline { position: absolute; left: 0; right: 0; top: 720px; z-index: 40; text-align: center; color: #F2EFE6; pointer-events: none; }
+      #hl0, #hl1 { display: block; white-space: nowrap; opacity: 0; text-shadow: 0 6px 30px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .5); }
+      #hl0 { font-weight: 800; font-size: 92px; letter-spacing: -3px; line-height: 1.05; }
+      #hl1 { font-weight: 800; font-size: 124px; letter-spacing: -5px; line-height: 1.05; color: #FFFFFF; margin-top: 16px; }
+      /* the turn: the Chairo logo draws itself over the grey */
+      #midbrand { position: absolute; left: 0; right: 0; top: 690px; z-index: 45; text-align: center; color: #F2EFE6; pointer-events: none; }
+      #mb-logo { display: block; margin: 0 auto; width: 240px; height: 214px; overflow: visible; }
+      #mb-sub { font-weight: 700; font-size: 72px; letter-spacing: -2px; line-height: 1; margin-top: 26px; color: rgba(242, 239, 230, 0.85); opacity: 0; text-shadow: 0 6px 30px rgba(0, 0, 0, .5); }
+      #mb-word { font-weight: 800; font-size: 170px; letter-spacing: -7px; line-height: 1; margin-top: 34px; opacity: 0; text-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+
+      /* ---- end card (house standard: dark, the chair draws itself, "Chairo", two short lines, chairo.app) ---- */
+      #sc-end { z-index: 60; background: radial-gradient(120% 80% at 50% 42%, #1c1c1c 0%, #141414 55%, #0b0b0b 100%); color: #F2EFE6; visibility: hidden; }
+      #e-wrap { position: absolute; inset: 0; transform-origin: 540px 960px; }
+      #e-logo { position: absolute; left: 440px; top: 380px; width: 200px; height: 178px; overflow: visible; }
+      #e-word, .e-line, #e-url { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; white-space: nowrap; }
+      #e-word { top: 600px; font-weight: 800; font-size: 150px; letter-spacing: -6px; line-height: 1; }
+      #e-l0 { top: 846px; font-weight: 700; font-size: 58px; letter-spacing: -1.6px; color: #F2EFE6; }
+      #e-l1 { top: 1196px; font-weight: 700; font-size: 54px; letter-spacing: -1.4px; color: rgba(242, 239, 230, 0.8); }
+      #e-url { top: 1316px; font-weight: 600; font-size: 38px; letter-spacing: -0.5px; color: rgba(242, 239, 230, 0.55); }
+      /* the DM box: camera button, the typed word, the send arrow */
+      #dm { position: absolute; left: 120px; top: 960px; width: 840px; height: 132px; border-radius: 66px; background: #262626; box-shadow: inset 0 0 0 2px rgba(242, 239, 230, .16), 0 18px 50px rgba(0, 0, 0, .45);
+        display: flex; align-items: center; gap: 26px; padding: 0 16px; opacity: 0; font-family: "Inter", system-ui, sans-serif; }
+      #dm .cam { width: 100px; height: 100px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #3797F0, #6A5CF6); }
+      #dm .tx { flex: 1; position: relative; height: 80px; display: flex; align-items: center; font-size: 64px; font-weight: 800; letter-spacing: 3px; color: #F2EFE6; }
+      #dm .ph { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-weight: 500; letter-spacing: 0; color: rgba(242, 239, 230, .4); font-size: 52px; }
+      #dm .car { display: inline-block; width: 5px; height: 64px; margin-left: 6px; background: #3797F0; border-radius: 3px; }
+      #dm .go { width: 100px; height: 100px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: #3797F0; }
+      #sent { position: absolute; right: 120px; top: 960px; height: 112px; padding: 0 44px; border-radius: 56px; background: linear-gradient(135deg, #3797F0, #6A5CF6); color: #FFFFFF;
+        display: flex; align-items: center; font-family: "Inter", system-ui, sans-serif; font-size: 62px; font-weight: 800; letter-spacing: 3px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.123" data-width="1080" data-height="1920">
+      <section class="scene" id="sc-room">
+        <div id="world">
+          <div id="roomfocus"><div id="roomcam"><svg id="room-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div></div>
+          <div id="rig"><div id="fshadow"></div><div id="yaw">
+            <div id="back"><div class="cam"><div class="lens" style="left:14px;top:14px"></div><div class="lens" style="left:14px;top:98px"></div><div class="lens" style="left:96px;top:56px"></div><div class="fl" style="left:128px;top:22px"></div><div class="fl" style="left:132px;top:146px;width:14px;height:14px"></div></div></div>
+            <div class="edge" id="edge-t"></div><div class="edge" id="edge-b"></div><div class="edge" id="edge-l"></div><div class="edge" id="edge-r"></div>
+            <div id="face"></div><div id="glare"></div>
+          </div></div>
+        </div>
+      </section>
+      <div id="banners" data-layout-ignore></div>
+      <div id="headline"><div id="hl0"></div><div id="hl1"></div></div>
+      <div id="midbrand"><svg id="mb-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><div id="mb-word"></div><div id="mb-sub"></div></div>
+
+      <section class="scene" id="sc-end">
+        <div id="e-wrap">
+          <svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+            <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+            <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" />
+          </svg>
+          <div id="e-word"></div><div class="e-line" id="e-l0"></div><div id="sent"></div><div id="dm"><div class="cam"></div><div class="tx"><span class="ph" id="dm-ph"></span><span id="dm-tx"></span><span class="car" id="dm-car"></span></div><div class="go"></div></div><div class="e-line" id="e-l1"></div><div id="e-url"></div>
+        </div>
+      </section>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="22.123" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/dz.js"></script>
+    <script src="lib/beach.js"></script>
+    <script src="lib/film.js"></script>
+  </body>
+</html>
