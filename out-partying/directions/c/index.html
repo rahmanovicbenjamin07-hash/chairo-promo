@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920">
+<title>out-partying · direction C · u autu ispred radnje</title>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js" } }</script>
+<link rel="stylesheet" href="../shared/page.css">
+<style>
+  /* C: house type (ovako-zaradjujes-b .bt): Plus Jakarta 800, cream, tight tracking, on a soft dark radial backing, lowercase */
+  #hook { left: 70px; right: 170px; top: 215px; font: 800 82px/1.0 "Plus Jakarta Sans", sans-serif; letter-spacing: -3px; color: #F2EFE6;
+    text-shadow: 0 6px 30px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.55); isolation: isolate; }
+  #hook::before { content: ""; position: absolute; left: -70px; right: -70px; top: -60px; bottom: -60px; z-index: -1;
+    background: radial-gradient(closest-side, rgba(6,6,9,.62) 0%, rgba(6,6,9,.48) 55%, rgba(6,6,9,0) 100%); }
+</style></head>
+<body><div id="root"><canvas id="gl" width="1080" height="1920"></canvas>
+<div class="cap" id="hook">while they're out<br>partying btw</div>
+<div id="safe"><i style="left:0;right:0;top:0;height:192px"></i><i style="left:0;right:0;bottom:0;height:384px"></i><i style="right:0;top:192px;bottom:384px;width:140px"></i></div>
+</div>
+<script>if (location.search.includes("safe")) document.documentElement.classList.add("safe");</script>
+<script type="module" src="scene.js"></script>
+</body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — While they're out partying · v7</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js" } }</script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b0b0b;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #F2EFE6; -webkit-font-smoothing: antialiased; }
+      #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+      /* the trend caption (direction A): white, lowercase, a thin dark outline + soft shadow, two lines above his head, in the safe zone, centred on x=540 (equal 130 px margins; v1–v9 sat 40 px left) */
+      #hook { position: absolute; left: 130px; right: 130px; top: 215px; z-index: 2; text-align: center; pointer-events: none;
+        font: 700 76px/1.08 "Plus Jakarta Sans", sans-serif; letter-spacing: -1.5px; color: #fff;
+        -webkit-text-stroke: 2px rgba(0,0,0,.55); paint-order: stroke fill; text-shadow: 0 3px 14px rgba(0,0,0,.65); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="14.829" data-width="1080" data-height="1920">
+      <canvas id="gl" width="1080" height="1920" data-layout-allow-overflow></canvas>
+      <div id="hook" data-layout-allow-safe-zone></div><!-- SPEC: box y 215–390, inside the house 192 px top band (the CLI flags TikTok's stricter top edge) -->
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="14.829" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="lib/cta.js"></script>
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/dz.js"></script>
+    <script src="lib/phones.js"></script>
+    <script src="assets/screens/manifest.js"></script>
+    <script src="lib/film.js"></script>
+    <script type="module" src="lib/world.js"></script>
+  </body>
+</html>

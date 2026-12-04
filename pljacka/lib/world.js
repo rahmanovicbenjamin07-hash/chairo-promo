@@ -1058,11 +1058,23 @@ const FEV = [{ h: c.punchHit, a: "H", d: "K", hand: "R", kind: "hook", res: "hit
 (c.brawl || []).forEach((h, j) => { const [a, d, hand, kind, res] = Z.fight.pattern[j % Z.fight.pattern.length]; FEV.push({ h, a, d, hand, kind, res }); });
 const FIG = { K: () => KEN, H: () => HARIS.P, T: () => robbers[2].P };
 const bump = (t, a, b, c_, d) => sio(seg(t, a, b)) * (1 - sio(seg(t, c_, d)));
-const snapEnv = (s) => (s < 0 ? 0 : s < 0.06 ? sio(s / 0.06) : Math.exp(-(s - 0.06) * 4.2));     // the head: fast out, slow back
-const pushEnv = (s) => (s < 0 ? 0 : s < 0.16 ? sio(s / 0.16) : Math.exp(-(s - 0.16) * 2.0));     // the body: a stagger step back
-const evPh = (e, t) => {   // the attacker's phases: a1 guard → chamber (the wind-up), a2 → contact, a3 back to the guard
-  const st = e.big ? 0.11 : 0.09, wd = e.big ? e.h - st - c.punchWind : 0.2;
-  return { a1: sio(seg(t, e.h - st - wd, e.h - st)), a2: eo(seg(t, e.h - st, e.h)), a3: sio(seg(t, e.h + (e.big ? 0.08 : 0.05), e.h + (e.big ? 0.45 : 0.3))) };
+/* v20 (owner, Round 20: the brawl's fists teleported): the tails end at exactly 0 (a smooth fade over 0.9–1.4 s), so the cut-off of
+   fighterState's event window (e.h + 1.6) no longer drops the last few cm of a stagger in one frame */
+const tailOut = (s) => 1 - sio(seg(s, 0.9, 1.4));
+// v20: the brawl's snaps rise over 0.1 s (3 frames; v19 0.06 = 2 frames moved the whole upper body ≈ 9 cm in one frame); the opening haymaker keeps 0.06
+const snapEnv = (s, r = 0.06) => (s < 0 ? 0 : s < r ? sio(s / r) : Math.exp(-(s - r) * 4.2) * tailOut(s));     // the head: fast out, slow back
+const pushEnv = (s) => (s < 0 ? 0 : s < 0.16 ? sio(s / 0.16) : Math.exp(-(s - 0.16) * 2.0) * tailOut(s));     // the body: a stagger step back
+/* the attacker's phases: a1 guard → chamber (the wind-up), a2 → contact, a3 back to the guard; t0..t1 = the whole move.
+   v20 (owner, Round 20): the brawl's extension took 0.09 s with an ease-OUT (eo: full speed on its first frame), so 75 % of the
+   ≈ 50 cm path went in ONE frame at 30 fps, after a dead stop in the chamber: the fist jumped from the chamber to the face. Now the
+   wind-up (0.27 s) overlaps a 0.16 s ease-in-out extension (one move, no stop), the recoil 0.28 s; contact stays on e.h (the hit SFX).
+   The opening haymaker (big) keeps its v19 timing and its eo strike (owner: „the first punch is fine"). */
+const evPh = (e, t) => {
+  if (e.big) {
+    const st = 0.11, wd = e.h - st - c.punchWind;
+    return { a1: sio(seg(t, e.h - st - wd, e.h - st)), a2: eo(seg(t, e.h - st, e.h)), a3: sio(seg(t, e.h + 0.08, e.h + 0.45)), t0: e.h - st - wd, t1: e.h + 0.45 };
+  }
+  return { a1: sio(seg(t, e.h - 0.42, e.h - 0.15)), a2: sio(seg(t, e.h - 0.16, e.h)), a3: sio(seg(t, e.h + 0.06, e.h + 0.34)), t0: e.h - 0.42, t1: e.h + 0.34 };
 };
 const homeOf = (id, t) => {
   if (id === "H" && t < c.punchStep + 0.32) {   // he steps in from 0.16 m further out
@@ -1095,7 +1107,7 @@ function fighterState(id, t) {
     if (e.d === id) {
       const s = t - e.h, lat = -(rightOf(yawTo(aP.x, aP.z, dP)).dot(rightOf(yaw))) * (e.hand === "R" ? 1 : -1) * (e.kind === "hook" ? 1 : 0.35);
       if (e.res === "hit") {   // the head snaps away from the fist, the body staggers back, eyes shut, mouth open
-        const A = e.big ? 1.3 : 0.8, sn = snapEnv(s) * A, pu = pushEnv(s);
+        const A = e.big ? 1.3 : 0.8, sn = snapEnv(s, e.big ? 0.06 : 0.1) * A, pu = pushEnv(s);
         pos.add(dir.clone().multiplyScalar((e.big ? 0.14 : 0.1) * pu)); lift = Math.max(lift, e.big ? bump(t, e.h + 0.02, e.h + 0.12, e.h + 0.3, e.h + 0.5) : 0);
         hp -= 0.42 * sn; hy -= lat * 0.75 * sn; hr += lat * 0.25 * sn; lean -= 0.22 * sn; twist -= lat * 0.25 * sn;
         if (s >= 0 && s < (e.big ? 0.35 : 0.18)) { blink = 1; open = e.big ? 0.75 : 0.5; round = 0.6; brow = 0.9; }
@@ -1103,7 +1115,7 @@ function fighterState(id, t) {
         const k = bump(t, e.h - 0.22, e.h - 0.06, e.h + 0.12, e.h + 0.4); dy -= 0.15 * k; lean += 0.28 * k; side += lat * 0.12 * k;
       } else if (e.res === "block") {   // the glove on the punch's side comes in front of the face, a small recoil
         const k = bump(t, e.h - 0.2, e.h - 0.07, e.h + 0.1, e.h + 0.32); block = { hand: e.hand === "R" ? 1 : 0, k };
-        hp -= 0.12 * snapEnv(s); lean -= 0.06 * snapEnv(s);
+        hp -= 0.12 * snapEnv(s, 0.1); lean -= 0.06 * snapEnv(s, 0.1);
       }
     }
   }
@@ -1136,7 +1148,7 @@ function guardHands(P, S) {   // fists up (R a little back, L the lead), from th
 }
 // the elbows down and back, close to the ribs (a pole straight down would push them forward: the guard target is forward-up)
 const fPoles = (S) => [S.ry.clone().multiplyScalar(0.35).add(V(0, -1, 0)).add(S.fw.clone().multiplyScalar(-0.9)), S.ry.clone().multiplyScalar(-0.35).add(V(0, -1, 0)).add(S.fw.clone().multiplyScalar(-0.9))];
-function fightAt(t) {
+function fightBodies(t) {
   // ---- pass 1: the bodies (every head where it is this frame), guard up ----
   const ids = ["K", "H", "T"], st = {}, guard = {};
   ids.forEach((id) => {
@@ -1147,26 +1159,65 @@ function fightAt(t) {
     apply(P, { ...B, hands: guard[id], poles: fPoles(S), palm: open ? [S.fw.clone(), S.fw.clone()] : [S.ry.clone().negate(), S.ry.clone()], handMode: open ? ["open", "open"] : ["fist", "fist"] });
     S.B = B;
   });
+  return { st, guard };
+}
+// where the fist's knuckles go: on the defender's head (hit), over it (miss) or on his guard glove (block), as posed this frame
+function contactOf(e, st, guard) {
+  const S = st[e.a], P = FIG[e.a](), D = FIG[e.d](), SD = st[e.d], i = e.hand === "R" ? 0 : 1, sg = i ? -1 : 1;
+  const sh = shW(P, i), side = S.ry.clone().multiplyScalar(sg), Hd = D.head.localToWorld(V(0, HC, 0.01));
+  let CP;
+  if (e.res === "block") { const gh = guard[e.d][SD.block ? SD.block.hand : 1 - i]; CP = gh.clone().add(sh.clone().sub(gh).normalize().multiplyScalar(0.075)); }
+  else if (e.res === "miss") { CP = Hd.clone().add(V(0, 0.21, 0)).add(S.fw.clone().multiplyScalar(0.06)); }
+  else { const toS = sh.clone().sub(Hd); if (e.kind === "hook") toS.add(side.clone().multiplyScalar(0.35)); CP = Hd.clone().add(toS.normalize().multiplyScalar(0.135)); }
+  const dir = CP.clone().sub(sh).normalize();
+  return CP.clone().sub(dir.multiplyScalar(0.085));
+}
+/* v20 (owner, Round 20): after contact the fist no longer rides the defender's head. v19 re-aimed it at the head every frame, so when
+   the head snapped away (2 frames) the fist was dragged ≈ 12–16 cm with it in one frame, then recoiled: a visible pop. The contact
+   point at e.h is solved once (the world posed at e.h: a pure function of e.h, so seek order doesn't matter) and the fist leaves
+   from there; before e.h it tracks the live head, which arrives exactly there at e.h. */
+let FEV_W = null;
+function fightAt(t) {
+  if (!FEV_W) { FEV_W = FEV.map((e) => { const B = fightBodies(e.h); return contactOf(e, B.st, B.guard); }); }
+  const { st, guard } = fightBodies(t);
   // ---- pass 2: the punching arm, its knuckles on the target ----
-  for (const e of FEV) {
-    if (t < e.h - (e.big ? e.h - c.punchWind + 0.12 : 0.32) || t > e.h + (e.big ? 0.5 : 0.34)) continue;
-    const S = st[e.a], P = FIG[e.a](), D = FIG[e.d](), SD = st[e.d], i = e.hand === "R" ? 0 : 1, sg = i ? -1 : 1;
-    const sh = shW(P, i), side = S.ry.clone().multiplyScalar(sg), Hd = D.head.localToWorld(V(0, HC, 0.01));
-    let CP;
-    if (e.res === "block") { const gh = guard[e.d][SD.block ? SD.block.hand : 1 - i]; CP = gh.clone().add(sh.clone().sub(gh).normalize().multiplyScalar(0.075)); }
-    else if (e.res === "miss") { CP = Hd.clone().add(V(0, 0.21, 0)).add(S.fw.clone().multiplyScalar(0.06)); }
-    else { const toS = sh.clone().sub(Hd); if (e.kind === "hook") toS.add(side.clone().multiplyScalar(0.35)); CP = Hd.clone().add(toS.normalize().multiplyScalar(0.135)); }
-    const dir = CP.clone().sub(sh).normalize(), W = CP.clone().sub(dir.clone().multiplyScalar(0.085));
-    const g = guard[e.a][i], P_ = evPh(e, t);
+  FEV.forEach((e, ei) => {
+    const P_ = evPh(e, t); if (t < P_.t0 - 0.01 || t > P_.t1 + 0.01) return;   // v20: outside its move the arm IS the guard (a1 = 0 / a3 = 1)
+    const S = st[e.a], P = FIG[e.a](), i = e.hand === "R" ? 0 : 1, sg = i ? -1 : 1;
+    const sh = shW(P, i), side = S.ry.clone().multiplyScalar(sg);
+    const W = t < e.h ? contactOf(e, st, guard) : FEV_W[ei].clone();
+    const g = guard[e.a][i];
     const C = e.big ? sh.clone().add(side.clone().multiplyScalar(0.14)).add(S.fw.clone().multiplyScalar(-0.3)).add(V(0, 0.16, 0))   // cocked up and back over the shoulder (a cartoon haymaker)
       : e.kind === "hook" ? sh.clone().add(side.clone().multiplyScalar(0.26)).add(S.fw.clone().multiplyScalar(0.06)).add(V(0, 0.04, 0))
       : g.clone().add(S.fw.clone().multiplyScalar(e.kind === "jab" ? -0.06 : -0.1));
     const hand = vl(vl(vl(g, C, P_.a1), W, P_.a2), g, P_.a3);
-    const poles = fPoles(S); poles[i] = e.kind === "hook" || e.big ? side.clone().add(V(0, 0.15, 0)).add(S.fw.clone().multiplyScalar(-0.3)) : side.clone().multiplyScalar(0.5).add(V(0, -1, 0)).add(S.fw.clone().multiplyScalar(-0.6));
+    /* v20: the hand goes ROUND the shoulder, not through it. The straight guard → chamber line of the haymaker passed 9 cm from the
+       shoulder joint, so the arm folded flat and the elbow whipped half a turn in ~2 frames (≈ 45 cm/frame); the hook's strike line
+       did the same on the way back out. A bulge out to the punch's side (and up) that is 0 at both ends of each phase: */
+    const out = side.clone().add(V(0, 0.4, 0)).normalize();
+    hand.add(out.multiplyScalar((e.big ? 0.2 : e.kind === "hook" ? 0.1 : 0.04) * Math.sin(Math.PI * P_.a1) * (1 - P_.a2)
+      + (e.big ? 0.14 : e.kind === "hook" ? 0.1 : 0) * Math.sin(Math.PI * P_.a2) * (1 - P_.a3)));
+    /* v20: the strike's elbow pole and fist roll BLEND in with the wind-up and out with the recoil (v19 switched them in one frame:
+       the pole at the window's first frame flipped the elbow ≈ 40 cm, the palm at a2 > 0.3 rolled the fist). Not as a blend of two
+       pole VECTORS: at a hook's end (the fist across the body) the guard pole (elbow down) and the hook pole (elbow up) sit on
+       opposite sides of the arm, and any vector blend between them passes through the arm's axis, where the IK elbow plane spins
+       (measured: ≈ 110° in 2/120 s). Instead the elbow is an ANGLE round the current shoulder → hand axis, 0 = straight down,
+       blended from the guard's angle to the strike's; a hook's / the haymaker's angle is forced to the punch's OUTER side (its
+       magnitude is continuous across ±180°, its sign fixed per arm), so the elbow always swings down → out → up, never through
+       the body, and the frame (down ⊥ axis, axis × down) only degenerates for a vertical arm, which no fighter's arm gets near. */
+    const poles = fPoles(S), wP = P_.a1 * (1 - P_.a3), wR = sio(clamp(P_.a2 * 1.6)) * (1 - P_.a3);
+    const sPole = e.kind === "hook" || e.big ? side.clone().add(V(0, 0.15, 0)).add(S.fw.clone().multiplyScalar(-0.3)) : side.clone().multiplyScalar(0.5).add(V(0, -1, 0)).add(S.fw.clone().multiplyScalar(-0.6));
+    const ax = hand.clone().sub(sh).normalize(), perpU = (v) => v.clone().sub(ax.clone().multiplyScalar(v.dot(ax))).normalize();
+    const e0 = perpU(V(0, -1, 0)), e1 = ax.clone().cross(e0), ang = (v) => { const q = perpU(v); return Math.atan2(q.dot(e1), q.dot(e0)); };
+    const phG = ang(poles[i]), phS = e.kind === "hook" || e.big ? (i ? 1 : -1) * Math.abs(ang(sPole)) : ang(sPole), ph = lerp(phG, phS, wP);
+    // (the opening haymaker keeps a plain vector blend: its two poles never oppose round its arm, and the angle frame swings with
+    // its arm from behind the shoulder to the jaw, which made its elbow faster on the strike than v19's)
+    poles[i] = e.big ? vl(poles[i].normalize(), sPole.normalize(), wP) : e0.clone().multiplyScalar(Math.cos(ph)).add(e1.clone().multiplyScalar(Math.sin(ph)));
     const hands = [...guard[e.a]]; hands[i] = hand;
-    const palm = [S.ry.clone().negate(), S.ry.clone()]; if (P_.a2 > 0.3 && P_.a3 < 0.7) palm[i] = e.kind === "hook" || e.big ? V(0, -0.3, 0).add(side.clone().negate()) : V(0, -1, 0);
+    const palm = [S.ry.clone().negate(), S.ry.clone()];
+    palm[i] = vl(palm[i], (e.kind === "hook" || e.big ? V(0, -0.3, 0).add(side.clone().negate()) : V(0, -1, 0)).normalize(), wR).normalize();
     apply(P, { ...S.B, hands, poles, palm, handMode: ["fist", "fist"] });
-  }
+  });
   // ---- the props + the onlookers ----
   KEN_HOLD.visible = KEN_PH.g.visible = false; SWEAT.visible = false; KEN.arms.forEach((a) => (a.hand.visible = true));
   clipper.position.copy(FCLIP.p); clipper.quaternion.copy(FCLIP.q); clipper.visible = true;
@@ -1179,14 +1230,20 @@ function fightAt(t) {
     }
     // Emir + Dino: up on their toes, cheering, the dryer up like a club (Dino swings his at the air toward Kenan)
     const home = FT[i === 1 ? "E" : "D"], ph = i * 1.9, yaw = yawTo(home.x, home.z, V(-0.68, 0, 1.3)), fy = fwd(yaw), ry = rightOf(yaw);
-    const hop = Math.abs(Math.sin(t * 7.2 + ph));
+    // v20 (owner, Round 20: „his hands jump"): the hop was |sin| (a hard bounce off the floor, a cusp every 0.44 s); sin² has the same
+    // period and height but a smooth turn at the bottom
+    const hop = Math.sin(t * 7.2 + ph) ** 2;
     const B = standBase(home.x, home.z, yaw, { face: { brow: -0.6, open: 0.35 + 0.3 * hop, smile: 0.3 }, hp: -0.05, lean: 0.02, dy: 0.025 * hop });
     B.feet = [B.f(-0.14, 0.05 + 0.03 * hop, -0.02), B.f(0.14, 0.05 + 0.03 * hop, 0.04)];
     apply(P, { ...B, hands: [V(home.x, 1.0, home.z), V(home.x, 1.0, home.z)] });
     const sR = shW(P, 0), sL = shW(P, 1);
     const over = sR.clone().add(V(0, 0.47, 0)).add(fy.clone().multiplyScalar(0.06)).add(ry.clone().multiplyScalar(0.06));
     let hR = over.clone().add(V(0, 0.04 * Math.sin(t * 7.2 + ph), 0));
-    if (i === 3) { const s = (t * 1.55 + 0.3) % 1, sw = s < 0.22 ? eo(s / 0.22) : 1 - sio((s - 0.22) / 0.78); hR = vl(over, sR.clone().add(fy.clone().multiplyScalar(0.46)).add(V(0, 0.02, 0)), sw); }
+    /* v20 (owner, Round 20): Dino's dryer swing was a sawtooth (t % period) into an ease-OUT: from a standstill over his head to
+       full speed in one frame (≈ 27 cm), every 0.65 s. Now one smooth periodic swing, same period: a cosine on a warped phase
+       (θ = u − 0.55·cos u, monotone): the chop forward takes ≈ 1/3 of the cycle, the lift back ≈ 2/3, the speed is continuous
+       everywhere, the seam included */
+    if (i === 3) { const u = 2 * Math.PI * (t * 1.55 + 0.3), sw = 0.5 - 0.5 * Math.cos(u - 0.55 * Math.cos(u)); hR = vl(over, sR.clone().add(fy.clone().multiplyScalar(0.46)).add(V(0, 0.02, 0)), sw); }
     const hL = sL.clone().add(V(0, 0.2 + 0.18 * (0.5 + 0.5 * Math.sin(t * 7.2 + ph + 1.2)), 0)).add(fy.clone().multiplyScalar(0.18)).add(ry.clone().multiplyScalar(-0.05));
     apply(P, { ...B, hands: [hR, hL], poles: [ry.clone().multiplyScalar(0.8).add(V(0, -0.4, -0.2)), ry.clone().multiplyScalar(-0.8).add(V(0, -0.6, 0))], palm: [ry.clone().negate(), fy.clone()], handMode: ["fist", "fist"] });
     placeDryer(R, 0);

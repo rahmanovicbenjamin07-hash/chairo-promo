@@ -3,6 +3,75 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 20 · owner notes on v19 (2026-12-04) · → renders/v20
+
+**Owner's notes on v19:** „this is nicer". But:
+1. The punches in the brawl at the end teleport. Instead of a clean motion pushing the hand toward the face, the hand jumps between two places.
+2. The guy in the back raising his hands in a loop (Emir cheering) has the same problem: no clean motion, his hands jump a bit.
+
+(Committed through v19 as 253f636, without the big music previews/stems.)
+
+**Built:** renders/v20.mp4 → renders/v20-final.mp4 → renders/v20-telegram.mp4 (1080×1920, crf 20). Handoff: handoffs/build-20.md. Only lib/world.js changed (the fight module + the onlookers), plus a QA script tools/qa/noglass.sh.
+
+**Root cause.** The poses were continuous on paper but changed too fast, or switched outright, at a handful of moments. Six causes, in `fightAt` / `evPh` / `fighterState`:
+1. **The strike was 0.09 s with an ease-OUT** (`eo`: full speed on its first frame), right after a dead stop in the chamber. At 30 fps, 75 % of the ≈ 50 cm path went in ONE frame: the fist jumped from the chamber to the face. This is the main „teleport".
+2. **The elbow pole switched in one frame.** At the first frame of a punch's window the pole snapped from the guard's to the strike's (elbow flip ≈ 40 cm). The fist roll (palm) also switched at a2 > 0.3.
+3. **A vector blend of the poles still flipped the elbow.** At a hook's end (fist across the body) the guard pole (elbow down) and the hook pole (elbow up) sit on opposite sides of the arm. Any blend passes through the arm's axis, and the IK elbow plane spun ≈ 110° in 2/120 s.
+4. **After contact the fist rode the defender's head.** It was re-aimed at the head every frame, so when the head snapped away (2 frames) the fist was dragged 12–16 cm in one frame, then recoiled.
+5. **The hit snaps rose in 0.06 s** (2 frames), so the whole upper body of the hit man moved ≈ 9 cm in one frame.
+6. **The onlookers had two problems.** Dino's dryer swing (the guy in the back with the red dryer; he's in the close-up behind Haris too) was a sawtooth `(t·1.55) % 1` fed into an ease-out: from a standstill over his head to ≈ 27 cm/frame every 0.65 s. The hop was `|sin|` (a cusp).
+
+**Fixes (choreography, cues and hit times unchanged):**
+- **Brawl punches:**
+  - wind-up 0.27 s (sio) overlaps a 0.16 s ease-in-out extension, so it's one move with no stop; recoil 0.28 s (sio).
+  - Contact stays exactly on `c.brawl[k]`, so the SFX sync is untouched.
+  - The window is derived from the phases (outside it, a1 = 0 / a3 = 1 = the guard).
+- **Elbow = an angle round the current shoulder → hand axis** (0 = down), blended guard → strike. A hook's angle is forced to the punch's outer side, so the elbow always swings down → out → up. The frame degenerates only for a vertical arm (max |axis.y| in the brawl 0.82). The fist roll blends in and out.
+- **The hand path bulges out round the shoulder** (0 at both ends of each phase), so it never passes through the joint.
+- **The contact point is solved once at e.h.** The world is posed at e.h, cached, and the result is a pure function of e.h. Before contact the fist tracks the live head, which arrives exactly there; after contact it leaves from that point.
+- **Brawl snaps rise over 0.1 s.** Every stagger and snap tail now fades to exactly 0 (0.9–1.4 s), so the event window's cut-off drops nothing.
+- **Onlookers:**
+  - Dino: θ = u − 0.55·cos u, sw = ½ − ½·cos θ. Same period, the chop takes ≈ 1/3 of the cycle, speed continuous across the seam.
+  - Emir + Dino hop: sin² instead of |sin|.
+- **The opening haymaker** (Haris → Kenan, 20.6–21.4) keeps its v19 timing, its strike (eo, 0.11 s) and its hit-stop. It shares the code, so it gets only three changes:
+  - the pole/roll blend, as a plain vector blend (its poles never oppose)
+  - the bulge round the shoulder
+  - the frozen contact point
+
+**Measured** (headless sampling of every arm joint of Kenan, Haris, Tarik, Emir and Dino via `__plRender`; jump flag = a frame > 2.5× both neighbours, or > 30 cm/frame at 30 fps / 7.5 cm at 120 fps):
+
+| 21.6–30.7 s, max cm/frame elbow / hand / knuckles | v19 @30 | v20 @30 | v19 @120 | v20 @120 | flags v19 → v20 (30 / 120 fps) |
+|---|---|---|---|---|---|
+| Kenan | 53.5 / 54.7 / 58.6 | 24.5 / 24.2 / 24.9 | 47.3 / 18.0 / 19.5 | 6.3 / 6.2 / 6.3 | 69 → **0** / 97 → **0** |
+| Haris | 41.8 / 27.4 / 30.6 | 10.6 / 14.6 / 16.2 | 41.9 / 11.6 / 13.3 | 3.0 / 3.7 / 4.2 | 29 → **0** / 43 → **0** |
+| Tarik | 47.2 / 45.8 / 48.7 | 21.5 / 20.4 / 21.3 | 41.9 / 15.5 / 16.7 | 6.2 / 5.2 / 5.4 | 35 → **0** / 39 → **0** |
+| Dino (dryer swing) | 24.3 / 33.0 / 36.0 | 11.2 / 15.4 / 17.4 | 8.1 / 10.0 / 10.9 | 2.9 / 3.9 / 4.4 | 17 → **0** / 91 → **0** |
+| Emir (cheer) | 2.1 / 2.4 / 2.6 | 2.3 / 2.7 / 2.8 | 0.5 / 0.6 / 0.6 | 0.6 / 0.7 / 0.7 | 0 → 0 / 0 → 0 |
+
+- The fastest brawl fist is now ≈ 24 cm/frame at peak extension, a real punch speed. The v19 elbow pops were 40–53 cm in one frame.
+- **Opening punch (20.6–21.5, H0):**
+  - v19 elbow pop at the window start: 42 cm → gone (the chamber move spreads over 21/29/15).
+  - The fist no longer pops 24 cm on the hit-stop's resume (21.467).
+  - The strike is unchanged at 48/37 cm (the owner-approved haymaker).
+  - The hit-stop itself (world frozen 3 frames, then Kenan's head/body resumes ≈ 26 cm on) is unchanged: it's the intended freeze.
+- `npm run check`: 0 errors, 0 warnings. Length 33.82 s.
+- v20-final −14.1 LUFS / −1.9 dBTP; telegram −14.1 LUFS.
+- **Audio PCM-identical to v19-final** (md5 match): the hits did not move.
+- **fdiff vs v19-final (thr 0.3):** SAME 0–20.53 · DIFF 20.53–30.47 (the fight only; a few SAME frames inside it) · SAME 30.47–33.83.
+- **Snapshots:**
+  - snaps/r20a: no glass (tools/qa/noglass.sh), 30 fps from 22.1 to 30.5, 253 frames + contact sheets; crops in hookK/, crossH/, jabT/.
+  - snaps/r20b: the render with the blur (24.95–25.65) and the opening punch (20.6–21.5).
+
+**Not verified:**
+- Not watched in motion at full speed. The check was numbers plus 30 fps sheets: the fists and Dino's dryer step evenly frame to frame on the sheets, but „does it now read as a clean punch" is a viewing call.
+- Through the blur, the share phone covers the middle of the frame from 24.4 s, so most brawl detail is behind it anyway.
+- The contact frames weren't re-checked from above for interpenetration. The contact point is the same as v19's (solved at e.h instead of tracked); the recoil path differs.
+- Not watched in-app on a phone.
+
+**Weakest moment:**
+- **The opening haymaker's strike** still covers 48 cm in one frame (eo, 0.11 s), by design: the owner called it fine, and the hit-stop + camera kick sell it. If it now looks jumpy next to the smoother brawl, give it a 0.16 s ease-in-out like the others (`evPh`, the `e.big` branch).
+- **Kenan's turn to Tarik** (0.25 s, ≈ 0.8 rad) is the fastest body move left (shoulders ≈ 6 cm/frame): smooth, but quick.
+
 ## Round 19 · owner notes on v18 (2026-12-04) · → renders/v19
 
 **Owner's notes on v18:**
