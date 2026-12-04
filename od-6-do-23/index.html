@@ -30,6 +30,9 @@
         unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
       @font-face { font-family: "Geist"; font-weight: 300 800; src: url(assets/fonts/geist-latin.woff2) format("woff2");
         unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      /* v7: the handwriting in the paper book = the Windows system font (local only: the render runs on this machine; no file is copied) */
+      @font-face { font-family: "Book Hand"; font-weight: 400; src: local("Segoe Print"), local("SegoePrint"); }
+      @font-face { font-family: "Book Hand"; font-weight: 700; src: local("Segoe Print Bold"), local("SegoePrint-Bold"); }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07090b; }
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #07090b;
@@ -54,9 +57,9 @@
 
       /* ---- the turn: the one headline over the grey freeze; the logo + "Chairo" ---- */
       #hline { position: absolute; left: 0; right: 0; top: 700px; z-index: 40; text-align: center; color: #F2EFE6; pointer-events: none; }
-      #hl0, #hl1 { display: block; white-space: nowrap; opacity: 0; font-weight: 800; font-size: 92px; letter-spacing: -3px; line-height: 1.12;
+      #hl0, #hl1 { display: block; white-space: nowrap; opacity: 0; font-weight: 800; font-size: 78px; letter-spacing: -2.6px; line-height: 1.12;
         text-shadow: 0 8px 40px rgba(0, 0, 0, .55); }
-      #hl1 { font-size: 74px; letter-spacing: -2.4px; margin-top: 18px; color: #F2EFE6; }
+      #hl1 { font-size: 66px; letter-spacing: -2px; margin-top: 14px; color: #F2EFE6; }
       #turnbrand { position: absolute; left: 0; right: 0; top: 590px; z-index: 45; text-align: center; color: #F2EFE6; pointer-events: none; transform-origin: 540px 200px; }
       #mb-logo { display: block; margin: 0 auto; width: 290px; height: 259px; overflow: visible; filter: drop-shadow(0 8px 30px rgba(0,0,0,.5)); }
       #mb-word { font-weight: 800; font-size: 168px; letter-spacing: -7px; line-height: 1; margin-top: 26px; opacity: 0; text-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
@@ -102,6 +105,39 @@
         font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; z-index: 30; }
       .toast i { width: 26px; height: 26px; border-radius: 50%; background: #D9483B; color: #fff; font-style: normal; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
 
+      /* ---- v7 the OLD way: a messenger chat that ping-pongs + the paper appointment book (handwritten, Segoe Print) ---- */
+      #sc-old { visibility: hidden; }
+      .mz-bout { position: absolute; right: 14px; max-width: 270px; padding: 10px 14px; border-radius: 20px 20px 6px 20px; background: #1F2328; color: #fff; font-size: 16px; line-height: 1.35; }
+      #book { position: absolute; left: 196px; top: 990px; width: 700px; height: 490px; border-radius: 12px; opacity: 0; transform-origin: 50% 50%;
+        background-color: #FBF7EA; color: #1E2F6E; font-family: "Book Hand", cursive;
+        background-image: linear-gradient(90deg, transparent 92px, rgba(214, 80, 80, .55) 92px, rgba(214, 80, 80, .55) 95px, transparent 95px),
+          repeating-linear-gradient(180deg, transparent 0 69px, rgba(90, 130, 190, .38) 69px 71px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, .5), 0 2px 0 rgba(0, 0, 0, .08), inset 0 0 40px rgba(160, 130, 80, .12); }
+      #book .bh { position: absolute; left: 118px; top: 8px; font-size: 40px; font-weight: 700; }
+      #book .bl { position: absolute; left: 118px; font-size: 40px; line-height: 1; white-space: nowrap; }
+      #book .bl .stk { position: absolute; left: -8px; right: -8px; top: 52%; height: 5px; border-radius: 3px; background: #1E2F6E; transform-origin: 0 50%; }
+      #book .bl.new { color: #10205a; }
+
+      /* ---- v11 polish: the time-of-day grade over the blurred shop, drifting light behind the phones, the turn burst, the pen ---- */
+      #grade { position: absolute; inset: 0; pointer-events: none; }
+      #g-eve { position: absolute; inset: 0; opacity: 0; mix-blend-mode: multiply; background: linear-gradient(180deg, #1b2d66 0%, #3a4f8f 55%, #6b77a8 100%); }
+      #g-morn { position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; background: radial-gradient(110% 70% at 0% 30%, rgba(255, 176, 92, .9) 0%, rgba(255, 150, 70, .38) 50%, rgba(255, 140, 60, .08) 85%); }
+      #g-beam { position: absolute; left: -400px; top: -200px; width: 700px; height: 2600px; opacity: 0; mix-blend-mode: screen; transform: rotate(-28deg); transform-origin: 50% 0%;
+        background: linear-gradient(90deg, rgba(255, 200, 120, 0) 0%, rgba(255, 205, 130, .5) 45%, rgba(255, 215, 150, .62) 55%, rgba(255, 200, 120, 0) 100%); filter: blur(30px); }
+      #fx { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+      #halo { position: absolute; left: 90px; top: 410px; width: 900px; height: 1000px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(242, 239, 230, .26), rgba(242, 239, 230, .08) 55%, rgba(242, 239, 230, 0) 100%); }
+      .pt { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 246, 225, .95) 0%, rgba(255, 240, 210, .4) 40%, rgba(255, 240, 210, 0) 70%); }
+      #burst { position: absolute; left: 540px; top: 720px; width: 0; height: 0; z-index: 44; pointer-events: none; }
+      #burst .fl { position: absolute; left: -650px; top: -650px; width: 1300px; height: 1300px; border-radius: 50%; opacity: 0;
+        background: radial-gradient(closest-side, rgba(255, 248, 230, .85), rgba(255, 240, 210, .25) 45%, rgba(255, 240, 210, 0) 100%); }
+      #burst .rg { position: absolute; left: -170px; top: -170px; width: 340px; height: 340px; border-radius: 50%; border: 5px solid rgba(242, 239, 230, .9); opacity: 0; }
+      #burst .sp { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #F5C542; opacity: 0; box-shadow: 0 0 14px rgba(245, 197, 66, .8); }
+      #burst .sp.c { background: #F2EFE6; box-shadow: 0 0 14px rgba(242, 239, 230, .8); }
+      #pen { position: absolute; left: 0; top: 0; width: 230px; height: 40px; margin-top: -20px; transform-origin: 0 50%; opacity: 0; pointer-events: none; z-index: 3; filter: drop-shadow(6px 10px 8px rgba(0,0,0,.28)); }
+      .gsw { position: absolute; top: -15%; left: 0; width: 150px; height: 130%; z-index: 44; pointer-events: none; opacity: 0;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .2) 45%, rgba(255, 255, 255, .28) 50%, rgba(255, 255, 255, .2) 55%, rgba(255, 255, 255, 0)); transform: skewX(-18deg); }
+
       /* ---- the CTA end card: the film card flies to a barber; the logo draws ---- */
       #sc-end { z-index: 60; background: transparent; color: #F2EFE6; visibility: hidden; }   /* v5: the CTA phone stands over the blurred shop */
       #e-bg { position: absolute; inset: 0; opacity: 0; background: radial-gradient(120% 80% at 50% 42%, #1c1c1c 0%, #141414 55%, #0b0b0b 100%); }   /* only under the end logo */
@@ -139,17 +175,25 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="35.962" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.31" data-width="1080" data-height="1920">
+      <div id="cam" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
       <div id="stage">
         <div id="glwrap"><canvas id="gl" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+        <div id="grade" data-layout-ignore><div id="g-eve"></div><div id="g-morn"></div><div id="g-beam"></div></div>
         <section class="scn" id="overlay">
           <div id="dms" data-layout-ignore></div>
+        </section>
+        <div id="fx" data-layout-ignore><div id="halo"></div></div>
+        <section class="scn" id="sc-old">
+          <div class="holder"><div class="hrig" id="rigO"><div class="hshadow"></div><div id="phO"></div></div></div>
+          <div id="book"></div>
         </section>
         <section class="scn" id="sc-app">
           <div class="holder"><div class="hrig" id="rigA"><div class="hshadow"></div><div id="phA"></div></div><div class="hrig" id="rigB"><div class="hshadow"></div><div id="phB"></div></div></div>
         </section>
       </div>
       <div id="hline"><div id="hl0"></div><div id="hl1"></div></div>
+      <div id="burst" data-layout-ignore><div class="fl"></div><div class="rg"></div></div>
       <div id="turnbrand"><svg id="mb-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><div id="mb-word"></div><div id="mb-free">Besplatno</div></div>
 
       <section class="scn" id="sc-end">
@@ -162,9 +206,10 @@
         </svg>
         <div id="e-word"></div>
       </section>
+      </div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="35.962" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="44.31" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 
@@ -173,6 +218,7 @@
     <script src="lib/iphone.js"></script>
     <script src="lib/dz.js"></script>
     <script src="lib/dzapp.js"></script>
+    <script src="lib/dzstat.js"></script>
     <script src="lib/film.js"></script>
     <script>
       window.__hf = window.__hf || {};

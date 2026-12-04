@@ -209,3 +209,209 @@ a sampling artefact on the unchanged v3 app screen (the text is white on #141414
 **Weak spots:** the cards climb over the client's face at the top of the stack (9.3–9.7 s) — busy, by design ("drowning");
 the cut from the grey night to the colour midday shot lands on "Čero" (a hard cut, as before); the "Besplatno" pill is small
 (42 px) as asked — if it should read stronger, raise #mb-free font-size to ~50 px. edge-tts Goran is still the stand-in voice.
+
+---
+
+## Round 5 — v5 (2026-12-02)
+
+**User feedback on v4:** (1) nothing on screen from ~25 to ~29.5 s; (2) sending the video: "the whole video is in the input field";
+the CTA phone should be centred and big over the blurred shop; (3) the night shot: "we are looking at the client and the cape is
+going all over it — place the phone somewhere else". Noses, cards and the "Zato postoji Čero" turn stay as v4.
+
+**What changed**
+1. **The empty 25–29.5 s — ROOT CAUSE (my v4 edit):** in lib/film.js the v4 fix for the 2-frame phone flash appended a `// …`
+   comment in the MIDDLE of the line `show("#sc-app", c.phoneIn); hide("#sc-app", c.sit); show("#sc-app", c.sitEnd - 0.02);
+   hide("#sc-app", c.endIn + 0.3);` — everything after it became a comment, so the app layer was hidden at the coffee shot and never
+   shown again (the v09 flow played invisibly). Now one call per line; I also grepped film.js for other calls hidden behind
+   trailing comments (none). The phone returns at sitEnd and v09 plays fully (17:30 → slot taken → 18:30 → Zakazano).
+2. **The CTA, like a real messenger:** chat list → tap "Edo frizer" → his chat → tap (+) (new cue `plus`, with a tap click) → the
+   video waits as a SMALL rounded chip (66 px thumb, play icon, 0:36) in a tray ABOVE the input bar → tap send → the chip leaves,
+   the video bubble (thumbnail + play + 0:36) lands → "Dostavljeno ✓✓". The input stays a one-line field with "Poruka".
+   The CTA phone is the same rig/scale as the app shots (×1.52, centred) and now stands over the blurred shop: #sc-end is
+   transparent, the dark gradient moved to #e-bg which fades in only under the end logo; the app phone fades as the messenger
+   phone rises.
+3. **The night shot:** the phone (still flat, screen up) moved off the foreground counter onto a small black barber trolley beside
+   the chair on the window side (dark stone trays, chrome legs, a clipper + comb on it). New camera from the front-left, low over
+   the trolley (solved numerically for the layout, then checked): phone lower-left (≈ 360,1430–1461, above 1520), the cards rise in
+   a column at x ≈ 420–455 over the wall/shelves, tired Kenan's face at ≈ 800,535, the client's head + cape pushed to the right edge.
+
+**Audit:** see the end of this entry.
+
+**Audit (2026-12-03, from the final file renders/v5.mp4, 35.97 s, 1080×1920, 30 fps):** render completed cleanly (snaps/render-v5c.log).
+Contact sheets in snaps/a5/ (1 fps whole film; 2 fps over 24–36 s).
+- 25–29.5 s: the phone is on screen the whole time: Pauza → coffee shot → 17:30 → "Termin je upravo zauzet" → 18:30 → "Vidimo se u petak u 18:30." No empty frames.
+- Night shot: the phone lies flat on the trolley, lower-left; the bubbles rise above it in a column; the client and his cape are at the right edge.
+- CTA: Poruke → Edo frizer → + → small video chip above the input → send → video bubble lands → logo. The input stays one line.
+- Delivered: renders/v5-final.mp4 (mix.wav on top, −14.0 LUFS, −1.3 dBTP) → video/Od 6 do 23 v5.mp4.
+- NOT verified: the audio was not listened to (only measured).
+- Weakest shot: the CTA phone fills the frame, so the + / send buttons (y ≈ 1790) fall in the bottom TikTok/IG overlay zone. The app shots were accepted like this in v1–v4; left as is.
+
+## Round 6 — v6 (2026-12-03)
+
+**User feedback on v5:** (1) the music at the beginning is too loud; (2) likes the new phone position (night shot: keep);
+(3) the grey part was split into two scenes → one scene; (4) dislikes "Šišaš cijeli dan. / Dopisuješ se cijelu noć." — the point is
+that they work all day and because of the messages they cannot finish their work: overtime, and still not done.
+
+**What changed**
+1. **Opening music:** the bore theme sits in the fx stem (not ducked under the voice): drone 0.33→0.14, tune 0.075→0.034, tick
+   0.03→0.014 (≈ −7 dB); clipper 0.55→0.4. Measured in the no-voice gap 5.45–7.55 s: −23.1 → −29.9 LUFS. Opening 0–10 s now −14.2
+   LUFS vs the app part −14.0 (v5 the opening was carried by the music).
+2. **The point:** voice v03 "a opet ništa ne stigneš?" → "a zbog poruka ništa ne stigneš?" (the messages are the reason, said
+   while the bubbles pile up). Headline → "Radiš prekovremeno. / A posao opet nije gotov." Both lines land at once (one thud).
+   Headline sizes 92/74 → 78/66 px so the wider line stays inside x ≈ 156–924 (right-side UI column).
+3. **One grey scene:** v5 had grey+headline, then the headline left and the logo drew alone on the grey (a second beat, extra
+   dim step). Now the grey freeze + headline hold 10.3 → 13.25 s, then ONE cut on "Čero": headline out (0.1 s), colour back, logo +
+   "Chairo" + "Besplatno" all at once (no stroke draw). The brandIn whoosh + cap2 thud removed.
+
+**Delivered:** renders/v6b-final.mp4 → video/Od 6 do 23 v6.mp4 (renders/v6.mp4 = same film with the 92 px headline, superseded).
+**NOT verified:** listened — no (measured only). Weakest: the edge-tts stand-in voice on the new v03 line.
+
+## Round 7 — v7 (2026-12-03): the user's new script, fast
+
+**User brief:** argue the barber who works from morning till 23:00 and still gets nothing done → "that's because you don't use
+Chairo: you still message clients the old way, agree the time, then write it in the book" → with Chairo: clients download the app
+and book themselves, you get a notification and see your schedule → clear pauses for the day → statistics at the end of every day
+(what to improve) → in the morning you just open your schedule. FAST, the viewer must not wait.
+
+**What changed**
+- Script (12 lines, edge Goran +18 %): v03 "a koliko god radio, opet ništa ne stigneš?" · v04 "Znaš zašto? Jer još uvijek ne koristiš
+  Čero." · v05 "Dopisuješ se s klijentima, dogovaraš termine, pa sve upisuješ u svesku." · v06 "Sa Čerom, toga nema." · v07 "Klijenti
+  skinu aplikaciju i sami zakažu termin." · v08 "Tebi stigne obavijest, i odmah vidiš svoj raspored." · v09 "Pauze su jasno
+  postavljene, pa ne gubiš vrijeme bez veze." · v10 "Na kraju dana vidiš statistiku, i znaš šta da popraviš." · v11 "A ujutro samo
+  otvoriš raspored, i znaš kako ti izgleda dan." · v12 CTA unchanged. Film 41.0 s.
+- NEW old way (12.7–17.2 s): over the grey, blurred shop a messenger chat ping-pongs with Senad (5 → 6 → pola 7 → 7?), then a paper
+  appointment book slides over the phone: "17:00 Senad" is struck out, "19:00 Senad – fade" is handwritten in (Segoe Print via
+  local(), no font file copied). ONE cut on "Čerom": the phone + book drop away, colour + logo + Chairo + Besplatno.
+- Removed: the second client / "Termin je upravo zauzet" beat (not in the brief; it cost ~4 s).
+- NEW statistics (28.2–31.5 s): Kenan's phone after the coffee, 20:14, night in the window: the REAL Analitika screen
+  (dizajn.html, tools/dzstat-extract.py → lib/dzstat.js): Ova sedmica 30. nov – 6. decembar, bars grow, ZARADA counts 0 → 391 KM
+  (P 90 + U 77 + S 107 + Č 117), ↑ 12 % gets a stripe; TERMINI 39, 78 % popunjeno.
+- NEW morning (31.5–35.2 s): the phone turns → lock screen Petak, 4. decembar 07:40 (dawn in the window) → swipe up → Početna:
+  5 termina danas, prvi u 09:00 · Amar, the 13:00 Pauza row, Adnan 15:00 + Mirza 17:30 (the bookings made earlier in the film),
+  Očekivana zarada 74 KM (= the rows).
+- Z.hourAt runs 12:58 → 13:05 (coffee) → 20:14 (stats) → 07:40 (morning): the blurred shop's sky and wall clock follow.
+- Bug caught in QA: the old phone showed through the headline at 9.6 s (an inline visibility:visible on its layer beat the hidden
+  section) → the layer is now shown by the timeline at oldIn.
+
+**Delivered:** renders/v7-final.mp4 → video/Od 6 do 23 v7.mp4 (−14 LUFS).
+**NOT verified:** not listened (measured only); the stand-in voice's pronunciation of "Čerom".
+**Weakest:** the grey headline holds ~3.8 s under v04 (text + a different spoken line at once); the old phone is smaller than the
+app phones (×1.3 vs ×1.52) to leave room for the book.
+
+## Round 8 — v8 (2026-12-03)
+
+**User feedback on v7:** dislikes "Znaš zašto?" + the grey screen with "Radiš prekovremeno / posao nije gotov" → rework; go through
+the WHOLE film and pick the best picture for every line. Don't ask, deliver.
+
+**Line by line (what is said → what is shown)**
+- v01–v03 "Frizer si? … od šest ujutro do jedanaest navečer, a koliko god radio, opet ništa ne stigneš?" → unchanged: 06:00 →
+  time-lapse → 23:00, the client DMs pile up over the phone on the trolley.
+- v04 "To je zato što još ne koristiš Čero," (was "Znaš zašto? Jer još uvijek…") → NO freeze, NO headline: the phone LIFTS off the
+  trolley to the camera (x −180, y +480, tilted, ×0.32 → centred ×1.3) while the night shop goes dark + soft (not grey).
+- v05 "nego se s klijentima dopisuješ, dogovaraš termine, i sve upisuješ u svesku." → the chat ping-pong spread over "dopisuješ …
+  termine", the paper book lands on "upisuješ", 19:00 written on "svesku". The bore theme keeps droning under it (the old way =
+  boring), cut at the turn.
+- v06 "Sa Čerom, toga nema." → unchanged one cut: colour + logo + Chairo + Besplatno.
+- v07 "Klijenti skinu aplikaciju, izaberu frizera i termin, i sami zakažu." (new words, one per step) → NEW generic home screen (no
+  real brands): the Chairo icon installs (ring fills, "Učitava…" → "Chairo") → tap → the app opens out of the icon → Kenan →
+  today's free times → Zakaži → "Vidimo se danas u 17:30." (booking moved to TODAY: only times free today: 15:30/17:30/18:00/18:30/19:30).
+- v08 "Tebi stigne obavijest, i odmah vidiš svoj raspored." → ONE push, exactly that booking ("Mirza: Fade + brada, čet 3.12. u 17:30")
+  → tap → Početna: Mirza's 17:30 row slides into today's list (6 termina, 102 KM = the rows).
+- v09 pauses → unchanged (Dodaj pauzu → Pauza 13:00–13:30 → he sits with a coffee, the wall clock 13:05).
+- v10 "… i znaš šta da popraviš." → the highlight moved from "↑ 12%" (a success) to the 78 % POPUNJENO card (11 empty slots = what
+  to improve): stripe + pulse + a cream outline.
+- v11 morning → unchanged flow; Friday's list: Mirza → Tarik (Mirza booked today now); Senad 19:00 = the time scribbled in the book.
+- v12 CTA → unchanged.
+
+**Delivered:** renders/v8-final.mp4 → video/Od 6 do 23 v8.mp4 (40.4 s, −14 LUFS). **NOT verified:** listened (measured only).
+**Weakest:** the chat bubbles are small text on a ×1.3 phone; the install icon is ~90 px on screen.
+
+## Round 9 — v9 (2026-12-03)
+
+**User:** the opening must say "Jesi li ti frizer koji radi od jutra do mraka".
+**What changed:** v01 "Jesi li ti frizer koji radi od jutra…" (06:00, dawn window) · v02 "do mraka," (the time-lapse races to night) ·
+v03 unchanged "a koliko god radio, opet ništa ne stigneš?" (gap 1.0 → 1.5 so it starts as night falls; the DMs pile up under it).
+Time-lapse min 3.6 → 3.2 s, swaps at +0.75/1.55/2.35. Everything after is v8, ~1 s earlier. Film 39.4 s.
+**Delivered:** renders/v9-final.mp4 → video/Od 6 do 23 v9.mp4 (−14 LUFS). **NOT verified:** listened (measured only).
+
+## Round 10 — v10 (2026-12-03)
+
+**User:** improve the pace at the beginning.
+**What changed:** no silence in the opening: gaps v01 0.3→0.12, v02 0.2→0.08, v03 1.5→0.3 (the 1.5 s hole after "do mraka" is gone);
+the day races ON "jutra" (tl0 = the word, was the end of the line) and is shorter (3.2 → 2.4 s, swaps every 0.6 s); the night DMs pop
+faster (0.25 → 0.16 s apart). The old chat: 5 slow bubbles (0.93 s apart) → 8 fast ones (0.54 s apart, ending "Može. Vidimo se.");
+the book now writes "19:00 Senad + brada" and Friday's list has Senad 19:00 Fade + brada (20 KM → 79 KM). Film 37.9 s.
+Timeline: 06:00 0–1.6 s · day 1.6–4.0 · DMs 4.1–5.3 · the phone lifts 6.3 · chat 6.8–10.6 · book 11.0 · Chairo 14.4.
+**Delivered:** video/Od 6 do 23 v10.mp4 (−14 LUFS). **NOT verified:** listened (measured only).
+
+## Round 11 — v11 (2026-12-03): the polish pass
+
+**User:** likes everything; make it look better / more interesting, catch attention, decoration. (Story, voice, timing = v10.)
+**What changed (lib/film.js "v11 POLISH" block + index.html layers):**
+1. Hook: frame 0 punches in (the shop ×1.22 → 1 in 0.7 s, power3.out).
+2. A living backdrop behind every app phone: 22 drifting warm light specks (seeded, one linear tween each + a twinkle) and a
+   breathing cream glow behind the phone (#fx, hidden during the sharp coffee shot).
+3. Time-of-day grade over the blurred shop: Analitika (20:14) sinks into deep blue night (#g-eve, multiply .55); the morning (07:40)
+   glows warm from the window side with a slow sun beam (#g-morn screen 1.0 + #g-beam).
+4. A glare sweeps over the glass every time a phone arrives (old phone, client, Kenan ×3, CTA).
+5. The turn on "Čerom": a light flash, an expanding ring and 14 sparks (yellow + cream) from the logo; a shine over Besplatno.
+6. The paper book: a pen comes in, strikes "17:00 Senad" out and writes "19:00 Senad + brada" (it follows the handwriting), then lifts away.
+7. The end: a soft glow breathes on the logo and the word (a stripe on the full-width word showed as a white block → replaced).
+**Checked:** snapshots 0 / 0.35 / 11.45 / 12 / 13.06 / 13.3 / 14.2 / 20 / 26.5 / 30 / 36.2 / 37; the 1 fps sheet's blank frame at
+~23 s = the rack focus into the coffee shot (frame-by-frame: a clean cut, the phone never vanishes on its own).
+**Delivered:** video/Od 6 do 23 v11.mp4 (37.9 s, −14 LUFS). **NOT verified:** listened (measured only).
+
+## Round 12 — v12 (2026-12-03): camera moves instead of cuts
+
+**User:** make the video flow: no cuts, camera movement (zoom in / zoom out) from one screen to the next, so it feels live and nothing pops.
+**What changed (story, voice, timing = v11):**
+1. Day → night: the 3D camera glides (arc lift) from the day framing into the night trolley shot (shop3d.js G0→G1), no swap.
+2. Old way → Chairo: the camera flies into the old phone's glass (×3.4) while the paper book whips out bottom-left → the turn.
+3. Brand → the client's phone: one tilt down. The brand card rises off the top as the phone rises in (rotationX 8 → 2).
+4. Phone → phone (client → Kenan, Kenan → CTA): rail pans sideways with a small zoom-out dip in the middle, both phones on one rail.
+5. Pauze: the camera flies THROUGH Kenan's screen into the 3D coffee shot, then pulls back out of it onto the phone at Analitika.
+6. Evening → morning: a zoom into the screen (×1.95) carries us from 20:14 to the 07:40 lock screen.
+7. End: the CTA chat recedes (scale 0.32) as the camera pulls back to the logo.
+8. A gentle handheld drift on the whole film (#cam: ±0.3° rotation, ±6 px), so it never stands dead still.
+**Checked:** snapshots at 3 points of every transition; a 2 fps contact sheet (snaps/q12/v12sheet.jpg) has no blank or popped frames.
+**Delivered:** video/Od 6 do 23 v12.mp4 (37.9 s, −14 LUFS, TP −1.4). **NOT verified:** listened (measured only).
+
+## Round 13 — v13 (2026-12-03): the camera dives onto the phone on the trolley
+
+**User:** when the first phone is shown, flow into the phone on the desk; the camera moves so the phone ends up in the middle.
+**What changed:** the 2D phone no longer lifts off the trolley. From the end of "…ništa ne stigneš?" (dive0 = oldIn − 0.55) the 3D camera
+dives from the night shot down onto Kenan's phone lying on the trolley (arcs over, pitches down, rolls so the phone's top points up the
+frame) and stops straight above it at the exact size + spot of the chat phone (1097 px tall, centre y 790) at dive1 = oldIn + 0.25.
+The floating DM cards fly past the camera (scale 2.2 from the phone) as it dives; the 3D phone's "Poruke" inbox crossfades into the
+2D Senad chat on top of it, and only then does the tray behind go soft. A soft whoosh on the dive. (shop3d.js shot() now can return `up`.)
+**Checked:** snapshots 5.6 / 5.9 / 6.1 / 6.3 / 6.45 / 6.55 / 6.65 / 7.2 — the 3D phone and the chat phone line up at the handover.
+**Weakest:** ~6.3 s, mid-dive, the tray fills the frame at a steep angle for a few frames (reads as motion).
+**NOT verified:** listened (measured only).
+
+## Round 14 — v14 (2026-12-03): smoothing + bug pass, ElevenLabs sheet
+
+**User:** smooth everything, fix any bugs, make it look perfect; then send the ElevenLabs prompt line by line.
+**Audit:** v13 at 4 fps (whole film) + 15 fps strips over every transition.
+**Fixed:**
+1. BUG: the pull-back out of the coffee shot showed a huge ghost of the Pauza screen (~25.1 s): L-day → L-stat swapped at statIn,
+   after the phone was already back on screen → swapped at statIn − 0.14 (while the phone is hidden).
+2. The dive onto the trolley phone rolled ~70° mid-air (the tray read as a spinning brown wall) → now an ORBIT round the phone: it swings
+   to the phone's bottom edge while rising + pitching down, lands upright with no spin; the DM cards clear faster (0.22 s).
+3. The coffee shot started nearly still (read as a crossfade) → it now arrives moving forward (from CZ+2.45, ease-out cubic) and settles.
+**Left as is (intentional):** the time drum scans down the free times then lands on 17:30 ("i termin").
+**Delivered:** video/Od 6 do 23 v14.mp4. ElevenLabs sheet: ELEVENLABS-PROMPT.md (Sara, v3, 4 parts, [playful] on every line).
+**NOT verified:** listened (measured only); the voice is still the Goran stand-in until the Sara takes arrive.
+
+## Round 15 — v15 (2026-12-03): the real voice (ElevenLabs Sara)
+
+**User:** generated the takes (Downloads), match the film's flow to the audio.
+**Takes:** 10 files (ElevenLabs_2026-12-03T09_26_15 … 09_29_32, Sara v3) → source/sara-raw/t01–t10. Take 1 = lines 1+2, take 2 = lines
+3+4 → split at her own pauses (3.27 s after "mraka," / 2.50 s after "Ceiro,") → source/sara/v01, v03, v04, v05 … v13.wav (one per line).
+**Config:** voice.provider "files" (parakeet word times → source/sara/words.json, all 12 match the script); tempo 1.0 (her rhythm, no
+speed-up); v01 = "…od jutra do mraka," (v02 dropped), v12 split into v12 "Znaš frizera kojem ovo treba?" + v13 "Pošalji mu ovaj video.";
+"Čero" → "Ceiro" in the script; the cues re-pointed (tl1 → end of v01, the turn on "Ceirom", send/logo on v13). Gaps inside a split take
+= her own pause (v03 0.12, v05 0.15). maxLength 46 → 52. The Goran stand-in kept as voiceStandIn.
+**Film:** 44.3 s (was 37.9). Every cue follows her words; audited at 2 fps.
+**Weakest:** the slower voice leaves calm holds: the home screen while the app installs (16.5–18.8), Analitika after the count (31–33),
+the morning list (36–38). Each still has the drift/particles; none is frozen.
+**NOT verified:** listened (measured: −14.1 LUFS, TP −2.1).
