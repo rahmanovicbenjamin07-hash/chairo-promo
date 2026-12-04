@@ -62,6 +62,10 @@ window.Z = {
         v03a: { from: 4.43, to: 5.1, say: "Prvi put?" },
         v03b: { from: 5.36, to: 7.94, say: "Unesi naš kod Zile i odmah si kod nas." },
         v04: { gap: 0.65 } } },
+    // 2026-12-04: two new shops (Sara only, see the narrator switch at the end). The code is ONE word on screen; Sara says it as two
+    // ("Hajder Barbershop", "Barber Krle"), so the say joins them and the letter-level match spreads the typing over both words.
+    hajder: { name: "Hajder Barbershop", code: "HAJDER", voice: { kod: "Hajder" } },   // 2026-12-04: code HAJDERBARBERSHOP → HAJDER (the user)
+    krle: { name: "Barber Krle", code: "BARBERKRLE", voice: { kod: "Barberkrle" } },
     // ---- internal test entries (never rendered by tools/render-shops.mjs) ----
     brko: { name: "Brko Barber", address: "Ferhadija 12", code: "FADEKING", test: true }, // the demo shop; FADEKING = the app's own placeholder example (auth.ts codePlaceholder)
     _long: { name: "Barbershop Gentlemen's Club", code: "GENTLEMAN1", test: true },        // fit test: a 27-character name + a 10-character code
@@ -374,5 +378,8 @@ if (window.Z.narrator === "sara") (function (Z) {
   set("kila", "t2511", t("Barbershop Kila"), "t2533", u("Lazar"));
   set("beli", "t2432", t("Barbershop Beli"), "t2452", u("Beli"));                 // v03b made later (12:03)
   set("harun", "t2355", t("Barbershop Harun"), "t2413", u("Harun"));              // v02 made later (12:04)
+  // 2026-12-04 (Downloads ElevenLabs_2026-12-04T07_43…07_48 → u<mmss>, Parakeet-checked): hajder u4359/u4810 → retakes 08:10 u1051b/u1001b → code line 10:07 u0714c (says "Hajder") · krle u4436/u4722
+  set("hajder", "u1051b", t("Hajder Barbershop"), "u0714c", u("Hajder"));
+  set("krle", "u4436", t("Barber Krle"), "u4722", u("Barberkrle"));
   set("zile", "t2141", t("Barbershop Zile"), "t2218", u("Zile"));                 // two v02 takes: s3913 and s3932 (the retake, used)
 })(window.Z);
