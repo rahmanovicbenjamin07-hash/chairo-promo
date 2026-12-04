@@ -206,6 +206,11 @@ Scribe, which was spot on. It costs a few cents a run.
   logo file gets its name as a wordmark. Never invent an address. There is **no web booking and no QR**: clients join with the code.
   Names and codes are auto-fitted (measured glyph widths, `lib/fit.js`), never measured in the page (fonts load after the timeline is built).
 
+**Render glitches (šest klijenata v3)**
+- Never drive a CSS `filter` string (e.g. `brightness() blur()` on the 3D layer) with one GSAP keyframes tween: on seeks it can resolve to
+  `brightness(0)` for whole stretches (v3: frames 2–49 black; the "one black frame" of earlier renders was the same bug). Use one
+  `tl.set` per frame. If a render shows black frames, snap the same times with `tools/qa-snap.sh`: if the stills are black too, it is the page, not the renderer.
+
 ---
 
 ## 6. App truth (don't invent features)
