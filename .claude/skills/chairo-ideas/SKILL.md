@@ -39,9 +39,10 @@ Read once, summarise for the subagents:
 - Every idea: HOOK (0–1.5 s) → REWARD → RE-HOOK → REWARD → FRIZER CTA, a **shot list with seconds** where something
   changes every 1–2 s (named camera move / new angle / character action), the exact Bosnian lines with ★ on the quotable
   one, the app only as a casual part of the joke (real features), and a cynic self-check (rewrite if the end is guessable).
-  The app beat is never the climax: at least one more flip comes AFTER it (round 4 lesson: "the threat collapses on the
-  tap" was guessable in all 18 pitches). Prefer genre set pieces with physical stakes that work with the sound off
-  (the bomb-defusal idea, the only one the owner liked on 2026-12-02) over dialogue sitcoms.
+  The premise must GROW OUT OF the barber's real day and the app's real job, so the app fits without forcing (round 6,
+  2026-12-04: genre movies — time loop, zombies, submarine, prison break — were "not related… hard to implement the app";
+  all dropped). Don't bolt the app onto a movie genre. Every hook is followed by a REWARD (a funny scene); the re-hook
+  sits mid-video; the last reward can be a funny Chairo promo moment itself (the app as the punchline is OK when it's funny).
 - `context.md` carries a BANNED list of clichés and formats already used (see memory.md Never do); keep it growing.
 
 ### 2. Council (4 in parallel)
