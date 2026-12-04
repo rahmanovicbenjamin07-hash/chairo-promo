@@ -80,6 +80,8 @@ Write all cards to `cards.json` (the same objects as the final report).
 `git add ideas/ && git commit -m "ideas: <date>" && git push`. Then the final message: 2–3 lines (how many
 pitches, what the council liked), then the cards block the bot's prompt describes (or, outside the bot,
 the cards as a short list and an AskUserQuestion to pick).
+Outside the bot (owner, 2026-12-04): first one message listing EVERY card with its theme and a short description, then
+the picker as AskUserQuestion with 2 questions (tabs) of 3 multi-select options each, so all 6 cards are pickable.
 
 ## Rules
 - All on-screen and VO copy is Bosnian. Only real UI copy, names, prices and dates (memory.md, app truth).
