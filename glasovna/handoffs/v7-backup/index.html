@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Glasovna poruka</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans + Inter, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Geist"; font-weight: 300 800; src: url(assets/fonts/geist-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Geist"; font-weight: 300 800; src: url(assets/fonts/geist-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07090b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #07090b;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+      .scn { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+      /* ---- the 3D world (lib/shop3d.js renders #gl from the clock): the shop, the bokeh behind the app phone ---- */
+      #glwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+      #overlay { position: absolute; inset: 0; pointer-events: none; }
+
+      /* the voice-message cards: a generic messenger (no brand), light, opaque */
+      #notes { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      .vn { position: absolute; left: 120px; top: 0; width: 840px; height: 196px; border-radius: 44px; display: flex; align-items: center; gap: 26px; padding: 0 34px 0 30px;
+        background: #F2F4F7; box-shadow: 0 22px 54px rgba(2, 8, 30, .5); font-family: "Inter", system-ui, sans-serif; color: #14181C; opacity: 0; }
+      .vn.small { height: 148px; left: 110px; width: 860px; border-radius: 38px; gap: 22px; }
+      .vav { position: relative; width: 112px; height: 112px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(180deg, #ADB3C0 0%, #6E7482 100%); color: #fff; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 54px; }
+      .vn.small .vav { width: 90px; height: 90px; font-size: 44px; }
+      .vmic { position: absolute; right: -6px; bottom: -6px; width: 44px; height: 44px; border-radius: 50%; background: #F0502E; border: 4px solid #F2F4F7; display: flex; align-items: center; justify-content: center; }
+      .vb { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+      .vh { display: flex; justify-content: space-between; align-items: baseline; }
+      .vh b { font-size: 37px; font-weight: 700; letter-spacing: -0.6px; }
+      .vh span { font-size: 27px; color: rgba(20, 24, 28, .6); }
+      .vn.small .vh b { font-size: 32px; } .vn.small .vh span { font-size: 24px; }
+      .vrow { display: flex; align-items: center; gap: 18px; }
+      .vpl { position: relative; width: 74px; height: 74px; border-radius: 50%; flex: none; background: #F0502E; display: flex; align-items: center; justify-content: center; }
+      .vn.small .vpl { width: 58px; height: 58px; } .vn.small .vpl svg { width: 36px; height: 36px; }
+      .vpause { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      .vwave { position: relative; width: 396px; height: 62px; flex: none; overflow: hidden; }
+      .vn.small .vwave { width: 440px; overflow: hidden; }
+      .vbars { position: absolute; left: 0; top: 0; width: 396px; height: 62px; display: flex; align-items: center; gap: 5px; }
+      .vbars i { display: block; width: 7px; border-radius: 4px; background: #AEB5C0; flex: none; }
+      .vbars.on i { background: #F0502E; }
+      .vplayed { position: absolute; left: 0; top: 0; height: 62px; width: 0; overflow: hidden; }
+      .vdot { position: absolute; left: -11px; top: 20px; width: 22px; height: 22px; border-radius: 50%; background: #F0502E; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+      .vtm { flex: none; font-size: 30px; font-weight: 600; color: rgba(20, 24, 28, .7); font-feature-settings: "tnum"; display: flex; align-items: center; white-space: nowrap; }
+      .vn.small .vtm { font-size: 27px; }
+      .vcur { display: inline-block; height: 56px; overflow: hidden; position: relative; color: #F0502E; }
+      .vstrip { display: flex; flex-direction: column; }
+      .vstrip span { display: block; height: 56px; line-height: 56px; }
+      .touch.big { width: 70px; height: 70px; margin: -35px 0 0 -35px; background: rgba(20, 24, 28, .25); box-shadow: 0 0 0 2px rgba(255,255,255,.85), 0 2px 12px rgba(0,0,0,.35); }
+      /* v2 HOOK: "Mirza snima glasovnu poruku…" + the racing timer (on frame 0, centred over the blurred shop) */
+      #hook { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform-origin: 540px 960px; pointer-events: none; }
+      .hk-card { width: 840px; border-radius: 64px; background: #F2F4F7; padding: 46px 52px 44px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+        font-family: "Inter", system-ui, sans-serif; color: #14181C; }
+      .hk-top { display: flex; align-items: center; gap: 30px; }
+      .hk-top .vav { width: 138px; height: 138px; font-size: 66px; }
+      .hk-top .vmic { width: 54px; height: 54px; }
+      .hk-nm { display: flex; flex-direction: column; gap: 8px; }
+      .hk-nm b { font-size: 60px; font-weight: 700; letter-spacing: -1.2px; line-height: 1; }
+      .hk-st { display: flex; align-items: center; gap: 14px; font-size: 38px; font-weight: 600; color: #F0502E; line-height: 1.1; }
+      #hk-dot { display: block; width: 22px; height: 22px; border-radius: 50%; background: #F0502E; flex: none; }
+      #hk-time { display: flex; justify-content: center; align-items: center; height: 250px; margin-top: 22px; font-family: "Plus Jakarta Sans", sans-serif;
+        font-weight: 800; font-size: 230px; letter-spacing: -4px; color: #14181C; font-feature-settings: "tnum"; transform-origin: 50% 50%; }
+      .hk-reel { display: inline-block; height: 250px; overflow: hidden; }
+      .hk-col { display: flex; flex-direction: column; }
+      .hk-col span { display: block; height: 250px; line-height: 250px; text-align: center; }
+      .hk-colon { line-height: 250px; margin: 0 4px; transform: translateY(-12px); display: inline-block; }
+      #hk-bars { display: flex; align-items: center; justify-content: center; gap: 10px; height: 110px; margin-top: 6px; }
+      #hk-bars i { display: block; width: 13px; height: 14px; border-radius: 7px; background: #F0502E; }
+      /* v6 (#4): the client's chat (a generic messenger, light) inside his phone */
+      .ch { position: absolute; inset: 0; background: #ECE8E1; font-family: "Inter", system-ui, sans-serif; color: #14181C; display: flex; flex-direction: column; }
+      .ch-top { display: flex; align-items: center; gap: 10px; padding: 54px 14px 10px; background: #F7F6F2; box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+      .ch-back { font-size: 34px; line-height: 1; color: #F0502E; margin-top: -4px; }
+      .ch-av { width: 46px; height: 46px; font-size: 20px; border-radius: 50%; background: linear-gradient(180deg, #ADB3C0, #6E7482); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+      .ch-nm b { display: block; font-size: 19px; } .ch-nm small { font-size: 14px; color: rgba(20,24,28,.55); }
+      .ch-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 14px 12px 18px; }
+      .ch-day { align-self: center; font-size: 13px; margin-bottom: 10px !important; font-weight: 600; color: rgba(20,24,28,.5); background: rgba(255,255,255,.7); padding: 4px 10px; border-radius: 10px; }
+      .ch-vn { position: relative; display: flex; align-items: center; gap: 10px; padding: 14px 16px 24px; border-radius: 24px; max-width: 350px; }
+      .ch-vn.out { align-self: flex-end; background: #F0502E; color: #fff; border-bottom-right-radius: 6px; }
+      .ch-vn.in { align-self: flex-start; background: #fff; color: #14181C; border-bottom-left-radius: 6px; }
+      .ch-pl { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: rgba(255,255,255,.25); }
+      .ch-vn.in .ch-pl { background: #F0502E; color: #fff; }
+      .ch-bars { position: relative; display: flex; align-items: center; gap: 3px; height: 40px; }
+      .ch-bars i { display: block; width: 4px; border-radius: 2px; background: rgba(255,255,255,.85); }
+      .ch-vn.in .ch-bars i { background: #B8BEC7; }
+      .ch-b0 { display: flex; align-items: center; gap: 3px; height: 40px; }
+      .ch-prog { position: absolute; left: 0; top: 0; height: 40px; width: 0; overflow: hidden; }
+      .ch-prog .ch-b0 i { background: #F0502E !important; }
+      .ch-len { font-size: 17px; font-weight: 600; font-feature-settings: "tnum"; }
+      .ch-t { position: absolute; right: 12px; bottom: 4px; font-size: 12px; opacity: .7; }
+      .ch-bar { margin: 0 10px 30px; height: 42px; border-radius: 21px; background: #fff; display: flex; align-items: center; padding: 0 16px; font-size: 15px; color: rgba(20,24,28,.4); }
+      .ch-link { align-self: flex-start; display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 20px; border-bottom-left-radius: 6px; padding: 10px 16px 10px 10px; max-width: 330px; }
+      .ch-lk-img { width: 60px; height: 60px; border-radius: 14px; background: #141414; display: flex; align-items: center; justify-content: center; flex: none; }
+      .ch-lk-t b { display: block; font-size: 17px; } .ch-lk-t span { font-size: 14px; color: #2a6fdb; }
+      /* v6 (#5): the stopwatch pill over the client's phone */
+      #sw { position: absolute; left: 50%; width: 300px; margin-left: -150px; height: 84px; border-radius: 42px; background: #F2EFE6; box-shadow: 0 14px 40px rgba(0,0,0,.45);
+        display: flex; align-items: center; justify-content: center; gap: 14px; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 50px; color: #141414; opacity: 0; z-index: 5; }
+      .sw-t { display: flex; align-items: center; font-feature-settings: "tnum"; letter-spacing: -1px; }
+      .sw-reel { display: inline-block; height: 64px; overflow: hidden; } .sw-col { display: flex; flex-direction: column; } .sw-col span { display: block; height: 64px; line-height: 64px; }
+      .sw-ok { width: 46px; height: 46px; border-radius: 50%; background: #30D158; color: #fff; font-size: 28px; display: flex; align-items: center; justify-content: center; }
+      /* v6 (#7): the comment hook on the end card */
+      #e-ask0, #e-ask1 { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; white-space: nowrap; font-weight: 700; letter-spacing: -0.8px; }
+      #e-ask0 { top: 1392px; font-size: 42px; color: #F2EFE6; } #e-ask1 { top: 1448px; font-size: 38px; color: rgba(242,239,230,.6); }
+      /* z z z over his head while he sleeps */
+      #zzz { position: absolute; inset: 0; pointer-events: none; }
+      .zz { position: absolute; left: 0; top: 0; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 120px; color: #F2EFE6; opacity: 0;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, .55), 0 1px 3px rgba(0,0,0,.6); }
+      /* the payoff push (the Chairo app icon = the logo on ink) */
+      .msgb { position: absolute; left: 120px; top: 0; width: 840px; height: 150px; border-radius: 40px; display: flex; align-items: center; gap: 26px; padding: 0 38px 0 28px;
+        background: #F2F4F7; box-shadow: 0 20px 50px rgba(2, 8, 30, .45); font-family: "Inter", system-ui, sans-serif; color: #14181C; opacity: 0; }
+      .msgb .mi { width: 88px; height: 88px; border-radius: 22px; flex: none; display: flex; align-items: center; justify-content: center; }
+      .msgb .mt { flex: 1; min-width: 0; }
+      .msgb .mh { display: flex; justify-content: space-between; align-items: baseline; }
+      .msgb .mh b { font-size: 37px; font-weight: 700; letter-spacing: -0.6px; }
+      .msgb .mh span { font-size: 28px; color: rgba(20, 24, 28, .66); }
+      .msgb .mm { font-size: 32px; letter-spacing: -0.4px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(20, 24, 28, .86); }
+      #rpb .mi { background: #141414; box-shadow: inset 0 0 0 2px rgba(242, 239, 230, .12); }
+
+      /* the freeze: the one headline, on the grey */
+      #hline { position: absolute; left: 0; right: 0; top: 590px; z-index: 40; text-align: center; color: #F2EFE6; pointer-events: none; }
+      #hl0, #hl1 { display: block; white-space: nowrap; opacity: 0; font-weight: 800; font-size: 92px; letter-spacing: -3px; line-height: 1.08;
+        text-shadow: 0 6px 30px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .5); }
+      #turnbrand { position: absolute; left: 0; right: 0; top: 860px; z-index: 45; text-align: center; color: #F2EFE6; pointer-events: none; }
+      #mb-logo { display: block; margin: 0 auto; width: 240px; height: 214px; overflow: visible; filter: drop-shadow(0 8px 30px rgba(0,0,0,.5)); }
+      #mb-word { font-weight: 800; font-size: 170px; letter-spacing: -7px; line-height: 1; margin-top: 30px; opacity: 0; text-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+
+      /* ---- 7: the client's phone, the Chairo app booking (festive bokeh behind) ---- */
+      #sc-cafe { visibility: hidden; }
+      .holder { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 540px 960px; }
+      .hrig { position: absolute; left: 540px; top: 960px; width: 0; height: 0; transform-style: preserve-3d; }
+      .hshadow { position: absolute; left: -180px; top: -400px; width: 360px; height: 800px; border-radius: 70px; background: rgba(0,0,0,.55); filter: blur(40px); transform: translate(24px, 60px); }
+      .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
+      /* the in-app booking (v2): the app's screens as layers, the touch dot */
+      .lay { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+      .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      /* the white stripe (house rule): a bright, soft-edged, skewed band that PASSES across, drawn behind the text */
+      .sweep { position: absolute; top: -12px; bottom: -12px; left: 0; z-index: -1; opacity: 0; pointer-events: none; transform: skewX(-18deg);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, var(--wo, 0.55)) 38%, rgba(255, 255, 255, var(--wo, 0.55)) 62%, rgba(255, 255, 255, 0)); }
+
+
+      /* ---- end card (house standard) ---- */
+      #sc-end { z-index: 60; background: radial-gradient(120% 80% at 50% 42%, #1c1c1c 0%, #141414 55%, #0b0b0b 100%); color: #F2EFE6; visibility: hidden; }
+      #e-wrap { position: absolute; inset: 0; transform-origin: 540px 960px; }
+      #e-logo { position: absolute; left: 440px; top: 380px; width: 200px; height: 178px; overflow: visible; }
+      #e-word, .e-line, #e-url { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; white-space: nowrap; }
+      #e-word { top: 600px; font-weight: 800; font-size: 150px; letter-spacing: -6px; line-height: 1; }
+      #e-l0 { top: 846px; font-weight: 700; font-size: 58px; letter-spacing: -1.6px; color: #F2EFE6; }
+      #e-l1 { top: 1196px; font-weight: 700; font-size: 54px; letter-spacing: -1.4px; color: rgba(242, 239, 230, 0.8); }
+      #e-url { top: 1316px; font-weight: 600; font-size: 38px; letter-spacing: -0.5px; color: rgba(242, 239, 230, 0.55); }
+      #stream { position: absolute; inset: 0; overflow: hidden; }
+      /* v2: a subtle sparkle on the end card (a few small twinkling stars, behind the text) */
+      #sparkle { position: absolute; inset: 0; pointer-events: none; }
+      .spk { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; opacity: 0; }
+      .dmb { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 14px; font-family: "Inter", system-ui, sans-serif; opacity: 0; }
+      .dmb .av { width: 46px; height: 46px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; color: #141414; font-weight: 800; font-size: 21px; }
+      .dmb .n { font-size: 18px; font-weight: 600; color: rgba(242, 239, 230, .6); margin-bottom: 4px; }
+      .dmb .w { display: inline-block; padding: 7px 18px; border-radius: 20px; background: linear-gradient(135deg, #3797F0, #6A5CF6); color: #FFFFFF; font-weight: 800; font-size: 25px; letter-spacing: 2px; }
+      #dm { position: absolute; left: 120px; top: 960px; width: 840px; height: 132px; border-radius: 66px; background: #262626; box-shadow: inset 0 0 0 2px rgba(242, 239, 230, .16), 0 18px 50px rgba(0, 0, 0, .45);
+        display: flex; align-items: center; gap: 26px; padding: 0 16px; opacity: 0; font-family: "Inter", system-ui, sans-serif; }
+      #dm .cam { width: 100px; height: 100px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #3797F0, #6A5CF6); }
+      #dm .tx { flex: 1; position: relative; height: 80px; display: flex; align-items: center; font-size: 64px; font-weight: 800; letter-spacing: 3px; color: #F2EFE6; }
+      #dm .phd { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-weight: 500; letter-spacing: 0; color: rgba(242, 239, 230, .4); font-size: 52px; }
+      #dm .car { display: inline-block; width: 5px; height: 64px; margin-left: 6px; background: #3797F0; border-radius: 3px; }
+      #sent { position: absolute; right: 120px; top: 960px; height: 112px; padding: 0 44px; border-radius: 56px; background: linear-gradient(135deg, #3797F0, #6A5CF6); color: #FFFFFF;
+        display: flex; align-items: center; font-family: "Inter", system-ui, sans-serif; font-size: 62px; font-weight: 800; letter-spacing: 3px; opacity: 0; }
+      #dm .go { width: 100px; height: 100px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: #3797F0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.207" data-width="1080" data-height="1920">
+      <div id="stage">
+        <div id="glwrap"><canvas id="gl" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+        <section class="scn" id="overlay">
+          <div id="zzz" data-layout-ignore></div>
+          <div id="notes" data-layout-ignore></div>
+          <div class="msgb" id="rpb" data-layout-ignore></div>
+          <div id="hook" data-layout-ignore><div class="hk-card"><div class="hk-top"><div class="vav">M<span class="vmic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span></div><div class="hk-nm"><b>Mirza</b><span class="hk-st"><i id="hk-dot"></i><span id="hk-st1">snima glasovnu poruku…</span><span id="hk-st2" style="display:none">glasovna poruka</span></span></div></div><div id="hk-time"></div><div id="hk-bars"></div></div></div>
+        </section>
+        <section class="scn" id="sc-cafe">
+          <div id="sw" data-layout-ignore></div>
+          <div class="holder"><div class="hrig" id="rig7"><div class="hshadow"></div><div id="ph7"></div></div></div>
+        </section>
+      </div>
+      <div id="hline"><div id="hl0"></div><div id="hl1"></div></div>
+      <div id="turnbrand"><svg id="mb-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><div id="mb-word"></div></div>
+
+      <section class="scn" id="sc-end">
+        <div id="sparkle" data-layout-ignore></div>
+        <div id="stream" data-layout-ignore></div>
+        <div id="e-wrap">
+          <svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+            <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+            <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" />
+          </svg>
+          <div id="e-word"></div><div class="e-line" id="e-l0"></div><div id="sent"></div><div id="dm"><div class="cam"></div><div class="tx"><span class="phd" id="dm-ph"></span><span id="dm-tx"></span><span class="car" id="dm-car"></span></div><div class="go"></div></div><div class="e-line" id="e-l1"></div><div id="e-url"></div><div id="e-ask0"></div><div id="e-ask1"></div>
+        </div>
+      </section>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="30.207" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/dz.js"></script>
+    <script src="lib/dzapp.js"></script>
+    <script src="lib/film.js"></script>
+    <script>
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.world = new Promise((resolve) => { window.__worldReady = resolve; });
+    </script>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/" } }
+    </script>
+    <script type="module" src="lib/shop3d.js"></script>
+  </body>
+</html>

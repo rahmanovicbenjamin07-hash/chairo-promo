@@ -44,6 +44,35 @@
       /* ---------- the pencil sketch (stage coordinates) ---------- */
       #sketch, #page-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
 
+
+      /* ---------- scene 1: the 3D salon (same perspective as #stage; lib/salon.js) ---------- */
+      #salon { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 540px 980px; overflow: hidden; background: #0d0a09; }
+      #room { position: absolute; left: 540px; top: 1000px; width: 0; height: 0; transform-style: preserve-3d; }
+      .rm { position: absolute; transform-style: preserve-3d; }
+      .rm > svg { display: block; }
+      .wall { background: linear-gradient(180deg, #070505 0%, #120c0a 30%, #2a1b15 62%, #3a251b 100%); }
+      .wall::after { content: ""; position: absolute; inset: 0; opacity: 0.35;
+        background-image: linear-gradient(rgba(255, 230, 200, 0.06) 2px, transparent 2px), linear-gradient(90deg, rgba(255, 230, 200, 0.06) 2px, transparent 2px); background-size: 120px 60px; }
+      .wains { background: repeating-linear-gradient(90deg, #3d2619 0 150px, #2c1a10 150px 156px); box-shadow: inset 0 18px 30px rgba(0, 0, 0, 0.45); }
+      .floor { background: conic-gradient(#14100e 25%, #6f665a 0 50%, #14100e 0 75%, #6f665a 0) 0 0 / 260px 260px, #14100e; }
+      .floor::after { content: ""; position: absolute; inset: 0; background: rgba(10, 7, 6, 0.35); }
+      .mirror { border-radius: 400px 400px 34px 34px; padding: 16px; background: linear-gradient(140deg, #F2D58A, #A8822F 40%, #E8C46A 70%, #8A6A25); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+      .mirror .glass { width: 100%; height: 100%; border-radius: 390px 390px 22px 22px;
+        background: linear-gradient(160deg, #5a5660 0%, #2c2a30 38%, #4a4650 52%, #1e1c21 100%); box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6); }
+      .bulb { border-radius: 50%; background: #5a4a30; }
+      .bulb .bon { position: absolute; inset: 0; border-radius: 50%; opacity: 0; background: radial-gradient(circle at 40% 35%, #FFFBEA 0%, #FFE2A0 45%, #F2B45A 100%);
+        box-shadow: 0 0 26px 10px rgba(255, 200, 110, 0.55), 0 0 80px 30px rgba(255, 180, 90, 0.25); }
+      .neon { font-family: "Plus Jakarta Sans"; font-size: 150px; font-weight: 800; font-style: italic; letter-spacing: -4px; color: #FFE6EE; text-align: center; line-height: 200px;
+        text-shadow: 0 0 10px #FF7AA8, 0 0 30px #FF4F8B, 0 0 70px #FF4F8B; }
+      .cfront { background: repeating-linear-gradient(90deg, #4a2d1b 0 180px, #3a2213 180px 186px), #4a2d1b; box-shadow: inset 0 40px 60px rgba(0, 0, 0, 0.35), inset 0 -80px 120px rgba(0, 0, 0, 0.5); }
+      .ctop { background: linear-gradient(180deg, #8f877a 0%, #c9c0ae 70%, #ddd5c4 100%); }
+      .pole { border-radius: 55px; overflow: hidden; box-shadow: 0 0 40px rgba(255, 255, 255, 0.12); }
+      .pole .stripes { position: absolute; inset: 0; background: repeating-linear-gradient(-58deg, #C8312B 0 44px, #F4EFE6 44px 88px, #2D4E9A 88px 132px, #F4EFE6 132px 176px); background-size: 100% 1040px; }
+      .pole .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 30%, rgba(255, 255, 255, 0.4) 46%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.6)); }
+      .cap { border-radius: 24px; background: linear-gradient(90deg, #6b5320, #F2D58A 45%, #8A6A25); }
+      #salon-dim { position: absolute; inset: 0; background: #05040a; opacity: 0; }
+      #salon-vig { position: absolute; inset: 0; background: radial-gradient(120% 75% at 50% 42%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.6) 100%); }
+
       /* ---------- the 3D stage: real phones ---------- */
       #stage { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 540px 980px; }
       .p3 { position: absolute; left: 540px; top: 1000px; width: 0; height: 0; transform-style: preserve-3d; }
@@ -174,16 +203,16 @@
       #big .L { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 220px; font-weight: 800; letter-spacing: -6px; line-height: 1; }
 
       /* subtitles: a solid box just below the centre */
-      #caps { position: absolute; left: 0; right: 0; top: 1010px; height: 260px; z-index: 50; }
-      .capw { position: absolute; left: 0; right: 180px; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
+      #caps { position: absolute; left: 0; right: 0; top: 1150px; height: 260px; z-index: 50; }
+      .capw { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
       .cap { max-width: 640px; padding: 20px 36px 22px; border-radius: 34px; background: rgba(20, 20, 20, 0.9); color: #F2EFE6; text-align: center;
         font-size: 52px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.16; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="45.018" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.46" data-width="1080" data-height="1920">
       <div class="layer" id="bg-paper"><div class="grain"></div><div id="rules"></div></div>
-      <svg id="sketch" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+      <div id="salon"><div id="room" data-layout-allow-overlap></div><div id="salon-vig"></div><div id="salon-dim"></div></div>
       <div class="layer" id="bg-night"><div id="stars"></div>
         <svg id="moon" style="position:absolute;left:800px;top:500px;width:170px;height:170px;overflow:visible" viewBox="-85 -85 170 170" aria-hidden="true">
           <circle r="120" fill="#AFC0FF" opacity=".12"/><circle r="64" fill="#F2EFE6"/><circle cx="26" cy="-18" r="56" fill="#151E45"/></svg></div>
@@ -216,7 +245,7 @@
       <div id="caps"></div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="45.018" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="39.46" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 
@@ -225,6 +254,7 @@
     <script src="lib/iphone.js"></script>
     <script src="lib/sketch.js"></script>
     <script src="lib/screens.js"></script>
+    <script src="lib/salon.js"></script>
     <script src="lib/scenes.js"></script>
   </body>
 </html>

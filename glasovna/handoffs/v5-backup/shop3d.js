@@ -1,0 +1,738 @@
+/* lib/shop3d.js — "Glasovna poruka": the barbershop in real 3D (Three.js, the 147-poruka look: sculpted primitives, PBR, soft
+   shadows, depth of field, bloom, a film grade). renderAt(t) poses everything from the clock and renders #gl (1080×1920) behind the
+   DOM overlays (the voice-message cards, the freeze headline, the app phone, the push, the end card).
+     THE SHOP   an evening in December: black/cream checker floor, dark teal walls over a walnut wainscot, a big window with
+                falling snow, a garland, the Christmas tree (twinkling), a turning barber pole, a wall clock that TICKS (boredom),
+                shelves of products, two pendant lamps (shadows)
+     KENAN      (the series' barber: mustard shirt + brown leather apron) sits in his own barber chair between clients; his phone
+                lies on the station (the foreground) and plays Mirza's endless voice message on speaker
+     ACTING     looks at the phone → bored: chin on his fist, heavy eyelids → his head SLIPS off the fist → jolts awake → dozes off:
+                eyes shut, head back on the headrest, mouth open (snoring) → [grey freeze] → payoff: awake, upright, a smile
+   Camera = the mirror: we look at him from the station. Shots: the hook/doze (one slow push-in) · the bokeh behind the client's
+   phone (the tree, way out of focus) · the payoff (a slow drift). Everything is a pure function of t (seeded randomness only). */
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const Z = window.Z, c = Z.T.cues, DUR = Z.T.total;
+const W = 1080, H = 1920, PR = 1.6;   // v4: sharper (was 1.2)
+
+/* ================= helpers ================= */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const smooth = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+const easeIO = (x) => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x));
+const bump = (a, b, t) => Math.sin(Math.PI * clamp((t - a) / (b - a)));   // 0 → 1 → 0 over [a, b]
+function rng(seed) { let s = seed | 0; return () => { s = (s + 0x6d2b79f5) | 0; let q = Math.imul(s ^ (s >>> 15), 1 | s); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; }; }
+const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+function canvasTex(w, h, draw, opts = {}) {
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+  const g = cv.getContext("2d"); draw(g, w, h);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = opts.linear ? THREE.NoColorSpace : THREE.SRGBColorSpace; tex.anisotropy = 8;
+  if (opts.repeat) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(opts.repeat[0], opts.repeat[1]); }
+  return tex;
+}
+function noiseFill(g, w, h, seed, base, amp, n = 40000, size = 2) {
+  const r = rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { const v = (r() - 0.5) * amp; g.fillStyle = v > 0 ? `rgba(255,255,255,${v})` : `rgba(0,0,0,${-v})`; g.fillRect(r() * w, r() * h, size, size); }
+}
+
+/* ================= renderer, scene, camera ================= */
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: true });
+renderer.setPixelRatio(PR); renderer.setSize(W, H, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.22;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+RectAreaLightUniformsLib.init();
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07090b);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.42;
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.02, 60);
+
+/* ================= textures ================= */
+const woodDraw = (base, light, dark, seed) => (g, w, h) => {
+  const r = rng(seed); g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 260; i++) {
+    const y = r() * h, a = 0.03 + r() * 0.1, amp = 3 + r() * 14, f = 0.002 + r() * 0.006;
+    g.strokeStyle = r() > 0.45 ? `rgba(${dark},${a})` : `rgba(${light},${a * 0.8})`; g.lineWidth = 0.8 + r() * 3;
+    g.beginPath(); for (let x = 0; x <= w; x += 12) g.lineTo(x, y + Math.sin(x * f + i) * amp); g.stroke();
+  }
+};
+const T = {
+  walnut: canvasTex(1024, 512, woodDraw("#4a2c1a", "170,110,60", "20,8,4", 11)),
+  panel: canvasTex(1024, 512, (g, w, h) => {
+    woodDraw("#3e2516", "160,100,55", "18,7,3", 17)(g, w, h);
+    g.strokeStyle = "rgba(10,4,0,.55)"; g.lineWidth = 6; for (let x = 0; x < w; x += 256) { g.strokeRect(x + 22, 40, 212, h - 80); }
+    g.strokeStyle = "rgba(255,200,140,.08)"; g.lineWidth = 2; for (let x = 0; x < w; x += 256) { g.strokeRect(x + 28, 46, 200, h - 92); }
+  }, { repeat: [3, 1] }),
+  checker: canvasTex(1024, 1024, (g, w, h) => {
+    const n = 8, s = w / n, r = rng(3);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      const k = (i + j) % 2; g.fillStyle = k ? "#e9e2d2" : "#17181b"; g.fillRect(i * s, j * s, s, s);
+      for (let q = 0; q < 220; q++) { g.fillStyle = k ? `rgba(120,100,70,${r() * 0.07})` : `rgba(255,255,255,${r() * 0.035})`; g.fillRect(i * s + r() * s, j * s + r() * s, 2, 2); }
+      g.strokeStyle = "rgba(60,55,50,.5)"; g.lineWidth = 3; g.strokeRect(i * s, j * s, s, s);
+    }
+  }, { repeat: [6, 6] }),
+  teal: canvasTex(512, 512, (g, w, h) => { noiseFill(g, w, h, 31, "#2c6262", 0.06, 22000, 2); }, { repeat: [5, 2] }),
+  leather: canvasTex(256, 256, (g, w, h) => noiseFill(g, w, h, 41, "#6a1418", 0.12, 9000, 1), { repeat: [2, 2] }),
+  apron: canvasTex(256, 256, (g, w, h) => { noiseFill(g, w, h, 43, "#6b3e22", 0.14, 9000, 1); g.strokeStyle = "rgba(240,210,170,.35)"; g.setLineDash([8, 7]); g.lineWidth = 3; g.strokeRect(10, 10, w - 20, h - 20); }),
+  shirt: canvasTex(256, 256, (g, w, h) => { noiseFill(g, w, h, 47, "#c9962e", 0.08, 8000, 1); g.strokeStyle = "rgba(0,0,0,.07)"; g.lineWidth = 2; for (let x = 0; x < w; x += 8) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } }, { repeat: [3, 3] }),
+  trousers: canvasTex(256, 256, (g, w, h) => noiseFill(g, w, h, 53, "#26282e", 0.1, 8000, 1), { repeat: [2, 2] }),
+  night: canvasTex(512, 640, (g, w, h) => {
+    const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#050b22"); sky.addColorStop(0.7, "#1b2a55"); sky.addColorStop(1, "#33406e"); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    const r = rng(81); for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(255,255,255,${0.4 + r() * 0.5})`; g.fillRect(r() * w, r() * h * 0.6, 2, 2); }
+    for (let i = 0; i < 9; i++) { const x = i * 64 - 10, hh = 120 + r() * 160; g.fillStyle = "#0b1226"; g.fillRect(x, h - hh - 80, 58, hh + 80); for (let k = 0; k < 10; k++) if (r() > 0.4) { g.fillStyle = "rgba(255,200,120,.85)"; g.fillRect(x + 8 + (k % 3) * 16, h - hh - 60 + Math.floor(k / 3) * 30, 8, 12); } }
+    g.fillStyle = "#e9eef8"; g.beginPath(); g.moveTo(0, h - 70); for (let x = 0; x <= w; x += 32) g.lineTo(x, h - 70 - 14 * Math.sin(x * 0.02)); g.lineTo(w, h); g.lineTo(0, h); g.fill();
+  }),
+  dot: canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }),
+  pole: canvasTex(256, 512, (g, w, h) => {
+    g.fillStyle = "#f4efe6"; g.fillRect(0, 0, w, h);
+    const band = 64; for (let k = -8; k < 16; k++) { g.fillStyle = k % 2 ? "#c8202a" : "#1f4fa8"; if (k % 3 === 2) continue; g.beginPath(); const y = k * band; g.moveTo(0, y); g.lineTo(w, y + band * 1.4); g.lineTo(w, y + band * 1.4 + band * 0.75); g.lineTo(0, y + band * 0.75); g.fill(); }
+  }),
+  clock: canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = "#f3ede0"; g.beginPath(); g.arc(256, 256, 250, 0, 7); g.fill();
+    g.fillStyle = "#141414"; for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2, r0 = i % 5 ? 222 : 200; g.save(); g.translate(256, 256); g.rotate(a); g.fillRect(-(i % 5 ? 3 : 7), -238, i % 5 ? 6 : 14, 238 - r0); g.restore(); }
+    g.font = "700 64px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    [12, 3, 6, 9].forEach((n, i) => { const a = i * Math.PI / 2; g.fillText(String(n), 256 + Math.sin(a) * 160, 256 - Math.cos(a) * 160); });
+  }),
+  neon: canvasTex(1024, 256, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.font = "italic 800 170px 'Plus Jakarta Sans', Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.shadowColor = "rgba(255,120,90,1)"; g.shadowBlur = 40; g.fillStyle = "#ffd7c8"; g.fillText("BARBER", w / 2, h / 2 + 6);
+    g.shadowBlur = 12; g.fillText("BARBER", w / 2, h / 2 + 6);
+  }),
+};
+// the phone on the station: Mirza's voice message, playing
+const phoneTex = canvasTex(256, 520, (g, w, h) => {
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, "#1a1d22"); bg.addColorStop(1, "#0e1013"); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#2b2f36"; g.fillRect(0, 0, w, 70); g.fillStyle = "#e7e9ee"; g.font = "700 26px Inter, sans-serif"; g.fillText("Mirza", 70, 46);
+  g.fillStyle = "#8a93a3"; g.beginPath(); g.arc(38, 38, 20, 0, 7); g.fill();
+  [[140, "4:37"], [250, "6:03"], [360, "2:51"]].forEach(([y, d]) => {
+    g.fillStyle = "#e9ecf1"; g.beginPath(); g.roundRect(16, y, 206, 70, 22); g.fill();
+    g.fillStyle = "#F0502E"; g.beginPath(); g.arc(50, y + 35, 18, 0, 7); g.fill();
+    g.fillStyle = "#606874"; for (let k = 0; k < 18; k++) { const hh = 6 + 22 * Math.abs(Math.sin(k * 1.7 + y)); g.fillRect(78 + k * 7, y + 35 - hh / 2, 4, hh); }
+    g.fillStyle = "#606874"; g.font = "600 16px Inter, sans-serif"; g.fillText(d, 184, y + 62);
+  });
+});
+
+/* ================= materials ================= */
+const M = {
+  floor: new THREE.MeshPhysicalMaterial({ map: T.checker, roughness: 0.35, clearcoat: 0.35, clearcoatRoughness: 0.4 }),
+  teal: new THREE.MeshStandardMaterial({ map: T.teal, roughness: 0.95 }),
+  panel: new THREE.MeshStandardMaterial({ map: T.panel, roughness: 0.6 }),
+  walnut: new THREE.MeshPhysicalMaterial({ map: T.walnut, roughness: 0.45, clearcoat: 0.25, clearcoatRoughness: 0.4 }),
+  station: new THREE.MeshPhysicalMaterial({ color: 0xf1ebe0, roughness: 0.25, clearcoat: 0.8, clearcoatRoughness: 0.2 }),
+  chrome: new THREE.MeshStandardMaterial({ color: 0xdfe3e8, roughness: 0.12, metalness: 1 }),
+  leather: new THREE.MeshPhysicalMaterial({ map: T.leather, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.35 }),
+  metalDark: new THREE.MeshStandardMaterial({ color: 0x1a1a1e, roughness: 0.35, metalness: 0.8 }),
+  brass: new THREE.MeshStandardMaterial({ color: 0xc9a15a, roughness: 0.3, metalness: 0.9 }),
+  ceramic: new THREE.MeshPhysicalMaterial({ color: 0xf6f1e8, roughness: 0.25, clearcoat: 0.6 }),
+  ceramicRed: new THREE.MeshPhysicalMaterial({ color: 0xb8322c, roughness: 0.3, clearcoat: 0.6 }),
+  coffee: new THREE.MeshPhysicalMaterial({ color: 0x2a140a, roughness: 0.08, clearcoat: 1 }),
+  phone: new THREE.MeshPhysicalMaterial({ color: 0x1b1b1f, roughness: 0.25, metalness: 0.6, clearcoat: 1 }),
+  needle: new THREE.MeshStandardMaterial({ color: 0x1e5a3a, roughness: 0.8, flatShading: true }),
+  needle2: new THREE.MeshStandardMaterial({ color: 0x174a30, roughness: 0.8, flatShading: true }),
+  trunk: new THREE.MeshStandardMaterial({ color: 0x3a2416, roughness: 0.9 }),
+  skin: new THREE.MeshPhysicalMaterial({ color: 0xc99a80, roughness: 0.55, sheen: 0.3, sheenColor: new THREE.Color(0xffd0b8) }),
+  hair: new THREE.MeshStandardMaterial({ color: 0x2b1d14, roughness: 0.7 }),
+  beard: new THREE.MeshStandardMaterial({ color: 0x3a2a1e, roughness: 0.9 }),
+  eye: new THREE.MeshPhysicalMaterial({ color: 0x2a1a10, roughness: 0.1, clearcoat: 1 }),
+  sclera: new THREE.MeshPhysicalMaterial({ color: 0xf4efe8, roughness: 0.25, clearcoat: 0.6 }),
+  glint: new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }),
+  mouth: new THREE.MeshStandardMaterial({ color: 0x3a1410, roughness: 0.8 }),
+  shirt: new THREE.MeshStandardMaterial({ map: T.shirt, roughness: 0.95 }),
+  apron: new THREE.MeshPhysicalMaterial({ map: T.apron, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
+  trousers: new THREE.MeshStandardMaterial({ map: T.trousers, roughness: 0.9 }),
+  shoe: new THREE.MeshPhysicalMaterial({ color: 0x2a1a10, roughness: 0.35, clearcoat: 0.7 }),
+  frame: new THREE.MeshStandardMaterial({ color: 0xede5d6, roughness: 0.6 }),
+  black: new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.5 }),
+  comb: new THREE.MeshPhysicalMaterial({ color: 0x141414, roughness: 0.3, clearcoat: 0.8 }),
+};
+
+/* v5: fine surface detail (bump maps): hair strands, the cape's weave, the leather's grain */
+{
+  const strands = canvasTex(256, 256, (g, w, h) => { const r = rng(61); g.fillStyle = "#808080"; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const x = r() * w, y = r() * h; g.strokeStyle = r() > 0.5 ? "rgba(255,255,255,.35)" : "rgba(0,0,0,.35)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 6, y + 10, x + 2 + r() * 6, y + 22); g.stroke(); } }, { linear: true, repeat: [4, 4] });
+  const weave = canvasTex(256, 256, (g, w, h) => { g.fillStyle = "#808080"; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) { g.fillStyle = ((x + y) / 4) % 2 ? "rgba(255,255,255,.22)" : "rgba(0,0,0,.22)"; g.fillRect(x, y, 4, 2); } }, { linear: true, repeat: [10, 10] });
+  const grain = canvasTex(256, 256, (g, w, h) => noiseFill(g, w, h, 71, "#808080", 0.35, 14000, 2), { linear: true, repeat: [3, 3] });
+  [M.hair, M.beard].forEach((m) => { m.bumpMap = strands; m.bumpScale = 1.2; m.needsUpdate = true; });
+  M.leather.bumpMap = grain; M.leather.bumpScale = 0.6; M.leather.needsUpdate = true;
+  window.__capeWeave = weave;
+}
+const glow = (c) => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
+function mesh(geo, mat, x = 0, y = 0, z = 0, parent = scene, shadow = true) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = shadow; m.receiveShadow = true; parent.add(m); return m; }
+const rbox = (w, h, d, r = 0.03, seg = 4) => new RoundedBoxGeometry(w, h, d, seg, r);
+const sprite = (map, color, size, parent, x, y, z, additive = true) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, color, transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: false })); s.scale.set(size, size, size); s.position.set(x, y, z); parent.add(s); return s; };
+
+/* ================= reusable pieces (from 147 poruka) ================= */
+function makeTree(parent, x, z, h, seed) {
+  const G = new THREE.Group(); G.position.set(x, 0, z); parent.add(G);
+  const r = rng(seed);
+  mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.35, 12), M.trunk, 0, 0.17, 0, G);
+  mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.2, 24), M.ceramicRed, 0, 0.1, 0, G);
+  const tiers = 7;
+  for (let k = 0; k < tiers; k++) {
+    const rad = lerp(0.85, 0.18, k / (tiers - 1)) * h / 2.3, th = h * 0.26, y = 0.3 + k * (h - 0.45) / tiers + th / 2;
+    const geo = new THREE.ConeGeometry(rad, th, 40, 3, true);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), a = Math.atan2(pz, px), j = 1 + 0.08 * Math.sin(a * 9 + k) + (py < -th * 0.4 ? 0.06 * Math.sin(a * 23) : 0); p.setXYZ(i, px * j, py, pz * j); }
+    geo.computeVertexNormals();
+    mesh(geo, k % 2 ? M.needle : M.needle2, 0, y, 0, G).rotation.y = k * 0.7;
+  }
+  const OC = [0xd6403a, 0xe9b23a, 0x3d7fd9, 0xc0392b, 0xf2efe6, 0x8e3fb8];
+  for (let i = 0; i < 36; i++) {
+    const v = 0.08 + 0.82 * r(), y = 0.35 + v * (h - 0.6), rad = lerp(0.85, 0.2, v) * h / 2.3 * 0.86, a = r() * Math.PI * 2;
+    const om = new THREE.MeshPhysicalMaterial({ color: OC[i % OC.length], roughness: 0.15, metalness: 0.5, clearcoat: 1 });
+    mesh(new THREE.SphereGeometry(0.035 + r() * 0.02, 20, 14), om, Math.cos(a) * rad, y, Math.sin(a) * rad, G);
+  }
+  const N = 190, LC = [0xffe6a8, 0xff5a4e, 0x5ad1ff, 0xffd24a, 0x7dff8a, 0xff8ad8];
+  const inst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.012, 8, 6), new THREE.MeshBasicMaterial({ toneMapped: false }), N);
+  const base = [], m4 = new THREE.Matrix4();
+  for (let i = 0; i < N; i++) {
+    const u = i / N, y = 0.35 + u * (h - 0.55), rad = lerp(0.85, 0.16, u) * h / 2.3 * 0.95, a = u * Math.PI * 2 * 7 + r() * 0.3;
+    m4.makeTranslation(Math.cos(a) * rad, y, Math.sin(a) * rad); inst.setMatrixAt(i, m4);
+    base.push({ col: new THREE.Color(LC[i % LC.length]), ph: r() * 6.28 });
+  }
+  inst.setColorAt(0, new THREE.Color()); G.add(inst);
+  const shape = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 0.045 : 0.11; const px = Math.cos(a) * rr, py = -Math.sin(a) * rr; i ? shape.lineTo(px, py) : shape.moveTo(px, py); }
+  mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.025, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.008, bevelSegments: 2 }), glow(0xffd24a), 0, h + 0.05, 0, G, false);
+  const starGlow = sprite(T.dot, 0xffcf70, 0.32, G, 0, h + 0.06, 0.02);
+  const light = new THREE.PointLight(0xffb86a, 2.0, 4.5, 2); light.position.set(0, h * 0.55, 0.4); G.add(light);
+  return { G, inst, base, starGlow, light };
+}
+function makeGarland(parent, x0, x1, y, z, n, seed) {
+  const r = rng(seed), inst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.018, 8, 6), new THREE.MeshBasicMaterial({ toneMapped: false }), n), m4 = new THREE.Matrix4(), base = [];
+  for (let i = 0; i < n; i++) { const u = i / (n - 1), seg = (u * 4) % 1; m4.makeTranslation(lerp(x0, x1, u), y - 0.14 * Math.sin(Math.PI * seg), z); inst.setMatrixAt(i, m4); base.push({ col: new THREE.Color(0xffd89a), ph: r() * 6.28 }); }
+  inst.setColorAt(0, new THREE.Color()); parent.add(inst);
+  return { inst, base };
+}
+function makeWindow(parent, x, y, z, w, h, tex) {
+  const G = new THREE.Group(); G.position.set(x, y, z); parent.add(G);
+  mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, color: new THREE.Color(0.8, 0.8, 0.85) }), 0, 0, 0, G, false);
+  [[0, h / 2, w + 0.1, 0.06], [0, -h / 2, w + 0.1, 0.06], [-w / 2, 0, 0.06, h], [w / 2, 0, 0.06, h], [0, 0, 0.04, h], [0, 0.05, w, 0.04]].forEach(([px, py, lw, lh]) => mesh(new THREE.BoxGeometry(lw, lh, 0.06), M.frame, px, py, 0.03, G));
+  mesh(new THREE.BoxGeometry(w + 0.2, 0.04, 0.16), M.frame, 0, -h / 2 - 0.02, 0.08, G);
+  const r = rng(Math.round(x * 13 + y * 7)), flakes = [];
+  const fm = new THREE.SpriteMaterial({ map: T.dot, color: 0xffffff, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.85 });
+  for (let i = 0; i < 80; i++) { const s = new THREE.Sprite(fm); const sz = 0.012 + r() * 0.022; s.scale.set(sz, sz, sz); s.position.set((r() - 0.5) * w * 0.95, (r() - 0.5) * h, 0.01); s.userData = { y0: s.position.y, sp: 0.12 + r() * 0.2, ph: r() * 6 }; G.add(s); flakes.push(s); }
+  return { G, flakes, w, h };
+}
+const tickTwinkle = (gar, t, speed = 2.6, floor = 0.35) => { const col = new THREE.Color(); gar.base.forEach((b, i) => { col.copy(b.col).multiplyScalar(1.25 * (floor + (1 - floor) * (0.5 + 0.5 * Math.sin(t * speed + b.ph)))); gar.inst.setColorAt(i, col); }); gar.inst.instanceColor.needsUpdate = true; };
+const tickSnow = (win, t) => win.flakes.forEach((s) => { const d = s.userData, hh = win.h; s.position.y = ((d.y0 - t * d.sp + hh / 2) % hh + hh) % hh - hh / 2; s.position.x += 0.0004 * Math.sin(t * 1.3 + d.ph); });
+
+/* ================= KENAN (sculpted from primitives; the series' outfit: mustard shirt + brown leather apron) ================= */
+function setLimb(m, a, b, len0) { const d = new THREE.Vector3().subVectors(b, a), len = d.length(); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(v3(0, 1, 0), d.normalize()); m.scale.set(1, len / len0, 1); }
+function capsuleBetween(a, b, r, mat, parent) {
+  const d = new THREE.Vector3().subVectors(b, a), len = d.length();
+  const m = mesh(new THREE.CapsuleGeometry(r, Math.max(0.001, len), 8, 16), mat, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, parent);
+  m.quaternion.setFromUnitVectors(v3(0, 1, 0), d.normalize()); return m;
+}
+function makeHead(parent, o = {}) {
+  const SK = o.skin || M.skin, HR = o.hair || M.hair, BD = o.beard === false ? null : M.beard;
+  const HD = new THREE.Group(); parent.add(HD);
+  const skull = mesh(new THREE.SphereGeometry(0.105, 40, 32), SK, 0, 0.11, 0, HD); skull.scale.set(0.92, 1.08, 1.0);
+  const jaw = mesh(new THREE.SphereGeometry(0.085, 32, 24), SK, 0, 0.055, 0.02, HD); jaw.scale.set(0.95, 0.8, 0.95);
+  if (BD) {
+    const beard = mesh(new THREE.SphereGeometry(0.089, 32, 24, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55), BD, 0, 0.06, 0.02, HD); beard.scale.set(0.96, 0.85, 0.98);
+    const mo = mesh(new THREE.CapsuleGeometry(0.009, 0.05, 4, 12), BD, 0, 0.081, 0.1, HD); mo.rotation.z = Math.PI / 2; mo.scale.set(1, 1, 0.8);
+  }
+  // hair: Kenan's quiff, or (o.fade) the client's short fade, high on top
+  const hair = mesh(new THREE.SphereGeometry(0.111, 40, 24, 0, Math.PI * 2, 0, Math.PI * (o.fade ? 0.36 : 0.42)), HR, 0, 0.125, -0.006, HD); hair.scale.set(0.95, 1.08, 1.04);
+  if (!o.fade) mesh(new THREE.SphereGeometry(0.06, 20, 16), HR, 0, 0.19, 0.03, HD).scale.set(1.3, 0.55, 1.0);
+  else mesh(new THREE.SphereGeometry(0.07, 20, 16), HR, 0, 0.2, 0.0, HD).scale.set(1.25, 0.5, 1.2);
+  [-1, 1].forEach((s) => { const ear = mesh(new THREE.SphereGeometry(0.022, 16, 12), SK, s * 0.098, 0.1, -0.005, HD); ear.scale.set(0.45, 1, 0.8); });
+  const nose = mesh(new THREE.SphereGeometry(0.02, 16, 12), SK, 0, 0.098, 0.103, HD); nose.scale.set(0.8, 1.1, 1.0);
+  // eyes: dark glossy dots that squash shut (scale.y = openness); the upper lid = a skin lid that slides down over each eye;
+  // brows that sink as he gets sleepy and jump when he jolts awake
+  const eyes = [], lids = [], brows = [];
+  [-1, 1].forEach((s) => {
+    { const E = new THREE.Group(); E.position.set(s * 0.034, 0.122, 0.094); HD.add(E);   // v5: real eyes (white + iris + a catchlight)
+      mesh(new THREE.SphereGeometry(0.0125, 20, 14), M.sclera, 0, 0, 0, E, false).scale.set(1, 0.8, 0.5);
+      mesh(new THREE.SphereGeometry(0.0074, 18, 12), M.eye, 0, -0.0005, 0.0056, E, false).scale.set(1, 1, 0.45);
+      mesh(new THREE.SphereGeometry(0.0019, 8, 6), M.glint, 0.0026, 0.0026, 0.0092, E, false);
+      eyes.push(E); }
+    const lid = mesh(new THREE.SphereGeometry(0.0135, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), SK, s * 0.034, 0.122, 0.092, HD, false);
+    lid.rotation.x = -Math.PI / 2; lid.userData.s = s; lids.push(lid);
+    const br = mesh(rbox(0.032, 0.008, 0.01, 0.003), HR, s * 0.036, 0.145, 0.096, HD, false); br.rotation.z = s * -0.12; br.userData.s = s; brows.push(br);
+  });
+  // the mouth: a soft smile (a torus arc) and an open mouth (a dark oval: the yawn / the snore)
+  const smile = mesh(new THREE.TorusGeometry(0.018, 0.0035, 8, 20, Math.PI), M.mouth, 0, BD ? 0.074 : 0.07, BD ? 0.103 : 0.1, HD, false); smile.rotation.z = Math.PI;
+  const open = mesh(new THREE.SphereGeometry(0.014, 16, 12), M.mouth, 0, 0.068, 0.1, HD, false); open.scale.set(1, 0.2, 0.5);
+  // v5: a neutral mouth (a soft line) when he is neither smiling nor yawning
+  const neutral = mesh(new THREE.CapsuleGeometry(0.0028, 0.02, 4, 10), M.mouth, 0, BD ? 0.074 : 0.068, BD ? 0.104 : 0.1, HD, false); neutral.rotation.z = Math.PI / 2; neutral.scale.set(1, 1, 0.6);
+  eyes.forEach((e) => (e.userData.p = e.position.clone()));
+  return { HD, eyes, lids, brows, smile, open, neutral };
+}
+function makeHand(parent, side) {
+  const Hd = new THREE.Group(); parent.add(Hd);
+  mesh(rbox(0.07, 0.028, 0.08, 0.012), M.skin, 0, 0, 0.045, Hd);
+  const fingers = [];
+  [-0.026, -0.009, 0.008, 0.025].forEach((x, i) => {
+    const K = new THREE.Group(); K.position.set(x * side, -0.002, 0.083); Hd.add(K);
+    const len = [0.036, 0.042, 0.04, 0.032][i];
+    const f1 = mesh(new THREE.CapsuleGeometry(0.0085, len * 0.55, 4, 10), M.skin, 0, 0, len * 0.3, K); f1.rotation.x = Math.PI / 2;
+    const K2 = new THREE.Group(); K2.position.set(0, 0, len * 0.62); K.add(K2);
+    const f2 = mesh(new THREE.CapsuleGeometry(0.008, len * 0.4, 4, 10), M.skin, 0, 0, len * 0.22, K2); f2.rotation.x = Math.PI / 2;
+    fingers.push({ K, K2 });
+  });
+  const TH = new THREE.Group(); TH.position.set(0.036 * side, -0.006, 0.03); Hd.add(TH);
+  const th = mesh(new THREE.CapsuleGeometry(0.01, 0.035, 4, 10), M.skin, 0, 0, 0.022, TH); th.rotation.x = Math.PI / 2;
+  return { Hd, fingers, TH, side };
+}
+function orientHand(H, wr, dirZ, upY, curl, thumb) {
+  const z = dirZ.clone().normalize(), x = new THREE.Vector3().crossVectors(upY, z).normalize(), y = new THREE.Vector3().crossVectors(z, x).normalize();
+  H.Hd.position.copy(wr); H.Hd.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+  H.fingers.forEach((f) => { f.K.rotation.x = curl; f.K2.rotation.x = curl * 0.9; });
+  H.TH.rotation.set(thumb * 0.6, -0.5 * H.side, 0);
+}
+
+/* ================= THE SHOP =================
+   v4 (user): modern, clean, minimal — ONE clean floor colour (microcement), warm white plaster walls, an oak slat panel behind the
+   chair; no hanging lamps (the light comes from recessed fittings out of frame), no clock, no string lights, no neon, no pole;
+   a detailed black steel window onto the snowy street; floating oak shelves with LED under-glow and one tidy product line. */
+const SHOP = new THREE.Group(); scene.add(SHOP);
+const CZ = -1.25;   // the barber chair (faces +z, toward the camera = the mirror)
+const BZ = -3.0;
+const MS = {
+  floor: new THREE.MeshPhysicalMaterial({ color: 0x8b8580, roughness: 0.48, clearcoat: 0.3, clearcoatRoughness: 0.45 }),
+  plaster: new THREE.MeshStandardMaterial({ map: canvasTex(512, 512, (g, w, h) => noiseFill(g, w, h, 33, "#e8e2d8", 0.025, 26000, 2), { repeat: [6, 3] }), roughness: 0.95 }),
+  oak: new THREE.MeshPhysicalMaterial({ map: canvasTex(512, 1024, woodDraw("#b9895c", "235,190,140", "90,50,20", 23)), roughness: 0.55, clearcoat: 0.15 }),
+  oakDark: new THREE.MeshStandardMaterial({ color: 0x2a2420, roughness: 0.9 }),
+  steel: new THREE.MeshStandardMaterial({ color: 0x18191b, roughness: 0.45, metalness: 0.7 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, transmission: 0.9, thickness: 0.01, transparent: true, opacity: 0.12, depthWrite: false }),
+  matteBlack: new THREE.MeshPhysicalMaterial({ color: 0x1d1d1f, roughness: 0.55, clearcoat: 0.3 }),
+  matteWhite: new THREE.MeshPhysicalMaterial({ color: 0xf1eee8, roughness: 0.5, clearcoat: 0.3 }),
+  amber: new THREE.MeshPhysicalMaterial({ color: 0x8a4a14, roughness: 0.12, transmission: 0.35, thickness: 0.05, clearcoat: 1 }),
+  gold: new THREE.MeshStandardMaterial({ color: 0xc9a15a, roughness: 0.3, metalness: 0.9 }),
+  towel: new THREE.MeshStandardMaterial({ color: 0xe9e5dd, roughness: 1 }),
+  towel2: new THREE.MeshStandardMaterial({ color: 0x6f6a64, roughness: 1 }),
+  pot: new THREE.MeshPhysicalMaterial({ color: 0xd8d2c8, roughness: 0.7 }),
+  leaf: new THREE.MeshStandardMaterial({ color: 0x3f6b3a, roughness: 0.7, side: THREE.DoubleSide }),
+  led: new THREE.MeshBasicMaterial({ color: 0xffd9a8, toneMapped: false }),
+};
+// the floor: one clean colour
+mesh(new THREE.PlaneGeometry(14, 14), MS.floor, 0, 0, 0, SHOP, false).rotation.x = -Math.PI / 2;
+// the walls: warm white plaster, a thin shadow-gap skirting
+// the back wall, built AROUND the window opening (x −1.56…−0.56, y 0.85…2.25) so the street shows through
+{
+  const WX0 = -1.56, WX1 = -0.56, WY0 = 0.85, WY1 = 2.25, X0 = -5, X1 = 5, HT = 6;
+  const part = (x0, x1, y0, y1) => mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), MS.plaster, (x0 + x1) / 2, (y0 + y1) / 2, BZ, SHOP, false);
+  part(X0, WX0, 0, HT); part(WX1, X1, 0, HT); part(WX0, WX1, WY1, HT); part(WX0, WX1, 0, WY0);
+}
+[-1, 1].forEach((sd) => { const wl = mesh(new THREE.PlaneGeometry(8, 6), MS.plaster, sd * 3.0, 3.0, 0, SHOP, false); wl.rotation.y = -sd * Math.PI / 2; });
+mesh(new THREE.BoxGeometry(10, 0.012, 0.01), MS.oakDark, 0, 0.006, BZ + 0.005, SHOP, false);
+// the oak slat panel behind the chair (vertical slats on a dark backing)
+{
+  const X0 = -0.36, X1 = 0.58, Hh = 3.0;
+  mesh(new THREE.BoxGeometry(X1 - X0 + 0.04, Hh, 0.012), MS.oakDark, (X0 + X1) / 2, Hh / 2, BZ + 0.006, SHOP, false);
+  for (let x = X0; x <= X1 + 1e-6; x += 0.058) mesh(new THREE.BoxGeometry(0.04, Hh, 0.03), MS.oak, x, Hh / 2, BZ + 0.027, SHOP);
+}
+// the window (left): a black steel frame with a grid, a deep white reveal, an oak sill with a plant; the snowy street outside
+const T_street = canvasTex(768, 900, (g, w, h) => {
+  const r = rng(77);
+  const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#0a1230"); sky.addColorStop(0.55, "#1d2c58"); sky.addColorStop(1, "#3a4a78"); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.6})`; g.fillRect(r() * w, r() * h * 0.4, 2, 2); }
+  const mg = g.createRadialGradient(610, 120, 10, 610, 120, 160); mg.addColorStop(0, "rgba(220,230,255,.55)"); mg.addColorStop(1, "rgba(220,230,255,0)"); g.fillStyle = mg; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#f2f1ea"; g.beginPath(); g.arc(610, 120, 34, 0, 7); g.fill();
+  // far snowy hills with tiny village lights
+  g.fillStyle = "#2c3a62"; g.beginPath(); g.moveTo(0, 430); for (let x = 0; x <= w; x += 16) g.lineTo(x, 400 - 60 * Math.sin(x * 0.006) - 25 * Math.sin(x * 0.019)); g.lineTo(w, h); g.lineTo(0, h); g.fill();
+  g.fillStyle = "rgba(230,236,250,.55)"; g.beginPath(); g.moveTo(0, 432); for (let x = 0; x <= w; x += 16) g.lineTo(x, 402 - 60 * Math.sin(x * 0.006) - 25 * Math.sin(x * 0.019)); for (let x = w; x >= 0; x -= 16) g.lineTo(x, 418 - 60 * Math.sin(x * 0.006) - 25 * Math.sin(x * 0.019)); g.fill();
+  for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(255,210,140,.9)"; g.fillRect(r() * w, 420 + r() * 50, 2, 2); }
+  // the buildings across the street: snow on the roofs, warm windows, a few with Christmas lights
+  let x = -20;
+  while (x < w) {
+    const bw = 110 + r() * 90, bh = 250 + r() * 170, top = 700 - bh;
+    g.fillStyle = ["#1a2240", "#222a4a", "#1c1f36"][Math.floor(r() * 3)]; g.fillRect(x, top, bw - 8, bh + 200);
+    g.fillStyle = "#eef2fa"; g.fillRect(x - 4, top - 10, bw, 14);
+    for (let yy = top + 30; yy < 680; yy += 46) for (let xx = x + 14; xx < x + bw - 30; xx += 34) {
+      const lit = r() > 0.35; g.fillStyle = lit ? `rgba(255,${190 + Math.floor(r() * 40)},${110 + Math.floor(r() * 50)},.92)` : "rgba(40,50,90,.9)"; g.fillRect(xx, yy, 18, 26);
+      if (lit && r() > 0.85) { for (let k = 0; k < 4; k++) { g.fillStyle = ["#ff5a4e", "#ffd24a", "#5ad1ff", "#7dff8a"][k]; g.fillRect(xx - 2 + k * 6, yy - 6, 3, 3); } }
+    }
+    x += bw;
+  }
+  // the street: snow, footprints of light, a lamp post with its glow
+  g.fillStyle = "#dfe5f2"; g.fillRect(0, 700, w, h - 700);
+  g.fillStyle = "rgba(120,130,170,.35)"; for (let i = 0; i < 30; i++) g.fillRect(r() * w, 740 + r() * 140, 30 + r() * 60, 3);
+  const lg = g.createRadialGradient(170, 520, 6, 170, 520, 190); lg.addColorStop(0, "rgba(255,214,150,.85)"); lg.addColorStop(1, "rgba(255,214,150,0)"); g.fillStyle = lg; g.fillRect(0, 300, 420, 600);
+  g.fillStyle = "#11141f"; g.fillRect(166, 520, 8, 260); g.fillRect(150, 512, 40, 12);
+  g.fillStyle = "#fff2d0"; g.fillRect(156, 524, 28, 10);
+});
+function makeModernWindow(parent, x, y, z, w, h) {
+  const G = new THREE.Group(); G.position.set(x, y, z); parent.add(G);
+  mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: T_street, toneMapped: false, color: new THREE.Color(0.85, 0.85, 0.9) }), 0, 0, -0.2, G, false);
+  // the deep white reveal (top, bottom, sides) — a 0.2 m deep wall
+  [[0, h / 2 + 0.01, w + 0.04, 0.02], [0, -h / 2 - 0.01, w + 0.04, 0.02]].forEach(([px, py, lw, lh]) => mesh(new THREE.BoxGeometry(lw, lh, 0.2), MS.plaster, px, py, -0.1, G));
+  [-1, 1].forEach((sd) => mesh(new THREE.BoxGeometry(0.02, h, 0.2), MS.plaster, sd * (w / 2 + 0.01), 0, -0.1, G));
+  // the black steel frame: an outer frame + a 3 × 3 grid of slim bars
+  const F = 0.035, B = 0.014;
+  [[0, h / 2, w, F], [0, -h / 2, w, F], [-w / 2, 0, F, h], [w / 2, 0, F, h]].forEach(([px, py, lw, lh]) => mesh(new THREE.BoxGeometry(lw, lh, 0.04), MS.steel, px, py, -0.12, G));
+  [-1, 1].forEach((k) => { mesh(new THREE.BoxGeometry(B, h, 0.03), MS.steel, k * w / 6, 0, -0.12, G); mesh(new THREE.BoxGeometry(w, B, 0.03), MS.steel, 0, k * h / 6, -0.12, G); });
+  mesh(new THREE.PlaneGeometry(w, h), MS.glass, 0, 0, -0.1, G, false);
+  // the oak sill + a plant in a ceramic pot
+  mesh(rbox(w + 0.14, 0.035, 0.26, 0.008), MS.oak, 0, -h / 2 - 0.035, -0.03, G);
+  const P = new THREE.Group(); P.position.set(w / 2 - 0.16, -h / 2 - 0.018, 0.0); G.add(P);
+  mesh(new THREE.CylinderGeometry(0.06, 0.045, 0.12, 24), MS.pot, 0, 0.06, 0, P);
+  const r = rng(5);
+  for (let i = 0; i < 9; i++) { const lf = mesh(new THREE.SphereGeometry(0.05, 12, 8), MS.leaf, (r() - 0.5) * 0.08, 0.15 + r() * 0.12, (r() - 0.5) * 0.06, P); lf.scale.set(0.35, 1, 0.12); lf.rotation.set((r() - 0.5) * 0.8, r() * 3, (r() - 0.5) * 1.2); }
+  // snow falling outside (between the view and the glass)
+  const fm = new THREE.SpriteMaterial({ map: T.dot, color: 0xffffff, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.85 }), flakes = [];
+  for (let i = 0; i < 90; i++) { const sp = new THREE.Sprite(fm); const sz = 0.01 + r() * 0.02; sp.scale.set(sz, sz, sz); sp.position.set((r() - 0.5) * w * 0.95, (r() - 0.5) * h, -0.16); sp.userData = { y0: sp.position.y, sp: 0.12 + r() * 0.2, ph: r() * 6 }; G.add(sp); flakes.push(sp); }
+  return { G, flakes, w, h };
+}
+const win = makeModernWindow(SHOP, -1.06, 1.55, BZ + 0.001, 1.0, 1.4);
+const winLight = new THREE.RectAreaLight(0x9fb2ff, 1.4, 1.2, 1.5); winLight.position.set(-1.06, 1.55, BZ + 0.1); winLight.lookAt(-0.6, 1.0, 0); SHOP.add(winLight);
+// the floating oak shelves (right of the slat panel) with a warm LED strip under each, one tidy product line, rolled towels, a plant
+{
+  const SX = 1.08, SW = 0.86;
+  [1.32, 1.72].forEach((y, k) => {
+    mesh(rbox(SW, 0.045, 0.24, 0.008), MS.oak, SX, y, BZ + 0.12, SHOP);
+    mesh(new THREE.BoxGeometry(SW - 0.06, 0.006, 0.01), MS.led, SX, y - 0.026, BZ + 0.2, SHOP, false);
+    const L = new THREE.RectAreaLight(0xffd9a8, 2.2, SW - 0.06, 0.05); L.position.set(SX, y - 0.03, BZ + 0.14); L.lookAt(SX, 0, BZ + 0.14); SHOP.add(L);
+    const top = y + 0.0225;
+    if (k === 0) {
+      // the product line: matte black jars (pomade), white bottles (shampoo), amber glass bottles (beard oil)
+      [[-0.34, "jar"], [-0.25, "jar"], [-0.14, "white"], [-0.06, "white"], [0.02, "white"], [0.12, "amber"], [0.19, "amber"], [0.26, "amber"]].forEach(([dx, kind]) => {
+        const x = SX + dx, z = BZ + 0.12;
+        if (kind === "jar") { mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.05, 28), MS.matteBlack, x, top + 0.025, z, SHOP); mesh(new THREE.CylinderGeometry(0.041, 0.041, 0.018, 28), MS.gold, x, top + 0.059, z, SHOP); }
+        if (kind === "white") { mesh(rbox(0.06, 0.17, 0.045, 0.012), MS.matteWhite, x, top + 0.085, z, SHOP); mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.04, 16), MS.matteBlack, x, top + 0.19, z, SHOP); }
+        if (kind === "amber") { mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.09, 20), MS.amber, x, top + 0.045, z, SHOP); mesh(new THREE.CylinderGeometry(0.011, 0.014, 0.035, 14), MS.matteBlack, x, top + 0.107, z, SHOP); }
+      });
+      mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.1, 24), MS.pot, SX + 0.36, top + 0.05, BZ + 0.12, SHOP);
+      const r = rng(9); for (let i = 0; i < 8; i++) { const lf = mesh(new THREE.SphereGeometry(0.045, 12, 8), MS.leaf, SX + 0.36 + (r() - 0.5) * 0.07, top + 0.13 + r() * 0.1, BZ + 0.12 + (r() - 0.5) * 0.05, SHOP); lf.scale.set(0.35, 1, 0.12); lf.rotation.set((r() - 0.5) * 0.8, r() * 3, (r() - 0.5) * 1.2); }
+    } else {
+      // rolled towels (a little pyramid) + two black jars + a pair of scissors lying flat
+      [[0, 0], [0.105, 0], [0.0525, 0.085]].forEach(([dx, dy], i) => { const tw = mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.2, 24), i === 2 ? MS.towel2 : MS.towel, SX - 0.28 + dx, top + 0.045 + dy, BZ + 0.12, SHOP); tw.rotation.x = Math.PI / 2; });
+      [[0.1], [0.2]].forEach(([dx]) => { mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.05, 28), MS.matteBlack, SX + dx, top + 0.025, BZ + 0.12, SHOP); mesh(new THREE.CylinderGeometry(0.041, 0.041, 0.018, 28), MS.gold, SX + dx, top + 0.059, BZ + 0.12, SHOP); });
+      mesh(rbox(0.16, 0.006, 0.03, 0.003), M.chrome, SX + 0.33, top + 0.004, BZ + 0.12, SHOP).rotation.y = 0.3;
+    }
+  });
+}
+// the Christmas tree (back right corner)
+const tree = makeTree(SHOP, 2.0, BZ + 0.65, 2.0, 7);
+// a waiting bench along the left wall (behind, out of focus)
+mesh(rbox(0.45, 0.08, 1.5, 0.02), M.leather, -2.6, 0.46, -1.6, SHOP); mesh(rbox(0.1, 0.5, 1.5, 0.03), M.leather, -2.82, 0.75, -1.6, SHOP);
+[-2.2, -1.0].forEach((z) => mesh(new THREE.BoxGeometry(0.05, 0.42, 0.05), M.chrome, -2.6, 0.21, z, SHOP));
+// lights: recessed (no fittings in frame): a warm overhead panel, two downlight spots on the chair (shadows), a fill, a cool rim
+SHOP.add(new THREE.HemisphereLight(0xe6e8ea, 0x4a3a2c, 1.0));
+const ceil = new THREE.RectAreaLight(0xffe6c8, 2.4, 3.2, 2.2); ceil.position.set(0.1, 2.95, -0.6); ceil.lookAt(0.1, 0, -0.6); SHOP.add(ceil);
+[[-0.35, -0.55, 15], [0.55, -1.55, 13]].forEach(([x, z, I]) => {
+  const sp = new THREE.SpotLight(0xffc488, I, 6, 0.9, 0.7, 2); sp.position.set(x, 3.0, z); sp.target.position.set(x * 0.3, 0.6, CZ + 0.1); SHOP.add(sp, sp.target);
+  sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -0.0005; sp.shadow.radius = 4;
+});
+const fill = new THREE.PointLight(0xffc48a, 2.4, 5, 2); fill.position.set(0.9, 1.4, 0.6); SHOP.add(fill);
+const rim = new THREE.PointLight(0x8fb0ff, 0.8, 3.2, 2); rim.position.set(-1.2, 1.9, -2.2); SHOP.add(rim);
+
+/* ---- the barber chair ---- */
+const CH = new THREE.Group(); CH.position.set(0, 0, CZ); SHOP.add(CH);
+mesh(new THREE.CylinderGeometry(0.34, 0.36, 0.05, 48), M.chrome, 0, 0.025, 0, CH);
+mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.36, 24), M.chrome, 0, 0.23, 0, CH);
+mesh(rbox(0.62, 0.06, 0.6, 0.02), M.chrome, 0, 0.43, 0, CH);
+mesh(rbox(0.62, 0.15, 0.6, 0.06), M.leather, 0, 0.53, 0.0, CH);
+const back = mesh(rbox(0.6, 0.78, 0.14, 0.06), M.leather, 0, 0.98, -0.31, CH); back.rotation.x = -0.12;
+mesh(rbox(0.3, 0.17, 0.12, 0.05), M.leather, 0, 1.46, -0.4, CH).rotation.x = -0.2;
+mesh(new THREE.BoxGeometry(0.04, 0.2, 0.04), M.chrome, 0, 1.34, -0.4, CH);
+[-1, 1].forEach((s) => {
+  mesh(rbox(0.1, 0.055, 0.5, 0.025), M.leather, s * 0.37, 0.83, 0.02, CH);
+  mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.3, 12), M.chrome, s * 0.37, 0.67, 0.2, CH);
+  mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.3, 12), M.chrome, s * 0.37, 0.67, -0.18, CH);
+});
+mesh(rbox(0.48, 0.03, 0.2, 0.01), M.chrome, 0, 0.2, 0.55, CH);
+mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.36, 12), M.chrome, 0, 0.36, 0.42, CH).rotation.x = 0.7;
+
+/* ---- v3: the CLIENT in the chair (a black cape, a fresh fade on top) and KENAN standing behind him, cutting ----
+   (user, round 3: "you need to show that he's getting interrupted": the message lands while he is cutting; the clipper stops) */
+const M2 = {
+  skin: new THREE.MeshPhysicalMaterial({ color: 0xb8876a, roughness: 0.6, sheen: 0.2, sheenColor: new THREE.Color(0xf0c8b0) }),
+  hair: Object.assign(new THREE.MeshStandardMaterial({ color: 0x15110e, roughness: 0.75 }), { bumpMap: M.hair.bumpMap, bumpScale: 1.2 }),
+  cape: new THREE.MeshPhysicalMaterial({ color: 0x3b3f47, roughness: 0.72, sheen: 0.6, sheenColor: new THREE.Color(0x8a90a0), sheenRoughness: 0.6, side: THREE.DoubleSide, bumpMap: window.__capeWeave, bumpScale: 0.5 }),   // v4: matte fabric
+  jeans: new THREE.MeshStandardMaterial({ color: 0x31435f, roughness: 0.85 }),
+  white: new THREE.MeshStandardMaterial({ color: 0xf4f1ea, roughness: 0.8 }),
+  sneaker: new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: 0.6 }),
+};
+const CL = new THREE.Group(); CL.position.set(0, 0, CZ); SHOP.add(CL);
+mesh(rbox(0.38, 0.18, 0.36, 0.08), M2.jeans, 0, 0.68, -0.06, CL);
+[-1, 1].forEach((s) => {
+  const hip = v3(s * 0.1, 0.68, -0.02), knee = v3(s * 0.12, 0.68, 0.38), ank = v3(s * 0.13, 0.26, 0.5);
+  capsuleBetween(hip, knee, 0.076, M2.jeans, CL); capsuleBetween(knee, ank, 0.063, M2.jeans, CL);
+  mesh(rbox(0.11, 0.085, 0.27, 0.035), M2.sneaker, ank.x, 0.26, ank.z + 0.06, CL);
+});
+{ // v4: a REAL cape: one cloth from the neck, flaring over the shoulders and arms, draped forward over the knees (the front hem is
+  // lower), soft folds; his arms show UNDER it (two bulges down to the armrests) and his hands rest on the armrest ends; shins + shoes below
+  const prof = [[0.05, 1.315], [0.09, 1.295], [0.2, 1.235], [0.255, 1.15], [0.275, 1.03], [0.285, 0.92], [0.295, 0.8], [0.305, 0.68], [0.315, 0.58], [0.32, 0.54]].map(([x, y]) => new THREE.Vector2(x, y));
+  const geo = new THREE.LatheGeometry(prof, 96), P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) {
+    let x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+    const r = Math.hypot(x, z), ang = Math.atan2(x, z), front = Math.max(0, Math.cos(ang));
+    const low = Math.max(0, Math.min(1, (1.1 - y) / 0.5));
+    const fold = 1 + 0.028 * Math.sin(ang * 11) * low;
+    x *= 1.02 * fold; z *= fold;
+    if (z > 0) { z += front * Math.max(0, Math.min(1, (1.0 - y) / 0.46)) * 0.3; y -= front * 0.12 * Math.max(0, Math.min(1, (0.85 - y) / 0.3)); }
+    else z *= 0.8;
+    P.setXYZ(i, x, y, z);
+  }
+  geo.computeVertexNormals();
+  mesh(geo, M2.cape, 0, 0, -0.1, CL);
+  [-1, 1].forEach((sd) => {
+    capsuleBetween(v3(sd * 0.2, 1.16, -0.12), v3(sd * 0.27, 0.94, -0.06), 0.056, M2.cape, CL);
+    capsuleBetween(v3(sd * 0.27, 0.94, -0.06), v3(sd * 0.33, 0.9, 0.24), 0.05, M2.cape, CL);
+    const hd = mesh(rbox(0.07, 0.03, 0.09, 0.013), M2.skin, sd * 0.335, 0.875, 0.32, CL); hd.rotation.x = 0.25;
+  });
+  mesh(new THREE.TorusGeometry(0.056, 0.013, 10, 28), M2.white, 0, 1.305, -0.1, CL).rotation.x = Math.PI / 2;
+  mesh(new THREE.CylinderGeometry(0.046, 0.05, 0.08, 20), M2.skin, 0, 1.335, -0.1, CL);
+}
+const CHP = new THREE.Group(); CHP.position.set(0, 1.34, -0.1); CL.add(CHP);
+const chead = makeHead(CHP, { skin: M2.skin, hair: M2.hair, beard: false, fade: true });
+
+// KENAN: standing behind the chair, to the right (camera view), turned a little toward the client
+const KX = 0.17, KZ = CZ - 0.64;   // v3b: directly BEHIND the client (the classic mirror shot: his face above the client's head)
+const KEN = new THREE.Group(); KEN.position.set(KX, 0, KZ); KEN.rotation.y = 0; SHOP.add(KEN);
+[-1, 1].forEach((s) => {
+  const hip = v3(s * 0.1, 0.92, 0), knee = v3(s * 0.105, 0.5, 0.03), ank = v3(s * 0.11, 0.1, 0);
+  capsuleBetween(hip, knee, 0.075, M.trousers, KEN); capsuleBetween(knee, ank, 0.062, M.trousers, KEN);
+  mesh(rbox(0.11, 0.085, 0.27, 0.035), M.shoe, ank.x, 0.045, 0.06, KEN);
+});
+mesh(rbox(0.37, 0.2, 0.26, 0.08), M.trousers, 0, 0.95, 0, KEN);
+mesh(rbox(0.36, 0.52, 0.016, 0.008), M.apron, 0, 0.72, 0.145, KEN);   // the apron's skirt, waist to knees
+const TOR = new THREE.Group(); TOR.position.set(0, 0.98, 0); KEN.add(TOR);
+const body = mesh(new THREE.CapsuleGeometry(0.165, 0.3, 10, 24), M.shirt, 0, 0.27, 0, TOR); body.scale.set(1.12, 1, 0.78);
+// the apron bib + its neck strap
+mesh(rbox(0.27, 0.4, 0.018, 0.01), M.apron, 0, 0.17, 0.128, TOR);
+mesh(new THREE.TorusGeometry(0.06, 0.018, 10, 24), M.shirt, 0, 0.53, 0.01, TOR).rotation.x = Math.PI / 2;
+[-1, 1].forEach((sd) => { const cl = mesh(rbox(0.06, 0.045, 0.01, 0.004), M.shirt, sd * 0.04, 0.52, 0.07, TOR); cl.rotation.set(-0.55, 0, sd * 0.55); });   // v5: a collar
+mesh(new THREE.CylinderGeometry(0.048, 0.052, 0.09, 20), M.skin, 0, 0.56, 0.01, TOR);
+const HP = new THREE.Group(); HP.position.set(0, 0.6, 0.01); TOR.add(HP);
+const head = makeHead(HP);
+const L0 = 0.2, LUP = 0.29, LFO = 0.27;
+// arms[0] = his RIGHT arm (−x in his own space: he faces +z) holds the clippers; arms[1] = his LEFT arm
+const arms = [-1, 1].map((s) => ({ s, up: mesh(new THREE.CapsuleGeometry(0.052, L0, 8, 16), M.shirt, 0, 0, 0, TOR), fo: mesh(new THREE.CapsuleGeometry(0.04, L0, 8, 16), M.skin, 0, 0, 0, TOR), cuff: mesh(new THREE.CylinderGeometry(0.055, 0.052, 0.08, 16), M.shirt, 0, 0, 0, TOR), hand: makeHand(TOR, s) }));
+{ // the clippers in his right hand (along the fingers, below the palm)
+  const C = new THREE.Group(); arms[0].hand.Hd.add(C);
+  mesh(rbox(0.055, 0.045, 0.17, 0.02), M.black, 0, -0.035, 0.07, C); mesh(rbox(0.053, 0.012, 0.03, 0.004), M.chrome, 0, -0.03, 0.165, C);
+  mesh(new THREE.TorusGeometry(0.018, 0.004, 6, 16), M.brass, 0, -0.012, 0.0, C).rotation.x = Math.PI / 2;
+}
+// two-bone IK: the elbow from the shoulder, the wrist and a pole (where the elbow should point); the bone lengths stay true
+function ik(sh, wr, pole) {
+  const D = new THREE.Vector3().subVectors(wr, sh), d = Math.min(D.length(), LUP + LFO - 0.002), dir = D.normalize();
+  const a = (LUP * LUP - LFO * LFO + d * d) / (2 * d), h = Math.sqrt(Math.max(0, LUP * LUP - a * a));
+  const pd = new THREE.Vector3().subVectors(pole, sh); pd.addScaledVector(dir, -pd.dot(dir)).normalize();
+  return { el: sh.clone().addScaledVector(dir, a).addScaledVector(pd, h), wr: sh.clone().addScaledVector(dir, d) };
+}
+const toTor = (x, y, z) => TOR.worldToLocal(v3(x, y, z));
+// one arm from WORLD targets: wrist, pole (the elbow's direction), the hand's forward (fingers) + up (back of the hand), the curl
+function armTo(A, W) {
+  const sh = v3(A.s * 0.19, 0.45, 0.0), wr = toTor(...W.wr), pole = toTor(...W.pole);
+  const S = ik(sh, wr, pole);
+  setLimb(A.up, sh, S.el, L0); setLimb(A.fo, S.el, S.wr, L0);
+  const d = new THREE.Vector3().subVectors(S.wr, S.el).normalize();
+  A.cuff.position.copy(S.el).addScaledVector(d, 0.04); A.cuff.quaternion.setFromUnitVectors(v3(0, 1, 0), d);
+  A.fo.position.addScaledVector(d, 0.02);
+  const q = TOR.getWorldQuaternion(new THREE.Quaternion()).invert();
+  orientHand(A.hand, S.wr, v3(...W.fwd).applyQuaternion(q), v3(...W.up).applyQuaternion(q).normalize(), W.curl, 1);
+}
+const mixW = (P, Q, k) => ({ wr: P.wr.map((v, i) => lerp(v, Q.wr[i], k)), pole: P.pole.map((v, i) => lerp(v, Q.pole[i], k)), fwd: P.fwd.map((v, i) => lerp(v, Q.fwd[i], k)), up: P.up.map((v, i) => lerp(v, Q.up[i], k)), curl: lerp(P.curl, Q.curl, k) });
+// world poses (the client's head centre ≈ (0, 1.45, CZ − 0.1)): the right hand cuts up the side of his head (u = the stroke),
+// or hangs down with the clippers; the left hand holds the top of the head, or rests on the backrest
+const RPOSE = {
+  cut: (u) => ({ wr: [-0.155, 1.37 + 0.09 * u, CZ - 0.12], pole: [-0.5, 1.15, CZ - 0.45], fwd: [0.1, 1, 0.1], up: [-1, 0, 0.2], curl: 1.25 }),
+  down: { wr: [-0.14, 1.0, CZ - 0.58], pole: [-0.4, 1.3, CZ - 0.9], fwd: [0, -0.3, 1], up: [-0.3, 1, 0], curl: 1.3 },
+};
+const LPOSE = {
+  head: { wr: [0.07, 1.585, CZ - 0.2], pole: [0.55, 1.35, CZ - 0.5], fwd: [-0.5, -0.2, 0.8], up: [0, 1, 0.1], curl: 0.45 },
+  back: { wr: [0.38, 1.0, CZ - 0.6], pole: [0.62, 1.2, CZ - 0.9], fwd: [0.05, -0.3, 1], up: [0.3, 1, 0], curl: 1.0 },   // v4: hangs (no touching the chair)
+};
+
+/* ---- the station (the foreground): the counter top, his phone, clippers, a comb, a spray bottle, a coffee cup ---- */
+const ST = new THREE.Group(); ST.position.set(0, 0, 0.55); SHOP.add(ST);
+const TOPY = 0.92;
+mesh(rbox(2.4, 0.06, 0.5, 0.02), M.station, 0, TOPY - 0.03, 0, ST);
+mesh(rbox(2.4, 0.9, 0.04, 0.01), M.walnut, 0, 0.45, 0.24, ST);
+const PH = new THREE.Group(); PH.position.set(-0.1, TOPY, -0.04); PH.rotation.y = 0.18; ST.add(PH);
+mesh(rbox(0.075, 0.008, 0.155, 0.004), M.phone, 0, 0.004, 0, PH);
+const scrMat = new THREE.MeshBasicMaterial({ map: phoneTex, toneMapped: false, color: new THREE.Color(0, 0, 0) });
+const scr = mesh(new THREE.PlaneGeometry(0.068, 0.146), scrMat, 0, 0.0085, 0, PH, false); scr.rotation.x = -Math.PI / 2;
+const phL = new THREE.PointLight(0xbfd8ff, 0, 1.2, 2); phL.position.set(0, 0.08, 0); PH.add(phL);
+{ // a comb
+  const Cm = new THREE.Group(); Cm.position.set(0.18, TOPY + 0.004, 0.1); Cm.rotation.y = 0.3; ST.add(Cm);
+  mesh(new THREE.BoxGeometry(0.16, 0.006, 0.012), M.comb, 0, 0, 0, Cm);
+  for (let i = 0; i < 20; i++) mesh(new THREE.BoxGeometry(0.0025, 0.005, 0.02), M.comb, -0.075 + i * 0.0075, 0, -0.014, Cm, false);
+}
+{ // a spray bottle
+  const S = new THREE.Group(); S.position.set(-0.55, TOPY, -0.06); ST.add(S);
+  mesh(new THREE.CylinderGeometry(0.035, 0.038, 0.17, 24), new THREE.MeshPhysicalMaterial({ color: 0x9fd0e8, roughness: 0.1, transmission: 0.6, thickness: 0.04 }), 0, 0.085, 0, S);
+  mesh(new THREE.CylinderGeometry(0.018, 0.02, 0.05, 16), M.black, 0, 0.195, 0, S); mesh(rbox(0.05, 0.022, 0.02, 0.006), M.black, 0.015, 0.215, 0, S);
+}
+// the coffee (steam)
+const CUP = new THREE.Group(); CUP.position.set(0.66, TOPY, -0.1); ST.add(CUP);
+mesh(new THREE.CylinderGeometry(0.04, 0.034, 0.075, 32), M.ceramic, 0, 0.0375, 0, CUP);
+mesh(new THREE.CircleGeometry(0.036, 32), M.coffee, 0, 0.068, 0, CUP, false).rotation.x = -Math.PI / 2;
+mesh(new THREE.TorusGeometry(0.022, 0.007, 10, 20, Math.PI * 1.2), M.ceramic, 0.043, 0.04, 0, CUP).rotation.z = -Math.PI * 0.6;
+mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.006, 32), M.ceramic, 0, 0.003, 0, CUP);
+const steam = []; for (let i = 0; i < 6; i++) steam.push(sprite(T.dot, 0xffffff, 0.05, CUP, 0, 0.1, 0, false));
+
+/* ================= post ================= */
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W * PR, H * PR, { samples: 4, type: THREE.HalfFloatType }));   // v4: MSAA
+composer.setPixelRatio(PR); composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+// v5: ambient occlusion — soft contact shadows (the cape's folds, the chair's seams, under the chins, where things meet the wall)
+const gtao = new GTAOPass(scene, camera, W, H); gtao.output = GTAOPass.OUTPUT.Default; gtao.blendIntensity = 0.9;
+gtao.updateGtaoMaterial({ radius: 0.2, distanceExponent: 1.4, thickness: 1.0, scale: 1.25, samples: 16, distanceFallOff: 1.0 });
+gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+composer.addPass(gtao);
+const bokeh = new BokehPass(scene, camera, { focus: 2.0, aperture: 0.003, maxblur: 0.012 });
+composer.addPass(bokeh);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.22, 0.3, 0.92);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: 0.3 }, uGrain: { value: 0.025 } },
+  vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uVig, uGrain; varying vec2 vUv;
+    void main(){ vec3 col = texture2D(tDiffuse, vUv).rgb; vec2 d = vUv - 0.5;
+      col = mix(col, col * col * (3.0 - 2.0 * col), 0.18);
+      float l = dot(col, vec3(0.299, 0.587, 0.114)); col = mix(vec3(l), col, 1.25); col = clamp(col, 0.0, 1.0);
+      float v = smoothstep(0.95, 0.25, length(d * vec2(1.0, 0.7))); col *= mix(1.0 - uVig, 1.0, v);
+      float n = fract(sin(dot(vUv * vec2(1080.0, 1920.0) + uTime * 91.7, vec2(12.9898, 78.233))) * 43758.5453); col += (n - 0.5) * uGrain;
+      gl_FragColor = vec4(col, 1.0); }`,
+});
+composer.addPass(grade);
+
+/* ================= shots ================= */
+// v3: two people: the client's face (in the chair) and Kenan's (standing behind-right); the focus sits between them
+const FACE = v3(0.08, 1.6, CZ - 0.34);
+function shot(t) {
+  // 1. the hook + the drift into sleep: ONE slow push-in from the station (the mirror's view), ending on the freeze
+  if (t < c.color) {
+    const u = easeIO(clamp(t / c.freeze));
+    return { pos: v3(lerp(0.02, -0.04, u), lerp(1.78, 1.8, u), lerp(2.15, 1.12, u)), tgt: v3(lerp(0.08, 0.08, u), lerp(1.78, 1.84, u), CZ - 0.3), fov: 40, ap: lerp(0.0007, 0.0012, u), focus: FACE };
+  }
+  // 2. behind the client's phone: the tree + the window lights, way out of focus (warm bokeh)
+  if (t < c.pay) {
+    const u = (t - c.color) / Math.max(0.1, c.pay - c.color);
+    return { pos: v3(lerp(1.2, 1.05, u), lerp(1.45, 1.5, u), lerp(-0.2, -0.35, u)), tgt: v3(2.2, 1.25, BZ + 0.6), fov: 48, ap: 0.03, focus: v3(1.4, 1.3, -1.0), blur: 0.03 };
+  }
+  // 3. the payoff: he cuts in peace; a slow drift in
+  const u = easeIO((t - c.pay) / Math.max(0.1, DUR - c.pay));
+  return { pos: v3(lerp(-0.12, -0.06, u), lerp(1.76, 1.78, u), lerp(1.95, 1.5, u)), tgt: v3(0.08, lerp(1.7, 1.74, u), CZ - 0.3), fov: 40, ap: 0.0009, focus: FACE };
+}
+
+/* ================= the acting (pure functions of t) =================
+   v2 (user): no snap, no startle — a slow, natural drift into sleep. v3 (user): show the INTERRUPTION: he is cutting when the
+   message lands; he stops, the clippers come down, he listens… and drifts off STANDING (nods, then the head hangs, a slow sway).
+   KENAN  cut 1 = cutting (stroke u), look 0 = at the client's head / 1 = down at the phone, lid, drop (nod dip), sleep, mouth, smile
+   CLIENT look up at Kenan ("seriously?"), lid, mouth, smile */
+function kenanAct(t) {
+  const K = { cut: 0, u: 0, look: 0, lid: 1, drop: 0, sleep: 0, mouth: 0, smile: 0, brow: 0, tilt: 0, sway: 0 };
+  if (t >= c.pay) {
+    K.cut = 1; K.u = 0.5 + 0.5 * Math.sin((t - c.pay) * 7.0); K.smile = smooth(c.pay, c.pay + 0.6, t); K.brow = 0.2 * K.smile;
+    K.lid = 1 - ([c.pay + 1.7, c.pay + 4.1].some((b) => Math.abs(t - b) < 0.07) ? 0.9 : 0); K.tilt = 0.03 * Math.sin(t * 1.3);
+    return K;
+  }
+  const tt = Math.min(t, c.freeze);
+  // cutting until the message lands, then he stops (the stroke settles) and the clippers come down
+  K.cut = 1 - smooth(c.msgIn + 0.05, c.msgIn + 0.55, tt); K.u = 0.5 + 0.5 * Math.sin(tt * 7.0);
+  K.look = smooth(c.msgIn, c.msgIn + 0.45, tt);
+  // bored: the head tilts, heavy lids, a yawn
+  const bored = smooth(c.chin, c.chin + 1.2, tt);
+  K.tilt = 0.12 * bored; K.mouth = 0.85 * bump(c.yawn, c.yawn + 1.3, tt);
+  // two slow NODS (dip ≈1 s, drift back most of the way), the second one never comes back: the head hangs, he sways a little
+  const nod1 = 0.22 * smooth(c.nod1, c.nod1 + 0.95, tt) * (1 - 0.85 * smooth(c.nod1 + 1.05, c.nod1 + 1.95, tt));
+  const nod2 = 0.3 * smooth(c.nod2, c.nod2 + 1.0, tt);
+  K.drop = nod1 + nod2;
+  K.sleep = smooth(c.doze, c.doze + 1.8, tt);
+  K.sway = K.sleep * Math.sin((tt - c.doze) * 1.4);
+  let lid = 1 - 0.4 * smooth(c.chin + 0.4, c.chin + 1.8, tt);
+  lid -= 1.6 * K.drop;
+  lid *= 1 - smooth(c.nod2 + 0.6, c.doze + 1.0, tt);
+  K.lid = clamp(lid, 0, 1); K.brow = -0.5 * (1 - K.lid);
+  K.mouth = Math.max(K.mouth, K.sleep * (0.45 + 0.2 * Math.max(0, Math.sin((tt - c.doze) * 2.2))));
+  return K;
+}
+function clientAct(t) {
+  const C = { up: 0, side: 0, lid: 1, mouth: 0, smile: 0, down: 0 };
+  if (t >= c.pay) { C.smile = smooth(c.pay + 0.3, c.pay + 0.9, t); C.lid = 1 - (Math.abs(t - (c.pay + 2.6)) < 0.07 ? 0.9 : 0); return C; }
+  const tt = Math.min(t, c.freeze);
+  C.down = 0.6 * smooth(c.msgIn, c.msgIn + 0.4, tt) * (1 - smooth(c.chin, c.chin + 0.4, tt));   // glances at the phone
+  // "seriously?": he looks up at Kenan, holds it, looks back ahead
+  C.up = smooth(c.chin + 0.1, c.chin + 0.5, tt) * (1 - smooth(c.chin + 1.9, c.chin + 2.4, tt));
+  C.lid = 1 - 0.35 * smooth(c.nod1, c.nod1 + 1.5, tt) - 0.45 * smooth(c.doze + 0.6, c.doze + 1.8, tt);
+  C.lid -= 0.85 * bump(c.nod2 - 0.3, c.nod2 + 0.5, tt);   // one slow, bored blink
+  C.lid = clamp(C.lid, 0.12, 1);
+  return C;
+}
+function faceSet(H, lid, brow, mouth, smile, eyeDX = 0, eyeDY = 0) {
+  H.eyes.forEach((e) => { e.scale.y = Math.max(0.12, Math.min(1.15, lid)); e.position.set(e.userData.p.x + eyeDX * 0.006, e.userData.p.y + eyeDY * 0.005, e.userData.p.z); });
+  H.lids.forEach((l) => { l.rotation.x = -Math.PI / 2 + (1 - Math.min(1, lid)) * 1.45; });
+  H.brows.forEach((b) => { b.position.y = 0.145 + 0.008 * brow; b.rotation.z = b.userData.s * (-0.12 + 0.25 * Math.min(0, brow) * -1); });
+  H.open.scale.set(1 - 0.2 * mouth, 0.15 + 1.15 * mouth, 0.5); H.open.visible = mouth > 0.04;
+  H.smile.visible = smile > 0.05; H.smile.scale.set(0.8 + 0.2 * smile, smile, 1);
+  H.neutral.visible = smile <= 0.05 && mouth <= 0.04;
+}
+
+/* ================= one frame ================= */
+function renderAt(tIn) {
+  // the loop: the end card dissolves into the very first frame (the film's last 0.35 s render frame 0)
+  const t0 = clamp(tIn, 0, DUR - 1 / 60), t = t0 >= c.loop0 ? 0 : t0;
+  const S = shot(t);
+  // the world clock freezes with the freeze (only the lights keep breathing under the grey)
+  const wt = t >= c.freeze && t < c.color ? c.freeze : t;
+  tickTwinkle({ inst: tree.inst, base: tree.base }, wt, 3.0, 0.3);
+  tree.light.intensity = 1.8 + 0.4 * Math.sin(wt * 3.2); tree.starGlow.material.opacity = 0.35 + 0.1 * Math.sin(wt * 2.6);
+  tickSnow(win, wt);
+  steam.forEach((sp, i) => { const p = (wt * 0.3 + i / steam.length) % 1; sp.position.set(0.012 * Math.sin(wt * 1.4 + i * 2.1) * (0.3 + p), 0.09 + p * 0.2, 0.01 * Math.cos(wt * 1.1 + i)); const sc = 0.025 + 0.08 * p; sp.scale.set(sc, sc, sc); sp.material.opacity = 0.12 * Math.sin(Math.PI * p); });
+  // the phone on the station: lit while the message plays; in the payoff it lights (SILENTLY) on each new booking
+  {
+    const pushes = c.pushes || [];
+    const on = t < c.color ? smooth(c.msgIn - 0.05, c.msgIn + 0.1, wt) : t >= c.pay ? Math.max(0, ...pushes.map((p) => smooth(p - 0.05, p + 0.1, t) * (1 - smooth(p + 1.4, p + 1.8, t)))) : 0;
+    scrMat.color.setScalar(0.85 * on); phL.intensity = 0.25 * on;
+    let bz = 0; { const u = wt - c.msgIn; if (t < c.color && u > 0 && u < 0.4) bz = 1 - u / 0.4; }
+    PH.position.x = -0.1 + 0.003 * bz * Math.sin(wt * 160); PH.position.z = -0.04 + 0.002 * bz * Math.cos(wt * 140);
+  }
+  // KENAN (standing)
+  {
+    const K = kenanAct(t);
+    const br = Math.sin(wt * (K.sleep > 0.5 ? 1.3 : 1.7));
+    body.scale.set(1.12 * (1 + 0.012 * br), 1 + 0.01 * br, 0.78 * (1 + 0.016 * br));
+    KEN.rotation.z = 0.012 * K.sway;
+    TOR.rotation.x = 0.1 * K.cut + 0.05 * K.look + 0.04 * K.drop + 0.03 * K.sleep;
+    TOR.rotation.z = 0.04 * K.tilt + 0.02 * K.sway;
+    TOR.rotation.y = 0.1 * (1 - K.cut);
+    // the head: down on the client's head while cutting; down at the phone; the nods; hanging when asleep
+    HP.rotation.x = 0.42 * K.cut + 0.28 * K.look * (1 - K.cut) + 0.7 * K.drop + 0.08 * K.sleep + 0.02 * Math.sin(wt * 0.7);
+    HP.rotation.y = -0.08 * K.cut + 0.05 * Math.sin(wt * 0.5) * (1 - K.sleep);
+    HP.rotation.z = K.tilt + 0.06 * K.sway;
+    HP.position.set(0, 0.6 - 0.03 * K.drop, 0.01 + 0.025 * K.drop);
+    // arms (world targets → IK): the right one cuts, then hangs with the clippers; the left rests on the backrest
+    KEN.updateMatrixWorld(true);
+    armTo(arms[0], mixW(RPOSE.down, RPOSE.cut(K.u), K.cut));
+    armTo(arms[1], mixW(LPOSE.back, LPOSE.head, K.cut));
+    faceSet(head, K.lid, K.brow, K.mouth, K.smile);
+  }
+  // the CLIENT (in the chair)
+  {
+    const C = clientAct(t);
+    CHP.rotation.x = 0.18 * C.down - 0.12 * C.up;
+    CHP.rotation.y = 0.12 * C.up + 0.02 * Math.sin(wt * 0.6);
+    CHP.rotation.z = -0.04 * C.up;
+    faceSet(chead, C.lid, 0.6 * C.up, C.mouth, C.smile, 1.4 * C.up, 1.0 * C.up - 0.6 * C.down);
+  }
+  // camera + depth of field
+  camera.position.copy(S.pos); camera.fov = S.fov; camera.updateProjectionMatrix(); camera.lookAt(S.tgt);
+  camera.rotation.z += 0.003 * Math.sin(wt * 0.8); camera.position.y += 0.002 * Math.sin(wt * 1.2);
+  bokeh.uniforms.focus.value = camera.position.distanceTo(S.focus); bokeh.uniforms.aperture.value = S.ap; bokeh.uniforms.maxblur.value = S.blur || 0.012;
+  grade.uniforms.uTime.value = Math.floor(t0 * 30);
+  composer.render();
+}
+
+/* the DOM overlays need his face on screen (the sleep "z"s): project it once per frame into window.__face */
+const _p = new THREE.Vector3();
+function faceOnScreen() { HP.updateWorldMatrix(true, false); _p.set(0, 0.13, 0.08).applyMatrix4(HP.matrixWorld).project(camera); return { x: (_p.x * 0.5 + 0.5) * W, y: (-_p.y * 0.5 + 0.5) * H }; }
+window.__shop = { info: () => ({ face: faceOnScreen() }) };
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+document.fonts.ready.then(() => { renderAt(window.__hfThreeTime || 0); if (window.__worldReady) window.__worldReady(); });

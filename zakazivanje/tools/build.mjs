@@ -41,6 +41,7 @@ for (const line of Z.vo) {
   const hash = createHash("sha1").update(JSON.stringify([voiceKey, text])).digest("hex").slice(0, 12);
   const jf = P("assets/vo", `${line.id}.json`), mf = P("assets/vo", `${line.id}.mp3`);
   if (existsSync(jf) && existsSync(mf) && JSON.parse(readFileSync(jf, "utf8")).hash === hash) continue;
+  if (Z.voice.provider === "takes") throw new Error(`${line.id}: no cut from the takes for "${text}". Run: node tools/import-takes.mjs`);
   KEY ??= apiKey();
   if (!KEY) throw new Error("ELEVENLABS_API_KEY is not set");
   process.stdout.write(`speaking ${line.id}: ${text}\n`);

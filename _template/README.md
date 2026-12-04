@@ -224,8 +224,10 @@ can end at `c.ctaFree` (the dark is fully down by then). The CTA runs ~9–10 s 
 - Put text where the eye already is (on or right next to the action), never parked at the top of the frame.
 - During an app demo **the app does the talking**: no titles or subtitles above the phone. Steer the eye *on the screen*:
   the header shows first (so you know which screen it is), then a **white stripe** passes over the key text
-  (the text keeps its colour). No red circles. The band follows the element's corner radius (clip to it), soft edges, never a
-  hard rectangle over a rounded button.
+  (the text keeps its colour). No red circles. The stripe is a bright, soft-edged, slightly skewed white band (~40–60 %)
+  that sweeps ACROSS and leaves, drawn behind the text: never a band resting on the row (it reads as a grey selection box).
+  The band follows the element's corner radius (clip to it): never a hard rectangle over a rounded button, never a ring
+  around a filled button (sweep inside the button, behind its label, a little lighter).
 - No running labels and no closing slogans on top of the action. Text never moves while it's being read.
 - Subtitles: solid dark box just below the centre, in the safe zone, only on the problem/story part.
 
@@ -233,6 +235,8 @@ can end at `c.ctaFree` (the dark is fully down by then). The CTA runs ~9–10 s 
 - One continuous smooth move. Stepped or "wait, then jump" motion reads as lag.
 - Shorten a scene by cutting actions, not by speeding them up.
 - Effects dissolve, they never vanish in one frame. Never two copies of a character on screen.
+- A tap is answered at once: the next screen starts moving ≤ 0.05 s after the press, the finger dot lands only ≈ 0.1 s before
+  it and lifts right after (kako-radi round 17: a dot resting 0.3 s on the button before anything moved read as a pause/lag).
 - No leftover frames: after a cut, nothing from the old scene shows for even one frame; no double exposures. Hands hold the phone with fingers OVER the frame. A character's face parts move as one with the head. An object that grows/moves keeps the same render the whole way (no look switch). Check every frame (frame diff) before a render goes to review.
 
 **Transitions** (sletis-s-mora v5: "I get so lost and overwhelmed")
@@ -249,6 +253,10 @@ can end at `c.ctaFree` (the dark is fully down by then). The CTA runs ~9–10 s 
 - Ink `#141414`, deep `#0b0b0b`, cream `#F2EFE6`, accent `#515151`. Plus Jakarta Sans 600–800, tight tracking.
 - End: the CTA (§4b, `lib/cta.js`): FRIZER + floating pills of the people who sent it, then dark, the chair logo draws itself stroke by stroke, "Chairo", two short lines, `chairo.app`. The logo draw always closes.
 - Generic messenger only (no WhatsApp/Viber/iMessage look). No logo in a corner. No emoji in titles.
+- Films a shop posts are made **per shop** (kako-radi round 5): the shop's name + its join CODE from the admin panel live in
+  `config.js → shops` and are swapped everywhere (a sign in the shop, app screens, the end card "{shop} × Chairo"); a shop with no
+  logo file gets its name as a wordmark. Never invent an address. There is **no web booking and no QR**: clients join with the code.
+  Names and codes are auto-fitted (measured glyph widths, `lib/fit.js`), never measured in the page (fonts load after the timeline is built).
 
 ---
 

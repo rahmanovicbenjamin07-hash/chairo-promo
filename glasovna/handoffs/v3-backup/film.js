@@ -1,0 +1,337 @@
+/* "Glasovna poruka" — the whole film on ONE paused root timeline ("main"). Every time comes from timing.js (config.cues).
+     1–2   the 3D barbershop (lib/shop3d.js renders #gl from the same clock); over it the voice-message cards: Mirza · 4:37 pops up,
+           plays (the timer runs, the progress dot barely moves), 6:03 and 2:51 arrive under it; z z z rise as he dozes off
+     3     the turn: the cards are swiped off, grey + silence, "Ne moraš ih / slušati." — the logo on "koristi", "Chairo" on "Čero"
+     4     colour whips back: the client's phone over warm bokeh, the Chairo APP: Kenan → Fade + brada → the free times scroll by
+           → 17:30 → Zakaži → Zakazano
+     5     the payoff: the shop, Kenan awake; ONE quiet push "Novi termin · Mirza: Fade + brada, pet 4.12. u 17:30"
+     6     the CTA end card (DM PORUKA, bubbles stream behind; every line stays), dissolving into frame 0 (a loop)
+   Ownership: #stage = the whip-pans (x + blur); #glwrap = the freeze filter on the 3D layer; scene sections = visibility.
+   Seek-safe: no Math.random / Date.now / setTimeout; zero-length changes are tl.set (they revert on backwards seeks). */
+(function () {
+  const Z = window.Z, T = Z.T, c = T.cues, DZ = window.DZ;
+  const $ = (s) => document.querySelector(s);
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const cl01 = (v) => Math.max(0, Math.min(1, v));
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const TOTAL = T.total, FPS = 30;
+
+  const tl = gsap.timeline({ paused: true });
+  tl.to({}, { duration: TOTAL }, 0);
+
+  /* ---------------- helpers ---------------- */
+  const show = (sel, a) => tl.set(sel, { autoAlpha: 1 }, a);
+  const hide = (sel, a) => tl.set(sel, { autoAlpha: 0 }, a);
+  function fadeIn(sel, t, d, y) { tl.fromTo(sel, { opacity: 0, y: y ?? 24 }, { opacity: 1, y: 0, duration: d || 0.45, ease: "power3.out", immediateRender: false }, t); }
+  function move(sel, from, to, t, d, ease) { tl.fromTo(sel, from, Object.assign({}, to, { duration: d, ease: ease || "sine.inOut", immediateRender: false }), t); }
+  function bake(target, t0, t1, fn, fps) {
+    const n = Math.max(1, Math.ceil((t1 - t0) * (fps || FPS))), dt = (t1 - t0) / n;
+    tl.set(target, fn(t0), t0);
+    const kf = [];
+    for (let i = 1; i <= n; i++) kf.push(Object.assign(fn(t0 + i * dt), { duration: dt, ease: "none" }));
+    tl.to(target, { keyframes: kf, ease: "none" }, t0);
+  }
+  function drawLogo(svg, t0, E) {
+    const strokes = [...svg.querySelectorAll("path")];
+    const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);
+    const span = E.drawDuration - E.drawStagger * (strokes.length - 1);
+    strokes.forEach((p, i) => {
+      const d = span * (0.55 + 0.45 * lens[i] / maxLen), ts = t0 + i * E.drawStagger;
+      let u = 0; const ease = gsap.parseEase("power3.inOut"); while (u < 1 && lens[i] * ease(u) < 60) u += 0.005;
+      gsap.set(p, { strokeDasharray: `${lens[i]} ${lens[i] + 50}`, strokeDashoffset: lens[i], opacity: 0 });
+      tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.07, ease: "none", immediateRender: false }, ts + u * d);
+      tl.to(p, { strokeDashoffset: 0, duration: d, ease: "power3.inOut" }, ts);
+    });
+    tl.fromTo(svg, { scale: 0.86, y: 14 }, { scale: 1, y: 0, duration: E.drawDuration + 0.35, ease: "expo.out", immediateRender: false }, t0);
+  }
+  let nSweep = 0;
+  function stripe(el, t, d, o = {}) {
+    if (typeof el === "string") el = $(el);
+    const w = document.createElement("span"), BW = o.w || 140;
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    el.style.isolation = "isolate"; el.style.overflow = "hidden";
+    w.className = "sweep"; w.id = `sweep${nSweep++}`; w.style.width = `${BW}px`; el.appendChild(w);
+    const W = o.width || el.offsetWidth, x0 = (o.from ?? -BW / 2) - BW / 2, x1 = (o.to ?? W + BW) - BW / 2;
+    tl.fromTo(w, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, t);
+    tl.fromTo(w, { x: x0 }, { x: x1, duration: d, ease: o.ease || "sine.inOut", immediateRender: false }, t);
+    tl.to(w, { opacity: 0, duration: 0.18, ease: "power1.in" }, t + d * 0.8);
+  }
+  const ICON = {
+    play: (s, col) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${col}" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>`,
+    pause: (s, col) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${col}" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1.2"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.2"/></svg>`,
+    mic: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>`,
+  };
+
+  /* ================= which scene is on screen, the whip-pans ================= */
+  show("#sc-cafe", c.color); hide("#sc-cafe", c.pay);
+  const whip = (t, dir) => {
+    tl.fromTo("#stage", { x: 0, filter: "blur(0px)" }, { x: -dir * 260, filter: "blur(16px)", duration: 0.13, ease: "power2.in", immediateRender: false }, t - 0.13);
+    tl.fromTo("#stage", { x: dir * 260, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.2, ease: "power2.out", immediateRender: false }, t);
+  };
+  c.whips.forEach((t, i) => whip(t, i % 2 ? -1 : 1));
+
+  /* ================= 0. the HOOK (v2): "Mirza snima glasovnu poruku…" — on frame 0 already; the timer races 0:00 → 4:37 ================= */
+  {
+    const LH = 250, digits = (id, n) => `<span class="hk-reel" id="${id}"><span class="hk-col" id="${id}c">${Array.from({ length: n }, (_, d) => `<span>${d}</span>`).join("")}</span></span>`;
+    $("#hk-time").innerHTML = `${digits("hkm", 10)}<span class="hk-colon">:</span>${digits("hks1", 6)}${digits("hks2", 10)}`;
+    $("#hk-bars").innerHTML = Array.from({ length: 30 }, (_, i) => `<i id="hb${i}"></i>`).join("");
+    const T0 = c.rec0, T1 = c.hookLand, SECS = Z.notes[0].secs;
+    const val = (t) => Math.round(SECS * Math.pow(cl01((t - T0) / (T1 - T0)), 2.2));
+    const setT = (v, at) => { const m = Math.floor(v / 60), s = v % 60; tl.set("#hkmc", { y: -m * LH }, at); tl.set("#hks1c", { y: -Math.floor(s / 10) * LH }, at); tl.set("#hks2c", { y: -(s % 10) * LH }, at); };
+    let last = -1;
+    for (let f = Math.ceil(T0 * FPS); f / FPS <= T1 + 1 / FPS; f++) { const v = val(f / FPS); if (v !== last) { setT(v, f / FPS); last = v; } }
+    // the live waveform while he records (stops when the message is sent)
+    const barH = (t, i) => ({ height: 14 + 92 * Math.abs(Math.sin(t * 9.1 + i * 1.3) * Math.sin(t * 5.3 + i * 0.7 + 1)) });
+    for (let i = 0; i < 30; i++) { gsap.set(`#hb${i}`, barH(0, i)); bake(`#hb${i}`, 0, T1, (t) => barH(t, i), 15); }
+    for (let i = 0; i < 30; i++) tl.to(`#hb${i}`, { height: 14, duration: 0.25, ease: "power2.out" }, T1);
+    tl.fromTo("#hk-dot", { opacity: 1 }, { opacity: 0.25, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor((T1 - 0.05) / 0.4) - 1), immediateRender: false }, 0.05);
+    // the landing: a punch on 4:37, "snima…" → "glasovna poruka · 4:37"
+    tl.fromTo("#hk-time", { scale: 1.1 }, { scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }, T1);
+    tl.set("#hk-st1", { display: "none" }, T1); tl.set("#hk-st2", { display: "inline" }, T1);
+    // the shop behind: blurred + dark under the hook, into focus as the card shrinks into the message card at the top
+    gsap.set("#glwrap", { filter: "blur(16px) brightness(0.42)" });   // (frame 0 itself is already blurred)
+    tl.fromTo("#glwrap", { filter: "blur(16px) brightness(0.42)" }, { filter: "blur(16px) brightness(0.42)", duration: c.hookOut, ease: "none", immediateRender: false }, 0);
+    tl.fromTo("#glwrap", { filter: "blur(16px) brightness(0.42)" }, { filter: "blur(0px) brightness(1)", duration: 0.6, ease: "power2.out", immediateRender: false }, c.hookOut);
+    tl.to("#hook", { y: Z.safe.notesY[0] + 98 - 960, scale: 0.42, opacity: 0, duration: 0.4, ease: "power3.in" }, c.hookOut);
+    tl.set("#hook", { visibility: "hidden" }, c.hookOut + 0.42);
+  }
+
+  /* ================= 1–2. the voice-message cards ================= */
+  {
+    const N = Z.notes, NB = 44;
+    const bars = (seed, played) => Array.from({ length: NB }, (_, i) => { const h = 14 + 46 * Math.abs(Math.sin(i * 0.83 + seed) * Math.cos(i * 0.31 + seed * 2)); return `<i style="height:${h.toFixed(0)}px"></i>`; }).join("");
+    $("#notes").innerHTML = N.map((n, k) => `<div class="vn${k ? " small" : ""}" id="vn${k}">
+        <div class="vav">${esc(n.who[0])}<span class="vmic">${ICON.mic(26)}</span></div>
+        <div class="vb"><div class="vh"><b>${esc(n.who)}</b><span>sada</span></div>
+          <div class="vrow"><div class="vpl" id="vpl${k}">${ICON.play(46, "#fff")}</div>
+            <div class="vwave" id="vw${k}"><div class="vbars">${bars(k * 2.1 + 1)}</div>${k ? "" : `<div class="vplayed" id="vplayed"><div class="vbars on">${bars(1)}</div></div><div class="vdot" id="vdot"></div>`}</div>
+            <div class="vtm">${k ? esc(n.len) : `<span class="vcur"><span class="vstrip" id="vstrip">${Array.from({ length: 10 }, (_, s) => `<span>0:0${s}</span>`).join("")}</span></span><span class="vlen"> / ${esc(n.len)}</span>`}</div></div></div></div>`).join("");
+    const Y = Z.safe.notesY, ins = [c.hookOut + 0.2, c.ting2, c.ting3];
+    N.forEach((_, k) => {
+      gsap.set(`#vn${k}`, { y: Y[k] - 60, opacity: 0, scale: 0.94, transformOrigin: "50% 0%" });
+      if (k === 0) {   // v2: the hook card shrinks INTO this one (no drop-in: it is already the same message)
+        gsap.set("#vn0", { y: Y[0] });
+        tl.fromTo("#vn0", { scale: 1.06 }, { scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, ins[0]);
+        tl.fromTo("#vn0", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, ins[0]);
+      } else {
+        tl.fromTo(`#vn${k}`, { y: Y[k] - 60, scale: 0.94 }, { y: Y[k], scale: 1, duration: 0.45, ease: "back.out(1.5)", immediateRender: false }, ins[k]);
+        tl.fromTo(`#vn${k}`, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, ins[k]);
+      }
+      // the turn: the whole stack is swiped up off the frame as the grey comes in
+      tl.to(`#vn${k}`, { y: Y[k] - 900, duration: 0.24, ease: "power2.in" }, c.freeze - 0.02 + (2 - k) * 0.03);
+      tl.set(`#vn${k}`, { opacity: 0 }, c.freeze + 0.3);
+    });
+    // he taps play: a touch on the play button, the icon turns to pause; the timer counts the seconds, the dot barely moves
+    const touch = document.createElement("div"); touch.className = "touch big"; $("#notes").append(touch);
+    const pb = { x: 60 + 170 + 50, y: Y[0] + 132 };
+    tl.set(touch, { x: pb.x, y: pb.y }, c.play - 0.22);
+    tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, c.play - 0.22);
+    tl.to(touch, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, c.play);
+    tl.to(touch, { opacity: 0, duration: 0.1, ease: "power1.in" }, c.play + 0.1);
+    tl.to("#vpl0", { scale: 0.9, duration: 0.08, yoyo: true, repeat: 1 }, c.play);
+    $("#vpl0").insertAdjacentHTML("beforeend", `<span class="vpause" id="vpause">${ICON.pause(46, "#fff")}</span>`);
+    gsap.set("#vpause", { opacity: 0 });
+    tl.set("#vpause", { opacity: 1 }, c.play + 0.02); tl.set("#vpl0 > svg", { opacity: 0 }, c.play + 0.02);
+    const secs = N[0].secs, wv = 520;   // the wave's width (CSS)
+    const prog = (t) => cl01((t - c.msg0) / secs);
+    bake("#vplayed", c.msg0, c.freeze, (t) => ({ width: Math.max(0, prog(t) * wv) }), 15);
+    bake("#vdot", c.msg0, c.freeze, (t) => ({ x: prog(t) * wv }), 15);
+    for (let s = 1; c.msg0 + s < c.freeze; s++) tl.set("#vstrip", { y: -s * 56 }, c.msg0 + s);
+  }
+
+  /* ================= 2b. z z z: rising from his head while he sleeps (until the freeze) ================= */
+  {
+    const [fx, fy] = Z.safe.zzz;
+    $("#zzz").innerHTML = [0, 1, 2, 3, 4, 5].map((i) => `<span class="zz" id="zz${i}">z</span>`).join("");
+    for (let i = 0; i < 6; i++) {
+      const t0 = c.zzz + i * 0.42; if (t0 > c.freeze - 0.1) { gsap.set(`#zz${i}`, { opacity: 0 }); continue; }
+      const sz = 0.7 + 0.25 * (i % 3);
+      gsap.set(`#zz${i}`, { x: fx, y: fy, opacity: 0, scale: sz * 0.6 });
+      bake(`#zz${i}`, t0, Math.min(t0 + 1.4, c.freeze), (t) => { const u = (t - t0) / 1.4; return { x: fx + 60 * u + 14 * Math.sin(u * 6 + i), y: fy - 170 * u, opacity: Math.min(1, u * 5) * (1 - Math.max(0, (u - 0.7) / 0.3)), scale: sz * (0.6 + 0.5 * u), rotation: -12 + 18 * u }; }, 30);
+    }
+    tl.set("#zzz", { opacity: 0 }, c.freeze);
+  }
+
+  /* ================= 3. the freeze: grey + darker; the headline, the logo, "Chairo" ================= */
+  {
+    const LIVE = "grayscale(0) brightness(1) contrast(1)", GREY = "grayscale(1) brightness(0.5) contrast(1.05)", GREY2 = "grayscale(1) brightness(0.3) contrast(1.05)";
+    tl.fromTo("#glwrap", { filter: LIVE }, { filter: GREY, duration: 0.2, ease: "power2.out", immediateRender: false }, c.freeze);
+    tl.fromTo("#glwrap", { filter: GREY }, { filter: GREY2, duration: 0.5, ease: "power2.inOut", immediateRender: false }, c.brandIn);
+    tl.set("#glwrap", { filter: LIVE }, c.color);
+    $("#hl0").textContent = Z.headline[0]; $("#hl1").textContent = Z.headline[1] || "";
+    tl.fromTo("#hl0", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, c.cap1);
+    tl.fromTo("#hl1", { opacity: 0, y: 40, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, c.cap2);
+    $("#mb-logo").innerHTML = $("#e-logo").innerHTML;
+    $("#mb-word").textContent = Z.endCard.word;
+    drawLogo($("#mb-logo"), c.brandIn + 0.1, Z.endCard);
+    tl.fromTo("#mb-word", { opacity: 0, y: 26, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: "back.out(1.6)", immediateRender: false }, c.wordIn);
+    tl.to(["#hline", "#turnbrand"], { y: -120, opacity: 0, duration: 0.2, ease: "power2.in" }, c.color - 0.24);
+  }
+
+  /* ================= 4. the client's phone: the Chairo APP =================
+     Kod koga ćeš? (1/3) → Kenan → Nastavi → the service (2/3, Fade + brada) → Nastavi → dan + vrijeme (3/3): the day drum rolls to
+     "Pet 4.", the time drum scrolls through the FREE times (the app shows only free ones: "samo slobodna vremena"), then back to
+     17:30 → Zakaži · 20 KM → Zakazano (the real screens: dizajn.html via kako-radi, lib/dzapp.js) */
+  const st = document.createElement("style"); st.textContent = DZ.css; document.head.appendChild(st);
+  {
+    const A = Z.app, DZA = window.DZA;
+    const ph = IPhone.create($("#ph7"), { id: "pa", time: A.clock, battery: 72 });
+    ph.content.innerHTML = `<div class="lay" id="L-fr">${DZA.frizer}</div><div class="lay" id="L-us">${DZA.usluga}</div><div class="lay" id="L-vr">${DZA.vrijeme}</div><div class="lay" id="L-zak">${DZA.zakazano}</div>`;
+    const touch = document.createElement("div"); touch.className = "touch"; ph.screen.append(touch);
+    $("#L-zak").querySelectorAll("span, div").forEach((e) => { if (e.children.length === 0 && e.textContent.trim() === "Petak, 9. oktobar") e.textContent = A.bookDate; });
+    const C0 = ph.content.getBoundingClientRect();
+    const P = (sel) => { const r = (typeof sel === "string" ? $(sel) : sel).getBoundingClientRect(); return { x: r.left - C0.left + r.width / 2, y: r.top - C0.top + r.height / 2 }; };
+    const pKname = P("#dz-kname"), pN1 = P("#dz-n1"), pN2 = P("#dz-n2"), pBook = P("#dz-zak"), pTband = P("#dz-tband");
+    const tap = (p, t) => {
+      tl.set(touch, { x: p.x, y: p.y }, t - 0.2);
+      tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, t - 0.2);
+      tl.to(touch, { scale: 0.8, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, t);
+      tl.to(touch, { opacity: 0, duration: 0.08, ease: "power1.in" }, t + 0.08);
+    };
+    const swipe = (p, t, dy, d) => {
+      tl.set(touch, { x: p.x, y: p.y }, t - 0.18);
+      tl.fromTo(touch, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, t - 0.18);
+      tl.fromTo(touch, { y: p.y }, { y: p.y - dy, duration: d * 0.7, ease: "power2.inOut", immediateRender: false }, t);
+      tl.to(touch, { opacity: 0, duration: 0.12, ease: "power1.in" }, t + d * 0.7 - 0.04);
+    };
+    const push = (from, to, t) => {
+      show(to, t);
+      move(to, { x: 390 }, { x: 0 }, t, 0.3, "power3.out");
+      move(from, { x: 0 }, { x: -110 }, t, 0.3, "power3.out");
+      hide(from, t + 0.32);
+      $(to).style.boxShadow = "-12px 0 30px rgba(0,0,0,.45)";
+    };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    function drum(host, items, o) {
+      const rows = items.map((it) => {
+        const r = document.createElement("div");
+        r.style.cssText = `position:absolute;left:${o.left}px;right:${o.right}px;top:${o.tops[3]}px;transform-origin:${o.align === "right" ? "100%" : "0%"} 50%`;
+        r.innerHTML = `<div class="t" style="font-size:${o.fs}px;font-weight:700;letter-spacing:${o.ls}px;line-height:1;white-space:nowrap;text-align:${o.align}">${esc(Array.isArray(it) ? it[0] : it)}</div>` +
+          (o.sub && Array.isArray(it) && it[2] ? `<div class="dsub" style="font-size:14px;opacity:.7;margin-top:6px;text-align:left">${esc(it[2])}</div>` : "");
+        host.appendChild(r); return r;
+      });
+      const TOPS = o.tops, iT = (d) => { const k = clamp(d + 3, 0, 6), i = Math.min(5, Math.floor(k)); return lerp(TOPS[i], TOPS[i + 1], k - i); };
+      const iA = (arr, ad) => { const k = clamp(ad, 0, arr.length - 1), i = Math.min(arr.length - 2, Math.floor(k)); return lerp(arr[i], arr[i + 1], k - i); };
+      const pose = (d) => { const ad = Math.abs(d); return { y: iT(d) - TOPS[3], rotationX: clamp(-26 * d, -84, 84), scaleY: iA([1, 0.9, 0.62, 0.21, 0], ad) * (ad < 1 ? lerp(1, 0.8, ad) : 0.8), scaleX: ad < 1 ? lerp(1, 0.8, ad) : 0.8, opacity: iA([1, 0.42, 0.16, 0.06, 0], ad), transformPerspective: 500 }; };
+      const subs = rows.map((r) => r.querySelector(".dsub"));
+      const set = (p) => rows.forEach((r, i) => { gsap.set(r, pose(i - p)); if (subs[i]) gsap.set(subs[i], { opacity: Math.max(0, 1 - 2 * Math.abs(i - p)) * 0.7 }); });
+      const roll = (p0, p1, t0, d, ez) => {
+        const e = gsap.parseEase(ez || "power3.inOut"), Pq = (t) => lerp(p0, p1, e(clamp((t - t0) / d, 0, 1)));
+        rows.forEach((r, i) => bake(r, t0, t0 + d, (t) => pose(i - Pq(t))));
+      };
+      return { set, roll };
+    }
+    show("#L-fr", c.color);
+    tap(pKname, c.aBarber);
+    tl.to("#dz-kenan", { scale: 0.96, duration: 0.1, yoyo: true, repeat: 1, ease: "power1.inOut" }, c.aBarber);
+    tap(pN1, c.aN1);
+    push("#L-fr", "#L-us", c.aUs);
+    {
+      const sv = A.services;
+      const D = drum($("#dz-sdrum"), sv, { left: 34, right: 120, align: "left", fs: 32, ls: -1.4, sub: true, tops: [254, 279, 325, 379, 439, 485, 510] });
+      D.set(A.pickService);
+      $("#dz-sdrum").insertAdjacentHTML("beforeend", `<div style="position:absolute;right:36px;top:377px"><span class="t" style="font-size:24px;font-weight:700">${esc(sv[A.pickService][1])}</span></div>`);
+    }
+    tap(pN2, c.aN2);
+    push("#L-us", "#L-vr", c.aVr);
+    {
+      const DD = drum($("#dz-ddrum"), A.days, { left: 32, right: 230, align: "left", fs: 24, ls: -1.1, tops: [345, 368, 409, 458, 512, 553, 580] });
+      const TD = drum($("#dz-tdrum"), A.times, { left: 150, right: 34, align: "right", fs: 62, ls: -2.8, tops: [290, 323, 377, 439, 513, 568, 600] });
+      DD.set(0); TD.set(0);
+      DD.roll(0, A.pickDay, c.aDay, c.roll); swipe({ x: 90, y: pTband.y + 40 }, c.aDay, 70, c.roll);
+      // "vidi koji su termini slobodni": the time drum scrolls through every FREE time of that day (a stripe over the band),
+      // then he picks 17:30 ("izabere vrijeme")
+      const last = A.times.length - 1;
+      TD.roll(0, last, c.free, c.scan, "sine.inOut"); swipe({ x: 290, y: pTband.y + 60 }, c.free, 120, c.scan);
+      stripe("#dz-tband", c.free + 0.1, c.scan, { w: 120 });
+      TD.roll(last, A.pickTime, c.aTime, c.roll); swipe({ x: 290, y: pTband.y - 20 }, c.aTime, -70, c.roll);
+      const cap = [...$("#L-vr").querySelectorAll("div")].find((d) => d.textContent.trim().startsWith("17:30 –"));
+      gsap.set(["#dz-vday", "#dz-vat", cap], { opacity: 0 });
+      tl.fromTo("#dz-vday", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, c.aDay + 0.32);
+      tl.fromTo(["#dz-vat", cap], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, c.aTime + 0.32);
+    }
+    tap(pBook, c.aZakazi);
+    tl.to("#dz-zak", { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, c.aZakazi);
+    push("#L-vr", "#L-zak", c.aDone);
+    tl.fromTo("#dz-check", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, c.aCheck);
+    {
+      const zl = [...$("#L-zak").querySelectorAll("div")].find((d) => d.textContent.trim() === "Zakazano");
+      if (zl) { zl.style.display = "inline-block"; zl.style.alignSelf = "flex-start"; stripe(zl, c.aStripe, 0.4, { w: 90 }); }
+    }
+    const SP = Z.safe.phone, SI = Z.safe.phoneIn;
+    move("#rig7", { y: SI.rig7[0], rotationX: 26, rotationY: -8, scale: SI.rig7[1] }, { y: SP.y[0], rotationX: 4, rotationY: -4, scale: SP.scale[0] }, c.color, 0.62, "power3.out");
+    move("#rig7", { y: SP.y[0], rotationX: 4, rotationY: -4, scale: SP.scale[0] }, { y: SP.y[1], rotationX: 1, rotationY: 4, scale: SP.scale[1] }, c.color + 0.62, c.pay - c.color - 0.62, "sine.inOut");
+  }
+
+  /* ================= 5. the payoff (v3: the BENEFITS): he cuts in peace while three bookings land SILENTLY — the real Chairo push
+     "Novi termin · <client>: <service>, <day d.m.> u <H:MM>" (send-push/copy.ts), stacking one below the other; every one stays ================= */
+  {
+    const LOGO = `<svg width="62" height="56" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${$("#e-logo").innerHTML}</svg>`;
+    $("#rpb").outerHTML = Z.pushes.map(([ti, bo], i) => `<div class="msgb" id="rpb${i}" data-layout-ignore><div class="mi">${LOGO}</div><div class="mt"><div class="mh"><b>${esc(ti)}</b><span>sada</span></div><div class="mm">${esc(bo)}</div></div></div>`).join("");
+    const Y0 = Z.safe.pushY, STEP = 166;
+    c.pushes.forEach((t, i) => {
+      const y = Y0 + i * STEP, el = `#rpb${i}`;
+      gsap.set(el, { y: y - 40, opacity: 0 });
+      tl.fromTo(el, { y: y - 40, scale: 0.96 }, { y, scale: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, t);
+      tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+    });
+  }
+
+  /* ================= 6. the CTA end card (every line stays) + DM bubbles streaming behind ================= */
+  {
+    const E = Z.endCard;
+    show("#sc-end", c.endIn);
+    $("#e-word").textContent = E.word; $("#e-l0").textContent = E.lines[0]; $("#e-l1").textContent = E.lines[1]; $("#e-url").textContent = E.url;
+    drawLogo($("#e-logo"), c.logoDraw, E);
+    fadeIn("#e-word", c.endWord, 0.45, 28);
+    fadeIn("#e-l0", c.ctaL0, 0.4, 24);
+    $("#dm .cam").innerHTML = `<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>`;
+    $("#dm .go").innerHTML = `<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
+    $("#dm-ph").textContent = E.dmPlaceholder;
+    $("#dm-tx").innerHTML = [...E.dmWord].map((ch, i) => `<span id="dk${i}" style="display:none">${ch}</span>`).join("");
+    gsap.set("#dm", { width: Z.safe.dmW, left: 540 - Z.safe.dmW / 2 });
+    tl.fromTo("#dm", { opacity: 0, y: 50, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.5)", immediateRender: false }, c.pill);
+    tl.fromTo("#dm-car", { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "steps(1)", yoyo: true, repeat: 3, immediateRender: false }, c.pill + 0.2);
+    tl.set("#dm-ph", { opacity: 0 }, c.keys[0]);
+    c.keys.forEach((t, i) => { tl.set(`#dk${i}`, { display: "inline-block" }, t); tl.fromTo(`#dk${i}`, { y: 10 }, { y: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, t); });
+    tl.set("#dm-car", { opacity: 1 }, c.keys[0]);
+    tl.fromTo("#dm-car", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "steps(1)", yoyo: true, repeat: 5, immediateRender: false }, c.send);
+    tl.fromTo("#dm .go", { scale: 1 }, { scale: 1.12, duration: 0.32, ease: "sine.inOut", yoyo: true, repeat: 3, immediateRender: false }, c.send);
+    fadeIn("#e-l1", c.ctaL1, 0.45, 24);
+    fadeIn("#e-url", c.endUrl, 0.45, 20);
+    tl.fromTo("#sc-end", { opacity: 1 }, { opacity: 0, duration: c.filmEnd - 0.05 - c.loop0, ease: "power1.inOut", immediateRender: false }, c.loop0);
+  }
+  {
+    const NAMES = ["salon.ena", "Brko Barber", "Studio Amar", "barber_mirza", "kenan.cuts", "fade.house", "Kod Sende", "frizer.edo", "Beauty Ajla", "Damir Barber", "salon_hana", "barbershop.tz", "Salon Lana", "mirza.fade", "adnan_cuts", "Salon Nera"];
+    const COLS = ["#E8C46A", "#9FC2B8", "#E39A6E", "#B9A8D6", "#8FB3E0", "#F2EFE6", "#C89B6D"];
+    const LANES = [{ x: 10, op: 0.75, off: 0 }, { x: 866, op: 0.75, off: 0.45 }, { x: 330, op: 0.1, off: 0.2 }, { x: 560, op: 0.1, off: 0.7 }];
+    const RISE = 4.2, Y0 = 1980, Y1 = -180, GAP = 0.9, start = c.ctaL0 - 0.3, end = c.filmEnd;
+    let k = 0, h = "";
+    const plan = [];
+    for (let n = 0; n < 12; n++) for (const L of LANES) { const t0 = start + L.off + n * GAP; if (t0 < end - 0.3) plan.push([t0, L, k++]); }
+    plan.forEach(([, , i]) => { const nm = NAMES[i % NAMES.length]; h += `<div class="dmb" id="dmb${i}"><span class="av" style="background:${COLS[i % COLS.length]}">${nm[0].toUpperCase()}</span><div><div class="n">${nm}</div><span class="w">${Z.endCard.dmWord}</span></div></div>`; });
+    $("#stream").innerHTML = h;
+    const band = (y) => { const a = 780, b = 1300, e = 70; return y < a - e || y > b + e ? 1 : y < a ? (a - y) / e : y > b ? (y - b) / e : 0; };
+    plan.forEach(([t0, L, i]) => {
+      const el = `#dmb${i}`, x = L.x + (hash(i + 3) * 2 - 1) * 6;
+      gsap.set(el, { x, y: Y0, opacity: 0 });
+      bake(el, t0, Math.min(t0 + RISE, TOTAL), (t) => { const u = (t - t0) / RISE, y = lerp(Y0, Y1, u); return { y, opacity: L.op * cl01((t - t0) / 0.3) * band(y + 30) }; }, 30);
+    });
+  }
+  {
+    const pts = [[150, 300], [930, 250], [96, 760], [990, 690], [210, 1520], [880, 1580], [540, 190], [330, 1720], [770, 1790], [70, 1150], [1020, 1240], [720, 330]];
+    $("#sparkle").innerHTML = pts.map((_, i) => `<svg class="spk" id="spk${i}" viewBox="-17 -17 34 34" aria-hidden="true"><path d="M0 -16 L2.6 -2.6 L16 0 L2.6 2.6 L0 16 L-2.6 2.6 L-16 0 L-2.6 -2.6Z" fill="#F2DDA0"/></svg>`).join("");
+    pts.forEach(([x, y], i) => {
+      gsap.set(`#spk${i}`, { x, y, scale: 0.45 + 0.6 * hash(i + 21), opacity: 0 });
+      const per = 1.3 + hash(i * 5.3) * 1.2;
+      for (let t = c.endIn + 0.4 + hash(i * 3.1) * 1.2; t < c.filmEnd - per * 0.8; t += per) {
+        tl.fromTo(`#spk${i}`, { opacity: 0, rotation: 0 }, { opacity: 0.6, rotation: 45, duration: per * 0.4, ease: "sine.inOut", immediateRender: false }, t);
+        tl.to(`#spk${i}`, { opacity: 0, rotation: 90, duration: per * 0.4, ease: "sine.inOut" }, t + per * 0.4);
+      }
+    });
+  }
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();

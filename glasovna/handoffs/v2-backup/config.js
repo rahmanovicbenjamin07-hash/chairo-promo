@@ -1,0 +1,183 @@
+/* config.js — THE source of truth for "Glasovna poruka". Every on-screen string, colour, voice line and sound lives here.
+   The browser loads it with <script src="config.js">; tools/build.mjs loads it with vm (so: plain JS, no imports).
+
+     node tools/make-glasovna.mjs   → Mirza's voice message (assets/sfx/glasovna.wav, from source/mirza/raw.mp3)
+     npm run build                  → speaks the narration, writes timing.js, mixes assets/audio/mix.wav
+
+   The film (idea #3 of chairo-promo/IDEJE.md, the user's structure, 2026-12-01): ~30 s, the look of "147 poruka" (real 3D).
+     1. HOOK    the barbershop at evening; Kenan in his own barber chair; "Ti si frizer, i stigne ti glasovna poruka." — a voice
+                card pops up: Mirza · 4:37
+     2. BORED   it plays on speaker (Mirza rambles: the tetka in Zenica…); the progress barely moves; chin on his fist, a yawn,
+                heavy eyelids; two more arrive (6:03, 2:51); his head SLIPS off the fist, he jolts awake… and dozes off: head back,
+                mouth open, the message going muffled and far away, z z z
+     3. TURN    grey freeze + silence: "Ne moraš ih slušati." — the logo on "koristi", "Chairo" on "Čero"
+     4. HOW     the client's phone (the Chairo APP): Kenan → Fade + brada → the FREE times (a stripe over them) → he picks 17:30
+                → Zakaži → Zakazano
+     5. PAYOFF  back in the shop: Kenan awake, smiling; one quiet push "Novi termin · Mirza: Fade + brada, pet 4.12. u 17:30"
+     6. CTA     DM PORUKA end card (bubbles stream; every line stays); the last frame dissolves into frame 0 (a loop) */
+window.Z = {
+  /* ---------- 1. the voice ----------  stand-in: edge-tts Vesna (female, like Sara). The final narration = the user's ElevenLabs Sara
+     takes (one file per line → voice: { provider: "files", dir: "source/sara-raw", … } as in skijanje-3d). */
+  voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+8%", lufs: -19 },
+  voices: {},
+  captions: false,
+  // the one line on the grey freeze
+  headline: ["Ne moraš ih", "slušati."],
+
+  /* ---------- 2. the script ----------  gap = silence BEFORE the line. v02's gap is computed below (it waits for the doze). */
+  vo: [
+    // v2 HOOK (user: "you need a good hook"): frame 0 = "Mirza snima glasovnu poruku…", the timer racing 0:00 → 4:37 (lands on "četiri")
+    { id: "v01", gap: 0.15, say: "Ti si frizer, a klijent ti snima glasovnu… od četiri minute." },
+    { id: "v02", gap: 7.6, say: "Ne moraš ih slušati." },
+    { id: "v03", gap: 0.25, say: "Ako nećeš, koristi Čero.", cap: "Ako nećeš, koristi Chairo." },
+    { id: "v04", gap: 0.55, say: "U Čeru klijent sam vidi koji su termini slobodni,", cap: "U Chairu klijent sam vidi koji su termini slobodni," },
+    { id: "v05", gap: 0.15, say: "izabere vrijeme, i gotovo." },
+    { id: "v06", gap: 0.9, say: "Bez glasovnih. Bez slušanja." },
+    { id: "v07", gap: 0.6, say: "Pošalji mi u DM riječ poruka, i šaljem ti besplatan link.", cap: "Pošalji mi u DM riječ PORUKA, i šaljem ti besplatan link." },
+  ],
+  /* Mirza's voice message (tools/make-glasovna.mjs): his rambling, the long pauses shortened; from dreamAt it turns muffled and
+     far away (he is dozing off). The film plays it once at cues.msg0 (the build's "meme" path: into the voice stem, it ducks
+     the music like the voice does). */
+  msg: { source: "source/mirza/raw.mp3", file: "glasovna.wav", segments: [[0.25, 2.27], [3.26, 8.6], [10.28, 11.44], [12.49, 16.24]], gap: 0.28,
+    dreamAt: 4.7, dreamFade: 1.2, dreamLevel: 0.25 },
+  meme: { file: "glasovna.wav", plays: [[0.0, 1.0, null]] },
+  /* the acting inside the message (seconds after msg0). v2 (user: the slip + jolt awake was "too dramatic, not natural"): he drifts
+     off like people really do: chin on the fist, a yawn, heavy lids, two slow small NODS (the head dips and drifts back up, no
+     snap, no startle), then the head slowly sinks back onto the headrest */
+  act: { chin: 0.6, yawn: 1.2, nod1: 2.5, nod2: 3.9, doze: 4.9, freeze: 7.05, ting2: 2.0, ting3: 4.6 },
+  maxLength: 36,
+  endHold: 1.2,
+  fadeOut: 0.35,                          // the master fade at the very end (short: the film loops into frame 0)
+  endSeconds: 2.7,
+
+  /* ---------- 3. music ----------  the skijanje synth (122 BPM, sleigh bells): soft + lulling while the message drags on (the
+     "intro" section: a pad, light hats, bells), cut at the freeze, a light bed under the app, the full groove for the payoff */
+  music: { synth: true, bpm: 122, volume: 0.5, sections: [1.0, 0.75, 1.0], floorDb: -40 },
+  sea: { volume: 0 },
+  snowSfx: { carve: 0, crunch: 0, brake: 0, land: 0 },
+  xmas: { jingle: 0.4, bells: 0.45 },
+
+  /* ---------- 4. cues: every picture/sound moment, computed from the voice ---------- */
+  cues: (L) => {
+    const c = {};
+    const Z = window.Z, A = Z.act;
+    c.hookIn = 0;
+    // 1. HOOK (v2): frame 0 = the big "Mirza snima glasovnu poruku…" card over the blurred shop; the timer races 0:00 → 4:37 and
+    //    lands on "četiri"; the message is sent (a ting), the card shrinks into the voice-message card at the top, the shop comes
+    //    into focus: Kenan looking at his phone; he taps play
+    c.rec0 = 0.05;
+    c.hookLand = L.w("v01", "četiri") - 0.04;
+    c.msgIn = c.hookLand + 0.05;                     // the message is sent: the phone buzzes, the barber looks down at it
+    c.hookOut = Math.max(c.hookLand + 0.45, L.e("v01") - 0.25);
+    c.play = Math.max(c.hookOut + 0.55, L.e("v01") + 0.15);
+    c.msg0 = c.play + 0.1;
+    c.memes = [c.msg0];
+    // 2. bored → asleep (Z.act, seconds into the message)
+    c.chin = c.msg0 + A.chin; c.yawn = c.msg0 + A.yawn; c.nod1 = c.msg0 + A.nod1; c.nod2 = c.msg0 + A.nod2; c.doze = c.msg0 + A.doze;
+    c.ting2 = c.msg0 + A.ting2; c.ting3 = c.msg0 + A.ting3;
+    c.tings = [c.ting2, c.ting3];
+    c.zzz = c.doze + 1.3;
+    // 3. the freeze: grey + silence, the headline on v02, the logo on "koristi", "Chairo" on "Čero"
+    c.freeze = c.msg0 + A.freeze;
+    c.crash = c.freeze;                              // (the build's music cut)
+    c.push = c.freeze;                               // (the whole message is the music's soft "intro" section)
+    c.cap1 = Math.max(c.freeze + 0.15, L.s("v02") - 0.02);
+    c.cap2 = L.w("v02", "slušati") - 0.05;
+    c.brandIn = L.w("v03", "koristi") - 0.12;
+    c.wordIn = L.w("v03", "Čero") - 0.08;
+    // 4. the client's phone, the Chairo APP: Kod koga ćeš? → Kenan → Nastavi → (Fade + brada) Nastavi → dan + vrijeme → Zakaži → Zakazano
+    c.color = Math.max(c.wordIn + 0.45, L.e("v03") + 0.02);
+    c.hush = [c.freeze, c.color];
+    c.aBarber = c.color + 0.6;
+    c.aN1 = c.aBarber + 0.3;
+    c.aUs = c.aN1 + 0.08;
+    c.aN2 = c.aUs + 0.42;
+    c.aVr = c.aN2 + 0.08;
+    c.aDay = Math.max(c.aVr + 0.38, L.w("v04", "vidi") - 0.1);
+    c.free = Math.max(c.aDay + 0.55, L.w("v04", "slobodni") - 0.2);   // the white stripe over the free times
+    c.roll = 0.5;
+    c.scan = 0.8;                                    // the time drum scrolls through every free time of the day
+    c.aTime = Math.max(c.free + c.scan + 0.05, L.w("v05", "izabere") - 0.05);
+    c.aZakazi = c.aTime + c.roll + 0.08;             // (no idle hold: the tap follows the landed time at once)
+    c.aDone = c.aZakazi + 0.06;
+    c.aCheck = c.aDone + 0.16;
+    c.aStripe = c.aCheck + 0.25;
+    c.taps = [c.aBarber, c.aN1, c.aN2, c.aZakazi];
+    c.swipes = [c.aDay, c.aTime];
+    // 5. the payoff: back in the shop, awake; Mirza's push
+    c.pay = Math.max(c.aStripe + 0.75, L.s("v06") - 0.35);
+    c.replay = c.pay;                                // (the build: the full groove comes back here)
+    c.rpBan = c.pay + 0.35;
+    c.rpBanOut = L.e("v06") + 0.35;
+    // 6. the CTA end card
+    c.endIn = L.s("v07") + 0.25;
+    c.brand = c.endIn;
+    c.logoDraw = c.endIn + 0.05;
+    c.endWord = c.endIn + 0.25;
+    c.ctaL0 = c.endIn + 0.38;
+    c.pill = Math.min(c.ctaL0 + 0.15, L.w("v07", "poruka") - 0.35);
+    c.keys = [];
+    { const k0 = Math.max(c.pill + 0.3, L.w("v07", "poruka") - 0.05); for (let i = 0; i < Z.endCard.dmWord.length; i++) c.keys.push(k0 + i * 0.075); }
+    c.send = c.keys[c.keys.length - 1] + 0.25;
+    c.ctaL1 = Math.max(c.send + 0.22, L.w("v07", "šaljem") - 0.05);
+    c.endUrl = Math.max(c.ctaL1 + 0.4, L.w("v07", "link") - 0.05);
+    Z.endSeconds = L.e("v07") + 1.35 - c.endIn;      // chairo.app stays ≥ 1.6 s before the loop dissolve
+    c.filmEnd = c.endIn + Z.endSeconds;
+    c.loop0 = c.filmEnd - 0.35;                      // the end card dissolves into frame 0
+    c.whips = [c.color, c.pay];
+    c.buzzes = [c.msgIn, c.ting2, c.ting3];
+    c.buzzLen = c.buzzes.map(() => 0.3);
+    return c;
+  },
+
+  /* ---------- 5. sound effects ---------- [cue, file, offset (s), volume, peak (s into the file)]  (quiet: voice + music lead) */
+  sfx: [
+    ["play", "click-soft.mp3", 0.0, 0.25, 0.0],          // he taps play
+    ["rec0", "pop.mp3", 0.0, 0.12, 0.012],               // the recording starts
+    ["hookOut", "whoosh-short.mp3", 0.0, 0.08, 0.0],     // the card shrinks into the message
+    ["brandIn", "whoosh-short.mp3", 0.0, 0.11, 0.0],     // the logo draws
+    ["color", "sparkle.mp3", 0.0, 0.13, 0.0],            // the colour comes back
+    ["free", "tick.wav", 0.0, 0.08, 0.0],                // the stripe over the free times
+    ["aCheck", "chime.mp3", 0.0, 0.21, 0.416],           // "Zakazano"
+    ["rpBan", "ting.wav", 0.0, 0.09, 0.0],               // Mirza's push in the payoff: ONE soft ting
+  ],
+  ambience: [],
+  sfxLists: [
+    ["whips", "whoosh-short.mp3", 0.14, 0.0],
+    ["taps", "click-soft.mp3", 0.25, 0.0],
+    ["taps", "haptic.wav", 0.17, 0.0],
+    ["swipes", "tick.wav", 0.12, 0.0],
+    ["keys", "key-press.mp3", 0.15, 0.0],
+  ],
+  // each new voice message: one soft ting (the 3rd one, while he dozes, quieter: far away)
+  buzzSfx: { msg: ["ting.wav", 0.17], call: ["ting.wav", 0.17], ping: null },
+  buzzGain: [1, 0.9, 0.45],
+  cards: [{ kind: "msg" }, { kind: "msg" }, { kind: "msg" }],
+
+  /* ---------- 6. look + copy ---------- */
+  colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151" },
+  // the voice-message cards (a generic messenger, no brand): [who, length]; the first one plays (its timer runs, the dot barely moves)
+  notes: [
+    { who: "Mirza", len: "4:37", secs: 277 },
+    { who: "Mirza", len: "6:03", secs: 363 },
+    { who: "Mirza", len: "2:51", secs: 171 },
+  ],
+  /* the client's phone: the Chairo APP booking (screens from dizajn.html via kako-radi/lib/dz.js → lib/dzapp.js; app truth:
+     Zakazano shows the service, the price in KM, Dan / Vrijeme / Plaćanje "U salonu", Gdje, "Dodaj u kalendar", "Gotovo").
+     "Danas" = utorak, 1. decembar 2026; the booking = petak, 4. decembar u 17:30. */
+  app: { clock: "17:52", date: "Utorak, 1. decembar",
+    days: ["Danas", "Sutra", "Pet 4.", "Sub 5.", "Pon 7."], pickDay: 2,
+    times: ["15:30", "16:30", "17:30", "18:00", "18:30"], pickTime: 2,
+    services: [["Fade", "15 KM", "30 min"], ["Fade + brada", "20 KM", "45 min"], ["Skin fade"], ["Klasično"], ["Makaze"]], pickService: 1,
+    bookDate: "Petak, 4. decembar" },
+  /* the payoff's push = the REAL Chairo push to the barber for a new booking (bsaas-app supabase/functions/send-push/copy.ts, bs,
+     staff_bookings / booking_created: "Novi termin", `${client}: ${service}, ${weekday d.m.} u ${H:MM}`) */
+  replayPush: { title: "Novi termin", body: "Mirza: Fade + brada, pet 4.12. u 17:30" },
+  /* TikTok + Instagram Reels safe zones (1080×1920): TOP y 0–200, RIGHT x 900–1080 × y 650–1600, BOTTOM y 1520–1920, ≥ 60 px left.
+     notesY  the voice cards' tops (the playing one, then the two that arrive under it) · pushY the payoff push
+     phone   the app phone while it floats [y, scale] · phoneIn its entry pose · dmW the end card's DM box width */
+  safe: { notesY: [236, 452, 612], zzz: [560, 1110], pushY: 232, phone: { y: [-130, -142], scale: [1.74, 1.765] }, phoneIn: { rig7: [430, 1.62] }, dmW: 700 },
+  endCard: { word: "Chairo", lines: ["Pošalji mi u DM:", "Šaljem ti besplatan link."], dmWord: "PORUKA", dmPlaceholder: "Poruka…", url: "chairo.app", drawDuration: 0.5, drawStagger: 0.04 },
+};
+/* v02 waits for the doze: it starts 0.3 s after the freeze (the freeze = msg0 + act.freeze; msg0 = e(v01) + 0.22) */
+(function (Z) { const v02 = Z.vo.find((l) => l.id === "v02"); v02.gap = Math.round((0.4 + Z.act.freeze + 0.3) * 1000) / 1000; })(window.Z);

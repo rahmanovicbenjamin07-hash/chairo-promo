@@ -1,0 +1,15 @@
+{
+  "name": "chairo-kako-radi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "npx --yes hyperframes@0.9.94 preview",
+    "check": "npx --yes hyperframes@0.9.94 check",
+    "render": "npx --yes hyperframes@0.9.94 render",
+    "final": "node tools/final.mjs",
+    "publish": "npx --yes hyperframes@0.9.94 publish",
+    "shops": "node tools/render-shops.mjs",
+    "shops:snap": "node tools/render-shops.mjs --snap"
+  }
+}
