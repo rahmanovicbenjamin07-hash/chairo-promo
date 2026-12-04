@@ -1,0 +1,39 @@
+# Council: CYNIC (round 6, 2026-12-04)
+
+Method: I predicted each ending from the title and hook only, then read the full pitch.
+Disclosure: my first scan of the file grepped "hook", which also printed the structure lines next to some hooks. I kept my guesses to what the title and hook alone give away, but they were not perfectly blind.
+"Right?" means: **yes** = I called the ending, so the score is capped at 1–3. **partial** = I called it through the app beat and only the post-app flip surprised me, so the score is 1–10 but held down by how predictable the setup was. **no** = the turns surprised me.
+
+| id | title | predicted ending | right? | score | one-line reason |
+|---|---|---|---|---|---|
+| A1 | Požar | Calls set the phone on fire, a booked client shows Zakazano, the caller books and the fire goes out | no | 6 | The caller turning out to be the firefighter ("victim was the arsonist") is a real, well-caused flip. The burning truck after the app is random, not caused by anything. Mirza's ★ "Ja ne zovem. Ja se zakažem." is ad voice. |
+| A2 | Oko pet | The stampede of "oko pet" guys corners him, the calm booked guy shows an exact time, everyone books and sits in a row | partial | 3 | Called it through the app beat. The bull is a literal pun that nothing causes. ★ "Nema 'oko', jarane. Piše 17:00." explains the feature. Near-banned premise (oko pet = the bomb film). |
+| A3 | Opet | A no-show time loop until the reminder brings Edin | partial | 5 | Edin arriving while Kenan sleeps is the best mid-flip in batch A, and "Samo bradu." on a bald head is a good button. But it's a time loop (near-banned) and "Kako ti nikad ne zaboraviš?" is the template app cue. |
+| A4 | Tanjiri | Plates are regulars, one falls, Stalni locks them all spinning | yes | 2 | A spinning-plates metaphor, not a set piece with physical stakes. The rival collapsing is the obvious mirror image. "Od sad se vrtiš sam." is a slogan. |
+| A5 | Domine | A late client topples the day, the reminder stands it back up, and the late one ends up early | yes | 3 | The reverse domino run is a nice image, but the "late guy now over-early" flip is the first inversion anyone would think of. ★ "Mene telefon digne, ne mama." leans on mama (near-banned), and the backup line "Meni telefon kaže kad da krenem." is pure NPC. |
+| B1 | Dino zove | The T-rex is the caller ("Dino" is on the client list), it learns to book and ends up in the chair | yes | 3 | The title gives the twist away. ★ "Što ne zakaže sam ko čovjek?" is genuinely good, and the water-glass hook is iconic, but the middle is people standing frozen with no physical action. |
+| B2 | Subota, 08:59 | The zombie walk-ins copy the calm booked guy, book, and go away | yes | 2 | ★ "Ja sam zakaz'o. Ja sam čist." is great, but there's a logic hole: the horde books with Kenan (Novi termin pushes stack) and then walks over to the rival? C1 does zombies better. |
+| B3 | Crna rupa | The empty chair eats the shop until the on-time client fills it | partial | 7 | Called it through the app beat. But the no-show falling out of the ceiling with seven years of hair is caused by the hole, surprising and earned. ★ "Sedam godina." and "Javilo mi." both land. Cut the button where Adnan's reminder arrives seven years late: it reads as the app failing. |
+| B4 | Oko pet-šest | He waits forever like a castaway, an exact-time client snaps reality back, and the vague guy gets cursed | yes | 3 | It's the obvious revenge inversion. ★ "A ja oko osam-devet." is the best line in the oko-pet trio. Near-banned premise twice over (oko pet, plus a time-warp that is loop-adjacent). |
+| B5 | Svjetionik | The lighthouse is failing, the lapsed push brings Edin back, and the others follow | yes | 3 | It's a metaphor stacked on a metaphor (lighthouse plus boats plus a neon rival), with no hard event in the first 0.5 s that a barber reads as his own life. ★ "Ni mene niko ne šiša." is a good button on a guessable film. |
+| C1 | Apokalipsa | The horde is the walk-ins and the app calms them | no | 8 | The zombie is the punctual 17:00 and the reminder reached even a dead man ★ "Mrtav, al' tačan." Then the fade cures him, then the only living man gets thrown out ("Zakaži se."). Two post-app flips, each caused by the one before. |
+| C2 | Podmornica | Silent running, the ringing phone gives them away, a booked sailor shows the app, the phone goes silent and they escape | partial | 6 | Called it through the app beat. Surfacing in ankle-deep Miljacka is a great local scale-drop: ★ "Ovdje ti je do koljena, sine." But that ending has nothing to do with the app. "Zakaži se u aplikaciji." is ad voice (saved only by "Ubiše me"), and "Klijenti. Zakazuju." is exposition. |
+| C3 | Umro si u 9:00 | He dies every Saturday until the walk-ins book and 9:01 finally happens | partial | 6 | Called it through 9:01. Kenan using the rewind to hide his own fade step ("Ups.") is a real barber inside joke and a 4th-wall flip. ★ "Svake subote umrem u devet." is quotable. Time loop (near-banned). |
+| C4 | Oko pet-šest (space) | The "oko" capsules crash in, the booked guy shows an exact time, and everyone docks on the minute | partial | 4 | The early guy pushed out into space (★ "Vani čekaj.") is a decent flip that puts the barber in charge. But why is the shop in space? Nothing causes it. "Imam u četiri. Tačno." explains the feature. Near-banned premise. |
+| C5 | Dan 47 | The client waits 47 days while Kenan DMs, escapes, and the app gets him back | no | 7 | The beats I didn't predict: he was DMing the man in his own chair, Kenan is the one with the knee-length beard, and the client cuts the barber. ★ "Pa to ti MENI pišeš!" and "Ja se zakazo dok sam čekao tramvaj." are natural Sarajevo speech. |
+
+## Pattern problems (whole batch)
+- **All 15 use the same app cue.** Each film has the identical pljacka beat: a scared character asks "Kako si ti…?" and the calm guy shows his phone. Every version of it: "Kako si ti došao na red?" / "A kako si ti prošao?" / "Kako ti nikad ne zaboraviš?" / "Kako ti uvijek stigneš?" / "Kako si TI ušao?!" / "Kako ti nisi zaboravio?!" / "Kako si našao put?" / "Kako si ti živ?!" / "A kako si ti normalno pristao?". After the second film the app beat is guessable to the second. At least the picked cards need a different trigger.
+- **"Then the whole crowd books on their phones"** appears in A1, A2, B2, C1 and C3. That is the pljacka ending again.
+- **"Rival shop across the street"** is the post-app flip in A4, B2 and B5. Pick one at most.
+
+## Duplicates verdict
+- **"Oko pet" (A2 / B4 / C4):** all three are near-banned (the bomb film's premise). If the owner allows the pain back at all, **C4** is the strongest film: the hull breach is a real physical hook and the early-guy-in-space flip comes after the app. Graft B4's ★ "A ja oko osam-devet." into it. Drop A2: its bull is uncaused.
+- **Time loops (A3 / C3):** **C3** wins. The Saturday stampede is physical stakes, and the "Ups" rewind is a barber joke that comes after the app. A3's "Samo bradu." is the one thing worth stealing.
+- **Phone ringing mid-cut (A1 / C2, plus B1):** **C2** wins on genre clarity (silent running makes a ringing phone fatal, and that reads with the sound off) and on the final image and line. A1 has the tighter cause (the caller is the firefighter), so consider giving C2 that move, with the caller onboard. B1's twist is spent in its title.
+- **Zombies (B2 / C1):** **C1**, clearly. B2 has a logic hole.
+
+## Top 3
+1. **C1 Apokalipsa** (8): the strongest pair of post-app flips, a punctual dead man, ★ "Mrtav, al' tačan."
+2. **B3 Crna rupa** (7): the no-show is spat out of the hole he caused, ★ "Sedam godina." Cut the late-reminder button.
+3. **C5 Dan 47** (7): the DMs were with the man in the chair, the barber was the prisoner, ★ "Pa to ti MENI pišeš!"
