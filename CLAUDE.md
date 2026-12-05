@@ -14,6 +14,7 @@ Use these assets directly (full map in the Chairo section of `.claude/video/memo
 - **Design / frames:** `Dizajn.dc.html` (tokenised board) and `dizajn.html` (same, tokens baked in; client + salon screens, portraits). Prototype: `chairo-307.html`. New user-supplied screenshots/recordings/frames go in `<slug>/source/`; add their paths to memory.md.
 - **Reusable code:** `_template/lib/` (`iphone.js`, `screens.js`, `people.js`, `film.js`, `cta.js`), `_template/tools/` (`build.mjs`, `transcribe.mjs`, `tts.py`, `voice-change.mjs`, `final.mjs`), SFX in `_template/assets/sfx/`.
 - **Existing compositions:** `_template/`, `stalni/`, `zakazivanje/`, `komentar/`, `pomjeranje*/` (voice-timed); `poruke-vs-chairo*/` (phone-led, the quality bar); `off-the-clock*/` (3D room); `kosa-raste*/` (paper/beat grid); `dm-deleted*/`; `chairo-307/`, `video2/` (footage).
+- **Flat street / "you built Chairo" format:** `_template-ulica/` (start with `./new-ulica.sh <slug> "Name"`), style bible `_template-ulica/STYLE.md`; source film `napravio-si-chairo/`.
 
 Secrets only in the repo-root `.env` (gitignored). Audio/video are in Git LFS (`git lfs pull`).
 
