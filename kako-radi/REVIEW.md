@@ -3,6 +3,16 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 20 · 2026-12-04 · two new shops → video/final/Chairo x Hajder Barbershop.mp4, Chairo x Barber Krle.mp4
+- New shops: Hajder Barbershop (code HAJDERBARBERSHOP) and Barber Krle (code BARBERKRLE). Sara takes from Downloads 07:43–07:48 →
+  snimak/sara/u4359 + u4810 (hajder), u4436 + u4722 (krle), identified with Parakeet. The code is one word on screen; Sara says it as two,
+  so the say joins them ("Hajderbarbershop") and the typing spreads over both spoken words. Everything else is the round-19 Sara film.
+- 16-letter code checked in snapshots: mirror card, Kod salona field, end card and chairo.app/book/hajderbarbershop all fit.
+- Hajder re-voiced the same day with the user's retakes 08:10 (u1051b = v02, u1001b = v03b) → 36.5 s, −14.1 LUFS, −2.0 dBTP.
+- Hajder code line re-voiced again (10:07 → u0714c, Sara says only "Hajder"; HAJDERBARBERSHOP still typed on screen) → 35.8 s, check 0 errors.
+- Hajder code changed HAJDERBARBERSHOP → HAJDER (the user): mirror card, Kod salona, end card, chairo.app/book/hajder; checked in frames.
+- Films 36.2 s / 35.8 s, −14.1 / −14.0 LUFS, −1.8 dBTP, voice ≥ 10.9 dB over music, check 0 errors. Sound NOT heard.
+
 ## Round 19 · 2026-11-30 · all 7 shops → Desktop\Chairo videi v19- New Sara takes from the user ("[joyful] Termine kod barberšop … Čeiro" + "Unesi naš kod …"), 18:21–18:28 → `snimak/sara/t<mmss>.mp3`,
   identified with Parakeet (word JSON next to each, text = the script line): stefan t2702/t2723 · still t2627/t2643 · eman t2552/t2609 ·
   kila t2511/t2533 · beli t2432/t2452 · harun t2355/t2413 · zile t2141/t2218; new v04 "Dodirni Zakaži termin." = t2851 (all shops).

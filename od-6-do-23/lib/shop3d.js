@@ -919,7 +919,7 @@ mesh(rbox(2.4, 0.9, 0.04, 0.01), M.walnut, 0, 0.45, 0.24, ST);
 // od-6-do-23 v5 (user: "we are looking at the client and the cape is going all over it — place the phone somewhere else"): the phone
 // now lies on a small black barber trolley beside the chair (window side, next to his tools), so the night shot is the phone + the
 // floating messages + tired Kenan, with the client pushed to the edge
-const TROL = { x: -0.62, z: -1.02, top: 0.9 };
+const TROL = { x: -0.95, z: -1.38, top: 0.9 };
 const TR = new THREE.Group(); TR.position.set(TROL.x, 0, TROL.z); SHOP.add(TR);
 mesh(rbox(0.44, 0.022, 0.34, 0.01), M.station, 0, TROL.top - 0.011, 0, TR);                   // the top tray (dark stone, like the counter)
 mesh(rbox(0.44, 0.018, 0.34, 0.01), M.station, 0, 0.42, 0, TR);                               // the lower tray
@@ -1060,19 +1060,45 @@ const MUG = new THREE.Group(); arms[0].hand.IN.add(MUG); MUG.visible = false;
 const FACE = v3(0.08, 1.62, CZ - 0.32), KFACE = v3(0.17, 1.8, CZ - 0.47);
 function shot(t) {
   // 1. 06:00 → 23:00: the wide shot (the window on the left, the clock top right, Kenan + the client): one slow push all day
-  if (t < c.tl1 + 0.05) {
-    const u = easeIO(clamp(t / (c.tl1 + 0.05)));
-    return { pos: v3(lerp(-0.36, -0.3, u), lerp(1.86, 1.85, u), lerp(2.1, 1.85, u)), tgt: v3(-0.2, 1.8, CZ - 0.4), fov: 39, ap: 0.0006, focus: FACE };
+  const s1 = (tt) => { const u = easeIO(clamp(tt / (c.tl1 + 0.05)));
+    return { pos: v3(lerp(-0.36, -0.3, u), lerp(1.86, 1.85, u), lerp(2.1, 1.85, u)), tgt: v3(-0.2, 1.8, CZ - 0.4), fov: 39, ap: 0.0006, focus: FACE }; };
+  const s2 = (tt) => { const u = easeIO(clamp((Math.min(tt, c.freeze) - G1) / Math.max(0.1, c.freeze - G1)));
+    return { pos: v3(lerp(-2.13, -2.06, u), lerp(1.31, 1.29, u), lerp(-0.26, -0.36, u)), tgt: v3(-0.35, 1.25, -1.6), fov: 48, ap: 0.0009, focus: v3(-0.4, 1.3, -1.45) }; };
+  // v12 (user: camera moves, no cuts): day → night is ONE glide from the front round to the trolley (an arc, up and over)
+  const G0 = c.tl1 - 0.1, G1 = c.tl1 + 0.5;
+  if (t < G0) return s1(t);
+  if (t < G1) {
+    const a = s1(G0), b = s2(G1), k = easeIO((t - G0) / (G1 - G0)), lift = Math.sin(Math.PI * k) * 0.18;
+    const P = a.pos.clone().lerp(b.pos, k); P.y += lift;
+    return { pos: P, tgt: a.tgt.clone().lerp(b.tgt, k), fov: lerp(a.fov, b.fov, k), ap: lerp(a.ap, b.ap, k), focus: a.focus.clone().lerp(b.focus, k) };
   }
   // 2. night: low over the counter, his phone glowing in the foreground, Kenan tired behind (the freeze holds this frame)
-  if (t < c.color) {
-    const u = easeIO(clamp((Math.min(t, c.freeze) - c.tl1) / Math.max(0.1, c.freeze - c.tl1)));
-    return { pos: v3(lerp(-0.33, -0.31, u), 1.4, lerp(1.24, 1.15, u)), tgt: v3(0.0, 0.8, -1.2), fov: 60, ap: 0.0009, focus: v3(0.05, 1.35, -0.9) };   // v2: the phone flat on the counter low-left, Kenan up top
+  // v5 (user: the cape filled the night frame): from the front-LEFT, low over the trolley — the phone lower-left, the cards rise over
+  // the wall, tired Kenan upper-right; the client only at the right edge
+  // v13 (user: "flow into the mobile on the desk, the phone in the middle"): the camera dives from the night shot down onto the
+  // phone lying on the trolley, ending straight above it (its top pointing up the frame), sized + placed exactly where the 2D chat
+  // phone stands (1097 px tall, centre y 790), which then takes over
+  if (t >= c.dive0 && t < c.color) {
+    const a = s2(c.dive0), k = easeIO(clamp((t - c.dive0) / (c.dive1 - c.dive0))), kt = 1 - Math.pow(1 - clamp((t - c.dive0) / (c.dive1 - c.dive0)), 2.4);
+    const PC = v3(TROL.x + PHP.x, TROL.top + 0.009, TROL.z + PHP.z), UP = v3(-Math.sin(0.32), 0, -Math.cos(0.32));
+    const FOV = 40, HV = 0.155 * 1920 / 1097, HGT = HV / 2 / Math.tan((FOV / 2) * Math.PI / 180);
+    const TG = PC.clone().addScaledVector(UP, -(170 / 1920) * HV);
+    // v14: an ORBIT round the phone, not a straight line: it swings round to the phone's bottom edge while it rises + pitches down,
+    // so it lands upright without rolling (v13's straight dive had to roll ~70° mid-air: the tray read as a spinning wall)
+    const r0 = a.pos.clone().sub(PC), d0 = r0.length(), el0 = Math.asin(r0.y / d0), az0 = Math.atan2(r0.z, r0.x);
+    let az1 = Math.atan2(Math.cos(0.32), Math.sin(0.32)); while (az1 - az0 > Math.PI) az1 -= 2 * Math.PI; while (az1 - az0 < -Math.PI) az1 += 2 * Math.PI;
+    const ke = 1 - Math.pow(1 - clamp((t - c.dive0) / (c.dive1 - c.dive0)), 1.7);   // (the pitch leads the move a little)
+    const el = lerp(el0, Math.PI / 2 - 0.0001, easeIO(ke)), az = lerp(az0, az1, easeIO(clamp(ke * 1.25))), d = lerp(d0, HGT, k);
+    const C = PC.clone().lerp(TG, k);
+    const P = C.clone().add(v3(Math.cos(el) * Math.cos(az) * d, Math.sin(el) * d, Math.cos(el) * Math.sin(az) * d));
+    return { pos: P, tgt: a.tgt.clone().lerp(C, kt), fov: lerp(a.fov, FOV, k), ap: lerp(a.ap, 0.0004, k), focus: a.focus.clone().lerp(PC, kt),
+      up: v3(0, 1, 0).lerp(UP, easeIO(clamp((ke - 0.35) / 0.65))).normalize() };
   }
+  if (t < c.color) return s2(t);
   // 3. Kenan sits down with a coffee (v08): a medium shot, the clock (13:05) above him
   if (t >= c.sit && t < c.sitEnd) {
-    const u = easeIO((t - c.sit) / (c.sitEnd - c.sit));
-    return { pos: v3(lerp(0.1, 0.03, u), 1.8, lerp(CZ + 1.95, CZ + 1.8, u)), tgt: v3(-0.24, 1.84, CZ - 0.5), fov: 54,   /* v3: from a little ABOVE his eye line + a touch to his left: the buzz cut reads as hair on top (from below/level it read as a cap edge) */ ap: 0.0008, focus: v3(0, 1.4, CZ - 0.05) };
+    const u = 1 - Math.pow(1 - clamp((t - c.sit) / (c.sitEnd - c.sit)), 3);   // v14: arrives MOVING (we just flew through the phone), then settles
+    return { pos: v3(lerp(0.14, 0.03, u), lerp(1.86, 1.8, u), lerp(CZ + 2.45, CZ + 1.8, u)), tgt: v3(-0.24, 1.84, CZ - 0.5), fov: 54,   /* v3: from a little ABOVE his eye line + a touch to his left: the buzz cut reads as hair on top (from below/level it read as a cap edge) */ ap: 0.0008, focus: v3(0, 1.4, CZ - 0.05) };
   }
   // behind the phones (blurred in film.js): the shop at midday, a slow drift
   const u = easeIO(clamp((t - c.color) / Math.max(0.1, DUR - c.color)));
@@ -1130,6 +1156,7 @@ const LIGHTS = []; SHOP.traverse((o) => { if (o.isLight && o !== sunL && o !== w
 const STAND = KEN.children.slice(0, 6);   // the standing legs + shoes (the first 6 meshes; hidden while he sits)
 
 /* ================= one frame ================= */
+const _UP0 = new THREE.Vector3(0, 1, 0);
 function renderAt(tIn) {
   const t = clamp(tIn, 0, DUR - 1 / 60);
   const S = window.__camOverride ? Object.assign({ ap: 0.0006, fov: 40 }, window.__camOverride, { pos: v3(...window.__camOverride.pos), tgt: v3(...window.__camOverride.tgt), focus: v3(...(window.__camOverride.focus || window.__camOverride.tgt)) }) : shot(t);
@@ -1198,7 +1225,7 @@ function renderAt(tIn) {
     faceSet(H, C.lid, 0, C.mouth, C.smile, 0, -0.6 * C.down);
   }
   // camera + depth of field
-  camera.position.copy(S.pos); camera.fov = S.fov; camera.updateProjectionMatrix(); camera.lookAt(S.tgt);
+  camera.position.copy(S.pos); camera.fov = S.fov; camera.updateProjectionMatrix(); camera.up.copy(S.up || _UP0); camera.lookAt(S.tgt);
   camera.rotation.z += 0.003 * Math.sin(wt * 0.8); camera.position.y += 0.002 * Math.sin(wt * 1.2);
   bokeh.uniforms.focus.value = camera.position.distanceTo(S.focus); bokeh.uniforms.aperture.value = S.ap; bokeh.uniforms.maxblur.value = S.blur || 0.012;
   gtao.enabled = !(window.__camOverride && window.__camOverride.noao);

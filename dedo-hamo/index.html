@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo Dedo Hamo</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans + Inter, local; the latin-ext files carry č ć š ž đ */
+      /* Plus Jakarta Sans + Inter, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Geist"; font-weight: 300 800; src: url(assets/fonts/geist-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Geist"; font-weight: 300 800; src: url(assets/fonts/geist-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07090b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #07090b;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+      .scn { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+      /* ---- the 3D world (lib/shop3d.js renders #gl from the clock) ---- */
+      #glwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+      #overlay { position: absolute; inset: 0; pointer-events: none; }
+
+      /* ---- the turn: the one headline over the grey freeze; the logo + "Chairo" ---- */
+      #turnbrand { position: absolute; left: 0; right: 0; top: 590px; z-index: 45; text-align: center; color: #F2EFE6; pointer-events: none; transform-origin: 540px 200px; }
+      #mb-logo { display: block; margin: 0 auto; width: 290px; height: 259px; overflow: visible; filter: drop-shadow(0 8px 30px rgba(0,0,0,.5)); }
+      #mb-word { font-weight: 800; font-size: 168px; letter-spacing: -7px; line-height: 1; margin-top: 26px; opacity: 0; text-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
+      /* v4: the ONE allowed pill — the yellow "Besplatno" label under the wordmark */
+      #mb-free { display: inline-block; margin-top: 34px; padding: 12px 30px 14px; border-radius: 999px; background: #F5C542; color: #141414; font-weight: 800; font-size: 42px; letter-spacing: -1px; line-height: 1; opacity: 0; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+      /* ---- the app phones (centred, big; the shop blurred behind) ---- */
+      #sc-app { visibility: hidden; }
+      .holder { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 540px 960px; }
+      .hrig { position: absolute; left: 540px; top: 960px; width: 0; height: 0; transform-style: preserve-3d; }
+      .hshadow { position: absolute; left: -180px; top: -400px; width: 360px; height: 800px; border-radius: 70px; background: rgba(0,0,0,.5); filter: blur(40px); transform: translate(20px, 50px); }
+      .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
+      .lay { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+      .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      .sweep { position: absolute; top: -12px; bottom: -12px; left: 0; z-index: -1; opacity: 0; pointer-events: none; transform: skewX(-18deg);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, var(--wo, 0.5)) 38%, rgba(255, 255, 255, var(--wo, 0.5)) 62%, rgba(255, 255, 255, 0)); }
+
+      /* the app's own dark look (dizajn.html salon side): #141414 → #0b0b0b, cream text, glass cards */
+      .dk { position: absolute; inset: 0; background: linear-gradient(180deg, #141414, #0b0b0b); color: #F2EFE6; font-family: "Inter", system-ui, sans-serif; }
+      .dk .scr { position: absolute; inset: 0; padding: 58px 18px 104px; display: flex; flex-direction: column; gap: 14px; }
+      .glass { background: rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.08); border-radius: 24px; }
+      .rw { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+      .rw + .rw { border-top: 1px solid rgba(255,255,255,.08); }
+      .rw .tm { width: 46px; font-size: 14px; font-weight: 700; font-feature-settings: "tnum"; }
+      .rw .av { width: 36px; height: 36px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #141414; }
+      .rw .nm { flex: 1; min-width: 0; } .rw .nm b { display: block; font-size: 15px; font-weight: 600; } .rw .nm span { font-size: 12px; opacity: .6; }
+      .rw .pr { font-size: 14px; font-weight: 600; opacity: .85; font-feature-settings: "tnum"; }
+      .pill { padding: 5px 10px; border-radius: 999px; background: #F2EFE6; color: #141414; font-size: 12px; font-weight: 700; }
+      .btn { height: 50px; border-radius: 25px; background: #F2EFE6; color: #141414; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+      .btn.dim { background: rgba(255,255,255,.1); color: #F2EFE6; }
+      /* the lock screen (generic, dark) + the real push "Novi termin" */
+      .lock { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 20%, #2a2f38 0%, #15171c 55%, #0b0c0f 100%); color: #fff; font-family: "Inter", system-ui, sans-serif; }
+      .lock .ld { position: absolute; left: 0; right: 0; top: 92px; text-align: center; font-size: 19px; font-weight: 600; opacity: .85; }
+      .lock .lt { position: absolute; left: 0; right: 0; top: 112px; text-align: center; font-family: "Plus Jakarta Sans", sans-serif; font-size: 96px; font-weight: 700; letter-spacing: -3px; }
+      .pn { position: absolute; left: 10px; right: 10px; top: 0; height: 80px; border-radius: 22px; background: rgba(60, 62, 68, .78); box-shadow: 0 6px 20px rgba(0,0,0,.3);
+        display: flex; align-items: center; gap: 11px; padding: 0 14px; opacity: 0; }
+      .pn .ic { width: 40px; height: 40px; border-radius: 10px; background: #141414; flex: none; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+      .pn .b { flex: 1; min-width: 0; } .pn .h { display: flex; justify-content: space-between; font-size: 16px; } .pn .h b { font-weight: 700; } .pn .h span { opacity: .6; font-size: 13px; }
+      .pn .m { font-size: 15.5px; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      /* ---- v11 polish: the time-of-day grade over the blurred shop, drifting light behind the phones, the turn burst, the pen ---- */
+      #grade { position: absolute; inset: 0; pointer-events: none; }
+      #fx { position: absolute; inset: 0; pointer-events: none; visibility: hidden; }
+      #halo { position: absolute; left: 90px; top: 410px; width: 900px; height: 1000px; border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(242, 239, 230, .26), rgba(242, 239, 230, .08) 55%, rgba(242, 239, 230, 0) 100%); }
+      .pt { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle, rgba(255, 246, 225, .95) 0%, rgba(255, 240, 210, .4) 40%, rgba(255, 240, 210, 0) 70%); }
+      #burst { position: absolute; left: 540px; top: 720px; width: 0; height: 0; z-index: 44; pointer-events: none; }
+      #burst .fl { position: absolute; left: -650px; top: -650px; width: 1300px; height: 1300px; border-radius: 50%; opacity: 0;
+        background: radial-gradient(closest-side, rgba(255, 248, 230, .85), rgba(255, 240, 210, .25) 45%, rgba(255, 240, 210, 0) 100%); }
+      #burst .rg { position: absolute; left: -170px; top: -170px; width: 340px; height: 340px; border-radius: 50%; border: 5px solid rgba(242, 239, 230, .9); opacity: 0; }
+      #burst .sp { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #F5C542; opacity: 0; box-shadow: 0 0 14px rgba(245, 197, 66, .8); }
+      #burst .sp.c { background: #F2EFE6; box-shadow: 0 0 14px rgba(242, 239, 230, .8); }
+      .gsw { position: absolute; top: -15%; left: 0; width: 150px; height: 130%; z-index: 44; pointer-events: none; opacity: 0;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .2) 45%, rgba(255, 255, 255, .28) 50%, rgba(255, 255, 255, .2) 55%, rgba(255, 255, 255, 0)); transform: skewX(-18deg); }
+
+      /* ---- dedo-hamo: the hook = a TikTok-style "reply to comment" sticker (white card, a tiny avatar, the comment in bold) ---- */
+      #sticker { position: absolute; left: 130px; top: 730px; width: 820px; z-index: 50; transform-origin: 400px 170px; pointer-events: none; }
+      #sticker .si { background: #fff; border-radius: 32px; padding: 30px 40px 38px; box-shadow: 0 26px 70px rgba(0,0,0,.5), 0 4px 14px rgba(0,0,0,.25); }
+      #sticker .st { display: flex; align-items: center; gap: 14px; font-family: "Inter", sans-serif; font-weight: 500; font-size: 31px; color: #8A8F98; white-space: nowrap; }
+      #sticker .st b { color: #5d626b; font-weight: 600; }
+      #sticker .sa { width: 40px; height: 40px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #e2bf96, #8c6a4c); box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+      #sticker .sx { margin-top: 16px; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 54px; line-height: 1.18; letter-spacing: -1.2px; color: #15171b; }
+      #sticker .sk { position: absolute; left: 70px; bottom: -20px; width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 22px solid #fff; }
+      /* ---- the chat on Dedo's phone: the link preview card inside Kenan's bubble ---- */
+      .mz-bout { position: absolute; right: 14px; max-width: 270px; padding: 10px 14px; border-radius: 20px 20px 6px 20px; background: #1F2328; color: #fff; font-size: 16px; line-height: 1.35; }
+      .lk { margin: 9px -8px -4px; border-radius: 14px; overflow: hidden; background: #141414; color: #F2EFE6; }
+      .lk .lkh { height: 92px; display: flex; align-items: center; justify-content: center; background: radial-gradient(90% 120% at 50% 0%, #2b2b2b, #141414); }
+      .lk .lkb { padding: 9px 12px 11px; } .lk .lkt { font-size: 15px; font-weight: 700; line-height: 1.25; } .lk .lku { font-size: 13px; opacity: .6; margin-top: 2px; }
+      /* ---- the web booking page (bsaas-landing AuthCard + booking steps, Geist): boxes placed absolutely from film.js ---- */
+      .wb { position: absolute; inset: 0; background: linear-gradient(180deg, #141414, #0b0b0b); overflow: hidden; font-family: "Geist", "Inter", system-ui, sans-serif; color: #F2EFE6; }
+      .wb .wm { position: absolute; left: 0; right: 0; top: 112px; height: 32px; display: flex; justify-content: center; align-items: center; gap: 2px; font-size: 24px; line-height: 32px; font-weight: 800; letter-spacing: -0.04em; }
+      .wb .wm i { width: 7.2px; height: 7.2px; margin-top: 8px; border-radius: 50%; background: currentColor; }
+      .wb .cd { position: absolute; left: 16px; width: 358px; top: 166px; height: 900px; border-radius: 28px; background-color: #181818;
+        background-image: radial-gradient(70% 120% at 50% 0%, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02) 60%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+      .wb .ab { position: absolute; white-space: nowrap; }
+      .wb .sn { font-size: 14px; line-height: 20px; font-weight: 700; color: rgba(242, 239, 230, 0.65); }
+      .wb .trk { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.10); overflow: hidden; }
+      .wb .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: #F2EFE6; }
+      .wb .h1 { font-size: 28px; line-height: 30.8px; font-weight: 700; letter-spacing: -0.03em; white-space: normal; }
+      .wb .bd { font-size: 16px; line-height: 24px; color: rgba(242, 239, 230, 0.65); white-space: normal; }
+      .wb .row { border-radius: 16px; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; gap: 16px; padding: 0 16px; }
+      .wb .avt { width: 48px; height: 48px; flex: none; border-radius: 50%; background: rgba(255, 255, 255, 0.10); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+      .wb .b16 { font-size: 16px; line-height: 24px; font-weight: 700; }
+      .wb .s14 { font-size: 14px; line-height: 20px; color: rgba(242, 239, 230, 0.6); }
+      .wb .day { border-radius: 16px; background: rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .wb .day .wd { font-size: 12px; line-height: 16px; opacity: 0.7; } .wb .day .dn { font-size: 18px; line-height: 28px; font-weight: 700; }
+      .wb .on { background: #F2EFE6; color: #141414; }
+      .wb .slot { border-radius: 12px; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .wb .circ { width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; }
+      .wb .sum { border-radius: 16px; background: rgba(255, 255, 255, 0.08); }
+      .wb .lbl { font-size: 14px; line-height: 20px; color: rgba(242, 239, 230, 0.65); }
+      .wb .inp { height: 46px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); display: flex; align-items: center; padding: 0 14px; font-size: 16px; overflow: hidden; }
+      .wb .cbx { width: 44px; height: 56px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; }
+      .wb .wbtn { height: 50px; border-radius: 25px; background: #F2EFE6; color: #141414; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; }
+      /* the browser chrome: a thin bar under the status bar (a lock + the URL), a load line */
+      .brw { position: absolute; left: 0; right: 0; top: 0; height: 100px; z-index: 30; background: #1b1b1d; box-shadow: 0 0.5px 0 rgba(255,255,255,.12); font-family: "Inter", sans-serif; }
+      .brw .bu { position: absolute; left: 50px; right: 50px; top: 58px; height: 34px; border-radius: 17px; background: rgba(255,255,255,.1); color: #F2EFE6; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 15px; font-weight: 500; }
+      .brw .bl { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #F2EFE6; transform-origin: 0 50%; }
+      /* ---- the end: a TikTok-style comment field under the logo; the answer types in ---- */
+      #cmt { position: absolute; left: 150px; top: 1140px; width: 780px; height: 104px; border-radius: 52px; background: #262628; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.1), 0 20px 50px rgba(0,0,0,.45);
+        display: flex; align-items: center; gap: 22px; padding: 0 22px 0 22px; opacity: 0; font-family: "Inter", sans-serif; }
+      #cmt .ca { width: 64px; height: 64px; border-radius: 50%; flex: none; background: linear-gradient(135deg, #9FC2B8, #4f7d70); }
+      #cmt .ct { flex: 1; position: relative; height: 60px; font-size: 42px; line-height: 60px; font-weight: 600; color: #F2EFE6; white-space: nowrap; }
+      #cmt .cp { position: absolute; left: 0; top: 0; color: rgba(242,239,230,.45); font-weight: 500; }
+      #cmt .cc { display: inline-block; width: 3px; height: 46px; margin-left: 3px; vertical-align: -8px; background: #F2EFE6; border-radius: 2px; }
+      #cmt .cs { width: 68px; height: 68px; border-radius: 50%; flex: none; background: #F2EFE6; display: flex; align-items: center; justify-content: center; opacity: .25; }
+      /* ---- the CTA end card: the film card flies to a barber; the logo draws ---- */
+      #sc-end { z-index: 60; background: transparent; color: #F2EFE6; visibility: hidden; }   /* v5: the CTA phone stands over the blurred shop */
+      #e-bg { position: absolute; inset: 0; opacity: 0; background: radial-gradient(120% 80% at 50% 42%, #1c1c1c 0%, #141414 55%, #0b0b0b 100%); }   /* only under the end logo */
+      /* v2: the CTA = a generic messenger on a phone (neutral light UI: white, ink, soft grey; no brand look) */
+      #share { position: absolute; inset: 0; }
+      .mz { position: absolute; inset: 0; background: #fff; color: #111418; font-family: "Inter", system-ui, sans-serif; }
+      .mz-ttl { position: absolute; left: 20px; top: 62px; font-size: 32px; font-weight: 700; letter-spacing: -.8px; }
+      .mz-srch { position: absolute; left: 16px; right: 16px; top: 112px; height: 38px; border-radius: 12px; background: #F1F2F4; color: #8B9099; font-size: 16px; display: flex; align-items: center; padding: 0 14px; }
+      .mz-row { position: absolute; left: 0; right: 0; height: 76px; display: flex; align-items: center; gap: 13px; padding: 0 18px; }
+      .mz-av { width: 52px; height: 52px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 21px; color: #141414; }
+      .mz-bd { flex: 1; min-width: 0; border-bottom: 1px solid #EEF0F2; height: 76px; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+      .mz-l1 { display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; } .mz-l1 span { font-size: 13px; font-weight: 500; color: #8B9099; }
+      .mz-l2 { font-size: 15px; color: #6B7079; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mz-hd { position: absolute; left: 0; right: 0; top: 50px; height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #EEF0F2; }
+      .mz-hd .mz-av { width: 40px; height: 40px; font-size: 17px; } .mz-hd b { font-size: 17px; font-weight: 600; }
+      .mz-bin { position: absolute; left: 14px; max-width: 270px; padding: 10px 14px; border-radius: 20px 20px 20px 6px; background: #F1F2F4; font-size: 16px; line-height: 1.35; }
+      .mz-tmx { position: absolute; left: 0; right: 0; text-align: center; font-size: 12px; color: #8B9099; }
+      .mz-vb { position: absolute; right: 14px; width: 190px; padding: 5px; border-radius: 22px 22px 6px 22px; background: #141414; }
+      .mz-th { position: relative; width: 180px; height: 320px; border-radius: 17px; overflow: hidden; background: #2a2a2a center/cover no-repeat url(assets/thumb.jpg); }
+      .mz-pl { position: absolute; left: 62px; top: 132px; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.9); display: flex; align-items: center; justify-content: center; }
+      .mz-du { position: absolute; left: 10px; bottom: 9px; padding: 2px 7px; border-radius: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; font-weight: 600; }
+      .mz-st { position: absolute; right: 18px; font-size: 12px; color: #8B9099; display: flex; gap: 4px; align-items: center; }
+      .mz-cmp { position: absolute; left: 10px; right: 10px; bottom: 34px; display: flex; align-items: center; gap: 8px; }
+      .mz-plus { width: 40px; height: 40px; border-radius: 50%; background: #F1F2F4; flex: none; display: flex; align-items: center; justify-content: center; }
+      .mz-box { flex: 1; height: 44px; border-radius: 22px; background: #F1F2F4; display: flex; align-items: center; padding: 0 16px; }   /* v5: always ONE line */
+      /* v5: the pending attachment = a small chip ABOVE the input bar (not inside the field) */
+      .mz-tray { position: absolute; left: 0; right: 0; bottom: 88px; height: 86px; border-top: 1px solid #EEF0F2; background: #fff; }
+      .mz-att { position: absolute; left: 14px; top: 10px; width: 66px; height: 66px; border-radius: 14px; overflow: hidden; background: #2a2a2a 50% 30%/cover no-repeat url(assets/thumb.jpg); box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+      .mz-att .mz-pl2 { position: absolute; left: 21px; top: 17px; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.92); display: flex; align-items: center; justify-content: center; }
+      .mz-att .mz-du2 { position: absolute; left: 4px; bottom: 4px; padding: 1px 5px; border-radius: 6px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; font-weight: 600; }
+      .mz-ph { color: #8B9099; font-size: 16px; }
+      .mz-snd { width: 44px; height: 44px; border-radius: 50%; background: #141414; flex: none; display: flex; align-items: center; justify-content: center; }
+      #e-logo { position: absolute; left: 430px; top: 690px; width: 220px; height: 196px; overflow: visible; }
+      #e-word { position: absolute; left: 0; right: 0; top: 930px; text-align: center; opacity: 0; white-space: nowrap; font-weight: 800; font-size: 150px; letter-spacing: -6px; line-height: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.346" data-width="1080" data-height="1920">
+      <div id="cam" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
+      <div id="stage">
+        <div id="glwrap"><canvas id="gl" width="1080" height="1920" data-layout-allow-overflow></canvas></div>
+        <div id="grade" data-layout-ignore><div id="g-morn"></div><div id="g-beam"></div></div>
+        <div id="fx" data-layout-ignore><div id="halo"></div></div>
+        <section class="scn" id="sc-app">
+          <div class="holder"><div class="hrig" id="rigA"><div class="hshadow"></div><div id="phA"></div></div><div class="hrig" id="rigB"><div class="hshadow"></div><div id="phB"></div></div></div>
+        </section>
+      </div>
+      <div id="sticker"><div class="si"><div class="st"><span class="sa"></span><span id="st-l"></span></div><div class="sx" id="st-x"></div></div><i class="sk"></i></div>
+      <div id="burst" data-layout-ignore><div class="fl"></div><div class="rg"></div></div>
+      <div id="turnbrand"><svg id="mb-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><div id="mb-word"></div><div id="mb-free">Besplatno</div></div>
+
+      <section class="scn" id="sc-end">
+        <div id="e-bg"></div>
+        <div id="share" data-layout-ignore><div class="holder"><div class="hrig" id="rigC"><div class="hshadow"></div><div id="phC"></div></div></div></div>
+        <svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+            <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+            <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" />
+        </svg>
+        <div id="e-word"></div>
+        <div id="cmt"><span class="ca"></span><div class="ct"><span class="cp" id="cm-ph"></span><span id="cm-tx"></span><span class="cc" id="cm-c"></span></div><span class="cs" id="cm-s"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+      </section>
+      </div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="37.346" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/film.js"></script>
+    <script>
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.world = new Promise((resolve) => { window.__worldReady = resolve; });
+    </script>
+    <script type="importmap">
+      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/" } }
+    </script>
+    <script type="module" src="lib/shop3d.js"></script>
+  </body>
+</html>
