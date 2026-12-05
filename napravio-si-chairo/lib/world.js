@@ -83,11 +83,14 @@
   }
   // a barber cape laid over a seated client, same box as the person. v4: the v1 cape again (owner: "make it the same as version
   // one"; v3's collar + shoulders read like a shirt): one clean off-white drape flaring down past the seat, the same soft
-  // band and hair bits. Only its top moved up from the chest (v1 y 228) to the base of the neck, since the client now sits taller.
+  // band. Only its top moved up from the chest (v1 y 228) to the base of the neck, since the client now sits taller.
+  // v5 (owner: "remove the black lines from the cape, they look dirty"): no outline stroke and no dark hair bits; the shape
+  // and colour stay, and the drape gets its definition from two soft folds in a slightly darker off-white (no dark lines).
   const cape = (id) => `<div class="person cape" id="${id}" style="width:160px;height:440px"><svg width="160" height="440" viewBox="0 0 160 440" overflow="visible">
-    <path d="M60 184 Q80 192 100 184 L150 392 Q80 404 10 392Z" fill="#F7F7F3" stroke="#dcdcd4" stroke-width="2"/>
-    <path d="M58 182 Q80 196 102 182 L100 192 Q80 204 60 192Z" fill="#E8E8E0"/>
-    <g fill="#2a2a2a">${[[50, 300], [72, 280], [96, 312], [118, 290], [62, 340], [88, 356], [110, 338], [40, 362], [128, 360], [80, 318]].map(([x, y], i) => `<rect x="${x}" y="${y}" width="3" height="${8 + (i % 3) * 3}" rx="1.5" transform="rotate(${(i * 37) % 70 - 35} ${x} ${y})"/>`).join("")}</g></svg></div>`;
+    <path d="M60 184 Q80 192 100 184 L150 392 Q80 404 10 392Z" fill="#F7F7F3"/>
+    <path d="M66 200 Q58 300 40 394 Q52 397 62 398 Q70 300 72 202Z" fill="#ECECE5"/>
+    <path d="M94 202 Q102 300 120 397 Q110 398 100 399 Q92 300 88 202Z" fill="#ECECE5"/>
+    <path d="M58 182 Q80 196 102 182 L100 192 Q80 204 60 192Z" fill="#E8E8E0"/></svg></div>`;
 
   /* ---------------- scenery ---------------- */
   const cloud = (x, y, s) => box("", x, y, 220 * s, 100 * s, svg(220 * s, 100 * s, "0 0 220 100", `<path d="M20 80 Q0 80 6 62 Q14 44 40 50 Q44 18 80 20 Q100 -4 132 14 Q160 6 168 36 Q200 34 206 58 Q214 80 190 80Z" fill="#fff"/><path d="M20 80 Q60 92 190 80 Q200 86 186 90 L28 90 Q14 88 20 80Z" fill="#D8E6EE"/>`), 2);

@@ -181,3 +181,150 @@ after "Čestitam,").
 **Weakest shot:** the phone section's screen text is now real size, so at 379 px wide the small labels (chips, "Kenan · fade · 15 KM",
 the push body) are ≈ 13 px on a 1080 frame: correct proportions but only readable full screen; the 17:00, Ćao Mirza and the
 push title carry the beat. Still from v3: the line 8 fly-off rows cross each other for a few frames.
+
+## Round 5 · 2026-12-05 · renders/v5.mp4 (Telegram copy: renders/v5-tg.mp4)
+
+**Your notes (verbatim):**
+1. Cape: "remove the black lines from the cape on the client, they look dirty."
+2. Opening: "from the reference video look at the first frames, see how the elements appear with bounce, elastic easing. I want it like that, the same. It must drop then bounce or whatever it does in the ref video. Go frame by frame if needed and copy those first few seconds when the shop appears."
+3. Gaps: "there is a delay between 'Svakog ću upisati u svesku' and the next words. They need to be right after each other, no waiting, like we do in the whole video. Fully dynamic, no stopping."
+
+**Changed:**
+1. **Cape** (`lib/world.js cape`): the `#dcdcd4` outline stroke and all ten dark hair bits are gone. Same shape and off-white
+   `#F7F7F3`; definition now comes from two soft folds in `#ECECE5` and the existing neck band. Applies to every chair shot
+   (c1, the sage client, Mirza); checked close up at 3.0 s and 28.0 s.
+2. **Opening, measured from the reference frame by frame** (frames 0–60 extracted at full size; the camera taken out first by
+   tracking the facade's floor corners, then each element fitted per frame for y, scale x and scale y with a masked template).
+   What the reference does, and what v5 now plays frame-exact (`lib/film.js §1`, per-frame keyframes; times are cues in
+   `config.cues`, `F(n)` = reference frame n):
+
+   | element | reference, per frame (f = 1/30 s) | curve |
+   |---|---|---|
+   | facade | scaleY from the floor: f0 0 · f1 .36 · f2 .77 · f3 1.00 · f4 1.11 · f5 1.11 · f6 1.07 · f7 1.02 · f8 .99 · f9 1 | grow-up with 11 % overshoot, settles in 0.3 s (back.out-like, slightly faster tail) |
+   | cornice | hangs high (−210 px) f0–f6 · f7 −155 · f8 −46 · f9 −38 · f10 −49 · f11 −2 · f12 −10 · f13–15 +2 · f17 0 | fast drop, catches ~40 px above for two frames, lands, one 8 px bounce |
+   | sign | appears mid-air f11 at −294 · f12 −230 · f13 −110 · f14 −22 · f15 −71 · f16 −66 · f17 −6 · f18 −18 · f19 −1 · f20 +1 · f21 0 | bounce.out: lands f14, bounces 25 % of the drop (≈ 72 px), lands f17, bounces 6 % (18 px), settles f20 (0.28 s); no squash |
+   | lamps | scaleY from the top: f11 0 · .5 · .82 · 1.04 · 1.17 · 1.10 · 1.02 · .95 · .94 · f20 1 (scaleX peaks at 1.06) | cord unrolls with a 17 % stretch, springs back under 1, settles; light cones fade in f13–f15 |
+   | prices | scale (centre): f13 0 · .3 · .85 · 1.07 · 1.12 · 1.06 · 1.01 · .99 · f21 1 | elastic pop |
+   | clock | f14 0 · .15 · .81 · 1.06 · 1.11 · 1.07 · 1.01 · f21 1 | elastic pop |
+   | mirror + shelf | scale from the shelf: f15 0 · .25 · .73 · 1.02 · 1.10 · 1.05 · f21 1 | elastic pop |
+   | pole | f17 0 · .65 · 1.0 · 1.04 · f21 1 | pop |
+   | chair | scale from its foot: f16 0 · .05 · .66 · .93 · 1.02 · f21 1 | pop, smaller overshoot |
+   | plant | from its pot: f18 0 · .67 · .97 · .99 · f22 1 | pop |
+   | barber | appears mid-air f20 at −244 · −198 · −100 · −21 · −60 · −46 · −8 · −9 · −1 · f29 0 | same bounce.out shape as the sign (lands f23, bounces 60 px, lands f26) |
+   | bottom bar | from f16: fades in over 4 frames while rising 90 px; overshoots 12 px up f24–f26, settles f30; shop icon lights f21 | back.out-like rise |
+   | camera, build | the shop layer zooms ×1.222 about its floor line f5 → f25 (f10 1.024 · f15 1.103 · f20 1.185 · f25 1.222) | slow ease-in-out zoom WHILE it builds (v4 had none) |
+   | camera, push | starts f31 (1.03 s), 14 frames (0.47 s); progress f33 .035 · f35 .17 · f37 .52 · f39 .76 · f41 .90 · f43 .98 · f45 1 | fast-in, long decelerating out; v5 uses this measured progress as the ease (v4: 0.90 s start, 0.38 s power3.inOut) |
+
+   (px = reference px at its built framing; × 2.8 = our world px.) The v4 drops (a linear fall + one 30–40 px hop), the
+   back.out(2.2) pops, Kenan's squash (the reference has none) and the instant bar slide are gone.
+   **Check, measured the same way on both videos** (screen space, 720 px wide): sign y within 8 px at f11, ≤ 3 px from f13;
+   barber within 6 px; clock scale within 0.02 from f16. Table + curve: scratchpad `v5/curves.txt`.
+3. **No gaps** (`tools/build.mjs squeeze`, `config.squeeze`): every line is trimmed to its real signal (−40 dBFS, 0.02 s head,
+   0.05 s tail) and follows the previous one 0.05 s later; no reference-slot `at:` left (v01–v06 had them). Pauses inside a
+   line over 0.15 s are cut down to 0.13 s, in the silence only, 6 ms fades at the seam: "svi tu." 0.81 → 0.13 s,
+   "Čestitam," 0.19 → 0.13 s, "kauč," 0.17 → 0.13 s. The picture follows by itself (every cue is a word); captions take the
+   new letter times. Film **37.70 → 33.51 s**. Local Whisper heard every word of the voice stem in order.
+
+**Measured:** `npm run check` 0 errors (57 warnings: one-word captions under the reading floor, as before). −14.1 LUFS, true
+peak −1.4 dBFS (v5.mp4 and v5-tg.mp4). Speech region 0.06–29.57 s: **longest silence between words 0.15 s** (voice stem,
+−30 dBFS; 0.11 s at −40). Whole render scanned every 0.5 s (scratchpad `v5/scan_00.jpg`, `scan_01.jpg`) + frame-diff on
+all 1006 frames: no empty frames, no 1-frame flashes (largest diffs = the whips at 18.2 and 19.6 s). Sheets: reference |
+v5 for every frame 0–2.0 s, cropped to the shop: scratchpad `v5/sheet-ref-vs-v5-00-19.jpg`, `-20-39.jpg`, `-40-59.jpg`,
+`-60-60.jpg`.
+
+**Not verified:** sound is measured, not heard (the cut pauses, the tighter line joins). The reference's landing dust puffs
+under the barber were not copied (not in the notes). Our background zooms with the shop (the reference's sky/buildings move
+a little less: 1.16 vs 1.22, a parallax layer).
+
+**Weakest shot:** "Pa si rekao:" (11.9–12.4 s): after the push the empty couch holds ~0.5 s before the notebook pops on
+"Svakog" (Kenan keeps cutting, nothing else moves). Still from earlier rounds: the line 8 fly-off rows cross for a few frames;
+the bar passes behind the "Svako" caption on its way up (19.5 s).
+
+## Round 6 · 2026-12-05 · renders/v6.mp4 (Telegram copy: renders/v6-tg.mp4)
+
+**Your notes:** "fully dynamic, no stopping": (1) the dead hold on "Pa si rekao:" (11.9–12.4 s), where the empty couch held
+~0.5 s before the notebook popped on "Svakog"; (2) find any other stretch over ~0.3 s where only idle motion plays during
+speech, or where a beat waits for its word, and fix the clear ones; (3) the bar passes behind the "Svako" caption (~19.5 s).
+
+**Changed** (all times through `config.cues`; voice and music stems are byte-identical to v5, only the sfx follow the moved cues):
+1. **Notebook:** `book` = "rekao" − 0.05 (11.61 s, was 12.07): it pops while the push-in lands (push 11.42–11.87). `write` =
+   "Svakog" (12.12 s, was "upisati" 12.61): the four names write in across "Svakog ću upisati u svesku" (0.33 s each, was 0.21),
+   and `back` = "Svakog" − 0.15, so each client still walks in as his name is written (last one seated at 13.61 s, the line ends 13.61 s).
+   From 11.4 to 13.6 s something is always moving besides Kenan.
+2. **Other holds found and fixed** (v5 times):
+   - 7.6–8.15 s "i kauč se": the couch had landed and the crowd stood waiting for "napunio". `fill` = "i kauč" (7.77 s) and
+     `fillStep` 0.2 s: they sit one after another through "i kauč se napunio" (last seated 8.65 s; pull5 8.83 s).
+   - 13.73–14.07 s "Ali opet su": all seated, nothing moved until the notebook stepped back 0.2 s before the "?". New cue
+     `nbBack` = start of v07: the notebook now eases back from "Ali" until the "?" pops on "svi".
+   - 18.43–19.46 s "Sad čekaju kod kuće": after the whip home only Mirza's head sway. New cue `drift9`: a slow push-in on
+     Mirza (camera shot `Hd`, ×1.07) from the whip's landing to the next whip.
+   - 20.97–21.99 s "Aplikacija zna koliko": the phone sat still until the countdown started on "koliko". `tick0` = start of
+     v11 − 0.1: the "još N min" pill and the status clock step from 21.18 s, every 0.35 s, to the lock screen.
+   - 24.84–25.69 s "Termin uskoro": the push had landed and everything waited for the line to end. `go` = "uskoro" − 0.12
+     (25.17 s, was 25.74): the phone drops and Mirza gets up as the push is read; he still reaches the chair at 26.67 s (the
+     walk is 1.35 s instead of 0.77). Side effect: his head sway ends at 24.39 s (it is tied to `go`).
+   - 27.0–28.0 s and 28.6–29.06 s ("stolicu" tail, "Čestitam", "si napravio"): the pull-back waited for "upravo", then the
+     wide shot held for the sign. `out14` = end of v13 (27.54 s) and the pull now runs in one move until the sign turns (29.06 s).
+3. **Bar vs caption:** the bar no longer slides through the caption band (screen y 447–587). At `barUp` it drops out at the
+   bottom (0.16 s) and comes down from above the frame into its top slot (0.26 s, power3.out, no overshoot; bar lowest edge
+   356 px), done before the phone rises (19.93 s). The same route in reverse at `barDown` (v5 also crossed "sjedne" there).
+
+**Measured:** `npm run check` 0 errors, 0 warnings. −14.1 LUFS, true peak −1.3 dBFS (v6.mp4) / −1.4 (v6-tg.mp4), 33.51 s as
+before. **v5 → v6 frame diff** (PSNR per frame): changed only at 7.80–8.57, 11.63–14.30, 18.50–19.87, 21.2–23.4 (the tick
+steps), 24.43–26.73, 27.60–28.97 s; everything else ≥ 45 dB, and frames 0–8.3 s bit-identical (the residue elsewhere is
+encoder drift inside GOPs that contain changed frames: edge noise over the whole picture, no content). Whole render scanned every
+0.5 s (scratchpad `v6/scan_v6.jpg`) + frame-diff on all 1006 frames: no empty frames, no one-frame flashes (largest diffs = the
+whips at 18.2 and 19.6 s). Snapshots of every changed moment: scratchpad `v6/snap/contact-sheet-1…4.jpg`.
+
+**Not verified:** sound is measured, not heard (the pencil now starts on "Svakog", the walk whoosh 0.6 s earlier).
+
+**Weakest shot:** 26.9–27.5 s: after Mirza sits ("stolicu") ~0.5 s of only Kenan cutting and the laugh before the pull starts
+with line 14. The banner is now on screen 0.8 s before the phone drops (24.38–25.17 s). Still from earlier rounds: the line 8
+fly-off rows cross for a few frames.
+
+## Round 7 · 2026-12-05 · renders/v7.mp4 (Telegram copy: renders/v7-tg.mp4)
+
+**Your notes:** the final narrator is in: one ElevenLabs v3 take of the whole script (`snimak/tts/full.mp3`, 37.72 s, Scribe
+words in `full.json`; "Chairo" is said "Čero"). Swap the stand-in for it; keep the picture, re-time only.
+
+**Changed:**
+1. **Voice:** `full.mp3` cut into `snimak/tts/v01…v14.mp3` (+ `.json`, word times sliced from `full.json`, offset to the file;
+   `offset` = the cut point in the take), each cut at the quietest 20 ms point between the last word of a line and the first
+   word of the next (every cut sits at −64…−92 dB), 5 ms fades, 320 kbps. Breaths stay with the line they open (v03 "Ali",
+   v14 "Čestitam"); v06 | v07 is cut in the 0.4 s silence after "svesku". `config.voice` = `{ provider: "recording", lines:
+   "snimak/tts/{id}.mp3", oneLevel: true }` (edge line kept commented). The stand-in's per-line `tempo` (v01 1.14, v03 1.05)
+   is removed: the build would have sped the recording up.
+2. **tools/build.mjs:** `config.squeeze` now also runs on recording lines (`fileLine`), same rules as for TTS (trim at −40 dBFS,
+   0.02 s head / 0.05 s tail, pauses over 0.15 s inside a line → 0.13 s, 6 ms fades at the seam); only v12 "stigne. Termin"
+   had one (−0.15 s). Lines follow each other 0.05 s after the trimmed tail. `voice.oneLevel`: one gain for the whole take
+   (measured over all lines) instead of levelling each line on its own, so the take keeps its own dynamics.
+3. **Captions:** unchanged code; still the script text, one word each, quotes and punctuation off, last word green ("Chairo",
+   not Scribe's "Čero"). All 95 caption words land exactly (Δ 0.000 s) on their Scribe word start, matched in order.
+4. **Re-timing fixes** (the take is slower and more spread than the stand-in; film 33.51 → **39.28 s**):
+   - `fillStep` = (pull5 − fill − 0.45) / 3 (0.27 s; v6's 0.2 s is the same formula on the old timing): the couch fills through
+     "i kauč se napunio" instead of sitting full ~0.4 s.
+   - crowd: the first walker sets off at the latest 0.3 s after the chair client sits (the long "eksplodirao" left ~0.35 s).
+   - `push4` = min(start of v04, last crowd arrival + 0.3) and the push runs until just before the couch drops (8.80–9.72 s):
+     v7 first render had 0.5 s of nothing on the tail of "odjednom".
+   - `lock` = at the latest 0.45 s before the banner (28.68 s): the bare lock screen sat still ~0.4 s before "stigne".
+   - `go` = max("uskoro" − 0.12, ban + 1.05): the "Termin uskoro" banner is on screen **1.0 s** before the phone starts down
+     (29.13 → 30.13 s; v6 0.8 s). Mirza gets up at 30.18 s, on "uskoro" (30.11 s); the walk is 1.54 s (v6 1.35).
+   - `out14` = min(end of v13, he sits + 0.5): the pull starts 0.5 s after he sits (32.37 s) and runs until the sign turns (34.88 s).
+   Round 6 moments, re-checked on snapshots: notebook pops on "rekao" (15.07 s, push lands), names write from "Svakog",
+   "?" pops on "svi" (18.16 s), the countdown runs from the start of v11 (25.18 s) to the lock screen, Mirza stands on "uskoro".
+
+**Measured:** `npm run check` 0 errors (warnings of the old kinds: one-word captions under the reading floor, the sign / bar
+outside the platform safe zones, 3 contrast notes). v7.mp4 and v7-tg.mp4: **−14.2 LUFS, true peak −1.2 dBFS**, 39.30 s.
+Voice stem, speech 0.15–35.3 s: **longest silence between words 0.18 s at −30 dBFS** (inside v02 "sjeo, ošišao" / "se, otišao",
+where the take's room tone sits around −40), **0.12 s at −40 dBFS**. Local Whisper (medium) on the final mix: all 95 words, in
+order (it writes "prizerski", "sijeo", "čero"; Scribe had them right). Whole render scanned every 0.5 s (scratchpad
+`v7/scan_01.jpg`, `scan_02.jpg`) + frame-diff on all 1179 frames: no empty frames, no one-frame flashes. Stretches of ≥ 0.3 s
+with no picture change: 25.57 (0.43 s) and 27.57 (0.33 s), the gaps between countdown steps (now 0.42 s apart, v6 0.35), and
+35.13 s on, after the voice (sign turned → end card, as in v6). Snapshots: scratchpad `v7/snap/`, `v7/snap2/`, `v7/snap3/`.
+
+**Not verified:** sound is measured, not heard: the cut points between lines, the one squeezed pause in v12, and whether the
+take's natural pace (slower than the stand-in) still feels "fully dynamic" to you.
+
+**Weakest shot:** the countdown (25.2–28.7 s): the phone steps every 0.42 s with nothing else moving at home; it reads as a
+ticking clock, but it is the stillest stretch of the film now. Still from earlier rounds: the wide end shot shows a light band
+under the road at the bottom of the frame (also in v6), and the line 8 fly-off rows cross for a few frames.

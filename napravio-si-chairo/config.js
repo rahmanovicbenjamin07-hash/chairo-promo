@@ -3,31 +3,42 @@
 
      node tools/build.mjs     → speaks the voice, writes timing.js, mixes assets/audio/mix.wav
 
-   Picture times come from the voice (cues below). Each line keeps the reference line's slot: `at` = the reference
+   Picture times come from the voice (cues below). v5: every line follows the previous one at once (`gap`, no reference
    line's first word (source/reference-words.json) − 0.06 s (the build keeps 0.06 s of air before the first letter);
    a line longer than its slot pushes the next one (never overlaps). `rate` = edge-tts speed for that line. */
 window.Z = {
-  voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+15%" },
+  /* v7 (Round 7): the owner's final narrator, ONE ElevenLabs v3 take of the whole script (snimak/tts/full.mp3 + full.json, Scribe),
+     cut into one file per line in the silences between lines (snimak/tts/v01…v14.mp3 + .json, word times sliced from full.json).
+     Scribe hears "Chairo" as "Čero"; captions still show the script text (say). oneLevel: one gain for the whole take.
+     To go back to the edge-tts stand-in, swap the two lines below. */
+  // voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+15%" },   // ≤ v6: edge-tts stand-in (rate/tempo per line below)
+  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true },
 
   /* the script (readable copy + reference slots + pictures: NARACIJA.md). Captions: ONE word at a time (lib/film.js). */
+  // v7: `rate` only steers the edge stand-in; the stand-in's `tempo` (v01 1.14, v03 1.05) is gone, because the build
+  // would also speed the recording up. Put it back if you swap to edge.
   vo: [
-    { id: "v01", at: 0.04, rate: "+38%", tempo: 1.14, say: "Otvorio si frizerski salon." },
-    { id: "v02", at: 1.28, rate: "+22%", say: "Prvi klijent je došao, sjeo, ošišao se, otišao." },
-    { id: "v03", at: 4.12, rate: "+25%", tempo: 1.05, say: "Ali salon je eksplodirao, i svi su počeli dolaziti odjednom." },
-    { id: "v04", at: 7.22, rate: "+18%", say: "Pa si dodao kauč, i kauč se napunio." },
-    { id: "v05", at: 9.5, rate: "+12%", say: "Sad ljudi čekaju dva sata, smore se i odu." },
-    { id: "v06", at: 12.52, rate: "+20%", say: "Pa si rekao: Svakog ću upisati u svesku." },
+    { id: "v01", gap: 0.04, rate: "+38%", say: "Otvorio si frizerski salon." },
+    { id: "v02", gap: 0.05, rate: "+22%", say: "Prvi klijent je došao, sjeo, ošišao se, otišao." },
+    { id: "v03", gap: 0.05, rate: "+25%", say: "Ali salon je eksplodirao, i svi su počeli dolaziti odjednom." },
+    { id: "v04", gap: 0.05, rate: "+18%", say: "Pa si dodao kauč, i kauč se napunio." },
+    { id: "v05", gap: 0.05, rate: "+12%", say: "Sad ljudi čekaju dva sata, smore se i odu." },
+    { id: "v06", gap: 0.05, rate: "+20%", say: "Pa si rekao: Svakog ću upisati u svesku." },
     // v4 (owner: "less words instead of making it weirdly fast"): from v07 on, shorter lines, all at the voice's base rate (+15 %,
-    // no per-line rate or tempo), laid end to end (gap) instead of waiting for the reference slots
-    { id: "v07", gap: 0.1, say: "Ali opet su svi tu. Sva četvorica u isto vrijeme." },
-    { id: "v08", gap: 0.1, say: "Pa im termin odleti na telefon." },
-    { id: "v09", gap: 0.1, say: "Sad čekaju kod kuće." },
-    { id: "v10", gap: 0.1, say: "Svako ima svoje vrijeme." },
-    { id: "v11", gap: 0.1, say: "Aplikacija zna koliko traje svako šišanje." },
-    { id: "v12", gap: 0.1, say: "Kad se termin približi, stigne: Termin uskoro." },
-    { id: "v13", gap: 0.1, say: "Uđe i sjedne pravo u stolicu." },
-    { id: "v14", gap: 0.1, say: "Čestitam, upravo si napravio Chairo." },
+    // no per-line rate or tempo). v5 (owner: "no waiting… fully dynamic, no stopping"): EVERY line follows the previous one at
+    // once (gap 0.05 s after its trimmed tail; no reference-slot `at`), and pauses inside a line are squeezed (config.squeeze)
+    { id: "v07", gap: 0.05, say: "Ali opet su svi tu. Sva četvorica u isto vrijeme." },
+    { id: "v08", gap: 0.05, say: "Pa im termin odleti na telefon." },
+    { id: "v09", gap: 0.05, say: "Sad čekaju kod kuće." },
+    { id: "v10", gap: 0.05, say: "Svako ima svoje vrijeme." },
+    { id: "v11", gap: 0.05, say: "Aplikacija zna koliko traje svako šišanje." },
+    { id: "v12", gap: 0.05, say: "Kad se termin približi, stigne: Termin uskoro." },
+    { id: "v13", gap: 0.05, say: "Uđe i sjedne pravo u stolicu." },
+    { id: "v14", gap: 0.05, say: "Čestitam, upravo si napravio Chairo." },
   ],
+  /* v5: each line trimmed to its real signal (−40 dBFS, 0.02 s head, 0.05 s tail) and any pause inside a line longer than
+     0.15 s (sentence break / comma: "svi tu.", "Čestitam,") cut down to 0.13 s, in the silence only (tools/build.mjs squeeze) */
+  squeeze: { thr: -40, maxPause: 0.15, keep: 0.13, head: 0.02, tail: 0.05 },
   maxLength: 42,
   endHold: 0,
   endSeconds: 0,
@@ -39,19 +50,23 @@ window.Z = {
   /* cues: every picture/sound moment, from the voice. L.s(id) start · L.e(id) end · L.w(id, "word") that word's start */
   cues: (L) => {
     const c = {};
-    // 1. the shop builds itself on the street (order, motion and timing copied from the reference's frames 0–30 at 30 fps:
-    //    facade grows up 0.03 · cornice drops 0.20 · sign + lamps drop 0.37 · props pop 0.47–0.60 · barber drops 0.67), then the push
+    // 1. the shop builds itself on the street. v5: every time here is a REFERENCE FRAME (30 fps), measured frame by frame from
+    //    source/reference.mp4 (the curves themselves are in lib/film.js §1; table in REVIEW.md round 5): facade grows f0 ·
+    //    camera slow zoom f5–f25 · cornice drops f6 · sign shows mid-air f11 · lamps unroll f11 · props pop f14–f19 · bar f16 ·
+    //    shop icon lights f21 · barber drops f20 · push-in f31–f45
+    const F = (n) => Math.max(0, c.build + (n - 0.02) / 30); // a hair before frame n (cues are rounded to 1 ms; frame n must already show it)
     c.build = 0;
-    c.bFacade = c.build + 0.03;
-    c.bCornice = c.build + 0.2;
-    c.bSign = c.build + 0.37;
-    c.bLamps = c.build + 0.37;
-    c.bProps = c.build + 0.47;
-    c.bKenan = c.build + 0.67;
-    c.signIn = c.bSign + 0.1; // the sign lands (pop)
-    c.barIn = c.signIn + 0.14;
-    c.iconShop = L.w("v01", "salon") + 0.05;
-    c.push1 = L.w("v01", "salon") + 0.08; // reference: the push starts 0.12 s into "shop"
+    c.bFacade = F(0);
+    c.zoomB = F(5);
+    c.bCornice = F(6);
+    c.bSign = F(11);
+    c.bLamps = F(11);
+    c.bProps = F(14);
+    c.bKenan = F(20);
+    c.signIn = F(14); // the sign's first landing (pop)
+    c.barIn = F(16);
+    c.iconShop = F(21);
+    c.push1 = F(31); // the push-in (reference: 1.03 s, 0.47 s long)
     c.chase = 0.16; // the sign's marquee bulbs: one chase step (s), the whole film
     // 2. one client: walks in, sits, cut, leaves
     c.c1walk = L.s("v02") - 0.1;
@@ -63,23 +78,31 @@ window.Z = {
     c.boom = L.w("v03", "eksplodirao");
     c.crowd = [L.w("v03", "svi"), L.w("v03", "su po"), L.w("v03", "počeli"), L.w("v03", "dolaziti"), L.w("v03", "odjednom")];
     // 4. the couch
-    c.push4 = L.s("v04") - 0.02;
+    // v7: the push sets off ~0.3 s after the last of the crowd is in (the take's long "odjednom" left ~0.5 s of standing still)
+    c.push4 = Math.min(L.s("v04") - 0.02, c.crowd[4] + 0.3);
     c.couch = L.w("v04", "kauč");
-    c.fill = L.w("v04", "napunio") - 0.1;
-    // 5. two hours, bored, one leaves
+    // v6: the couch fills on the clause's first word ("i kauč se napunio"), one sitter after another through the clause
+    c.fill = L.w("v04", "i kauč");
+    // v7: spread the four sitters over the clause so the last one lands ~0.2 s before the pull (v6: 0.2 s fixed, which is this
+  // same formula on the stand-in's timing; the take's slower "se napunio" left the couch full and still for ~0.4 s)
     c.pull5 = L.s("v05") - 0.02;
+  c.fillStep = Math.max(0.2, (c.pull5 - c.fill - 0.45) / 3);
+    // 5. two hours, bored, one leaves
     c.wait = L.w("v05", "čekaju");
     c.waitEnd = L.w("v05", "smore");
     c.bored = L.w("v05", "smore");
     c.angry = L.w("v05", "sata"); // one client boils over: red flush, steam, stress hops
     c.leave5 = L.w("v05", "odu") - 0.1; // then everyone leaves, fast
-    c.back = L.w("v06", "upisati") - 0.15; // the four come back in, one as each name is written
+    c.back = L.w("v06", "Svakog") - 0.15; // the four come back in, one as each name is written (v6: from "Svakog")
     // 6. the notebook
     c.push6 = L.s("v06") - 0.02;
-    c.book = L.w("v06", "Svakog") - 0.05;
-    c.write = L.w("v06", "upisati");
+    // v6 (owner: "fully dynamic, no stopping"): the notebook pops on "rekao", while the push-in lands; the names write in
+    // from "Svakog" through "svesku" (v5: pop on "Svakog", writing from "upisati": the empty couch held ~0.5 s)
+    c.book = L.w("v06", "rekao") - 0.05;
+    c.write = L.w("v06", "Svakog");
     c.iconBook = L.w("v06", "svesku");
     // 7. still sitting there: four people on the same 17:00
+    c.nbBack = L.s("v07"); // v6: the notebook eases back from the line's first word until the "?" pops
     c.q = L.w("v07", "svi");
     c.point = L.w("v07", "četvorica") - 0.05; // they look at each other, annoyed, and shrug
     c.bookRed = L.w("v07", "isto");
@@ -91,6 +114,7 @@ window.Z = {
     c.iconPhone = L.w("v08", "telefon");
     // 9. home
     c.whip9 = L.s("v09") - 0.16;
+    c.drift9 = c.whip9 + 0.34; // v6: a slow push-in on Mirza from the whip's landing to the next whip (no idle hold at home)
     // 10. the shop, empty couch; the phone rises with his booking
     c.whip10 = L.s("v10") - 0.16;
     c.phoneUp = L.w("v10", "ima") - 0.05;
@@ -100,20 +124,24 @@ window.Z = {
     // 11. home; the countdown runs
     c.whip11 = L.s("v11") - 0.16;
     c.dur = L.w("v11", "traje") - 0.05;
-    c.tick0 = L.w("v11", "koliko");
+    c.tick0 = L.s("v11") - 0.1; // v6: the countdown starts with the line (v5: on "koliko", the phone sat still ~0.9 s)
     // 12. the reminder push
-    c.lock = L.w("v12", "približi") - 0.1;
+    // v7: the lock screen comes up at the latest ~0.45 s before the banner (the take's slow "približi, stigne" left the bare lock
+    // screen still for ~0.4 s); its date and time have just settled when the banner lands
+    c.lock = Math.max(L.w("v12", "približi") - 0.1, L.w("v12", "stigne") - 0.05 - 0.45);
     c.ban = L.w("v12", "stigne") - 0.05;
     c.bell = c.ban + 0.1; // the banner lands: haptic + the phone buzzes (ChairoNotif.arrive shake)
     // 13. he walks over and sits straight in the chair
-    c.go = L.s("v13") - 0.12;
+    // v7: and the "Termin uskoro" banner stays up ≥ 1.0 s before the phone drops (v6: 0.8 s); with the ElevenLabs take this
+  // lands on the start of "uskoro" itself
+  c.go = Math.max(L.w("v12", "uskoro") - 0.12, c.ban + 1.05); // (the phone starts down at go − 0.05) // v6: he gets up as the push is read (v5: L.s("v13") − 0.12, a 0.9 s hold on "Termin uskoro")
     c.barDown = c.go + 0.2; // the bar drops back after the phone has started to leave
     c.sit13 = L.w("v13", "sjedne");
     c.chair13 = L.w("v13", "stolicu");
     c.arrive13 = c.chair13 - 0.25; // he reaches the chair and sits (one eased walk from c.go; same moment as v1)
     // 14. pull back to the street; the sign turns into Chairo; the end card
     c.barOut = L.s("v14") + 0.1;
-    c.out14 = L.w("v14", "upravo") - 0.2;
+    c.out14 = Math.min(L.e("v13"), c.arrive13 + 0.5); // v7: at the latest 0.5 s after he sits (the take's "stolicu" is long) // v6: the pull-back starts as line 13 ends and runs until the sign turns (v5: "upravo" − 0.2, 0.6 s long)
     c.sign = L.w("v14", "Chairo") - 0.05;
     c.card = L.e("v14") + 0.22;
     c.cardCta = c.card + 1.25;

@@ -24,6 +24,7 @@
     E: { s: 1.0, wx: 540, wy: 851 },         // lines 6–7: notebook (its top sits below the caption; notebook raised 24 in v3)
     F: { s: 1.38, wx: 520, wy: 769 },        // line 8: lines fly to the phones (notebook below the caption)
     H: { s: 1.0, wx: -890, wy: 960 },        // line 9: home
+    Hd: { s: 1.07, wx: -890, wy: 990 },      // line 9: the slow push-in on Mirza that ends it (v6)
     // with the phone up (v4: smaller and higher, top edge at screen y ≈ 857) the figures sit just above it, under the caption:
     G: { s: 1.0, wx: 917, wy: 1153 },        // line 10: shop, the barber cutting, client's head at screen y ≈ 715
     H2: { s: 1.0, wx: -890, wy: 1151 },      // lines 11–12: home, Mirza on the sofa (hair ≈ 40 px under the caption), his hands + phone just behind the big one
@@ -144,47 +145,75 @@
   }
   const phonePose = (id, t, on) => { tl.set(q(id, "armsDown"), { opacity: on ? 0 : 1 }, t); tl.set(q(id, "armsPhone"), { opacity: on ? 1 : 0 }, t); };
 
-  /* ================= 1. the shop builds itself (copied from the reference, frame by frame); push in ================= */
+  /* ================= 1. the shop builds itself; push in =================
+     v5 (owner: "see how the elements appear with bounce, elastic easing… copy those first few seconds"): every curve below is
+     MEASURED from source/reference.mp4, frame by frame at 30 fps (frames shop-stabilised against the facade's floor corners, then
+     each element fitted for y, scale x / y; table in REVIEW.md round 5). Values are per reference frame from the element's cue,
+     played back frame-exact (one linear segment per 1/30 s, so every rendered frame lands on the measured value).
+     K = world px per reference px (shop-stabilised, 720-wide reference at its built framing). */
   {
-    // a drop that lands and bounces once: fall (power2.in), hop up `hop` px, settle
-    const drop = (sel, from, t, fall, hop, ease) => {
-      gsap.set(sel, { y: from });
-      tl.fromTo(sel, { y: from }, { y: 0, duration: fall, ease: ease || "power1.in", ...IR }, t);
-      tl.to(sel, { y: -hop, duration: 0.06, ease: "power1.out" }, t + fall);
-      tl.to(sel, { y: 0, duration: 0.06, ease: "power1.in" }, t + fall + 0.06);
+    const K = 2.8, FR = 1 / 30;
+    // kf: per-frame keyframes. track = { prop: [v0, v1, …] } (one value per frame from t0); all props tween together
+    const kf = (sel, t0, track, extra) => {
+      const props = Object.keys(track), n = track[props[0]].length;
+      const at = (k) => Object.fromEntries(props.map((p) => [p, track[p][k]]));
+      gsap.set(sel, { ...at(0), ...(extra || {}) });
+      for (let k = 0; k + 1 < n; k++) tl.fromTo(sel, at(k), { ...at(k + 1), duration: FR, ease: "none", ...IR }, t0 + k * FR);
     };
-    // facade grows up out of the ground (ref frames 1–4), slight overshoot
-    gsap.set("#facade", { scaleY: 0, transformOrigin: "50% 100%" });
-    tl.fromTo("#facade", { scaleY: 0 }, { scaleY: 1, duration: 0.13, ease: "back.out(1.4)", ...IR }, c.bFacade);
-    // cornice hangs high from frame 0 and drops onto the wall (ref frames 6–11)
-    drop("#cornice", -630, c.bCornice, 0.1, 30);
-    // sign falls in from above the frame (ref frames 11–16); the pendant lamps drop on their cords at the same time
-    drop("#sign", -1300, c.bSign - 0.01, 0.1, 40, "none");
+    const px = (a) => a.map((v) => v * K);
+    // facade grows up out of the ground, from its floor line: scaleY 0 → .36 → .77 → 1.0 → 1.11 → 1.11 → 1.07 → 1.02 → .99 → 1
+    kf("#facade", c.bFacade, { scaleY: [0, 0.36, 0.77, 1.0, 1.11, 1.11, 1.07, 1.02, 0.99, 1] }, { transformOrigin: "50% 100%" });
+    // cornice: hangs high from frame 0, drops (f6 → f8), catches at ≈ −40 for two frames, lands (f11), one small bounce, settles
+    kf("#cornice", c.bCornice, { y: px([-210, -155, -46, -38, -49, -2, -10, 2, 2, 2, 1, 0]) });
+    gsap.set("#cornice", { y: -210 * K });
+    // sign: shows mid-air at f11 and falls with a bounce.out shape (lands f14, bounces 71 px, lands f17, bounces 18 px, settles f20)
     gsap.set("#sign", { autoAlpha: 0 });
-    tl.set("#sign", { autoAlpha: 1 }, c.bSign - 0.01); // starts just above the frame top, visible for its whole fall
+    tl.set("#sign", { autoAlpha: 1 }, c.bSign);
+    kf("#sign", c.bSign, { y: px([-294, -230, -110, -22, -71, -66, -6, -18, -1, 1, 0]) });
+    // pendant lamps unroll from the cornice on their cords, stretching past full length and springing back (scale from the top);
+    // their light cones fade in as they reach full length
     gsap.set(".pend", { autoAlpha: 0 });
     document.querySelectorAll(".pend").forEach((el, i) => {
-      if (i % 2 === 0) { // the lamp: unrolls down from the ceiling
-        tl.set(el, { autoAlpha: 1 }, c.bLamps);
-        tl.fromTo(el, { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.1, ease: "back.out(2)", ...IR }, c.bLamps);
-      } else tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, ...IR }, c.bProps + 0.06); // its light cone
+      if (i % 2 === 0) {
+        tl.set(el, { autoAlpha: 1 }, c.bLamps + FR);
+        kf(el, c.bLamps, { scaleY: [0, 0.5, 0.82, 1.04, 1.17, 1.1, 1.02, 0.95, 0.94, 1], scaleX: [0, 0.6, 0.9, 1.02, 1.06, 1.03, 1.02, 0.97, 0.95, 1] }, { transformOrigin: "50% 0%" });
+      } else tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 2 * FR, ease: "none", ...IR }, c.bLamps + 2 * FR);
     });
-    // props pop up one per frame (ref frames 14–19): wall pieces scale from their centre, floor pieces from their feet
-    const props = [["#prices", 0, "50% 50%"], ["#clock", 0.033, "50% 50%"], ["#mirror", 0.066, "50% 100%"], ["#chairBack", 0.1, "50% 100%"], ["#chairFront", 0.1, "50% 100%"],
-      ["#pole", 0.1, "50% 50%"], ["#counter", 0.12, "50% 100%"], ["#plant", 0.133, "50% 100%"]];
-    props.forEach(([p, dt, o]) => {
-      gsap.set(p, { scale: 0, transformOrigin: o });
-      tl.fromTo(p, { scale: 0 }, { scale: 1, duration: 0.12, ease: "back.out(2.2)", ...IR }, c.bProps + dt);
-    });
-    // the barber drops in from the sign (ref frames 20–23) and lands with a squash (frames 24–26)
-    gsap.set("#kenan", { y: TOP - 700, autoAlpha: 0 });
+    // props pop one after another with an elastic overshoot (0 → ~.8 → ~1.1 → back to 1 within ~6 frames).
+    // Wall pieces scale from their centre; the mirror (with its shelf) and the chair, plant from their feet.
+    // [selector, first frame after c.bProps, scale per frame, transform origin]
+    const props = [
+      ["#prices", -1, [0, 0.3, 0.845, 1.065, 1.115, 1.06, 1.005, 0.99, 1], "50% 50%"],
+      ["#clock", 0, [0, 0.15, 0.81, 1.055, 1.11, 1.065, 1.005, 1], "50% 50%"],
+      ["#mirror", 1, [0, 0.25, 0.73, 1.02, 1.1, 1.05, 1], "50% 100%"],
+      ["#counter", 1, [0, 0.25, 0.73, 1.02, 1.1, 1.05, 1], "-133px 40px"], // its shelf: same pivot as the mirror (world 977, 1000)
+      ["#pole", 3, [0, 0.65, 1.0, 1.04, 1], "50% 50%"],
+      ["#chairBack", 2, [0, 0.05, 0.66, 0.93, 1.02, 1], "90px 490px"], // both chair halves scale about the chair's foot (world 977, 1230)
+      ["#chairFront", 2, [0, 0.05, 0.66, 0.93, 1.02, 1], "110px 290px"],
+      ["#plant", 4, [0, 0.67, 0.97, 0.99, 1], "50% 100%"],
+    ];
+    props.forEach(([p, f, v, o]) => kf(p, c.bProps + f * FR, { scale: v }, { transformOrigin: o }));
+    // the barber: shows mid-air at f20 and drops with the same bounce shape as the sign (lands f23, bounces 60 px, lands f26)
+    gsap.set("#kenan", { y: TOP, autoAlpha: 0 });
     tl.set("#kenan", { autoAlpha: 1 }, c.bKenan);
-    tl.fromTo("#kenan", { y: TOP - 700 }, { y: TOP, duration: 0.11, ease: "power2.in", ...IR }, c.bKenan);
-    tl.fromTo("#kenan_p", { scaleY: 1, scaleX: 1 }, { scaleY: 0.86, scaleX: 1.1, transformOrigin: "50% 100%", duration: 0.05, ease: "power1.out", ...IR }, c.bKenan + 0.11);
-    tl.to("#kenan_p", { scaleY: 1, scaleX: 1, duration: 0.12, ease: "back.out(3)" }, c.bKenan + 0.16);
+    kf("#kenan", c.bKenan, { y: px([-244, -198, -100, -21, -60, -46, -8, -9, -1, 0]).map((v) => TOP + v) });
     gsap.set("#couch", { autoAlpha: 0 });
     gsap.set("#notebook", { autoAlpha: 0 });
-    cam(SH.A, c.push1, 0.38, "power3.inOut", 4);
+    // camera: during the build it slowly zooms in on the shop (×1.222 about the shop's floor line, f5 → f25, measured per frame),
+    // then holds until the push (f31 → f45; measured progress of the sign's top edge, used as the ease)
+    {
+      const Zm = [1, 1.0027, 1.0053, 1.0106, 1.0159, 1.024, 1.0344, 1.0476, 1.0635, 1.082, 1.1032, 1.1244, 1.1429, 1.1587, 1.1746, 1.1852, 1.1958, 1.2063, 1.2116, 1.2169, 1.2222];
+      const F = { x: 546, y: 1152 }; // the zoom's fixed point on screen (reference 364, 768 × 1.5)
+      const st = Zm.map((z) => { const s = cur.s * z, wfx = cur.wx + (F.x - 540) / cur.s, wfy = cur.wy + (F.y - 960) / cur.s; return { s, wx: wfx - (F.x - 540) / s, wy: wfy - (F.y - 960) / s }; });
+      for (let k = 0; k + 1 < st.length; k++) {
+        tl.fromTo("#zoom", { scale: st[k].s }, { scale: st[k + 1].s, duration: FR, ease: "none", ...IR }, c.zoomB + k * FR);
+        tl.fromTo("#world", { x: -st[k].wx, y: -st[k].wy }, { x: -st[k + 1].wx, y: -st[k + 1].wy, duration: FR, ease: "none", ...IR }, c.zoomB + k * FR);
+      }
+      cur = st[st.length - 1];
+      const P = [0, 0.01, 0.035, 0.083, 0.167, 0.313, 0.521, 0.667, 0.764, 0.844, 0.903, 0.948, 0.976, 0.993, 1];
+      const pushEase = (t) => { const x = t * (P.length - 1), i = Math.min(P.length - 2, Math.floor(x)); return P[i] + (P[i + 1] - P[i]) * (x - i); };
+      cam(SH.A, c.push1, (P.length - 1) * FR, pushEase, 4);
+    }
     // the sign's bulbs: a marquee chase (one of every three dark, stepping along) for the whole film, on the timeline
     const n = Math.ceil(TOTAL / c.chase);
     for (let k = 0; k <= n; k++) {
@@ -222,20 +251,21 @@
     cutting(c.boom + 0.3, c.whip9);
     // everyone else, one per word
     CROWD.forEach((id, i) => {
-      const arrive = c.crowd[i];
-      show(id, arrive - 0.6, true);
-      walk(id, -160, STAND[i], arrive - 0.6, 0.6, "power1.out");
+      // v7: the first one sets off as the chair client's cape lands at the latest (the take's long "eksplodirao" left a gap)
+      const arrive = c.crowd[i], t0 = i ? arrive - 0.6 : Math.min(arrive - 0.6, c.boom + 0.3);
+      show(id, t0, true);
+      walk(id, -160, STAND[i], t0, arrive - t0, "power1.out");
     });
   }
 
   /* ================= 4. the couch drops, fills up ================= */
   {
-    cam(SH.C, c.push4, 0.45, "power2.inOut");
+    cam(SH.C, c.push4, Math.max(0.45, c.couch - 0.1 - c.push4), "power2.inOut"); // v7: lands just before the couch drops
     tl.fromTo("#couch", { autoAlpha: 1, y: -1300 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "bounce.out", ...IR }, c.couch - 0.2);
     CROWD.slice(0, 4).forEach((id, i) => {
-      tl.fromTo(`#${id}`, { x: STAND[i] - 80 }, { x: SEAT[i] - 80, duration: 0.25, ...IR }, c.fill + i * 0.06);
-      tl.set(`#${id}`, { zIndex: 20 }, c.fill + i * 0.06);
-      sit(id, c.fill + i * 0.06, 0.28);
+      tl.fromTo(`#${id}`, { x: STAND[i] - 80 }, { x: SEAT[i] - 80, duration: 0.25, ...IR }, c.fill + i * c.fillStep);
+      tl.set(`#${id}`, { zIndex: 20 }, c.fill + i * c.fillStep);
+      sit(id, c.fill + i * c.fillStep, 0.28);
     });
     CROWD.forEach((id) => mood(id, "smile", 0));
   }
@@ -296,7 +326,8 @@
   /* ================= 7. still sitting there: he wrote all four on the same 17:00 ================= */
   {
     // the notebook steps back a little (smaller, up into the gap under the caption) to make room for the "?" over their heads
-    tl.to("#notebook", { scale: 0.86, y: -16, duration: 0.3, ease: "power2.inOut" }, c.q - 0.2);
+    // v6: from the line's first word ("Ali") until the "?" pops (v5: 0.3 s at c.q − 0.2, after a 0.4 s hold)
+    tl.to("#notebook", { scale: 0.86, y: -16, duration: c.q - c.nbBack, ease: "power2.inOut" }, c.nbBack);
     const B = TOP + SIT.couch.up + 44 - 48; // the "?" sits on top of a seated head
     const bub = (i) => `<div class="wo qb" id="qb${i}" style="left:${SEAT[i] - 29}px;top:${B}px;width:58px;height:58px;z-index:31">
       <svg width="58" height="58" viewBox="0 0 68 68"><circle cx="34" cy="34" r="30" fill="#fff" stroke="#1d1d1d" stroke-width="4"/><text x="34" y="47" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="38" fill="#1d1d1d">?</text></svg></div>`;
@@ -351,6 +382,7 @@
   /* ================= 9–12. home ↔ shop, the phone ================= */
   {
     cam(SH.H, c.whip9, 0.34, "power2.inOut", 7);
+    cam(SH.Hd, c.drift9, c.whip10 - c.drift9, "sine.inOut"); // v6: slow push-in on Mirza while "Sad čekaju kod kuće" plays
     // the shop empties while the camera is at home (never two Mirzas in frame)
     CROWD.slice(0, 4).forEach((id) => show(id, c.whip9 + 0.3, false));
     sit("mirzaH", 0, 0.01);
@@ -447,7 +479,7 @@
 
   /* ================= 14. pull back to the street; the sign turns into Chairo ================= */
   {
-    cam(SH.wide, c.out14, 0.6, "power2.inOut");
+    cam(SH.wide, c.out14, c.sign - c.out14, "power2.inOut"); // v6: one pull from the end of line 13 until the sign turns (v5: 0.6 s, then a 0.46 s hold)
     tl.fromTo("#signFace", { rotationX: 0, transformOrigin: "50% 50%" }, { rotationX: 90, duration: 0.16, ease: "power2.in", ...IR }, c.sign);
     tl.fromTo("#signLogo", { opacity: 1, rotationX: -90, transformOrigin: "50% 50%" }, { opacity: 1, rotationX: 0, duration: 0.2, ease: "back.out(2)", ...IR }, c.sign + 0.16);
     gsap.set("#signLogo", { opacity: 0 });
@@ -477,7 +509,13 @@
       tl.set(`#sl_${k} .ck`, { opacity: s === "grn" ? 1 : 0 }, t);
       tl.fromTo(`#sl_${k}`, { scale: 1.3 }, { scale: 1, duration: 0.32, ease: "back.out(2.2)", ...IR }, t);
     };
-    tl.fromTo("#bar", { opacity: 0, y: 220 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", ...IR }, c.barIn);
+    // v5: measured from the reference (bar top per frame from f16, ×1.5): fades in over 4 frames while it rises, overshoots
+    // 12 px up at f24–f26 and settles at f30
+    {
+      const by = [60, 55, 47, 37, 25, 13, 10, 0, -7, -8, -8, -4, -3, -1, 0].map((v) => v * 1.5), bo = [0, 0.3, 0.6, 0.85, 1];
+      gsap.set("#bar", { opacity: 0, y: by[0] });
+      for (let k = 0; k + 1 < by.length; k++) tl.fromTo("#bar", { y: by[k], opacity: bo[Math.min(k, 4)] }, { y: by[k + 1], opacity: bo[Math.min(k + 1, 4)], duration: 1 / 30, ease: "none", ...IR }, c.barIn + k / 30);
+    }
     state("shop", "gold", c.iconShop);
     state("couch", "gold", c.couch + 0.1);
     state("couch", "red", c.bored);
@@ -489,8 +527,13 @@
     state("bell", "grn", c.bell);
     // the bar moves to the top while the phone is up, back down when he walks, gone at the end
     // (it reaches the top before the phone rises; it is layered under the phone in index.html, so it can never cover it)
-    tl.fromTo("#bar", { y: 0 }, { y: -1592 + 110 - 0, duration: 0.35, ease: "power2.inOut", ...IR }, c.barUp);
-    tl.fromTo("#bar", { y: -1482 }, { y: 0, duration: 0.35, ease: "power2.inOut", ...IR }, c.barDown);
+    // v6: it never crosses the caption band (screen y 447–587): it drops out at the bottom and comes down from above the
+    // frame to the top slot, and the reverse on the way back (v5 slid straight up/down behind "Svako")
+    const BY = -1592 + 110 - 0, ABOVE = -1702 - 160, BELOW = 260;
+    tl.fromTo("#bar", { y: 0 }, { y: BELOW, duration: 0.16, ease: "power2.in", ...IR }, c.barUp);
+    tl.fromTo("#bar", { y: ABOVE }, { y: BY, duration: 0.26, ease: "power3.out", immediateRender: false }, c.barUp + 0.17);
+    tl.fromTo("#bar", { y: BY }, { y: ABOVE, duration: 0.16, ease: "power2.in", ...IR }, c.barDown);
+    tl.fromTo("#bar", { y: BELOW }, { y: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, c.barDown + 0.17);
     tl.to("#bar", { opacity: 0, duration: 0.35 }, c.barOut);
   }
 

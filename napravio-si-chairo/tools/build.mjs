@@ -138,6 +138,38 @@ function speechFrames(a) {
   for (let f = 0; f < nf;) { if (!on[f]) { f++; continue; } let g = f; while (g < nf && on[g]) g++; if (g - f < 4) on.fill(0, f, g); f = g; }
   return on;
 }
+/* config.squeeze = { thr, maxPause, keep, head, tail } (TTS lines): no waiting inside or around a line.
+   Trims the line to its real signal (first/last 10 ms frame with a peak over thr dBFS, minus head / plus tail), and every
+   silent run inside it longer than maxPause (a sentence break or comma) is cut down to `keep` s: the middle of the
+   silence is removed, with 6 ms fades on both sides of the seam (only silence is cut, never a word). Letter times move
+   with the audio. */
+function squeeze(line, a, st, o) {
+  const F = 480, nf = Math.ceil(a.n / F), thr = 10 ** ((o.thr ?? -40) / 20), on = new Uint8Array(nf);
+  for (let f = 0; f < nf; f++) { let pk = 0; for (let i = f * F; i < Math.min(a.n, (f + 1) * F); i++) pk = Math.max(pk, Math.abs(a.L[i]), Math.abs(a.R[i])); on[f] = pk > thr ? 1 : 0; }
+  let f0 = 0; while (f0 < nf && !on[f0]) f0++;
+  let f1 = nf - 1; while (f1 > f0 && !on[f1]) f1--;
+  const cuts = []; // [from, to) in samples, removed
+  for (let f = f0; f <= f1;) {
+    if (on[f]) { f++; continue; }
+    let g = f; while (g <= f1 && !on[g]) g++;
+    const len = (g - f) / 100;
+    if (len > (o.maxPause ?? 0.2)) { const k = o.keep ?? 0.13, a0 = Math.round((f / 100 + k / 2) * SR), a1 = Math.round((g / 100 - k / 2) * SR); cuts.push([a0, a1]); }
+    f = g;
+  }
+  const keepN = a.n - cuts.reduce((s, [x, y]) => s + y - x, 0), L = new Float32Array(keepN), R = new Float32Array(keepN), FD = Math.round(0.006 * SR);
+  let w = 0, r = 0;
+  for (const [x, y] of [...cuts, [a.n, a.n]]) {
+    for (let i = r; i < x; i++, w++) {
+      const env = Math.min(1, r > 0 ? (i - r) / FD : 1, x < a.n ? (x - i) / FD : 1);
+      L[w] = a.L[i] * env; R[w] = a.R[i] * env;
+    }
+    r = y;
+  }
+  const map = (t) => { let s = t * SR; for (const [x, y] of cuts) { if (s >= y) s -= y - x; else if (s > x) s = x; } return s / SR; };
+  const trim0 = Math.max(0, map(f0 / 100) - (o.head ?? 0.02)), trim1 = Math.min(keepN / SR, map((f1 + 1) / 100) + (o.tail ?? 0.05));
+  if (cuts.length) process.stdout.write(`${line.id}: squeezed ${cuts.map(([x, y]) => `${(x / SR).toFixed(2)}s −${((y - x) / SR).toFixed(2)}`).join(", ")}\n`);
+  return { audio: { L, R, n: keepN, dur: keepN / SR }, st: st.map(map), trim0, trim1 };
+}
 /* One line from one file, trimmed to its speech and laid out on the film clock after the previous line (gap), or joined on.
    Used by the per-line layout (c3) and, in every mode, by lines that bring their own file (line.file). */
 const fileThr = 10 ** (-50 / 20);
@@ -148,17 +180,23 @@ function fileLine(line, tempoDefault) {
     if (!existsSync(P(file))) throw new Error(`${line.id}: missing ${file}`);
     if (!existsSync(P(wfile))) throw new Error(`${line.id}: missing ${wfile} (node tools/transcribe.mjs ${file})`);
     const tempo = line.tempo ?? tempoDefault ?? 1;
-    const audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
+    let audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
     const thr = fileThr, loud = (i) => Math.abs(audio.L[i]) > thr || Math.abs(audio.R[i]) > thr;
     // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
     let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;
     let i1 = Math.min(audio.n, Math.round(((line.to ?? Infinity) / tempo) * SR)) - 1; while (i1 > i0 && !loud(i1)) i1--;
     const [x0] = alignTake([line], wfile, file);
     const x = { ...x0, s0: x0.s0 / tempo, e1: x0.e1 / tempo, times: x0.times.map((v) => v / tempo) };
-    const head = line.head ?? 0.015, tail = line.tail ?? 0.06;
+    let head = line.head ?? 0.015, tail = line.tail ?? 0.06;
     const pj = line.join ? lines[prevLine?.id] : null;
     if (line.join && (!pj || pj.file !== file)) throw new Error(`${line.id}: join needs the previous line on the same file`);
-    const trim0 = pj ? pj.trim1 : Math.max(0, i0 / SR - head), trim1 = Math.min(audio.dur, (i1 + 1) / SR + tail);
+    let trim0 = pj ? pj.trim1 : Math.max(0, i0 / SR - head), trim1 = Math.min(audio.dur, (i1 + 1) / SR + tail);
+    // config.squeeze on a recording line (not on joins / own-file CTA lines): trim to the signal and cut long pauses
+    // inside the line down to `keep`, exactly as for TTS lines (squeeze() above); letter times move with the audio
+    if (Z.squeeze && !line.file && !line.join && !pj) {
+      const sq = squeeze(line, audio, x.times, Z.squeeze);
+      audio = sq.audio; x.times = sq.st; trim0 = sq.trim0; trim1 = sq.trim1; head = Z.squeeze.head ?? 0.02;
+    }
     t += pj ? 0 : (line.gap ?? 0.3);
     const start = pj ? pj.endExact : t;
     t = start + (trim1 - trim0);
@@ -240,11 +278,12 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   const meta = JSON.parse(readFileSync(P("assets/vo", `${line.id}.json`), "utf8"));
   const al = meta.alignment, chars = al.characters;
   const tempo = voiceOf(line).tempo || 1;
-  const audio = decode(P("assets/vo", `${line.id}.mp3`), tempo !== 1 ? `atempo=${tempo}` : null);
-  const st = al.character_start_times_seconds.map((x) => x / tempo), en = al.character_end_times_seconds.map((x) => x / tempo);
+  let audio = decode(P("assets/vo", `${line.id}.mp3`), tempo !== 1 ? `atempo=${tempo}` : null);
+  let st = al.character_start_times_seconds.map((x) => x / tempo), en = al.character_end_times_seconds.map((x) => x / tempo);
   const first = chars.findIndex((c) => c.trim() !== "");
   let last = chars.length - 1; while (last > 0 && chars[last].trim() === "") last--;
-  const trim0 = Math.max(0, st[first] - 0.06), trim1 = Math.min(audio.dur, en[last] + 0.22);
+  let trim0 = Math.max(0, st[first] - 0.06), trim1 = Math.min(audio.dur, en[last] + 0.22);
+  if (Z.squeeze) ({ audio, st, trim0, trim1 } = squeeze(line, audio, st, Z.squeeze));
   // line.at: start the line at this film second (a reference slot), never before the previous line ends + 0.08 s
   t = line.at != null ? Math.max(t + 0.08, line.at) : t + (line.gap ?? 0.3);
   const start = t;
@@ -306,7 +345,9 @@ const F1 = 1 / 30; // a sound lands one frame after its picture
 const TARGET_RMS = 10 ** (-19 / 20);
 const voActive = new Uint8Array(Math.ceil(N / 480) + 1); // 10 ms blocks with speech (for ducking)
 // joined lines (line.join) share one level (measured over the whole group) and sit sample-exact after each other
-const grp = (ln) => (ln.joinOf ? grp(lines[ln.joinOf]) : ln.id), gss = {}, gcnt = {}, endAt = {};
+// voice.oneLevel: every line cut from the same take shares ONE gain (measured over all of them), so the take keeps its
+// own dynamics instead of each line being levelled on its own (lines with their own file keep their own level)
+const grp = (ln) => (ln.joinOf ? grp(lines[ln.joinOf]) : Z.voice.oneLevel && !Z.vo.find((l) => l.id === ln.id)?.file ? "take" : ln.id), gss = {}, gcnt = {}, endAt = {};
 for (const ln of Object.values(lines)) {
   const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), G = grp(ln);
   for (let i = i0; i < i1; i++) { const v = (a.L[i] + a.R[i]) / 2; if (Math.abs(v) > 0.02) { gss[G] = (gss[G] || 0) + v * v; gcnt[G] = (gcnt[G] || 0) + 1; } }
