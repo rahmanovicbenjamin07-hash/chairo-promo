@@ -249,6 +249,13 @@ can end at `c.ctaFree` (the dark is fully down by then). The CTA runs ~9–10 s 
 - Overlapping voices (a pile-up of clients) are mixed at different levels and places: one lead voice loud and near the centre, the rest quieter and wider, the furthest also duller (`vo[].vol / pan / lp`). Never five equal voices (sletis-s-mora v5).
 - Music is energetic by default (≈108 BPM, kick + claps, driving bass), never a chill bed. Strike-throughs and similar accents get a soft, pleasant sound, never a harsh scratch.
 
+**Phone notifications** (napravio-si-chairo v3: "this one is hella weird"; pljacka v1: "so dumb")
+- Every push on a phone uses `lib/notif.js` (`ChairoNotif`), never a one-off design: the real iOS card at TRUE scale on the
+  `lib/iphone.js` phone (frosted dark, Chairo chair icon, bold title, body under it, "sada" on the right). Scale the phone, never the card.
+  `ChairoNotif.inject()` once, `ChairoNotif.html({ id, title, body, time, top })` into the screen, `ChairoNotif.arrive(tl, "#id", c.ban, { shake: "#phoneHost" })`
+  for the standard arrive (slide down, soft overshoot, phone buzz; put haptic.wav on the same cue in config.js sfx). Copy from app truth (§6):
+  "Novi termin" / "Mirza: Fade, pet 23.10. u 17:00" (barber), "Termin uskoro" / "Fade · Kenan, danas u 17:00" (client). On the lock screen, never inside the open app.
+
 **Brand**
 - Ink `#141414`, deep `#0b0b0b`, cream `#F2EFE6`, accent `#515151`. Plus Jakarta Sans 600–800, tight tracking.
 - End: the CTA (§4b, `lib/cta.js`): FRIZER + floating pills of the people who sent it, then dark, the chair logo draws itself stroke by stroke, "Chairo", two short lines, `chairo.app`. The logo draw always closes.
@@ -283,6 +290,7 @@ lib/iphone.js    iPhone 16 Pro frame: IPhone.create(host, {time, battery}); scal
 lib/screens.js   stock Chairo client screens (lock, booking flow, Zakazano) + portraits
 lib/people.js    illustrated faces (People.face) used in stalni/pomjeranje
 lib/cta.js       the end CTA + brand close (comment | dm), §4b
+lib/notif.js     THE phone notification card + its arrive (ChairoNotif), §5 Phone notifications
 tools/build.mjs  voice → timing.js → mix.wav (+ stems) → index.html
 tools/final.mjs  newest render + the exact mix.wav → …-final.mp4, prints loudness (older CLIs rendered audio ~4 dB quiet)
 tools/tts.py, voice-change.mjs, transcribe.mjs, env.mjs   voice helpers (§4)
