@@ -1,0 +1,294 @@
+[
+  {
+    "slug": "taksimetar",
+    "title": "Taksimetar",
+    "pitch": "Every cut is booked for 30 minutes but a beard takes 10 more; each fix fails more absurdly (staring at the wall, a shaved-in-line beard, a taxi meter that drives Faruk home) until services know their own length.",
+    "hook": "Otvorio si frizerski salon.",
+    "script": [
+      "Otvorio si frizerski salon.",
+      "Brada traje deset minuta duže.",
+      "Do sedam kasniš dva sata.",
+      "Pa si svakom dao po sat.",
+      "Pola dana gledaš u zid.",
+      "Pa si bradate slao na kraj reda.",
+      "Edin se obrijao u redu.",
+      "Pa si stavio taksimetar na stolicu.",
+      "★ Faruk pita: \"Koliko do Dobrinje?\"",
+      "Stolica ga odvezla kući.",
+      "Pa si vrijeme pisao na čelo.",
+      "Mirza je otišao na svadbu.",
+      "Pa si napravio da svaka usluga zna koliko traje.",
+      "Čestitam, upravo si napravio Chairo."
+    ],
+    "chain": [
+      {
+        "fix": "Everyone gets a full hour",
+        "fails": "Worked too well: Kenan stares at the wall all afternoon",
+        "icon": "hourglass"
+      },
+      {
+        "fix": "Bearded clients to the back of the queue",
+        "fails": "Edin dry-shaves in line and jumps ahead",
+        "icon": "beard"
+      },
+      {
+        "fix": "Taxi meter on the chair",
+        "fails": "Faruk asks for a ride and the chair rolls him home",
+        "icon": "meter"
+      },
+      {
+        "fix": "Write the time on the forehead",
+        "fails": "Mirza goes to a wedding with '40' on his head",
+        "icon": "marker"
+      }
+    ],
+    "feature": "Service durations so slots never overlap + client booking time drums. Phone: Edin picks 'Fade + brada', the drums only offer fitting slots; Kenan's Raspored has no overlaps; push 'Novi termin' / 'Edin: Fade + brada, pet 17:00'.",
+    "look": "napravio-si-chairo (flat street, _template-ulica/): new props: taxi-meter digits on the mirror, hour-block clock, rolling chair; characters Edin (big beard), Faruk.",
+    "music": "Energetic, ~110 BPM",
+    "why": "Cynic 8, meme 7, motion 7, barber 9 = 31. Most insider premise of the round; each fix fails in a new way and durations make the punchline literally true.",
+    "frame": "frames/taksimetar.jpg"
+  },
+  {
+    "slug": "oko-pet",
+    "title": "Oko pet",
+    "pitch": "Nobody books a time, they come 'oko pet', which lasts three hours; ticket numbers get black-marketed, magnets pile on the clock, Dino moves the hand, until clients pick an exact slot.",
+    "hook": "Otvorio si frizerski salon.",
+    "script": [
+      "Otvorio si frizerski salon.",
+      "Svi dolaze \"oko pet\".",
+      "★ A \"oko pet\" u Bosni traje od četiri do sedam.",
+      "Pa si tražio tačno vrijeme.",
+      "\"Pet, pet i po... zavisi.\"",
+      "Pa si dijelio brojeve ko u općini.",
+      "Sad se broj tri preprodaje za pet maraka.",
+      "Pa si nacrto sat na zidu. Svako svoj magnet.",
+      "A Dino je pomjerio kazaljku.",
+      "Pa svako sam bira slobodan termin.",
+      "I niko nikom ne upada u termin.",
+      "A tebi zvrcne kad neko zakaže.",
+      "Čestitam, upravo si napravio Chairo."
+    ],
+    "chain": [
+      {
+        "fix": "Ask for the exact time",
+        "fails": "'Pet, pet i po... zavisi'",
+        "icon": "speech bubble"
+      },
+      {
+        "fix": "Ticket dispenser like at the municipality",
+        "fails": "Adnan resells ticket 3 for 5 KM",
+        "icon": "ticket"
+      },
+      {
+        "fix": "Chalk clock with magnets",
+        "fails": "Three magnets on the 5; Dino turns the real clock hand",
+        "icon": "magnet"
+      }
+    ],
+    "feature": "Client booking (time drums give an exact slot, durations prevent overlap) + barber push 'Novi termin' / 'Dino: Fade, pet 23.10. u 17:00'. Phone: drums roll to 17:00, 'Zakazano'.",
+    "look": "napravio-si-chairo (flat street, _template-ulica/): new props: red ticket dispenser, chalk clock with magnets, five-fingers queue; characters Adnan, Tarik, Dino.",
+    "music": "Energetic, ~110 BPM",
+    "why": "Cynic 7, meme 7, motion 6, barber 9 = 29. Opens on a real Bosnian truth ('oko pet'); the ticket black market is unguessable.",
+    "frame": "frames/oko-pet.jpg"
+  },
+  {
+    "slug": "vece-prije",
+    "title": "Veče prije",
+    "pitch": "Clients forget, and each reminder backfires: a 22:00 call that sounds like a death, a note on the neck, a loudspeaker car that brings half the neighbourhood, a stamp that gets showered off; finally the phone reminds him.",
+    "hook": "Otvorio si frizerski salon.",
+    "script": [
+      "Otvorio si frizerski salon.",
+      "Mirza je zakazao u pet.",
+      "Mirza je kod kuće. U trenerci.",
+      "Pa si zvao svakog veče prije.",
+      "U deset uveče.",
+      "★ \"Kenane, ko je umro?!\"",
+      "Pa si pisao poruke.",
+      "Pročito. Zaboravio.",
+      "Pa si mu zalijepio ceduljicu na potiljak.",
+      "Cijela ulica zna kad Mirza ima termin. Osim Mirze.",
+      "Pa si unajmio ozvučeno auto.",
+      "Mirza je došao. I pola mahale s njim.",
+      "Pa si mu udario pečat na ruku.",
+      "Okupao se.",
+      "Pa si napravio da ga telefon sam podsjeti.",
+      "Čestitam, upravo si napravio Chairo."
+    ],
+    "chain": [
+      {
+        "fix": "Call everyone the evening before",
+        "fails": "22:00, mother: 'Kenane, ko je umro?!'",
+        "icon": "phone"
+      },
+      {
+        "fix": "Text messages",
+        "fails": "Read, forgotten",
+        "icon": "message"
+      },
+      {
+        "fix": "Sticky note on the back of the neck",
+        "fails": "The whole street reads it, except Mirza",
+        "icon": "sticky note"
+      },
+      {
+        "fix": "Loudspeaker car",
+        "fails": "Mirza comes, with half the mahala",
+        "icon": "megaphone"
+      },
+      {
+        "fix": "Stamp on the hand",
+        "fails": "'Okupao se'",
+        "icon": "stamp"
+      }
+    ],
+    "feature": "Client reminders: 'Sutra imaš termin' / 'Fade · Kenan, sutra u 17:00' (evening before). Phone: banner drops over Mirza on the sofa, then he sits in the chair at 16:55.",
+    "look": "napravio-si-chairo (flat street, _template-ulica/): new props: red-roof house with lit windows, yellow note, campaign car with horn speakers, stamp, shower steam; characters Mirza, his mother, neighbours.",
+    "music": "Energetic, ~110 BPM",
+    "why": "Cynic 3, meme 8, motion 8, barber 8 = 27 (merged A2+C1, three reminder films into one). Most shareable line of the round; title no longer spoils the gag; only one death call.",
+    "frame": "frames/vece-prije.jpg"
+  },
+  {
+    "slug": "cetvrtak-u-sest",
+    "title": "Četvrtak u šest",
+    "pitch": "Senad's seven-year Thursday 18:00 gets threatened and every protective fix escalates (tent card crunched, note washed, engraved plate summons five Senads, he moves into the shop) until the slot is a stalni termin.",
+    "hook": "Otvorio si frizerski salon.",
+    "script": [
+      "Otvorio si frizerski salon.",
+      "Senad dolazi četvrtkom u šest. Sedam godina.",
+      "Danas mu je Dino sjeo na mjesto.",
+      "Pa si na stolicu stavio \"Rezervisano\".",
+      "Dino je sjeo preko.",
+      "Pa si mu termin napisao na papirić.",
+      "Oprala ga je Senadova mama.",
+      "Pa si mu ime ugravirao na stolicu.",
+      "Došlo je pet Senada.",
+      "Pa si Senadu dao ključ od salona.",
+      "★ Od srijede spava na kauču.",
+      "Pa je četvrtak u šest postao njegov.",
+      "Čestitam, upravo si napravio Chairo."
+    ],
+    "chain": [
+      {
+        "fix": "'Rezervisano' tent card",
+        "fails": "Dino sits right on it",
+        "icon": "card"
+      },
+      {
+        "fix": "Next appointment on a paper note",
+        "fails": "Washed in the machine",
+        "icon": "note"
+      },
+      {
+        "fix": "Engraved SENAD plate on the chair",
+        "fails": "Five different Senads show up",
+        "icon": "plate"
+      },
+      {
+        "fix": "Key to the shop",
+        "fails": "Senad moves in on the couch",
+        "icon": "key"
+      }
+    ],
+    "feature": "Stalni termin (barber creates a weekly Thursday 18:00, client accepts in Obavijesti) + client picks own slot (Dino takes 17:00). Phone: Kenan sets it, Senad accepts, Dino sees 18:00 taken.",
+    "look": "napravio-si-chairo (flat street, _template-ulica/): new props: tent card, brass plate, washing machine with confetti, pyjamas and slippers on the couch; characters five Senads, Senad's mother.",
+    "music": "Energetic, ~110 BPM",
+    "why": "Cynic 3, meme 8, motion 6, barber 8 = 25 (C2 won the name pile-up merge, renamed so the title does not spoil it). 'Od srijede spava na kauču' is the best line for a meme page.",
+    "frame": "frames/cetvrtak-u-sest.jpg"
+  },
+  {
+    "slug": "na-potiljku",
+    "title": "Na potiljku",
+    "pitch": "Mirza says 'book me for Saturday' and every storage fails (memory overflow, foam on the mirror, a date shaved into his head he can never see, two mirrors); the end is Mirza booking himself and getting the real reminder.",
+    "hook": "Otvorio si frizerski salon.",
+    "script": [
+      "Otvorio si frizerski salon.",
+      "Mirza ustane i kaže: zapiši me za subotu.",
+      "Pa si zapamtio.",
+      "Do večeri ti je u glavi gužva.",
+      "Pa si ga pjenom napisao na ogledalo.",
+      "Prvi fen, i subote nema.",
+      "Pa si mu termin izbrijao na potiljak.",
+      "★ Mirza svoj potiljak nikad nije vidio.",
+      "Pa si mu dao još jedno ogledalo.",
+      "Sad Mirza po kući hoda s dva ogledala.",
+      "Pa je Mirza sam zakazao u aplikaciji.",
+      "I sutra mu stigne podsjetnik.",
+      "Čestitam, upravo si napravio Chairo."
+    ],
+    "chain": [
+      {
+        "fix": "Remember it",
+        "fails": "Head overflows with clients and pops like a balloon",
+        "icon": "brain"
+      },
+      {
+        "fix": "Foam on the mirror",
+        "fails": "First blow of the dryer wipes it",
+        "icon": "foam"
+      },
+      {
+        "fix": "Shave the date into his neck",
+        "fails": "Mirza can never see his own head",
+        "icon": "clippers"
+      },
+      {
+        "fix": "Hand him a second mirror",
+        "fails": "Walks the house with two mirrors, flashes the neighbour",
+        "icon": "mirror"
+      }
+    ],
+    "feature": "Client booking in the Chairo app (or chairo.app/book) so Mirza books himself, then reminder 'Sutra imaš termin' / 'Fade · Kenan, sutra u 17:00'. Barber does no work. Phone: Mirza picks Fade, Saturday, time, 'Zakazano'; next evening the banner.",
+    "look": "napravio-si-chairo (flat street, _template-ulica/): new props: shaving foam, hair dryer, hand mirror, hook frame with 'SUB 10:00' shaved fade; characters Mirza at red-roof house.",
+    "music": "Energetic, ~110 BPM",
+    "why": "Cynic 6, meme 7, motion 5, barber 7 = 25. Best hook image of the round and the barber looks skilled; ending fixed so the client does the booking and the reminder closes it.",
+    "frame": "frames/na-potiljku.jpg"
+  },
+  {
+    "slug": "rupa-u-dva",
+    "title": "Rupa u dva",
+    "pitch": "One free slot at 14:00 starts a war: story replies, a screenshot fight, a group chat with a glitter GIF, a chalkboard erased by Tarik; the bio link lets clients simply take it.",
+    "hook": "Otvorio si frizerski salon.",
+    "script": [
+      "Otvorio si frizerski salon.",
+      "Imaš rupu u dva.",
+      "Pa si stavio story: slobodno u dva.",
+      "Javilo se jedanaest ljudi. Svi \"ja\".",
+      "Pa si rekao: ko prvi odgovori.",
+      "Sad se svađaju skrinšotovima.",
+      "Pa si otvorio grupu \"Brko termini\".",
+      "★ Trista poruka. Dajdža šalje \"Sretan petak\".",
+      "Pa si slobodne termine pisao kredom ispred radnje.",
+      "Neko je obrisao sve i upisao sebe.",
+      "Pa si stavio link. Sami vide šta je slobodno.",
+      "I rupe u dva više nema.",
+      "Čestitam, upravo si napravio Chairo."
+    ],
+    "chain": [
+      {
+        "fix": "Story: free at two",
+        "fails": "Eleven 'ja' replies jam the doorway",
+        "icon": "story ring"
+      },
+      {
+        "fix": "First to reply wins",
+        "fails": "Screenshot fight over timestamps",
+        "icon": "stopwatch"
+      },
+      {
+        "fix": "Group chat",
+        "fails": "300 messages, uncle sends 'Sretan petak'",
+        "icon": "group chat"
+      },
+      {
+        "fix": "Chalkboard outside",
+        "fails": "Tarik erases it and writes his name on every row",
+        "icon": "chalkboard"
+      }
+    ],
+    "feature": "Web booking via chairo.app/book link in the Instagram/Google bio (barber, service, day and time, details, email code, 'Termin je zakazan') + push 'Novi termin' / 'Edin: Fade, uto 20.10. u 14:00'.",
+    "look": "napravio-si-chairo (flat street, _template-ulica/): new props: CIJENE board rows that fall off, story ring, stopwatch, glitter GIF over the shop front, chalkboard; characters eleven clients, Tarik, dajdža.",
+    "music": "Energetic, ~110 BPM",
+    "why": "Cynic 3, meme 6, motion 6, barber 7 = 22. Only card on web booking; one empty hour starts a war, though the chain is somewhat guessable.",
+    "frame": "frames/rupa-u-dva.jpg"
+  }
+]
