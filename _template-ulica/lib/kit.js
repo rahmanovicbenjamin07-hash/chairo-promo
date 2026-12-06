@@ -6,7 +6,7 @@
    numbers (napravio-si-chairo/REVIEW.md). A new film does NOT edit this file: it writes its story in lib/film.js → BEATS,
    using these verbs, with every time a cue from config.js. Fix a style bug here only if it is a bug in every film.
 
-   Usage (lib/film.js):  const K = Ulica.make(tl);  K.opening(K.SH.A);  K.cam(K.SH.B, c.pull3, 0.5); …
+   Usage (lib/film.js):  const K = Ulica.make(tl);  K.opening(K.SH.A);  K.cam(K.SH.B, c.pull3, 0.5); … K.publish("main");
    Seek-safe: no Math.random / Date.now / timers; every move is a tween on the ONE paused timeline. */
 (function () {
   function make(tl) {
@@ -293,12 +293,14 @@
       star: '<path d="M20 6 L24 15 L34 16 L26.5 23 L29 33 L20 27.5 L11 33 L13.5 23 L6 16 L16 15Z"/>',
       ...((Z.bar && Z.bar.extraIcons) || {}),
     };
-    const BAR = { top: 1702, h: 136, slot: 120, pad: 34, size: 82 };
+    // top 1390 (bottom 1526): clear of the TikTok/Reels caption + description UI (the bottom ~20 % of the frame). It was
+    // 1702 until ne-dodje r4 (owner: "it is killed down there, never seen bcs its behind the description of videos").
+    const BAR = { top: 1390, h: 136, slot: 120, pad: 34, size: 82 };
     function bar() {
       const B = Z.bar || { icons: [], states: [] };
       const ORDER = B.icons.slice().reverse();
       const n = ORDER.length, W = BAR.pad * 2 + (n - 1) * BAR.slot + BAR.size;
-      Object.assign($("#bar").style, { width: W + "px", left: 540 - W / 2 + "px" });
+      Object.assign($("#bar").style, { width: W + "px", left: 540 - W / 2 + "px", top: BAR.top + "px" });
       const ico = (k, col) => `<svg width="46" height="46" viewBox="0 0 40 40" fill="none" stroke="${col}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
       $("#bar").innerHTML = ORDER.map((k, i) => `<div class="slot" id="sl_${k}" style="left:${BAR.pad + i * BAR.slot}px">
         <div class="st dim">${ico(k, "#F2EFE6")}</div><div class="st gold">${ico(k, "#F6E7BE")}</div><div class="st red">${ico(k, "#F6D9DB")}</div><div class="st grn">${ico(k, "#D8F7E6")}</div>
@@ -317,7 +319,7 @@
     }
     // while the phone is up the bar sits at the top. It never crosses the caption band (screen y 447–587): it drops out at the
     // bottom and comes down from above the frame (0.16 + 0.26 s), and the reverse on the way back. barUp ≈ phoneUp − 0.45.
-    const BY = -BAR.top + 220, ABOVE = -BAR.top - 160, BELOW = 260;
+    const BY = -BAR.top + 220, ABOVE = -BAR.top - 160, BELOW = 1960 - BAR.top; // BELOW: fully under the frame (1920)
     function barToTop(t) {
       tl.fromTo("#bar", { y: 0 }, { y: BELOW, duration: 0.16, ease: "power2.in", ...IR }, t);
       tl.fromTo("#bar", { y: ABOVE }, { y: BY, duration: 0.26, ease: "power3.out", immediateRender: false }, t + 0.17);
@@ -457,6 +459,24 @@
       tl.fromTo("#cardChip", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", ...IR }, c.cardCta + 0.25);
     }
     K.endCard = endCard;
+
+    /* SPEED (config.speed): register the film. The story is built on the story clock (the voice at its natural speed);
+       here it is nested in the registered timeline at timeScale = speed, so every cue, tween, walk, whip, caption and the
+       end card run that much faster together, still frame by frame at 30 fps (no dropped frames). tools/build.mjs
+       stretches mix.wav by the same factor and writes the real length into index.html. Call last: K.publish("main"). */
+    K.publish = (id) => {
+      const sp = Number(T.speed) > 0 ? Number(T.speed) : 1;
+      let out = tl;
+      if (sp !== 1) {
+        out = gsap.timeline({ paused: true });
+        tl.paused(false);
+        tl.timeScale(sp);
+        out.add(tl, 0);
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines[id || "main"] = out;
+      return out;
+    };
 
     return K;
   }

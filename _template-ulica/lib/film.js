@@ -66,6 +66,5 @@
   K.captions();
   K.endCard();
 
-  window.__timelines = window.__timelines || {};
-  window.__timelines["main"] = tl;
+  K.publish("main"); // registers the film at config.speed (lib/kit.js)
 })();
