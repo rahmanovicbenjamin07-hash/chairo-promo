@@ -10,8 +10,8 @@ window.Z = {
      (snimak/tts/full.mp3 + full.json, see snimak/tts/PROMPTS.md), cut it into lines with
        node tools/split-take.mjs snimak/tts/full.mp3
      and swap to the recording line below. oneLevel: one gain for the whole take (keeps its dynamics). */
-  voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+15%" },
-  // voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true },
+  // voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+15%" },   // the stand-in (r1–r2)
+  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true }, // r3: the owner's ElevenLabs v3 one-take, split
 
   /* THE SCRIPT. One short line per beat, at the voice's natural speed: never a per-line rate/tempo to cram a line
      (owner: "less words instead of making it weirdly fast"). Captions are built from `say`, one word at a time; the last
@@ -20,20 +20,24 @@ window.Z = {
     { id: "v01", gap: 0.04, say: "Otvorio si frizerski salon." },
     { id: "v02", gap: 0.05, say: "Klijenti te zovu da zakažu." },
     { id: "v03", gap: 0.05, say: "Javljaš se usred šišanja, a mušterija čeka." },
-    { id: "v04", gap: 0.05, say: "Pa više nisi javljao." },
-    { id: "v05", gap: 0.05, say: "Propušteni pozivi. Izgubljene mušterije." },
+    { id: "v04", gap: 0.05, say: "Pa si prestao da se javljaš." },
+    { id: "v05", gap: 0.05, say: "Propuštaš pozive, gubiš mušterije." },
     { id: "v06", gap: 0.05, say: "Pa si prešao na poruke." },
     { id: "v07", gap: 0.05, say: "Za jedan termin dopisuješ se deset minuta." },
     { id: "v08", gap: 0.05, say: "Pa si slobodne termine stavio na story." },
     { id: "v09", gap: 0.05, say: "Dvojica uzmu isti termin." },
     { id: "v10", gap: 0.05, say: "Pa si napravio da klijent sam vidi slobodne termine." },
     { id: "v11", gap: 0.05, say: "I sam zakaže." },
-    { id: "v12", gap: 0.05, say: "Tebi samo stigne: Novi termin." },
+    { id: "v12", gap: 0.05, say: "Tebi samo stigne notifikacija." },
     { id: "v13", gap: 0.05, say: "A ti mirno šišaš dalje." },
     { id: "v14", gap: 0.05, say: "Čestitam, upravo si napravio Chairo." },
   ],
   /* no gaps (owner v5: "fully dynamic, no stopping"): each line trimmed to its real signal (−40 dBFS, 0.02 s head, 0.05 s
      tail); any pause inside a line over 0.15 s is cut down to 0.13 s, in the silence only. Applies to TTS AND recordings. */
+  /* SPEED: the whole film (voice, picture, music, sfx) runs this much faster, as one setting. The voice is laid out at its
+     natural speed (the story clock); tools/build.mjs time-stretches the finished mix (atempo, pitch kept) and lib/kit.js
+     K.publish() plays the timeline at this timeScale. Cues stay on the story clock. 1 = off. Owner r2: "1.05x, a bit faster". */
+  speed: 1.025,
   squeeze: { thr: -40, maxPause: 0.15, keep: 0.13, head: 0.02, tail: 0.05 },
   maxLength: 60,
   endHold: 0,
@@ -77,20 +81,20 @@ window.Z = {
     c.turn3 = L.w("v03", "usred");
     c.clock3 = L.w("v03", "mušterija");
     c.sigh3 = L.w("v03", "čeka");
-    // v04 "Pa više nisi javljao.": phone back on the counter, he cuts on; it rings again, he ignores it; phone icon red
-    c.hangup4 = L.s("v04");
-    c.ring4 = L.w("v04", "nisi");
-    c.red4 = L.w("v04", "javljao");
-    // v05 "Propušteni pozivi. Izgubljene mušterije.": the phone rises with missed calls stacking; a caller outside hangs up, walks off
+    // v04 "Pa si prestao da se javljaš.": phone back on the counter, he cuts on; it rings again, he ignores it; phone icon red
+    c.hangup4 = L.w("v04", "prestao") - 0.12; // r3: the phone goes down on "prestao", then it rings again (ignored)
+    c.ring4 = L.w("v04", "prestao") + 0.22;
+    c.red4 = L.w("v04", "javljaš");
+    // v05 "Propuštaš pozive, gubiš mušterije.": the phone rises with missed calls stacking; a caller outside hangs up, walks off
     c.cam5 = L.s("v05") - 0.12;
     c.phone5 = L.s("v05");
     c.barUp5 = c.phone5 - 0.45;
     c.miss = [0.3, 0.6, 0.92, 1.2, 1.5].map((d) => c.phone5 + d);
-    c.miss[2] = Math.max(c.miss[2], L.w("v05", "pozivi") + 0.05);
-    c.miss[3] = L.w("v05", "Izgubljene");
-    c.miss[4] = L.w("v05", "mušterije");
-    c.hangup5 = L.w("v05", "Izgubljene");
-    c.walk5 = c.hangup5 + 0.3;
+    c.miss[2] = Math.max(c.miss[2], L.w("v05", "pozive") + 0.05);
+    c.miss[3] = Math.max(L.w("v05", "gubiš"), c.miss[2] + 0.2);
+    c.miss[4] = Math.max(L.w("v05", "mušterije"), c.miss[3] + 0.2);
+    c.hangup5 = L.w("v05", "pozive") + 0.1;   // r2: he hangs up early (red "call ended" badge), then turns and walks off on "gubiš"
+    c.walk5 = L.w("v05", "gubiš") - 0.05;
     // v06 "Pa si prešao na poruke.": phone down; he texts between cuts; the first message floats up; chat icon
     c.drop6 = L.s("v06");
     c.barDown6 = c.drop6 + 0.2;
@@ -112,24 +116,31 @@ window.Z = {
     c.drop9 = L.s("v09");
     c.barDown9 = c.drop9 + 0.2;
     c.come9 = L.s("v09") - 0.05;
-    c.bump9 = L.w("v09", "uzmu");
-    c.say9 = L.w("v09", "isti");
+    c.bump9 = L.w("v09", "uzmu") - 0.12;     // r2: a real shoulder bump (both knocked back with a hop + thud)
+    c.say9 = Math.max(c.bump9 + 0.3, L.w("v09", "isti") - 0.12); // r3: "17:00!" × 2 on "isti", held to the whip
+    c.step9 = c.bump9 + 0.35;                 // Kenan steps between them
     c.shrug9 = L.w("v09", "termin") + 0.05;
     // v10 "Pa si napravio da klijent sam vidi slobodne termine.": whip home; Mirza opens the real booking flow
     c.whip10 = L.s("v10") - 0.16;
     c.phone10 = L.s("v10") + 0.05;
     c.barUp10 = c.phone10 - 0.45;
     c.icon10 = L.w("v10", "klijent");
-    c.swipe10 = L.w("v10", "klijent") - 0.05;
-    c.tap10 = L.w("v10", "vidi");
-    c.flick10 = L.w("v10", "slobodne");
+    // r2: the full flow: barber (swipe to Kenan) → Nastavi → service (Fade) → Nastavi → time drum → Zakaži.
+    // r3 (the slower real take): each step readable: the service step ≥ ~0.9 s, every title line lands when its drum
+    // settles, before the tap (2/3 "fade," at the service settle; 3/3 "danas u 17:00" ≥ 0.25 s before Zakaži)
+    c.swipe10 = c.phone10 + 0.39;
+    c.tap10 = Math.max(L.w("v10", "klijent") + 0.12, c.swipe10 + 0.54); // Nastavi → 2/3 service (after the swipe settles)
+    c.svc10 = c.tap10 + 0.32;                 // the service drum rolls to Fade (step in at tap + 0.2)
+    c.tapS10 = c.tap10 + 0.95;                // Nastavi → 3/3 day + time
+    c.flick10 = c.tapS10 + 0.3;
+    c.timeAt10 = c.flick10 + 0.52;            // the time drum settles on 17:00, the title reads "danas u 17:00"
     // v11 "I sam zakaže.": he taps Zakaži → Zakazano
-    c.tap11 = L.w("v11", "sam");
-    c.done11 = L.w("v11", "zakaže");
-    // v12 "Tebi samo stigne: Novi termin.": whip to the shop; Kenan's lock screen; the push lands (lib/notif.js); all icons green
+    c.tap11 = Math.max(L.w("v11", "sam"), c.timeAt10 + 0.25);
+    c.done11 = Math.max(L.w("v11", "zakaže"), c.tap11 + 0.18);
+    // v12 "Tebi samo stigne notifikacija.": whip to the shop; Kenan's lock screen; the real "Novi termin" push lands on "notifikacija" (lib/notif.js); all icons green
     c.whip12 = L.s("v12") - 0.16;
     c.lock12 = L.s("v12") + 0.1;
-    c.ban = L.w("v12", "stigne") - 0.05;
+    c.ban = L.w("v12", "notifikacija") - 0.05;
     c.bell = c.ban + 0.1;
     c.green12 = [0.3, 0.45, 0.6, 0.75].map((d) => c.bell + d);
     // v13 "A ti mirno šišaš dalje.": the phone drops after ≥ 1.0 s; calm cutting, the phone quiet
@@ -159,13 +170,15 @@ window.Z = {
     ["ring4", "buzz-0.42.wav", 0, 0.55, 0],
     ["red4", "pop.mp3", 0, 0.3, 0.12],
     ["phone5", "click-soft.mp3", 0, 0.5, 0.073],
+    ["hangup5", "pop.mp3", 0.04, 0.3, 0.12],
     ["walk5", "whoosh-short.mp3", 0.1, 0.25, 0.162],
     ["drop6", "whoosh-short.mp3", 0.35, 0.35, 0.162],
     ["clock7", "tick.wav", 0, 0.35, 0],
     ["red7", "pop.mp3", 0, 0.3, 0.12],
     ["phone8", "click-soft.mp3", 0, 0.5, 0.073],
     ["drop9", "whoosh-short.mp3", 0.35, 0.35, 0.162],
-    ["bump9", "thud.wav", 0, 0.45, 0.02],
+    ["bump9", "thud.wav", 0, 0.8, 0.02],
+    ["tapS10", "click-soft.mp3", 0, 0.5, 0.073],
     ["whip10", "whoosh-short.mp3", 0.1, 0.5, 0.162],
     ["tap10", "click-soft.mp3", 0, 0.55, 0.073],
     ["tap11", "click-soft.mp3", 0, 0.55, 0.073],
@@ -227,8 +240,17 @@ window.Z = {
       { name: "Kenan", sub: "Fade, brada", next: "Danas u 17:00", look: "kenan" },
       { name: "Haris", sub: "Klasično, makaze", next: "Sutra u 9:00", look: "short" },
     ],
+    // r2: the service step (2/3) is shown: the drum rolls from Makaze to Fade
+    services: [
+      { name: "Klasično", sub: "30 min", price: "12 KM" },
+      { name: "Makaze", sub: "45 min", price: "18 KM" },
+      { name: "Fade", sub: "30 min", price: "15 KM" },
+      { name: "Fade + brada", sub: "45 min", price: "20 KM" },
+      { name: "Skin fade", sub: "40 min", price: "18 KM" },
+    ],
+    serviceStart: 1, servicePick: 2,
     barberStart: 0, barberPick: 1,
-    chips: [], activeChip: 0, services: [], searchLabel: "", continueLabel: "Nastavi",
+    chips: [{ label: "Tvoje" }, { label: "Šišanje", count: 5 }, { label: "Brada" }, { label: "Paketi" }], activeChip: 1, searchLabel: "Traži uslugu", continueLabel: "Nastavi",
     days: [
       { label: "Danas", sub: "23. oktobar", long: "Petak, 23. oktobar", phrase: ["", "danas"] },
       { label: "Sutra", sub: "24. oktobar", long: "Subota, 24. oktobar", phrase: ["", "sutra"] },

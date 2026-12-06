@@ -6,7 +6,7 @@
    numbers (napravio-si-chairo/REVIEW.md). A new film does NOT edit this file: it writes its story in lib/film.js → BEATS,
    using these verbs, with every time a cue from config.js. Fix a style bug here only if it is a bug in every film.
 
-   Usage (lib/film.js):  const K = Ulica.make(tl);  K.opening(K.SH.A);  K.cam(K.SH.B, c.pull3, 0.5); …
+   Usage (lib/film.js):  const K = Ulica.make(tl);  K.opening(K.SH.A);  K.cam(K.SH.B, c.pull3, 0.5); … K.publish("main");
    Seek-safe: no Math.random / Date.now / timers; every move is a tween on the ONE paused timeline. */
 (function () {
   function make(tl) {
@@ -457,6 +457,24 @@
       tl.fromTo("#cardChip", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", ...IR }, c.cardCta + 0.25);
     }
     K.endCard = endCard;
+
+    /* SPEED (config.speed): register the film. The story is built on the story clock (the voice at its natural speed);
+       here it is nested in the registered timeline at timeScale = speed, so every cue, tween, walk, whip, caption and the
+       end card run that much faster together, still frame by frame at 30 fps (no dropped frames). tools/build.mjs
+       stretches mix.wav by the same factor and writes the real length into index.html. Call last: K.publish("main"). */
+    K.publish = (id) => {
+      const sp = Number(T.speed) > 0 ? Number(T.speed) : 1;
+      let out = tl;
+      if (sp !== 1) {
+        out = gsap.timeline({ paused: true });
+        tl.paused(false);
+        tl.timeScale(sp);
+        out.add(tl, 0);
+      }
+      window.__timelines = window.__timelines || {};
+      window.__timelines[id || "main"] = out;
+      return out;
+    };
 
     return K;
   }

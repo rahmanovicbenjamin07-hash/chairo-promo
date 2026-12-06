@@ -151,7 +151,16 @@ The **sign's bulbs** chase the whole film: 3 phases, one in three dark, a step e
 - **No holds over ~0.3 s** while the voice runs (owner v6). If a line has nothing new, fill it: start the next beat earlier
   (the notebook pops on "rekao" as the push lands), spread actions across the clause (`fillStep`), a slow push-in, the barber
   cutting, a head sway. Re-check after every voice change: the real take is slower than the stand-in (v7 needed re-spreading).
-- Shorten by cutting words, never by speeding up.
+- Shorten by cutting words, never by speeding up a line.
+- **SPEED: the one global tempo** (owner, telefon-zvoni r2: "the whole video and speech 1.05x, a bit faster"). `config.speed`
+  (default 1 = off; telefon-zvoni ships 1.05). Everything is built on the *story clock* (the voice at its natural rate, every
+  cue and tween as written); then `tools/build.mjs` time-stretches the finished mix once (ffmpeg `atempo`, pitch kept) and writes
+  the real length (story ÷ speed) into index.html, and `lib/kit.js` `K.publish("main")` (the last line of film.js) nests the
+  story timeline in the registered one at `timeScale = speed`. So the opening build, walks, whips, captions, sfx, music and the
+  end card all run faster together, still rendered frame by frame at 30 fps (never `setpts` on the MP4: that judders).
+  Works unchanged for a recording (split-take lines → `provider: "recording"`): record at the natural pace, don't speed the take.
+  It is NOT a way to cram a line (that rule stands); it is the whole film's tempo. Snapshot / render times are real time
+  (story ÷ speed); `timing.js` stays on the story clock (+ `speed`, `real`).
 
 ## 8. Sound
 
@@ -223,6 +232,14 @@ The **sign's bulbs** chase the whole film: 3 phases, one in three dark, a step e
 - Any gap between lines, or a beat waiting for its word, or a 0.5 s dead hold → squeeze, cue on the word, fill the line.
 - A push that disappears too fast → the banner stays ≥ 1.0 s before the phone drops.
 - Full-screen push-ins on the phone → gone; the phone stays put.
+- (telefon-zvoni r2) A phone that reads off-centre: the phone is at x 540, but the scene's centrepiece behind it (chair +
+  mirror arch) sat 60 px right → frame the shot so that centrepiece is on the phone's axis (`G8`: wx = chair x 977).
+- (r2) An app flow that skips a step (counter 1/3 → 3/3) → show every step the counter counts (barber → service → time), quick,
+  with the real `Screens` flow; never inconsistent step numbers.
+- (r2) A collision that reads as two men stopping close → shoulders actually touch, both knocked back with a hop, thud + burst +
+  a short shake; speech bubbles big (72 px world type) and held ~1 s.
+- (r2) Small iOS rows unreadable at 720p → keep them true scale but bring that phone up bigger for that beat only (1.4); a
+  caller who hangs up needs a clear action: phone off the ear, red "call ended" badge, head shake, walks out of frame.
 
 ## 13. Open questions (ask the owner, don't decide)
 

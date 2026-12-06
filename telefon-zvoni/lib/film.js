@@ -46,10 +46,12 @@
   const S = {
     A2: { s: 1.1, wx: 880, wy: 990 },      // v02: slow drift in on the cut + the counter phone
     T3: { s: 0.82, wx: 760, wy: 975 },     // v03: the shop: couch, clock, chair, counter phone
+    T3b: { s: 0.87, wx: 770, wy: 975 },    // r3: v03's slow push-in end (the real take is slower: no 0.3 s holds)
     R4: { s: 1.15, wx: 1020, wy: 1010 },   // v04: Kenan cutting, the phone ringing on the counter
-    S5: { s: 0.8, wx: 1250, wy: 1221 },    // v05: over the phone: Kenan left, the caller on the street right
+    S5: { s: 0.95, wx: 1160, wy: 1102 },    // v05 (r2): the caller on the street, right of the (bigger) phone, below the caption
     T7: { s: 0.95, wx: 830, wy: 905 },     // v06–07: Kenan texting, bubbles over him, the clock, the waiting client
-    B9: { s: 0.73, wx: 640, wy: 1090 },     // v09: the shop wide (the two at once)
+    B9: { s: 0.9, wx: 660, wy: 948 },      // v09 (r2): closer on the bump, the "17:00!" bubbles under the caption, sign above it
+    G8: { s: 1.0, wx: 977, wy: 1153 },     // v08 + v12 (r2): over the phone, the chair + mirror arch exactly on the phone's axis
     A13: { s: 1.05, wx: 900, wy: 990 },    // v13: calm cutting
     A13b: { s: 1.12, wx: 905, wy: 985 },   // v13: its slow push-in end
   };
@@ -96,6 +98,7 @@
   // v03 "Javljaš se usred šišanja, a mušterija čeka." — he answers mid-cut (trimmer in the right hand, phone at the ear);
   // the client turns his head, waits, taps his foot, looks at the clock; Senad on the couch sighs
   K.cam(S.T3, c.answer - 0.02, 0.45);
+  K.cam(S.T3b, c.answer + 0.45, c.hangup4 - 0.08 - (c.answer + 0.45), "sine.inOut");
   tl.set("#cphone", { autoAlpha: 0 }, c.answer);
   tl.set("#cpGlow", { opacity: 0 }, c.answer);
   ear("kenan", c.answer, true);
@@ -132,9 +135,18 @@
   ear("caller", c.cam5, true);
   K.mood("caller", "bored", c.cam5);
   tap("caller", c.cam5 + 0.3, c.hangup5);
+  // r2: he takes the phone off his ear (arm swings down), a red "call ended" badge pops over him, he shakes his head,
+  // turns and walks out of the frame to the right
   ear("caller", c.hangup5, false);
+  tl.fromTo(q("caller", "armL"), { rotation: -50 }, { rotation: 0, svgOrigin: "28 198", duration: 0.22, ease: "power2.in", ...IR }, c.hangup5);
   K.mood("caller", "angry", c.hangup5);
-  head("caller", 6, c.hangup5);
+  tl.fromTo(q("caller", "head"), { rotation: 0 }, { rotation: 7, svgOrigin: "80 170", duration: 0.09, repeat: 3, yoyo: true, ease: "sine.inOut", ...IR }, c.hangup5 + 0.08);
+  tl.set(q("caller", "head"), { rotation: 0 }, c.hangup5 + 0.45);
+  $("#world").insertAdjacentHTML("beforeend", `<div class="wo" id="endBadge" data-layout-allow-overlap style="left:${1500 - 60}px;top:650px;width:120px;height:120px;z-index:34"><div style="width:120px;height:120px;border-radius:50%;background:#E5484D;box-shadow:0 6px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center"><svg width="72" height="72" viewBox="0 0 24 24" fill="#fff"><path transform="rotate(135 12 12)" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div></div>`);
+  gsap.set("#endBadge", { autoAlpha: 0 });
+  tl.fromTo("#endBadge", { autoAlpha: 0, scale: 0.3 }, { autoAlpha: 1, scale: 1, duration: 0.24, ease: "back.out(2.4)", transformOrigin: "50% 100%", ...IR }, c.hangup5 + 0.04);
+  tl.to("#endBadge", { autoAlpha: 0, duration: 0.15 }, c.walk5 + 0.15);
+  head("caller", 10, c.walk5 - 0.05, 0.15);   // he looks off to the right, where he goes
   K.walk("caller", 1560, 2250, c.walk5, 0.9, "power1.in");
   K.show("caller", c.walk5 + 0.95, false);
   K.barToTop(c.barUp5);
@@ -164,8 +176,9 @@
       ${ChairoNotif.html({ id: "notif", title: Z.push.title, body: Z.push.body, time: Z.push.when, top: 268 })}</div>`;
   const touch = document.createElement("div"); touch.id = "touch";
   const ripple = document.createElement("div"); ripple.id = "ripple";
-  ph.screen.append(touch, ripple);
-  gsap.set([touch, ripple], { xPercent: -50, yPercent: -50 });
+  const touchD = document.createElement("div"); touchD.id = "touchD"; // drags (r2: taps and drags overlap)
+  ph.screen.append(touch, ripple, touchD);
+  gsap.set([touch, ripple, touchD], { xPercent: -50, yPercent: -50 });
   gsap.set(ph.root, { x: 0, y: OFF, scale: PS });
   const sbTime = ph.root.querySelector(".iph-stb .tm");
   const screens = ["#scMiss", "#scStory", "#flow", "#done", "#scLock"];
@@ -175,8 +188,11 @@
   const rise = (t) => tl.fromTo(ph.root, { y: OFF }, { y: PY, duration: 0.45, ease: "power3.out", ...IR }, t);
   const drop = (t) => tl.fromTo(ph.root, { y: PY }, { y: OFF, duration: 0.35, ease: "power2.in", ...IR }, t);
 
-  // v05 screens: newest missed call on top, the older ones step down one row (92 pt) each time
-  rise(c.phone5);
+  // v05 screens: newest missed call on top, the older ones step down one row (92 pt) each time.
+  // r2: the rows stay iOS true scale ON the phone; the whole phone comes up bigger for this beat (1.4, ~550 px wide) so
+  // they read at 720p, and drops back to the kit size before the next rise
+  const P5 = 1.4, PY5 = 311;
+  tl.fromTo(ph.root, { y: OFF, scale: P5 }, { y: PY5, scale: P5, duration: 0.45, ease: "power3.out", ...IR }, c.phone5);
   const ROW = 92;
   M.who.forEach((_, i) => gsap.set(`#mc${i}`, { opacity: 0 }));
   c.miss.forEach((t, k) => {
@@ -187,7 +203,8 @@
   tl.set("#phoneHost", { x: 0 }, c.miss[0] + 0.33);
 
   // v06 "Pa si prešao na poruke." — phone down; between cuts he texts; the first message floats up
-  drop(c.drop6);
+  tl.fromTo(ph.root, { y: PY5, scale: P5 }, { y: OFF, scale: P5, duration: 0.35, ease: "power2.in", ...IR }, c.drop6);
+  tl.set(ph.root, { scale: PS }, c.drop6 + 0.37);
   K.barToBottom(c.barDown6);
   K.cam(S.T7, c.drop6 + 0.02, 0.45);
   K.mood("kenan", "smile", c.text6);
@@ -224,7 +241,7 @@
   K.mood("senad", "bored", c.clock7);
 
   // v08 "Pa si slobodne termine stavio na story." — up comes his story: "Slobodno danas" + three free times
-  K.cam(SH.G, c.cam8, 0.45);
+  K.cam(S.G8, c.cam8, 0.45);
   K.barToTop(c.barUp8);
   showScreen("#scStory", c.drop6 + 0.4, true);
   rise(c.phone8);
@@ -244,25 +261,41 @@
   K.show("edin", c.come9, true);
   K.mood("adnan", "smile", 0);
   K.mood("edin", "smile", 0);
-  K.walk("adnan", -250, 600, c.come9, c.bump9 - c.come9, "power1.in");
-  K.walk("edin", 1500, 720, c.come9, c.bump9 - c.come9, "power1.in");
-  tl.fromTo("#adnan", { x: 600 - 80 }, { x: 510 - 80, duration: 0.3, ease: "back.out(2)", ...IR }, c.bump9);
-  tl.fromTo("#edin", { x: 720 - 80 }, { x: 810 - 80, duration: 0.3, ease: "back.out(2)", ...IR }, c.bump9);
+  // r2: they rush in from both frame edges and hit shoulder to shoulder; both are knocked back with a small hop (+ thud,
+  // an impact burst and a short camera shake), then both point at themselves: big "17:00!" bubbles, held to the whip
+  const TOPY = World.FEET - 432, HIT = [606, 714], BACK = [490, 830];
+  K.walk("adnan", 20, HIT[0], c.come9, c.bump9 - c.come9, "power1.in");
+  K.walk("edin", 1300, HIT[1], c.come9, c.bump9 - c.come9, "power1.in");
+  [["adnan", 0, -1], ["edin", 1, 1]].forEach(([id, k, dir]) => {
+    tl.fromTo(`#${id}`, { x: HIT[k] - 80 }, { x: BACK[k] - 80, duration: 0.34, ease: "power2.out", ...IR }, c.bump9);
+    tl.fromTo(`#${id}`, { y: TOPY }, { y: TOPY - 38, duration: 0.15, ease: "power2.out", ...IR }, c.bump9);
+    tl.fromTo(`#${id}`, { y: TOPY - 38 }, { y: TOPY, duration: 0.17, ease: "power2.in", ...IR }, c.bump9 + 0.15);
+    tl.fromTo(q(id, "upper"), { rotation: 0 }, { rotation: dir * 10, svgOrigin: "80 300", duration: 0.1, ease: "power2.out", ...IR }, c.bump9);
+    tl.fromTo(q(id, "upper"), { rotation: dir * 10 }, { rotation: 0, svgOrigin: "80 300", duration: 0.28, ease: "back.out(2)", ...IR }, c.bump9 + 0.18);
+  });
+  const ray = (a) => { const r = (a * Math.PI) / 180; return `<line x1="${60 + Math.cos(r) * 26}" y1="${60 + Math.sin(r) * 26}" x2="${60 + Math.cos(r) * 54}" y2="${60 + Math.sin(r) * 54}"/>`; };
+  $("#world").insertAdjacentHTML("beforeend", `<div class="wo" id="hit9" data-layout-allow-overlap style="left:${(HIT[0] + HIT[1]) / 2 - 60}px;top:930px;width:120px;height:120px;z-index:35"><svg width="120" height="120" viewBox="0 0 120 120" fill="none" stroke="#FFD23F" stroke-width="9" stroke-linecap="round">${[-90, -30, 30, 90, 150, 210].map(ray).join("")}</svg></div>`);
+  gsap.set("#hit9", { autoAlpha: 0 });
+  tl.fromTo("#hit9", { autoAlpha: 1, scale: 0.4 }, { autoAlpha: 1, scale: 1.25, duration: 0.16, ease: "power2.out", ...IR }, c.bump9);
+  tl.to("#hit9", { autoAlpha: 0, duration: 0.12 }, c.bump9 + 0.16);
+  tl.fromTo("#cam", { x: 0 }, { x: 9, duration: 0.035, repeat: 5, yoyo: true, ease: "sine.inOut", ...IR }, c.bump9);
+  tl.set("#cam", { x: 0 }, c.bump9 + 0.22);
   K.mood("adnan", "confused", c.bump9);
   K.mood("edin", "confused", c.bump9);
-  [["adnan", 510, "R", 38, 510], ["edin", 810, "L", -38, 810]].forEach(([id, x, side, rot, bx], i) => {
+  // the bubbles: each above his own head, pushed outwards so both read (72 px type, world space)
+  [["adnan", BACK[0], "R", 38, BACK[0] - 30], ["edin", BACK[1], "L", -38, BACK[1] + 30]].forEach(([id, x, side, rot, bx], i) => {
     K.mood(id, "angry", c.say9 + i * 0.06);
     arm(id, side, rot, c.say9 + i * 0.06, 0.16);
-    $("#world").insertAdjacentHTML("beforeend", `<div class="wo" id="sb${i}" data-layout-allow-overlap style="left:${bx - 90}px;top:680px;width:180px;height:0;z-index:33"><div class="sb" style="left:50%;transform:translateX(-50%)">${Z.say9}</div></div>`);
+    $("#world").insertAdjacentHTML("beforeend", `<div class="wo" id="sb${i}" data-layout-allow-overlap style="left:${bx - 130}px;top:652px;width:260px;height:0;z-index:33"><div class="sb" style="left:50%;transform:translateX(-50%);font-size:72px;padding:12px 30px 16px;border-radius:34px">${Z.say9}</div></div>`);
     gsap.set(`#sb${i}`, { autoAlpha: 0 });
-    tl.fromTo(`#sb${i}`, { autoAlpha: 0, scale: 0.3, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.2)", transformOrigin: "50% 0%", ...IR }, c.say9 + i * 0.06);
+    tl.fromTo(`#sb${i}`, { autoAlpha: 0, scale: 0.3, y: 30 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.2)", transformOrigin: "50% 100%", ...IR }, c.say9 + i * 0.06);
     tl.set(`#sb${i}`, { autoAlpha: 0 }, c.whip10 + 0.2);
   });
   head("adnan", 6, c.say9);
   head("edin", -6, c.say9 + 0.06);
-  // Kenan leaves the chair and steps between them, shrugs
-  tl.set("#kenan", { zIndex: 21 }, c.say9);
-  K.walk("kenan", 862, 660, c.say9 - 0.05, c.shrug9 - c.say9 + 0.05, "power2.out");
+  // Kenan leaves the chair and steps in between them (in front), arms out, shrugs
+  tl.set("#kenan", { zIndex: 25 }, c.step9);
+  K.walk("kenan", 862, 660, c.step9, c.shrug9 - 0.06 - c.step9, "power2.out");
   K.mood("kenan", "confused", c.shrug9);
   arm("kenan", "L", 40, c.shrug9, 0.16);
   arm("kenan", "R", -40, c.shrug9, 0.16);
@@ -304,16 +337,16 @@
     if (btn) tl.to(btn, { scale: 1, duration: 0.3, ease: "back.out(2)" }, t + 0.06);
   }
   function drag(t, dur, x0, y0, x1, y1) {
-    tl.set(touch, { x: x0, y: y0 }, t - 0.16);
-    tl.fromTo(touch, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 0.9, duration: 0.14, ease: "power2.out", ...IR }, t - 0.16);
-    tl.to(touch, { x: x1, y: y1, duration: dur, ease: "power1.inOut" }, t);
-    tl.to(touch, { opacity: 0, scale: 1.15, duration: 0.18, ease: "power2.out" }, t + dur);
+    tl.set(touchD, { x: x0, y: y0 }, t - 0.16);
+    tl.fromTo(touchD, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 0.9, duration: 0.14, ease: "power2.out", ...IR }, t - 0.16);
+    tl.fromTo(touchD, { x: x0, y: y0 }, { x: x1, y: y1, duration: dur, ease: "power1.inOut", ...IR }, t);
+    tl.fromTo(touchD, { opacity: 1, scale: 0.9 }, { opacity: 0, scale: 1.15, duration: 0.18, ease: "power2.out", ...IR }, t + dur);
   }
   // title lines as the app draws them
   const line = (sel, parts) => { $(sel).innerHTML = ""; const el = document.createElement("div"); el.innerHTML = Screens.titleHTML(parts, 28); $(sel).appendChild(el); return el; };
   const title1 = line("#tl0", ["Kod koga ćeš?"]);
   // step 1: the barber carousel swipes from Amar to Kenan
-  const sw = { at: c.swipe10, duration: 0.3, settle: 0.4 }, swEnd = sw.at + sw.duration;
+  const sw = { at: c.swipe10, duration: 0.25, settle: 0.25 }, swEnd = sw.at + sw.duration;
   const cdir = Math.sign(B.barberStart - B.barberPick);
   const cpos = driver([[sw.at, B.barberStart], [swEnd, B.barberStart - cdir * 0.62, "power1.in"], [swEnd + sw.settle, B.barberPick, "power3.out"]]);
   drag(sw.at, sw.duration, 280, 400, 130, 404);
@@ -326,27 +359,30 @@
     bake(`#bi${i}`, c.phone10, swEnd + sw.settle, (t) => infoPose(i, cpos(t)), 30);
     bake(`#bd${i}`, c.phone10, swEnd + sw.settle, (t) => dotPose(i, cpos(t)), 30);
   });
-  // tap Nastavi → the day + time step (Fade is his usual: the service step is skipped in this cut)
+  // r2: the real three steps, quick: 1/3 barber → Nastavi → 2/3 service (the drum rolls to Fade) → Nastavi → 3/3 day + time
+  const OUT = 0.14, IN = 0.26;
+  function stepChange(t, fromSel, toSel, n) {
+    const S = t + OUT;
+    tl.fromTo("#stepview", { opacity: 1, x: 0 }, { opacity: 0, x: -22, duration: OUT, ease: "power3.in", ...IR }, t);
+    flip(fromSel, "visibility", "inherit", "hidden", S);
+    flip(toSel, "visibility", "hidden", "inherit", S);
+    flip(`#cnt${n - 1}`, "opacity", 0.55, 0, S);
+    flip(`#cnt${n}`, "opacity", 0, 0.55, S);
+    tl.to(`#bar${n}`, { backgroundColor: Z.colors.cream, duration: 0.28, ease: "power2.out" }, S);
+    tl.fromTo("#stepview", { opacity: 0, x: 22 }, { opacity: 1, x: 0, duration: IN, ease: "power3.out", ...IR }, S);
+    return S;
+  }
   touchTap(c.tap10, 195, 785, "#cta");
-  const OUT = 0.14, IN = 0.26, S3 = c.tap10 + 0.06 + OUT;
-  tl.to("#stepview", { opacity: 0, x: -22, duration: OUT, ease: "power3.in" }, c.tap10 + 0.06);
-  flip("#b-barber", "visibility", "inherit", "hidden", S3);
-  flip("#b-time", "visibility", "hidden", "inherit", S3);
-  flip("#cnt1", "opacity", 0.55, 0, S3);
-  flip("#cnt3", "opacity", 0, 0.55, S3);
-  tl.to(["#bar2", "#bar3"], { backgroundColor: Z.colors.cream, duration: 0.28, ease: "power2.out" }, S3);
-  tl.fromTo("#stepview", { opacity: 0, x: 22 }, { opacity: 1, x: 0, duration: IN, ease: "power3.out", ...IR }, S3);
-  flip("#cta0", "opacity", 1, 0, S3);
-  flip("#cta1", "opacity", 0, 1, S3);
-  flip(title1, "visibility", "inherit", "hidden", S3);
+  const S2 = stepChange(c.tap10 + 0.06, "#b-barber", "#b-service", 2);
+  flip(title1, "visibility", "inherit", "hidden", S2);
   const t2a = document.createElement("div"); t2a.innerHTML = Screens.titleHTML([{ mark: B.title[0] }, B.title[1]], 28); $("#tl0").appendChild(t2a);
   const t2b = document.createElement("div"); t2b.innerHTML = Screens.titleHTML([{ mark: B.title[2] }, B.title[3]], 28); $("#tl1").appendChild(t2b);
   const when = (hm) => [B.days[0].phrase[1], " u ", { mark: hm }];
   const t3a = document.createElement("div"); t3a.innerHTML = Screens.titleHTML(when(B.timesPick[0]), 28); $("#tl2").appendChild(t3a);
   const t3b = document.createElement("div"); t3b.innerHTML = Screens.titleHTML(when(B.timesPick[B.timePick]), 28); $("#tl2").appendChild(t3b);
   [t2a, t2b, t3a, t3b].forEach((e) => { e.style.cssText = "position:absolute;left:0;top:0;visibility:hidden"; });
-  [t2a, t2b, t3a].forEach((e) => flip(e, "visibility", "hidden", "inherit", S3));
-  // the drums: today, and the time wheel flicked to 17:00 (only free times are listed)
+  flip(t2a, "visibility", "hidden", "inherit", S2);
+  // 2/3: the service drum rolls from Makaze to Fade
   const AWAY = [0, 1, 2, 3], TILT = [0, 26, 52, 78], SQUASH = [1, 0.9, 0.62, 0.21], FADE = [1, 0.42, 0.16, 0.06];
   const interp = (x, xs, ys) => { if (x <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return lerp(ys[i - 1], ys[i], (x - xs[i - 1]) / (xs[i] - xs[i - 1])); return ys[ys.length - 1]; };
   function rowPose(row, pos, h) {
@@ -356,12 +392,26 @@
   }
   function poseDrum(id, n, pos, h) { for (let i = 0; i < n; i++) { const p = rowPose(i, pos, h); gsap.set(`#${id}${i}`, p.row); gsap.set(`#${id}${i}l`, p.label); } }
   function rollDrum(id, n, posFn, t0, t1, h) { for (let i = 0; i < n; i++) { bake(`#${id}${i}`, t0, t1, (t) => rowPose(i, posFn(t), h).row, 30); bake(`#${id}${i}l`, t0, t1, (t) => rowPose(i, posFn(t), h).label, 30); } }
+  const sv = { at: c.svc10, duration: 0.18, settle: 0.22 }, svEnd = sv.at + sv.duration;
+  const sdir = Math.sign(B.servicePick - B.serviceStart);
+  const spos = driver([[sv.at, B.serviceStart], [svEnd, B.serviceStart + sdir * 1.35, "power1.in"], [svEnd + sv.settle, B.servicePick, "power3.out"]]);
+  poseDrum("sv", B.services.length, B.serviceStart, G.service.row);
+  drag(sv.at, sv.duration, 200, 520, 200, 440);
+  rollDrum("sv", B.services.length, spos, S2, svEnd + sv.settle, G.service.row);
+  // Nastavi → 3/3: the title gains "fade," and "danas u 14:00"; the button becomes Zakaži
+  touchTap(c.tapS10, 195, 785, "#cta");
+  const S3 = stepChange(c.tapS10 + 0.06, "#b-service", "#b-time", 3);
+  flip("#cta0", "opacity", 1, 0, S3);
+  flip("#cta1", "opacity", 0, 1, S3);
+  flip(t2b, "visibility", "hidden", "inherit", svEnd + sv.settle); // r3: "fade," lands as the drum settles, before the tap
+  flip(t3a, "visibility", "hidden", "inherit", S3);
+  // the drums: today, and the time wheel flicked to 17:00 (only free times are listed)
   poseDrum("dw", B.days.length, 0, G.day.row);
   rollDrum("dw", B.days.length, () => 0, S3, S3 + 0.05, G.day.row);
   poseDrum("ta", B.timesStart.length, 0, G.time.row);
   poseDrum("tb", B.timesPick.length, 0, G.time.row);
   gsap.set("#ta", { autoAlpha: 0 }); gsap.set("#tb", { autoAlpha: 1 });
-  const tf = { at: c.flick10, duration: 0.35, settle: Math.max(0.35, c.tap11 - 0.3 - (c.flick10 + 0.35)) }, tfEnd = tf.at + tf.duration;
+  const tf = { at: c.flick10, duration: 0.25, settle: Math.max(0.2, c.timeAt10 - 0.02 - (c.flick10 + 0.25)) }, tfEnd = tf.at + tf.duration;
   const tpos = driver([[tf.at, 0], [tfEnd, B.timePick + 0.55, "power1.in"], [tfEnd + tf.settle, B.timePick, "power2.out"]]);
   drag(tf.at, tf.duration, 285, 560, 285, 400);
   rollDrum("tb", B.timesPick.length, tpos, S3, tfEnd + tf.settle, G.time.row);
@@ -389,7 +439,7 @@
 
   // v12 "Tebi samo stigne: Novi termin." — whip to the shop (the phone stays put): Kenan's lock screen, the push lands
   // (lib/notif.js), the buzz; his counter phone lights with it; every earlier icon turns green
-  K.whip(SH.G, c.whip12);
+  K.whip(S.G8, c.whip12);
   showScreen("#scLock", c.whip12 + 0.17, false);
   tl.fromTo("#scLock .ld, #scLock .lt", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", stagger: 0.08, ...IR }, c.lock12);
   ChairoNotif.arrive(tl, "#notif", c.ban, { shake: "#phoneHost", buzz: c.bell - c.ban });
@@ -418,6 +468,5 @@
   K.captions();
   K.endCard();
 
-  window.__timelines = window.__timelines || {};
-  window.__timelines["main"] = tl;
+  K.publish("main"); // registers the film at config.speed (lib/kit.js)
 })();

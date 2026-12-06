@@ -71,7 +71,10 @@ lines.forEach((l, i) => {
   const s = cuts[i], e = cuts[i + 1], d = e - s;
   const out = path.join(dir, `${l.id}.mp3`);
   execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", s.toFixed(4), "-t", d.toFixed(4), "-i", P(take), "-af", `afade=t=in:d=0.005,afade=t=out:st=${Math.max(0, d - 0.005).toFixed(4)}:d=0.005`, "-c:a", "libmp3lame", "-b:a", "320k", P(out)]);
-  const ws = groups[i].map((w) => ({ ...w, start: Math.round((w.start - s) * 1000) / 1000, end: Math.round((w.end - s) * 1000) / 1000 }));
+  // r3: each word carries the SCRIPT spelling (say token, punctuation stripped) mapped by order; Scribe's own text stays
+  // in `heard` ("10" → deset, "Čero" → Chairo), so the letter alignment in build.mjs matches exactly.
+  const toks = l.say.replaceAll("|", " ").split(/\s+/).filter((tok) => /[\p{L}\p{N}]/u.test(tok)).map((tok) => tok.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""));
+  const ws = groups[i].map((w, j) => ({ ...w, text: toks[j], heard: w.text, start: Math.round((w.start - s) * 1000) / 1000, end: Math.round((w.end - s) * 1000) / 1000 }));
   writeFileSync(P(dir, `${l.id}.json`), JSON.stringify({ source: path.basename(take), offset: Math.round(s * 10000) / 10000, words: ws }, null, 1));
   process.stdout.write(`${l.id} ${s.toFixed(3)}–${e.toFixed(3)}  ${ws.map((w) => w.text).join(" ")}\n`);
 });
