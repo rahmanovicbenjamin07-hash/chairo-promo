@@ -248,6 +248,9 @@ The **sign's bulbs** chase the whole film: 3 phases, one in three dark, a step e
 
 - 2026-12-06 ne-dodje: bar was hidden behind the TikTok/Reels description, moved up out of the bottom UI zone (top 1702 → 1390).
 - (ne-dodje r4) A film without the global speed-up → every ulica film ships `config.speed` 1.025 (the template default).
+- (ne-dodje r6) Lock-screen time/date off-centre after it changes (20:00 → 15:00) → a value that changes in place is a `.stk`
+  stack, now an inline-grid with every child in one centred cell (index.html). Never position a later value `absolute; left: 0`
+  inside the first one's box; snapshot every lock screen and measure the clock's centre against the phone's.
 
 ## 13. Open questions (ask the owner, don't decide)
 

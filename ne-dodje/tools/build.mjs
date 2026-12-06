@@ -190,6 +190,9 @@ function fileLine(line, tempoDefault) {
     if (!existsSync(P(wfile))) throw new Error(`${line.id}: missing ${wfile} (node tools/transcribe.mjs ${file})`);
     const tempo = line.tempo ?? tempoDefault ?? 1;
     let audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
+    // line.gain (dB): a pickup/retake recorded at another level is matched to the take BEFORE trimming and oneLevel
+    // (ne-dodje r6: v07/v14 retakes matched to the speech RMS of the r5 lines they replace)
+    if (line.gain) { const g = 10 ** (line.gain / 20); for (let i = 0; i < audio.n; i++) { audio.L[i] *= g; audio.R[i] *= g; } }
     const thr = fileThr, loud = (i) => Math.abs(audio.L[i]) > thr || Math.abs(audio.R[i]) > thr;
     // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
     let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;

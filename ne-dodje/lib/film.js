@@ -52,15 +52,18 @@
   /* ---------- extra camera places (next to the kit's SH) ---------- */
   const S = {
     T2: { s: 0.85, wx: 700, wy: 940 },     // v02: the shop: clock, Kenan with the cape, the empty chair
+    T2b: { s: 0.885, wx: 700, wy: 948 },   // r5: its slow push-in end (the take's comma after "termine" left a still)
     C3: { s: 1.15, wx: 820, wy: 860 },     // v03: close on the empty chair + clock (clock top under the caption band)
     N4: { s: 0.9, wx: 540, wy: 900 },      // v04–05: the notebook (left), the clock, Kenan on the phone (right)
     N5: { s: 0.96, wx: 545, wy: 890 },     // v05: its slow push-in end
     S6: { s: 0.95, wx: 470, wy: 1123 },    // v06–07: the big phone centred, Kenan texting right of it
     S6b: { s: 0.985, wx: 478, wy: 1118 },  // r4: its slow push-in end (no still while the rows wait to be read)
     S8: { s: 0.9, wx: 520, wy: 940 },      // v08: Kenan sees the client out at the door
+    S8b: { s: 0.94, wx: 520, wy: 950 },    // r5: its slow push-in end (the take pauses between "rekao" and "Javi")
     S9: { s: 1.1, wx: 930, wy: 870 },      // v09: punch in: clock, Kenan with the cape, the counter phone
     H2b: { s: 1.06, wx: -890, wy: 1140 },  // v10–12: home over the phone, slow push-in end
     G8: { s: 1.0, wx: 977, wy: 1153 },     // v13: the shop over the phone (chair + arch on the phone's axis)
+    W14b: { s: 0.44, wx: 425, wy: 660 },   // r6: the end street, slow push toward the new Chairo sign (the retake's long "Čero" left a 0.63 s still)
   };
 
   /* ---------- props for this film ---------- */
@@ -71,6 +74,9 @@
   // the notebook: placed left of the clock; page 2 rows; a tick per row
   gsap.set("#notebook", { x: -270, y: 20 });
   $("#notebook").setAttribute("data-layout-allow-overlap", ""); // it floats in front of the price board on purpose (covers it fully)
+  // r5: in the v06–v07 chat shot (S6/S6b) the price board sits dimmed behind the caption band, as in v7 (the owner's take re-timed
+  // the check's samples onto it). The caption wins; reframing would hide Kenan behind the phone or the sign behind the top bar.
+  $("#prices").setAttribute("data-layout-allow-overlap", "");
   gsap.set("#notebook .nbt .n", { opacity: 0 });
   const TICK = (id) => `<svg id="${id}" width="34" height="30" viewBox="0 0 34 30" style="position:absolute;right:-46px;bottom:10px;overflow:visible"><path d="M4 16 L13 25 L30 4" fill="none" stroke="#1C8A50" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   Z.notebook.forEach((_, i) => $(`#nbr${i}`).insertAdjacentHTML("beforeend", TICK(`nk${i}`)));
@@ -100,9 +106,11 @@
 
   // v02 "Zakazuješ termine, ali Mirza ne dođe." — the shop; the clock hits 17:00 on "Mirza"; Kenan looks out to the street; nobody
   K.cam(S.T2, c.cam2, 0.45);
+  K.cam(S.T2b, c.cam2 + 0.45, c.cam3 - (c.cam2 + 0.45), "sine.inOut");
   K.sway("kenan", c.cam2 + 0.1, c.clock2, 2);
   head("kenan", -5, c.clock2, 0.25);
   eyes("kenan", -6, -6, c.clock2);
+  head("kenan", -2, c.clock2 + 0.25, Math.max(0.2, c.look2 - c.clock2 - 0.25)); // r5: the take's comma after "termine": a slow settle, no still
   head("kenan", -7, c.look2);
   eyes("kenan", -7, 0, c.look2);
   clock(T0, T0 + 2, c.five2, 0.3, "back.out(2)");
@@ -233,7 +241,7 @@
   });
   K.sway("kenan", c.phone6 + 0.3, c.drop8, 2);
 
-  // v07 "Pola ne pročita." — Senad + Adnan read (✓✓) and answer; the stripe passes Mirza and Edin: one grey tick; chat red
+  // v07 "Pola ih ne pročita." (r6 retake) — Senad + Adnan read (✓✓) and answer; the stripe passes Mirza and Edin: one grey tick; chat red
   [1, 2].forEach((r, k) => {
     flip(`#tk1_${r}`, "opacity", 1, 0, c.read7[k]);
     tl.fromTo(`#tk2_${r}`, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)", transformOrigin: "0% 50%", ...IR }, c.read7[k]);
@@ -254,6 +262,7 @@
   tl.set(ph.root, { scale: PS, y: OFF }, c.drop8 + 0.37);
   K.barToBottom(c.barDown8);
   K.cam(S.S8, c.cam8, 0.45);
+  K.cam(S.S8b, c.cam8 + 0.45, c.cam9 - (c.cam8 + 0.45), "sine.inOut");
   tl.to("#dusk", { opacity: 0, duration: 0.45, ease: "power1.inOut" }, c.cam8);
   clock(23 * 60, DAY + 14 * 60, c.cam8, 0.45, "power2.inOut");
   K.phonePose("kenan", c.drop8, false);
@@ -263,6 +272,8 @@
   K.mood("c1", "happy", 0);
   K.walk("kenan", 862, 640, c.cam8, 0.4, "power2.out");
   head("c1", 6, c.drop8 + 0.3);
+  head("kenan", -6, c.turn8, 0.3);                  // r5: turns to the client on "rekao"
+  arm("kenan", "L", 12, c.turn8, Math.max(0.2, c.say8 - c.turn8), "sine.inOut");
   say("sb8", 640, 700, Z.say8, c.say8, c.ok8 - 0.04);
   K.mood("kenan", "happy", c.say8);
   arm("kenan", "L", 30, c.say8, 0.16);
@@ -426,6 +437,7 @@
   K.mood("adnan", "smile", c.cut14);
   K.cam(SH.wide, c.out, c.sign - c.out, "power2.inOut");
   K.signFlip(c.sign);
+  K.cam(S.W14b, c.rest14, c.card + 0.6 - c.rest14, "sine.inOut"); // r6: no still on the sign before the card
   K.barOut(c.barOut);
 
   /* ====================================== END BEATS ====================================== */

@@ -10,27 +10,33 @@ window.Z = {
      (snimak/tts/full.mp3 + full.json, see snimak/tts/PROMPTS.md), cut it into lines with
        node tools/split-take.mjs snimak/tts/full.mp3
      and swap to the recording line below. oneLevel: one gain for the whole take (keeps its dynamics). */
-  voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+15%" },
-  // voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true },
+  // voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+15%" },   // the stand-in (r1–r4)
+  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true }, // r5: the owner's ElevenLabs v3 one-take, split
 
   /* THE SCRIPT. One short line per beat, at the voice's natural speed: never a per-line rate/tempo to cram a line
      (owner: "less words instead of making it weirdly fast"). Captions are built from `say`, one word at a time; the last
      word (Chairo) is green. gap 0.05 = the next line starts 0.05 s after this one's trimmed tail (no waiting, ever). */
   vo: [
+    // r5 (the owner's take): gaps under 0.05 on v02/v03/v04/v06/v08 overlap the quiet decay of the line before with the soft breath
+    // this line opens on (−46 dB, above nothing squeeze may cut), so each join is ≤ ~0.18 s at −30 dB. The take itself is untouched.
     { id: "v01", gap: 0.04, say: "Otvorio si frizerski salon." },
-    { id: "v02", gap: 0.05, say: "Zakazuješ termine, ali Mirza ne dođe." },
-    { id: "v03", gap: 0.05, say: "Stolica prazna, sat bačen." },
-    { id: "v04", gap: 0.05, say: "Pa si svakog zvao dan ranije." },
+    { id: "v02", gap: -0.05, say: "Zakazuješ termine, ali Mirza ne dođe." },
+    { id: "v03", gap: 0.02, say: "Stolica prazna, sat bačen." },
+    { id: "v04", gap: -0.03, say: "Pa si svakog zvao dan ranije." },
     { id: "v05", gap: 0.05, say: "Čitav dan na telefonu." },
-    { id: "v06", gap: 0.05, say: "Pa si slao poruke." },
-    { id: "v07", gap: 0.05, say: "Pola ne pročita." },
-    { id: "v08", gap: 0.05, say: "Pa si rekao: „Javi ako ne možeš.“" },
+    { id: "v06", gap: -0.03, say: "Pa si slao poruke." },
+    // r6: the owner's retake (snimak/tts/v07.mp3; r5 line kept as v07-r5.mp3). gain = matched to the r5 line's speech RMS.
+    { id: "v07", gap: 0.05, gain: 2.3, say: "Pola ih ne pročita." },
+    { id: "v08", gap: -0.13, say: "Pa si rekao: „Javi ako ne možeš.“" },
     { id: "v09", gap: 0.05, say: "A on javi pet minuta prije." },
     { id: "v10", gap: 0.05, say: "Pa si napravio da mu telefon sam javi dan pred termin," },
     { id: "v11", gap: 0.05, say: "i dva sata prije termina," },
     { id: "v12", gap: 0.05, say: "a ako ne može, on ga samo pomjeri." },
     { id: "v13", gap: 0.05, say: "A termin u pet odmah uzme Adnan." },
-    { id: "v14", gap: 0.05, say: "Čestitam, upravo si napravio Chairo." },
+    // r6: the owner's retake (v14.mp3, written "Čero"; Scribe hears "čejro", Whisper "čeiro"; r5 kept as v14-r5.mp3). Captions/sign
+    // keep "Chairo" (v14.json: text Chairo, heard čejro, as split-take maps it). gain = matched to the r5 line's speech RMS;
+    // gap −0.01: the retake opens on a soft breath, so the v13→v14 join stays ≤ 0.20 s at −30 dB.
+    { id: "v14", gap: -0.01, gain: -1.6, say: "Čestitam, upravo si napravio Chairo." },
   ],
   /* no gaps (owner v5: "fully dynamic, no stopping"): each line trimmed to its real signal (−40 dBFS, 0.02 s head, 0.05 s
      tail); any pause inside a line over 0.15 s is cut down to 0.13 s, in the silence only. Applies to TTS AND recordings. */
@@ -102,7 +108,7 @@ window.Z = {
     c.barUp6 = c.phone6 - 0.45;
     c.sent6 = [L.w("v06", "slao") - 0.05, L.w("v06", "slao") + 0.12, L.w("v06", "poruke"), L.w("v06", "poruke") + 0.16];
     c.chat6 = L.w("v06", "poruke");
-    // v07 "Pola ne pročita.": Senad + Adnan read and answer; Mirza + Edin stay on one grey tick; chat red
+    // v07 "Pola ih ne pročita." (r6 retake): Senad + Adnan read and answer; Mirza + Edin stay on one grey tick; chat red
     c.read7 = [L.w("v07", "Pola"), L.w("v07", "Pola") + 0.14];
     c.stripe7 = L.w("v07", "ne");
     c.red7 = L.w("v07", "pročita");
@@ -110,6 +116,7 @@ window.Z = {
     c.drop8 = L.s("v08");
     c.barDown8 = c.drop8 + 0.2;
     c.cam8 = L.s("v08") - 0.02;
+    c.turn8 = L.w("v08", "rekao");     // r5: the take pauses before "Javi": Kenan turns to the client and starts the hand on "rekao"
     c.say8 = L.w("v08", "Javi");
     c.javi8 = L.w("v08", "Javi");
     c.ok8 = L.w("v08", "možeš");
@@ -154,6 +161,7 @@ window.Z = {
     // v14: Kenan cuts; one pull back to the street, the sign turns into Chairo on "Chairo"
     c.cut14 = c.sit13 + 0.15;
     c.sign = L.w("v14", "Chairo") - 0.05;
+    c.rest14 = c.sign + 0.36;          // r6: the flip has landed (0.16 + 0.2 s, kit signFlip) → the slow push to the card starts
     c.out = Math.max(L.s("v14") + 0.05, c.sit13 + 0.35);
     c.barOut = L.s("v14") + 0.1;
 

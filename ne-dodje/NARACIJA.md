@@ -11,7 +11,7 @@ Pronunciation: "Chairo" is said **"Čero"**. Lines 10–12 are one sentence (r4,
 | 4 | Pa si svakog zvao dan ranije. | Evening, Kenan with the notebook, phone at his ear, ticking names off | phone gold |
 | 5 | Čitav dan na telefonu. | The notebook list keeps going; the wall clock spins hours; still on the phone | phone red |
 | 6 | Pa si slao poruke. | Phone up: "Sutra u 17:00, vrijedi?" sent to Mirza, Senad, Adnan, Edin | chat gold |
-| 7 | Pola ne pročita. | Two of the four stay on one grey tick, no reply | chat red |
+| 7 | Pola ih ne pročita. | Two of the four stay on one grey tick, no reply | chat red |
 | 8 | Pa si rekao: „Javi ako ne možeš.“ | Kenan at the door, seeing a client out, says it; client: "Važi." | javi gold |
 | 9 | ★ A on javi pet minuta prije. | Clock 16:55; the counter phone lights: "Brate ne mogu danas"; Kenan already holding the cape | javi red |
 | 10 | Pa si napravio da mu telefon sam javi dan pred termin, | Whip home, evening: Mirza on the sofa, lock-screen push "Sutra imaš termin / Fade · Kenan, sutra u 17:00" | reminder green ✓ |

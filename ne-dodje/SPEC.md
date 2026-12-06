@@ -25,7 +25,7 @@ THE CHAIN (one icon per idea):
   v04  Pa si svakog zvao dan ranije. · evening (dusk tint); notebook Mirza/Senad/Adnan/Edin; phone at his ear; ticks · phone gold
   v05  Čitav dan na telefonu. · page turns (Tarik, Dino, Faruk, Haris), ticks go on; clock spins 18:00 → 23:00 · phone red
   v06  Pa si slao poruke. · big phone (1.3): a generic chat list, "Sutra u 17:00, vrijedi?" … sent to four · chat gold
-  v07  Pola ne pročita. · Senad + Adnan ✓✓ and "Važi." / "Može."; the stripe passes Mirza + Edin: one grey ✓ · chat red
+  v07  Pola ih ne pročita. · Senad + Adnan ✓✓ and "Važi." / "Može."; the stripe passes Mirza + Edin: one grey ✓ · chat red
   v08  Pa si rekao: „Javi ako ne možeš.“ · next day; at the door he sees a client out: bubble "Javi ako ne možeš." → "Važi." · javi gold
   v09  A on javi pet minuta prije. · punch in; clock 16:55; counter phone lights, bubble "Mirza / Brate ne mogu danas"; the cape drops · javi red
   v10  Pa si napravio da mu telefon sam javi dan pred termin, · whip home, evening; Mirza's lock screen: "Sutra imaš termin" · bell grn ✓

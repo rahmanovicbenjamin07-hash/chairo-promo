@@ -98,9 +98,12 @@
       .ap .dur .k { font-size: 13px; color: rgba(242, 239, 230, 0.6); font-weight: 600; }
       .ap .dur .v { font-size: 17px; font-weight: 700; font-feature-settings: "tnum"; }
       .ap .dur .c { padding: 6px 11px; border-radius: 999px; background: #F2EFE6; color: #141414; font-size: 13px; font-weight: 700; }
-      .stk { position: relative; display: inline-block; }
-      .stk > span { display: inline-block; }
-      .stk > span + span { position: absolute; left: 0; top: 0; opacity: 0; }
+      /* a stack of values in one place (status time, lock date/clock, countdown): every child sits in the same grid cell,
+         centred, so a narrower later value stays centred (r6: was absolute left:0 inside the first value's box → "15:00" and
+         "Petak, 23. oktobar" sat left of centre under the wider "20:00" / "Četvrtak, 22. oktobar") */
+      .stk { display: inline-grid; justify-items: center; align-items: start; }
+      .stk > span { grid-area: 1 / 1; display: inline-block; }
+      .stk > span + span { opacity: 0; }
       .stripe { position: absolute; top: -30px; bottom: -30px; left: 0; width: 80px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: skewX(-18deg); opacity: 0; }
       /* lock screen; the reminder is the shared lib/notif.js card (ChairoNotif) */
       .lk { position: absolute; inset: 0; color: #fff; font-family: -apple-system, system-ui, sans-serif; opacity: 0;

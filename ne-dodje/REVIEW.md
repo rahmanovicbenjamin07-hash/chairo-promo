@@ -178,3 +178,185 @@
 
 **Weakest shot:**
 - Unchanged: v13 Adnan booking implied (phone in hand + push), not shown; runner-up v10 lock screen empty until "javi".
+
+## Round 5 · 2026-12-06 · renders/v8.mp4 → internal v9 → v10 (deliver: renders/v10-final.mp4 · Telegram copy: renders/v10-tg.mp4)
+
+(v8 = the take dropped in, kept with its Telegram copy v8-tg: it had two 0.33 s stills. v9 = first fill attempt, too subtle,
+no tg copy. v10 = the slow push-ins below. Same audio in v8–v10 apart from nothing: the voice/mix did not change after v8.)
+
+**Your notes:**
+> here is the sound use it
+
+(The owner's ElevenLabs v3 one-take of PROMPTS.md Option A. Original file: `/Users/admin/Downloads/chhchc.mp3`, copied
+byte-identical to `snimak/tts/full.mp3`, 28.11 s.)
+
+**Listen-check (transcription, before any change):**
+- Scribe (`node tools/transcribe.mjs snimak/tts/full.mp3` → `full.json`): **80 words, all 14 lines word for word, in order,
+  none missing.** Only punctuation differs ("rekao, javi…" with no quote marks; "Čestitam! Upravo…" with an exclamation).
+- Local Whisper medium (`--free`, second ear): same words; its own slips "sad bačen" (sat), "dan pre termin" (pred; Scribe
+  hears "pred"), "terminu pet" (termin u pet).
+- **"Chairo" is pronounced with a diphthong: Scribe writes "Čairo", Whisper "čeiro", i.e. CHAI-ro / CHEI-ro, not a flat
+  "Čero".** Captions show "Chairo" either way. Not heard by ear: if the owner wants a clean "Čero", only line 14 needs a
+  new take (PROMPTS.md: write `Čeiro`/`Čero` for that take).
+- Lines 10–12 flow as one sentence: "…dan pred termin i dva sata prije termina, a ako ne može, on ga samo pomjeri." Gaps
+  "termin"→"i" 0.06 s and "termina,"→"a" 0.26 s (comma); there is no real silence at the v10|v11 or v11|v12 cuts.
+
+**Changed:**
+- `tools/split-take.mjs`: ported telefon-zvoni's r3 fix (each line's .json carries the script spelling as `text`, Scribe's
+  own word as `heard`), so "Čairo." aligns to the green "Chairo" caption. Then `node tools/split-take.mjs snimak/tts/full.mp3`
+  → v01–v14 (+ .json). All 13 cuts fall between the right words, at the quietest 20 ms point (−60…−92 dB; v10|v11 −39 dB and
+  v11|v12 −48 dB because the take runs on there, correct for the one sentence). Breaths stay with the line they open.
+- `config.voice` → `{ provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true }` (edge line kept as a comment); no
+  rate/tempo. **`config.speed` stays 1.025**: STYLE §7 says the global speed works unchanged for a recording (record at natural
+  pace, don't speed the take; the whole film is stretched once). So the take plays 1.025× like everything else, pitch kept.
+  Squeeze unchanged (it cut nothing: no inside-line pause in the take is silent below −40 dB for > 0.15 s).
+- Line joins: the take opens five lines on a soft breath (≈ −46 dB, above squeeze's −40) after the previous line's decay,
+  leaving 0.20–0.35 s quiet joins at −30 dB. `gap` on v02 −0.05, v03 0.02, v04 −0.03, v06 −0.03, v08 −0.13 (was 0.05) overlaps
+  that quiet tail and head (lines are mixed additively; the take itself is untouched).
+- Stills: the take is slower than the stand-in (story 28.47 → 30.08 s). v8 had two 0.33 s stills during speech: v02, the
+  comma after "termine" (2.50 s), and v08, "Pa si rekao" before "Javi" (11.57 s). v9's small head/arm moves were too subtle to
+  register. v10: slow sine push-ins `T2 → T2b` (cam2 + 0.45 → cam3) and `S8 → S8b` (cam8 + 0.45 → cam9), plus a new cue
+  `turn8` = "rekao" (Kenan turns to the client, hand starts up) and a slow head settle after the clock glance (all from cues).
+- `#prices` marked `data-layout-allow-overlap`: with the new timing, `npm run check` sampled the caption over the dimmed price
+  board in the v06–v07 chat shot (4 content_overlap errors). It is the same picture as v7 (checked v7.mp4 frames). Reframing would
+  put Kenan behind the phone or the sign under the top bar, so the board is marked as background.
+
+**Measured / verified:**
+- `npm run check`: 0 errors (warnings: one-word caption floor, price-board type size, end-card URL safe zone: the style).
+- Length **29.35 s** real (story 30.08 s ÷ 1.025; v7 was 27.80 s). Speech 0.04–25.53 s real, then the end card.
+- Every cue is on its word: all 80 word starts in timing.js equal Scribe's word starts mapped into the film (max diff 0.000 s),
+  and every cue is `L.w`/`L.s`-anchored. The `max()` guards behave as in v7: whip13 lands on v13's "A"; Adnan sits 0.33 s
+  after "Adnan" (the end of his 0.9 s walk); the sign flips 0.05 s before "Chairo".
+- Snapshots of 22 key cues (snaps/r6) + the overlap moments (snaps/r6a): "?" on dođe, ticks on zvao/telefonu, rows on
+  slao/poruke, grey ticks on pročita, bubble on Javi / "Važi." on možeš, "Brate ne mogu danas" on pet, pushes on javi / sata,
+  Pomjeri on može, 18:30 on pomjeri, "Termin pomjeren" on termin, "Novi termin" on odmah, Adnan seated, Chairo sign + card.
+- Longest silence between words (vo.wav): **0.12 s at −40 dB**. At −30 dB: joins ≤ 0.19 s; inside v14, the take's own comma
+  breath "Čestitam, … upravo" is **0.30 s** (a breath at −45 dB, not cut: squeeze is fixed and it is inside the line).
+- Holds (freezedetect 0.25 s, v10-final): **none during speech**. 25.30–25.77 the sign resting on "Chairo" (overlaps the last
+  0.23 s of the word, as in v7), then the end card.
+- Contact sheet every 0.5 s of v10-final: no empty frames or flashes, every line has its picture.
+- Local Whisper (medium) on v10-final: every word in order ("…javi dan pre termin i dva sata prije termina. A ako ne može, on ga
+  samo pomjeri, a terminu pet odmah uzme Adnan. Čestitam, upravo si napravio čeiro.").
+- v10-final and v10-tg: **−14.0 LUFS, true peak −1.5 dBTP**. Telegram copy as v7-tg: 1080×1920, yuv420p, H.264 High CRF 23,
+  AAC 192k 48 kHz, faststart, 29.37 s. (v8-final / v8-tg exist too, same audio, with the two stills.)
+
+**Not verified:**
+- Not listened to by ear. "Chairo" pronunciation judged from two transcribers only (both hear a diphthong, "Čairo"/"čeiro").
+- Whether the five tightened joins (gap < 0.05) sound natural: they overlap only quiet decay/breath, but not heard.
+- The comma intonation of v10/v11 comes from the one take (Scribe/Whisper hear one sentence); not judged by ear.
+- The 0.30 s "Čestitam, … upravo" breath is left as the narrator's beat (the camera is pulling back through it).
+
+**Weakest shot:**
+- v10: Mirza's lock screen sits empty ≈ 1.5 s from "napravio" to the push on "javi" (Mirza sways, camera pushes; unchanged).
+- Runner-up: v13, Adnan booking implied (phone in hand + push), not shown.
+
+## Round 6 · 2026-12-06 · renders/v11.mp4 → v12 → v13 (deliver: renders/v13-final.mp4 · Telegram copy: renders/v13-tg.mp4)
+
+(v11 = the lock-screen fix alone, r5 audio, with v11-final/v11-tg. v12 = + the v07/v14 retakes, internal (it had a 0.63 s still
+on the sign, see below; v12-tg was made before that was found). v13 = v12 + a slow push on the sign: the delivery.)
+
+**Your note (on v10):**
+> when he says "2 sata prije termina" the time and info on phone is not centered, but is shifted to left
+
+**Script change (requested with this round):** line 7 is now "Pola ih ne pročita." in NARACIJA.md, SPEC.md and
+snimak/tts/PROMPTS.md (one-take text, the per-line table, and a new "r6 pickup: line 7 only" section saying how to drop in
+the new take). The v07 audio is untouched (still the r5 take, "Pola ne pročita.", no TTS).
+
+**Cause:** Mirza's lock screen changes in place from Thursday 20:00 (v10) to Friday 15:00 (v11). The date and the clock are
+each a `.stk` stack (index.html): the stack box took the width of its FIRST value and put each later value
+`position: absolute; left: 0` inside it. So the later value was left-aligned in the box of the wider earlier one:
+"Petak, 23. oktobar" inside the "Četvrtak, 22. oktobar" box, and "15:00" inside the "20:00" box. That's why only line 11 was off.
+Kenan's lock (v13, 15:01) is a single value, not a stack, so it was never affected; the push cards are absolutely centred.
+
+**Fix (root):** `.stk` is now `display: inline-grid; justify-items: center`, with every child in the same grid cell
+(`grid-area: 1 / 1`). The box is as wide as the widest value and each value is centred in it. Same change in
+`_template-ulica/index.html`: there the stack only drives the status-bar time and the "još N min" pill, which had the same
+latent left drift by a few px, now fixed. telefon-zvoni has the same CSS but no changing lock-screen stack (its status is
+one value), so it's not visibly affected; left untouched (another session works there). STYLE.md §12 + memory.md noted.
+
+**Line 7 in the build (v11 only):** v11 kept `say: "Pola ne pročita."` because its audio was still the r5 take (with "ih" in
+`say`, the aligner gives "ih" no sound and a caption "ih" would flash 0.1 s over a word nobody says). Superseded in v12/v13 by
+the retake below.
+
+**Measured / verified:**
+- `npm run check`: 0 errors.
+- Lock screens snapshotted (zoomed on the phone screen) at real 15.6, 16.9, 17.62 (v10 empty + "Sutra imaš termin"),
+  18.15, 18.75 (v11 15:00 + "Termin uskoro"), 21.46, 22.44 (v13 "Termin pomjeren" / "Novi termin"). Ink-bbox centre of the
+  date and the clock against the screen centre (px at 2×, screen ≈ 812 px):
+  before: v11 date **−26**, clock **−13**; v10 date 0 / clock +1; v13 date +1 / clock −4.
+  after: v11 date **+1…+2**, clock **+2**; v10 0 / +1; v13 +1 / −4…−5 (that −4 on "15:01" is the "1" glyph's ink, not
+  layout: the line is a single value, `left: 0; right: 0; text-align: center`, and it's the same before/after).
+- In the rendered video (1080 wide, 18.5 s): v10-final clock centre 528.5 px against the push card's 539.5 → v11-final 540.5.
+  Side-by-side crop checked by eye: date and clock centred over the card.
+- Status-bar time stack (19:42 chat, 15:00 home) still in place (snapshots).
+- v11-final and v11-tg: −14.0 LUFS, true peak −1.5 dBTP. Telegram copy as v10-tg: 1080×1920, yuv420p, H.264 High CRF 23,
+  AAC 192k 48 kHz, faststart, 29.37 s.
+
+**Not verified:**
+- Not listened to by ear (audio identical to v10).
+- `_template-ulica`: the "još N min" pill inside the template film not snapshotted at its step moments (the CSS change only
+  centres each value in the widest one's box); status bar checked.
+- Line 7's new wording not in picture/captions yet (waits for the take).
+
+**Weakest shot:**
+- Unchanged: v10, Mirza's lock screen empty ≈ 1.5 s from "napravio" to the push on "javi". Runner-up v13, Adnan booking implied.
+
+### Round 6b · the owner's retakes for lines 7 and 14 (v12 → v13)
+
+**Note (via the coordinator):** retakes for line 7 ("Pola ih ne pročita.", /Users/admin/Downloads/polane.mp3) and line 14
+("Čestitam, upravo si napravio Čero.", fixes the "Čairo" pronunciation, /Users/admin/Downloads/cestita.mp3); script and
+captions stay "…napravio Chairo."
+
+**Changed:**
+- snimak/tts: r5 lines kept as `v07-r5.mp3/.json`, `v14-r5.mp3/.json`; the retakes (byte-identical to the Downloads files) copied
+  to `v07.mp3`, `v14.mp3`; `node tools/transcribe.mjs` (Scribe) on each → `v07.json`, `v14.json`, then the split-take mapping:
+  script spelling in `text`, Scribe's word in `heard` (`Chairo` ← heard `čejro.`).
+- config.js vo[]: v07 `say: "Pola ih ne pročita."`, `gain: 2.3`; v14 `gain: -1.6`, `gap: -0.01` (was 0.05). `say` for v14 unchanged.
+- tools/build.mjs: new per-line `gain` (dB), applied to a line's file before trimming/squeeze/oneLevel (for pickups recorded at
+  another level). ne-dodje only; `_template-ulica/tools/build.mjs` doesn't have it yet.
+- Level: speech RMS (samples > 0.02, as build measures) retake v07 −17.5 dB vs r5 v07 −15.2 → +2.3; retake v14 −15.5 vs r5 v14
+  −17.1 → −1.6. In the mixed vo.wav: v06 −15.4, **v07 −15.9**, v08 −15.7, v13 −15.8, **v14 −17.1** (= r5 v14, which was quieter
+  than the rest in the one-take too; kept, as oneLevel keeps the take's dynamics).
+- Trim: the build trims each file to its signal (squeeze −40 dB, 0.02 s head, 0.05 s tail): v07 file 0.05–1.28 s of 1.41, v14
+  0.06–3.17 s of 3.32. Squeeze cut nothing inside either line (the v14 comma is breath at −42…−48 dB RMS with peaks over −40).
+- Cues: all v07/v14 cues are word-anchored and moved with the audio: read7 on "Pola" (10.40 story), stripe7 on "ne" (10.86),
+  red7 on "pročita" (11.00); sign = "Chairo" − 0.05 (26.29 story, 25.65 real; the flip lands by 25.9 s, on the word). The
+  caption "ih" now pops on its own word (10.68). Everything after v07 sits 0.30 s later (the retake is slower: 1.23 s vs 0.93).
+- Length 29.35 → **30.06 s** real (story 30.81).
+- v12 had a **0.63 s still** (25.87–26.50) on the flipped sign: the retake's "Čero" is drawn out (0.46 s) and the card follows the
+  line's end. v13: new cue `rest14 = sign + 0.36` (flip landed) and a slow sine push `wide → W14b` (s 0.418 → 0.44, toward the
+  sign) until card + 0.6 (lib/film.js `S.W14b`).
+
+**Heard (transcription; not by ear):**
+- **v14: no, not a clean "Čero" by the transcribers.** Scribe writes the retake's last word as **"čejro."** (r5: "Čairo."), local
+  Whisper as **"čeiro!"** (r5: "čeiro."). So Scribe hears it moved from "ai" toward "ei", but both still hear a diphthong (CHEI-ro),
+  not a flat "Čero". Captions/sign show "Chairo" either way. Worth a listen; if it should be flatter, try spelling `Čeero`/`Čero.`
+  with a stop before it, or a tag like [clearly].
+- v07: Scribe "Pola ih ne pročita." and Whisper the same, word for word.
+- Whole film (Whisper medium on v13-final): all 80 words in order ("…pa si slao poruke, pola ih ne pročita. … Čestitam, upravo
+  si napravio čeiro."; its usual slips "sad bačen", "dan pre termin", "terminu pet").
+- **Tone (measured, not heard):** the v07 retake is darker and lower than the take around it: median F0 ≈ 132 Hz vs 213 (r5 v07),
+  205 (v08), 171 (v06); spectral centroid 1314 Hz vs ≈ 1640–1790. Level now matches, but it may sound calmer/flatter than the
+  energetic lines around it. Retake v14: F0 150 vs 163 Hz (r5), brighter (centroid 2161 vs 1881): close to the r5 line.
+
+**Measured / verified (v13):**
+- `npm run check`: 0 errors.
+- Joins (vo.wav, −30 dB): all ≤ 0.20 s (v13→v14 0.20 after the gap change; was 0.24). Longest pause inside a line: the v14
+  "Čestitam! … Upravo" breath, **0.28 s** (r5 0.30). At −40 dB: nothing over 0.13 s before the end.
+- Holds (freezedetect 0.25 s, default noise, v13-final): **none during speech**; only 27.13 s (0.57 s) on the end card, after the
+  last word (speech ends 26.23 s real). v12 had 25.87 (0.63 s) on the sign: gone. (A stricter n=0.003 run also flags the slow
+  sine pushes at 4.27/4.87 s and the v10 lock push at 16.13 s; they're there in v11 too, motion under that threshold, not stills.)
+- Snapshots: v07 "Pola" / "ih" / "ne" / "pročita" over the rows (reads ✓✓ on Pola, grey stripe on ne, chat red); the v14
+  pull-back, sign flip on "Chairo", the push and the card; all lock screens again (date/clock ±2 px of centre).
+- v13-final −14.0 LUFS, true peak −1.4 dBTP; v13-tg −14.1 LUFS, −1.5 dBTP, 1080×1920, yuv420p, H.264 High CRF 23, AAC 192k
+  48 kHz, faststart, 30.07 s.
+
+**Not verified:**
+- Not listened to by ear: neither the retakes' tone next to the one-take (see the F0 note) nor the "Čero" vowel.
+- The +2.3 / −1.6 dB match is by speech RMS, not by ear.
+
+**Note:** renders/v1–v10 (and their -final/-tg copies) are no longer in renders/ (gone between 19:25 and 19:28; renders/.DS_Store
+changed at 19:28, so probably moved in Finder). Not deleted by this session; v11–v13 are there.
+
+**Weakest shot:** unchanged: v10, the empty lock screen ≈ 1.5 s before "javi". Runner-up: v13, Adnan booking implied.
+
