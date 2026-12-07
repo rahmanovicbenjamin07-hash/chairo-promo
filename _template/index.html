@@ -55,14 +55,7 @@
         transform: skewX(-18deg); mix-blend-mode: screen; opacity: 0; }
       .ap .home { position: absolute; bottom: 8px; left: 50%; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: #F2EFE6; }
 
-      /* ---- end card (house standard: dark, the chair draws itself) ---- */
-      #s-end { background: #141414; color: #F2EFE6; }
-      #e-wrap { position: absolute; left: 0; right: 0; top: 400px; display: flex; flex-direction: column; align-items: center; }
-      #e-logo { width: 300px; height: 268px; }
-      #e-word { font-weight: 800; font-size: 104px; letter-spacing: -4px; margin-top: 40px; opacity: 0; }
-      .e-line { font-weight: 700; font-size: 72px; letter-spacing: -2.4px; line-height: 1.12; opacity: 0; }
-      #e-l0 { margin-top: 90px; }
-      #e-url { font-weight: 600; font-size: 44px; letter-spacing: -0.5px; margin-top: 50px; color: rgba(242, 239, 230, 0.6); opacity: 0; }
+      /* ---- the end (CTA + brand close) is lib/cta.js: it injects its own DOM + CSS into #root ---- */
 
       /* subtitles: a solid box just below the centre, clear of TikTok/Reels buttons (right) and caption area (bottom) */
       #caps { position: absolute; left: 0; right: 0; top: 1070px; height: 260px; z-index: 50; }
@@ -72,32 +65,23 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="15.597" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.582" data-width="1080" data-height="1920">
       <section class="scene" id="s-hook"><div id="hook-cam"><div id="hook-msgs"></div><div id="hook-type"></div></div></section>
 
       <section class="scene" id="s-phone"><div id="phone-grid"></div><div class="host" id="hA"></div></section>
 
-      <section class="scene" id="s-end">
-        <div id="e-wrap">
-          <svg id="e-logo" viewBox="232 262 560 500" fill="none" stroke="#F2EFE6" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
-            <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
-            <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" />
-          </svg>
-          <div id="e-word"></div><div class="e-line" id="e-l0"></div><div class="e-line" id="e-l1"></div><div id="e-url"></div>
-        </div>
-      </section>
-
       <div id="caps"></div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="15.597" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="21.582" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 
+    <script src="lib/cta.js"></script>
     <script src="config.js"></script>
     <script src="timing.js"></script>
     <script src="lib/iphone.js"></script>
+    <script src="lib/notif.js"></script>
     <script src="lib/screens.js"></script>
     <script src="lib/people.js"></script>
     <script src="lib/film.js"></script>

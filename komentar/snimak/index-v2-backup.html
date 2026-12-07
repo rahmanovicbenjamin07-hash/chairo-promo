@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Komentar FRIZER</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F2EFE6; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F2EFE6;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .layer { position: absolute; inset: 0; overflow: hidden; }
+
+      /* ---------- backgrounds (one per feature, crossfaded) ---------- */
+      #bg-paper { background: #F2EFE6; }
+      .grain { position: absolute; inset: 0; opacity: 0.5;
+        background-image: radial-gradient(rgba(120, 100, 70, 0.07) 1.2px, transparent 1.6px), radial-gradient(rgba(120, 100, 70, 0.05) 1px, transparent 1.4px);
+        background-size: 7px 7px, 11px 13px; background-position: 0 0, 3px 5px; }
+      .rule { position: absolute; left: 0; right: 0; height: 2px; background: rgba(70, 110, 160, 0.12); }
+      #bg-night { background: linear-gradient(180deg, #0B1129 0%, #151E45 55%, #232B5C 100%); opacity: 0; }
+      #bg-morning { background: linear-gradient(180deg, #23305E 0%, #6B4E7A 38%, #E07A5F 70%, #F4B266 100%); opacity: 0; }
+      #bg-teal { background: radial-gradient(120% 80% at 50% 45%, #1E7A72 0%, #0F4C4A 60%, #0A3634 100%); opacity: 0; }
+      #bg-violet { background: radial-gradient(120% 80% at 50% 45%, #5B3F8C 0%, #33245A 60%, #1F1640 100%); opacity: 0; }
+      #bg-green { background: radial-gradient(120% 80% at 50% 45%, #22654F 0%, #12392C 60%, #0B261D 100%); opacity: 0; }
+      #bg-dusk { background: linear-gradient(180deg, #120C26 0%, #2E1A45 40%, #6A2C55 72%, #C25A43 100%); opacity: 0; }
+      .dots { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2100px;
+        background-image: radial-gradient(rgba(242, 239, 230, 0.11) 2.5px, transparent 3px); background-size: 54px 54px; }
+      .star { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #F2EFE6; }
+      .blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+
+      /* ---------- the pencil sketch (stage coordinates) ---------- */
+      #sketch, #page-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+
+      /* ---------- the 3D stage: real phones ---------- */
+      #stage { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 540px 980px; }
+      .p3 { position: absolute; left: 540px; top: 1000px; width: 0; height: 0; transform-style: preserve-3d; }
+      .pin { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+      .edge { position: absolute; left: -206px; top: -433px; width: 412px; height: 866px; border-radius: 66px; }
+      .back { position: absolute; left: -206px; top: -433px; width: 412px; height: 866px; border-radius: 66px; backface-visibility: hidden;
+        background: linear-gradient(150deg, #3A3A3E 0%, #232326 45%, #1A1A1C 100%); box-shadow: inset 0 0 0 4px #5c5c60, inset 0 0 0 6px #1a1a1c; }
+      .p3 .iph { backface-visibility: hidden; }
+      .p3 .iph-rim { box-shadow: 0 0 0 .75px #8b8b90, inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 0 0 2.5px #1a1a1c; }
+      .glow { position: absolute; left: -330px; top: -520px; width: 660px; height: 1040px; border-radius: 50%; filter: blur(60px); opacity: 0.55; }
+      .fl { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+      .fl > * { position: absolute; }
+      .fl .r { display: flex; align-items: center; gap: 10px; }
+
+      /* app screens (390 × 844 pt) */
+      .ap { position: absolute; inset: 0; background: linear-gradient(180deg, #141414, #0b0b0b); color: #F2EFE6; font-family: "Plus Jakarta Sans", system-ui, sans-serif; overflow: hidden; }
+      .pg { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, #141414, #0b0b0b); }
+      .ap .abs { position: absolute; }
+      .ap .ctr { left: 0; right: 0; text-align: center; }
+      .ap .r { display: flex; align-items: center; gap: 10px; }
+      .ap .sp { justify-content: space-between; }
+      .t { font-feature-settings: "tnum"; }
+      .ap .dim { color: rgba(242, 239, 230, 0.6); }
+      .ap .ttl { font-size: 28px; font-weight: 600; letter-spacing: -0.7px; line-height: 1.28; }
+      .u { text-decoration: underline; text-decoration-color: #5a5a5a; text-decoration-thickness: 5px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
+      .ap .ic40 { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; }
+      .ap .btn { position: absolute; left: 18px; right: 18px; bottom: 34px; height: 52px; border-radius: 26px; background: #515151; color: #fff; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+      .ap .prog { position: absolute; left: 18px; right: 18px; display: flex; gap: 6px; }
+      .ap .prog i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.15); }
+      .ap .prog i.on { background: #F2EFE6; }
+      .ap .card { border-radius: 22px; background: rgba(255, 255, 255, 0.075); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+      .ap .chip { height: 36px; padding: 0 14px; border-radius: 18px; background: rgba(255, 255, 255, 0.08); font-size: 13.5px; font-weight: 700; display: flex; align-items: center; white-space: nowrap; }
+      .ap .chip.on { background: #F2EFE6; color: #141414; }
+      .ap .pill2 { display: inline-flex; height: 28px; padding: 0 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); font-size: 12.5px; font-weight: 600; align-items: center; color: rgba(242, 239, 230, 0.6); }
+      .av { border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #141414; }
+      .ap .bcard { border-radius: 28px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+      .ap .bcard.side { opacity: 0.45; }
+      .ap .mono { font-size: 96px; font-weight: 800; color: rgba(242, 239, 230, 0.92); letter-spacing: -4px; }
+      .ap .ln { display: flex; justify-content: space-between; align-items: center; height: 46px; font-size: 14px; padding: 0 16px; }
+      .ap .ln + .ln { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+      .ap .ln b { font-weight: 700; font-size: 14.5px; }
+      .ap .drow { position: absolute; left: 4px; right: 4px; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 16px; }
+      .ap .drow .tm { width: 48px; font-size: 14px; font-weight: 700; position: relative; height: 20px; overflow: hidden; }
+      .ap .drow .tm span { position: absolute; left: 0; top: 0; }
+      .ap .drow .nm { font-size: 15px; font-weight: 700; line-height: 19px; }
+      .ap .drow .sv { font-size: 11.5px; color: rgba(242, 239, 230, 0.58); line-height: 15px; white-space: nowrap; }
+      .ap .drow .pr { margin-left: auto; font-size: 13px; font-weight: 700; }
+      .ap .novo { margin-left: 6px; height: 18px; padding: 0 7px; border-radius: 9px; background: #8EE6A1; color: #0b2414; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; letter-spacing: 0.4px; }
+      .ap .nav { position: absolute; bottom: 30px; left: 70px; width: 250px; height: 54px; border-radius: 27px; background: #111113; padding: 5px; display: flex; gap: 4px; align-items: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08); }
+      .ap .nav i { width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; }
+      .ap .nav i.on { width: auto; padding: 0 16px; background: #515151; gap: 7px; font-style: normal; font-size: 14px; font-weight: 700; }
+      .ap .seg4 { position: absolute; left: 18px; right: 18px; height: 40px; border-radius: 20px; background: rgba(255, 255, 255, 0.07); display: flex; padding: 4px; }
+      .ap .seg4 span { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 700; color: rgba(242, 239, 230, 0.7); border-radius: 16px; }
+      .ap .seg4 span.on { background: #F2EFE6; color: #141414; }
+      .ap .lock { background: radial-gradient(130% 70% at 30% 20%, #3E7C68 0%, #173A31 55%, #0B1D18 100%); }
+      .ap .lk { position: absolute; bottom: 50px; width: 52px; height: 52px; border-radius: 50%; background: rgba(0, 0, 0, 0.32); display: flex; align-items: center; justify-content: center; }
+      .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43; margin: -22px 0 0 -22px;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      .ripple { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43; margin: -22px 0 0 -22px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); opacity: 0; }
+
+      /* floats: things that lift out of the screen (pin coordinates, pt) */
+      .tile3 { width: 188px; height: 60px; border-radius: 20px; background: rgba(30, 30, 32, 0.94); color: #F2EFE6; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 10px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 20px 40px rgba(0, 0, 0, 0.45); font-family: "Plus Jakarta Sans"; opacity: 0; }
+      .tile3 .num { width: 26px; height: 26px; border-radius: 50%; background: rgba(242, 239, 230, 0.14); color: #F2EFE6; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: none; }
+      .tile3 .a { font-size: 15.5px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+      .tile3 .b { font-size: 11.5px; font-weight: 600; color: rgba(242, 239, 230, 0.6); white-space: nowrap; }
+      .moon { width: 150px; height: 54px; border-radius: 27px; background: rgba(20, 24, 50, 0.92); color: #F2EFE6; display: flex; align-items: center; gap: 9px; padding: 0 16px; opacity: 0;
+        box-shadow: 0 0 0 1px rgba(242, 239, 230, 0.2), 0 0 40px rgba(170, 190, 255, 0.35); font-family: "Plus Jakarta Sans"; font-size: 22px; font-weight: 800; }
+      .mcard { width: 300px; height: 200px; transform-style: preserve-3d; opacity: 0; }
+      .mface { position: absolute; inset: 0; border-radius: 26px; backface-visibility: hidden; background: #1E1E20; color: #F2EFE6; font-family: "Plus Jakarta Sans"; padding: 16px 18px;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 30px 60px rgba(0, 0, 0, 0.45); overflow: hidden; }
+      .mface.bk { transform: rotateY(180deg); background: #232325; }
+      .roll { position: relative; display: inline-block; height: 48px; width: 112px; overflow: hidden; vertical-align: top; }
+      .roll span { position: absolute; left: 0; top: 0; }
+      .slot { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+      .dtile { position: absolute; left: -58px; top: -70px; width: 116px; height: 140px; border-radius: 24px; background: #F2EFE6; color: #141414; backface-visibility: hidden;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: "Plus Jakarta Sans"; box-shadow: 0 18px 40px rgba(10, 4, 30, 0.45); }
+      .dtile .w { font-size: 12px; font-weight: 800; letter-spacing: 1.4px; opacity: 0.55; }
+      .dtile .d { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; }
+      .dtile .m { font-size: 12px; font-weight: 800; letter-spacing: 1.4px; opacity: 0.55; }
+      .dtile .h { margin-top: 8px; height: 24px; padding: 0 9px; border-radius: 12px; background: #141414; color: #F2EFE6; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 4px; }
+      .nb { width: 358px; height: 84px; border-radius: 24px; background: rgba(38, 38, 40, 0.86); color: #F2EFE6; display: flex; gap: 12px; padding: 13px 14px; font-family: "Plus Jakarta Sans"; opacity: 0;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 22px 44px rgba(0, 0, 0, 0.4); backdrop-filter: blur(20px); }
+      .nb .ic { width: 40px; height: 40px; border-radius: 10px; background: #141414; flex: none; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+      .nb .tt { flex: 1; min-width: 0; }
+      .nb .top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px; color: rgba(242, 239, 230, 0.6); }
+      .nb .t1 { font-size: 15px; font-weight: 800; margin-top: 2px; }
+      .nb .t2 { font-size: 13px; font-weight: 600; color: rgba(242, 239, 230, 0.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .box3 { transform-style: preserve-3d; }
+      .box3 > div { position: absolute; left: 0; top: 0; }
+      .bill { font-family: "Plus Jakarta Sans"; color: #F2EFE6; text-align: center; white-space: nowrap; opacity: 0; }
+
+      /* ---------- titles (top band, clear of TikTok's header) ---------- */
+      #titles { position: absolute; left: 0; right: 0; top: 262px; height: 260px; perspective: 1200px; z-index: 40; }
+      .ttlw { position: absolute; left: 60px; right: 60px; top: 0; text-align: center; transform-origin: 50% 100%; opacity: 0; color: #F2EFE6; }
+      .ttlw .h { font-size: 74px; font-weight: 800; letter-spacing: -2.6px; line-height: 1.05; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.25); }
+      .ttlw .s { font-size: 38px; font-weight: 700; letter-spacing: -0.8px; margin-top: 14px; color: rgba(242, 239, 230, 0.78); }
+      .ttlw.ink { color: #141414; }
+      .ttlw.ink .h { text-shadow: none; }
+      .ttlw.ink .s { color: rgba(20, 20, 20, 0.6); }
+      .bar { position: absolute; height: 10px; border-radius: 5px; background: #E8C46A; transform-origin: left center; }
+
+      /* ---------- paper page (S8, S9) ---------- */
+      #pagehost { position: absolute; inset: 0; perspective: 2200px; z-index: 20; visibility: hidden; }
+      #page { position: absolute; inset: 0; background: #F2EFE6; transform-origin: 0% 50%; overflow: hidden; }
+      #page-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0)); opacity: 0; }
+      .obj { position: absolute; left: 320px; top: 420px; width: 440px; height: 440px; opacity: 0; }
+      #ink { position: absolute; inset: 0; background: #141414; z-index: 25; visibility: hidden; }
+
+      /* ---------- call to action ---------- */
+      #cta { position: absolute; inset: 0; z-index: 35; perspective: 1600px; perspective-origin: 540px 700px; visibility: hidden; color: #F2EFE6; }
+      #stream { position: absolute; inset: 0; z-index: 0; opacity: 0.6; perspective: 1400px; perspective-origin: 540px 800px; }
+      .cm { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 16px; padding: 16px 26px 16px 16px; border-radius: 36px; background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12); white-space: nowrap; opacity: 0; }
+      .cm .av { width: 58px; height: 58px; font-size: 26px; }
+      .cm .n { font-size: 22px; font-weight: 600; color: rgba(242, 239, 230, 0.6); line-height: 1.1; }
+      .cm .w { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
+      #pill { position: absolute; z-index: 2; left: 90px; top: 740px; width: 900px; height: 124px; border-radius: 62px; background: #262628; display: flex; align-items: center; gap: 22px; padding: 0 16px 0 18px;
+        box-shadow: 0 0 0 2px rgba(242, 239, 230, 0.16), 0 30px 70px rgba(0, 0, 0, 0.45); opacity: 0; }
+      #pill .av { width: 84px; height: 84px; background: #F2EFE6; }
+      #pill .f { flex: 1; position: relative; height: 70px; display: flex; align-items: center; font-size: 46px; font-weight: 800; letter-spacing: 1px; }
+      #pill .ph { position: absolute; left: 0; color: rgba(242, 239, 230, 0.42); font-weight: 600; letter-spacing: -0.5px; }
+      #pill .car { display: inline-block; width: 5px; height: 54px; background: #E8C46A; margin-left: 4px; border-radius: 3px; }
+      #pill .go { width: 92px; height: 92px; border-radius: 50%; background: #E8C46A; display: flex; align-items: center; justify-content: center; flex: none; }
+      .kt { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; z-index: 2; }
+      #big { position: absolute; z-index: 2; left: 0; right: 0; top: 470px; height: 240px; transform-style: preserve-3d; }
+      #big .L { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 220px; font-weight: 800; letter-spacing: -6px; line-height: 1; }
+
+      /* subtitles: a solid box just below the centre */
+      #caps { position: absolute; left: 0; right: 0; top: 1150px; height: 260px; z-index: 50; }
+      .capw { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
+      .cap { max-width: 640px; padding: 20px 36px 22px; border-radius: 34px; background: rgba(20, 20, 20, 0.9); color: #F2EFE6; text-align: center;
+        font-size: 52px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.16; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43.288" data-width="1080" data-height="1920">
+      <div class="layer" id="bg-paper"><div class="grain"></div><div id="rules"></div></div>
+      <svg id="sketch" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+      <div class="layer" id="bg-night"><div id="stars"></div>
+        <svg id="moon" style="position:absolute;left:800px;top:500px;width:170px;height:170px;overflow:visible" viewBox="-85 -85 170 170" aria-hidden="true">
+          <circle r="120" fill="#AFC0FF" opacity=".12"/><circle r="64" fill="#F2EFE6"/><circle cx="26" cy="-18" r="56" fill="#151E45"/></svg></div>
+      <div class="layer" id="bg-morning"><div class="blob" id="sun-glow" style="left:240px;top:1180px;width:600px;height:600px;background:#FFD08A;opacity:.8"></div>
+        <div id="sun" style="position:absolute;left:390px;top:1330px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#FFF1C9 0%,#FFD27A 55%,#F6A54E 100%)"></div></div>
+      <div class="layer" id="bg-teal"><div class="dots" id="dots-teal"></div></div>
+      <div class="layer" id="bg-violet"><div class="dots" id="dots-violet"></div><div class="blob" style="left:-160px;top:1100px;width:700px;height:700px;background:#8C5BD6;opacity:.35"></div></div>
+      <div class="layer" id="bg-green"><div class="dots" id="dots-green"></div></div>
+      <div class="layer" id="bg-dusk"><div class="blob" style="left:180px;top:1300px;width:760px;height:500px;background:#F08A4B;opacity:.45"></div><div id="dusk-stars"></div></div>
+
+      <div id="stage" data-layout-allow-overlap></div>
+
+      <div id="pagehost"><div id="page"><div class="grain"></div><div id="rules2"></div>
+        <div class="obj" id="obj0" data-layout-allow-overlap></div><div class="obj" id="obj1" data-layout-allow-overlap></div><div class="obj" id="obj2" data-layout-allow-overlap></div>
+        <svg id="page-svg" viewBox="0 0 1080 1920" aria-hidden="true"></svg>
+        <div id="page-shade"></div></div></div>
+      <div id="ink"><div class="blob" id="iglow0" style="left:-220px;top:260px;width:760px;height:760px;background:#2E8C86;opacity:.4"></div><div class="blob" id="iglow1" style="left:520px;top:980px;width:820px;height:820px;background:#D9822B;opacity:.3"></div><div class="blob" id="iglow2" style="left:380px;top:-260px;width:640px;height:640px;background:#8C3A5E;opacity:.3"></div></div>
+
+      <div id="cta">
+        <div id="stream" data-layout-allow-overlap></div>
+        <div class="kt" id="k-free" style="top:300px"><div style="font-size:150px;font-weight:800;letter-spacing:-6px;line-height:1">Besplatno</div><div style="font-size:58px;font-weight:700;letter-spacing:-1.5px;color:rgba(242,239,230,.75);margin-top:18px">za tvoj salon</div></div>
+        <div id="pill"><span class="av" id="pill-av"></span><div class="f"><span class="ph" id="pill-ph">Dodaj komentar…</span><span id="pill-tx"></span><span class="car" id="pill-car"></span></div><span class="go" id="pill-go"></span></div>
+        <div class="kt" id="k-nap" style="top:330px;font-size:76px;font-weight:700;letter-spacing:-2.5px;color:rgba(242,239,230,.85)">Napiši</div>
+        <div id="big" data-layout-allow-overlap></div>
+        <div class="kt" id="k-kom" style="top:735px;font-size:76px;font-weight:700;letter-spacing:-2.5px;color:rgba(242,239,230,.85)">u komentar</div>
+        <div class="kt" id="k-chip" style="top:880px"><span style="display:inline-flex;align-items:center;height:84px;padding:0 38px;border-radius:42px;background:#E8C46A;color:#141414;font-size:42px;font-weight:800;letter-spacing:-1px">besplatno za tvoj salon</span></div>
+      </div>
+
+      <div id="titles"></div>
+      <div id="caps"></div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="43.288" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/sketch.js"></script>
+    <script src="lib/screens.js"></script>
+    <script src="lib/scenes.js"></script>
+  </body>
+</html>

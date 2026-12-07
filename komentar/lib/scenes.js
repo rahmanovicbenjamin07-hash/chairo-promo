@@ -1,4 +1,4 @@
-/* "Komentar FRIZER" — the whole film on one paused root timeline ("main"). Every time comes from timing.js.
+/* "Komentar FRIZER" — the whole film on one paused root timeline ("main"). Every time comes from timing.js. (v3: scene 1 is the 3D salon, lib/salon.js)
    1 a pencil draws a phone on paper → 2 it becomes the real phone (night): the client books, three choices
    lift out of the screen → 3 sunrise: Danas → 4 a booking lifts out, flips to the client's side, comes back
    moved → 5 a ring of Fridays orbits the phone → 6 three phones, one reminder each → 7 evening: bars rise
@@ -89,9 +89,10 @@
     tl.set(pen, { opacity: 1 }, t0 - 0.35);
     tl.set(pen, { opacity: 0 }, t1 + 0.55);
   }
-  const sk1 = buildSketch($("#sketch"), "sk1", 540, 640);
-  drawSketch(sk1, c.sketch, c.real - 0.15, "#sk1-pen", [1180, 1500], [1240, 1700]);
-  fade("#sketch", 1, 0, c.real + 0.3, 0.4);
+  /* ================= 1. the 3D salon (lib/salon.js) ================= */
+  Salon.build();
+  Salon.animate(tl, c, bake);
+  show("#salon", 0, c.real + 0.85);
 
   /* ================= the phones ================= */
   const stage = $("#stage");
@@ -128,13 +129,29 @@
   const clock = (i, j, t) => { tl.to(`#st${i}`, { opacity: 0, duration: 0.2 }, t); tl.to(`#st${j}`, { opacity: 1, duration: 0.2 }, t + 0.1); };
 
   /* the camera on the main phone */
-  const R0 = 1 / 1.38; // the scale where the real phone matches the sketch exactly
+  const R0 = 1 / 1.38; // the phone's start pose for scene 2: life size, centred at (540, 640)
   gsap.set("#P", { x: 0, y: -360, z: 0, scale: R0, rotationX: 0, rotationY: 0, rotationZ: 0 });
+  { // scene 1: the phone stands on the salon counter (screen off) while the camera flies in; its screen wakes
+    // on "aplikaciju"; on "koja radi umjesto tebe" it lifts off, turns and lands in the start pose at c.real
+    const K = 0.36, ON = { x: 0, y: 150 - 433 * K - 8, z: -1050 }, LEAN = 5; // real size next to the scissors cup
+    bake("#P", 0, c.real, (t) => {
+      const w = Salon.world(ON, t);
+      const here = { x: w.x, y: w.y, z: w.z, rotationY: w.ry, rotationX: LEAN };
+      if (t <= c.up) return Object.assign(here, { scale: R0 * K, rotationZ: 0 });
+      const u = clamp((t - c.up) / (c.real - c.up), 0, 1), e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, arc = Math.sin(Math.PI * u);
+      return { x: lerp(here.x, 0, e), y: lerp(here.y, -360, e) - 90 * arc, z: lerp(here.z, 0, e), rotationY: lerp(here.rotationY, 0, e) - 28 * arc,
+        rotationX: lerp(LEAN, 0, e) + 6 * arc, rotationZ: 0, scale: R0 * lerp(K, 1, e) };
+    }, 30);
+    // screen off until "aplikaciju"; then the first booking screen and its glow come up
+    gsap.set("#off", { opacity: 1 }); gsap.set(P.ph.status, { opacity: 0 }); gsap.set("#P-glow", { opacity: 0 });
+    tl.fromTo("#off", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, c.appOn);
+    tl.fromTo(P.ph.status, { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, c.appOn + 0.05);
+    tl.fromTo("#P-glow", { opacity: 0 }, { opacity: 0.55, duration: 0.5, ease: "power2.out", immediateRender: false }, c.appOn);
+    tl.fromTo("#P-pin", { scale: 1.38 }, { scale: 1.43, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, c.appOn);
+  }
   gsap.set(["#P2", "#P3"], { x: 0, y: -20, z: -440, autoAlpha: 0 });
   gsap.set("#stage", { autoAlpha: 0 });
-  show("#stage", c.real, c.page + 0.75);
-  tl.fromTo("#stage", { clipPath: "circle(0px at 540px 640px)" }, { clipPath: "circle(1500px at 540px 640px)", duration: 0.6, ease: "power2.in", immediateRender: false }, c.real);
-  at("#stage", { clipPath: "none" }, c.real + 0.65);
+  show("#stage", 0, c.page + 0.75);
   const glow = (col, t) => tl.to("#P-glow", { backgroundColor: col, duration: 0.8 }, t);
   const cam = (vars, t, d, e) => tl.to("#P", Object.assign({ duration: d, ease: e || "power3.inOut" }, vars), t);
   cam({ x: -70, y: -10, scale: 1, rotationY: -18, rotationX: 8 }, c.cam2, 0.95);
@@ -273,6 +290,7 @@
       tl.to(`#rt${i}`, { z: 0, scale: 0.2, opacity: 0, duration: 0.35, ease: "power2.in" }, c.remIn + i * 0.025);
     });
     bake(ring, c.ring, c.remIn + 0.45, (t) => ({ rotationY: -48 * (t - c.ring) - 20 }), 30);
+    tl.set(ring, { autoAlpha: 0 }, c.remIn + 0.5); // gone for good once its scene is over
   }
 
   /* ================= 6. reminders: three phones ================= */
@@ -280,7 +298,7 @@
   NOTES.forEach(([p, id, t1, t2], i) => {
     p.fl.insertAdjacentHTML("beforeend", S.notif(id, t1, t2));
     const el = $(`#${id}`); el.style.left = "-179px"; el.style.top = "-150px";
-    tl.fromTo(el, { opacity: 0, z: 260, y: -40 }, { opacity: 1, z: 2, y: 0, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, c.notif + i * 0.14);
+    tl.fromTo(el, { opacity: 0, z: 260, y: -40 }, { opacity: 1, z: 18, y: 0, duration: 0.5, ease: "back.out(1.5)", immediateRender: false }, c.notif + i * 0.14);
     tl.fromTo(`#${p.id}`, { rotationX: 0 }, { rotationX: -4, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, c.notif + i * 0.14 + 0.3);
   });
   tl.fromTo("#lockP", { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, c.remIn + 0.2);
@@ -341,8 +359,9 @@
     tl.fromTo(`#obj${i}`, { opacity: 0, y: -560, rotation: -16, rotationX: 40 }, { opacity: 1, y: 0, rotation: 0, rotationX: 0, duration: 0.55, ease: "back.out(1.3)", immediateRender: false }, c.gone[i] - 0.3);
     [`#xs${i}`, `#xsb${i}`].forEach((q, k) => { const p = $(q), len = p.getTotalLength(); gsap.set(p, { strokeDasharray: `${len} ${len + 10}`, strokeDashoffset: len });
       tl.to(p, { strokeDashoffset: 0, duration: 0.14, ease: "power2.in" }, c.slash[i] + k * 0.16); });
-    tl.to(`#obj${i}`, { x: (i - 1) * 140, y: 1250, rotation: 28 - i * 22, rotationX: 70, scale: 0.75, duration: 0.6, ease: "power2.in" }, c.slash[i] + 0.4);
-    at(`#obj${i}`, { opacity: 0 }, c.slash[i] + 1.0);
+    // tossed off the side of the page (not down through the subtitle)
+    tl.to(`#obj${i}`, { x: (i % 2 ? 1 : -1) * 900, y: 160, rotation: (i % 2 ? 1 : -1) * 38, rotationX: 30, scale: 0.75, duration: 0.45, ease: "power2.in" }, c.slash[i] + 0.3);
+    at(`#obj${i}`, { opacity: 0 }, c.slash[i] + 0.8);
   });
   psvg.insertAdjacentHTML("beforeend", K.pencil("pen2"));
   { // the pencil crosses each one out (twice), then later redraws the phone
@@ -359,11 +378,7 @@
     tl.set("#pen2", { opacity: 1 }, c.slash[0] - 0.3); tl.set("#pen2", { opacity: 0 }, c.slash[2] + 0.75);
   }
 
-  /* ================= 9. the sketch again, and the real phone spins out of it ================= */
-  const sk2 = buildSketch(psvg, "sk2", 540, 900);
-  drawSketch(sk2, c.sketch2, c.rise - 0.1, "#sk2-pen", [1180, 1600], [1250, 1750]);
-  fade("#sk2-g", 1, 0, c.rise + 0.05, 0.35);
-  // the real phone takes the sketch's place, above the paper
+  /* ================= 9. the real phone spins in off the paper ================= */
   at("#stage", { zIndex: 30 }, c.rise - 0.05);
   show("#stage", c.rise - 0.05, c.cta + 0.9);
   at("#P", { x: 0, y: -100, z: 0, scale: R0, rotationX: 0, rotationY: 0, rotationZ: 0 }, c.rise - 0.05);
@@ -433,9 +448,9 @@
   /* ================= titles (top band) ================= */
   {
     const TT = [
-      { h: "Klijent sam zakaže", s: [["frizer · usluga · vrijeme", c.cam2 + 0.3], ["…pa makar i u ponoć", c.midnight]], a: c.cam2 + 0.3, b: c.morning },
+      { h: "Klijent sam zakaže", s: [["frizer · usluga · vrijeme", c.cam2 + 0.3], ["…pa makar i pola noći", c.midnight]], a: c.cam2 + 0.3, b: c.morning },
       { h: "Vidiš cijeli dan", s: [["svi termini na jednom mjestu", c.morning + 0.3]], a: c.morning + 0.3, b: c.lift },
-      { h: "Pomjeri termin", s: [["klijent prihvati jednim dodirom", c.lift + 0.1]], a: c.lift + 0.1, b: c.stalniIn },
+      { h: "Pomjeri termin", s: [["klijent prihvati jednim klikom", c.lift + 0.1]], a: c.lift + 0.1, b: c.stalniIn },
       { h: "Stalni termin", s: [["sam se ponavlja", c.stalniIn + 0.2]], a: c.stalniIn + 0.2, b: c.remIn },
       { h: "Podsjetnik", s: [["svakom klijentu, prije termina", c.remIn + 0.2]], a: c.remIn + 0.2, b: c.eveIn },
       { h: "Koliko si zaradio", s: [["svako veče, bez računanja", c.eveIn + 0.2]], a: c.eveIn + 0.2, b: c.page + 0.1 },

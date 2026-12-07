@@ -17,7 +17,7 @@ Read each line as one take, with a short pause between lines. "Chairo" is said "
 | 8 | "2", then a ring of Fridays orbits the phone | Napraviš mu stalni termin, i sam se ponavlja. |
 | 9 | Three phones, a reminder lands on each | Prije termina, svako dobije podsjetnik. |
 | 10 | Evening, the phone tilts back, bars rise out of the screen, 255 KM | A navečer vidiš koliko si zaradio. |
-| 11 | A page turns: chat, call, notebook crossed out one by one | Bez poruka. Bez poziva. Bez sveske. |
+| 11 | A page turns: chat, call, notebook crossed out one by one | Bez poruka, poziva, pa čak i sveske. |
 | 12 | The pencil sketch again | E pa — ne moraš zamišljati. |
 | 13 | The real phone spins out of the sketch, the chair draws itself | Zove se Chairo. |
 | 14 | "Besplatno za tvoj salon" | Hoćeš je besplatno za svoj salon? |

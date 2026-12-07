@@ -1,0 +1,17 @@
+# Pitches 2026-11-29 round 2
+
+1. Barber who works six days a week but has no idea which day actually pays → Analitika (busy days) · hook: "Znaš li koji ti je dan najjači u sedmici? Ja nisam znao." · format: phone-led (poruke-vs-chairo-b)
+2. Barber who sits at the end of the month adding up a sveska with a calculator → Analitika (earnings) · hook: "Koliko si zaradio ovaj mjesec? Bez sveske i bez kalkulatora." · format: paper/beat grid (kosa-raste)
+3. Barber who loses money on a half-hour gap he never noticed → Raspored, the "Slobodno · 30 min" row · hook: "Imaš rupu od pola sata, a ne znaš ni da postoji." · format: phone-led (poruke-vs-chairo-b)
+4. Barber unlocking the shop at 8 with no idea who's coming today → Danas screen · hook: "Otvaraš salon, a ne znaš ko ti danas dolazi?" · format: 3D room (off-the-clock)
+5. Barber with clippers in hand while the phone keeps buzzing for an answer → "Novi termin" push (`Mirza: Fade, pet 23.10. u 17:00`), nothing to reply to · hook: "Mašinica u ruci, telefon zuji. Ne moraš se javiti." · format: flat illustrated (stalni)
+6. Barber who just opened a shop and is staring at an empty first day → clients find the shop by name (Brko Barber), empty-day home fills up · hook: "Otvorio si salon. Kako će te klijenti naći?" · format: flat illustrated (poziv)
+7. Barber answering "koliko je fade?" ten times a day → profile editing: services and KM prices are already on the profile clients book from · hook: "Koliko je fade? Pitaju te to deset puta dnevno." · format: phone-led (poruke-vs-chairo-b)
+8. Barber with two clients at the same chair at the same time because the sveska got it wrong → Raspored, clients can only pick a free slot · hook: "Dva klijenta, jedna stolica, isto vrijeme." · format: paper/beat grid (kosa-raste)
+9. Barber who wants a day off but is afraid of losing money → Analitika (busy days) shows the quietest day · hook: "Koji dan možeš zatvoriti, a da ne izgubiš ni marku?" · format: 3D room (off-the-clock)
+10. Barber with a full waiting area and three people saying "ja sam sljedeći" → Danas list with names and times · hook: "Ko je sljedeći? Svi kažu ja." · format: flat illustrated (stalni)
+11. Barber invited to share his own number in the comments, which leads into Analitika → Analitika (busy days) · hook: "Koliko šišanja imaš u subotu? Napiši broj u komentar." · format: comment-bait CTA (komentar)
+12. Barber locking up at 20h who sees tomorrow is already booked solid → client booking flowing into Raspored · hook: "Zatvaraš salon, a sutra ti je već pun." · format: phone-led (poruke-vs-chairo-b)
+13. Barber who raised his price and dreads telling every client one by one → profile editing, the new price shows on the next booking ("Klasično · 15 KM") · hook: "Podigao si cijenu. Ko će to svima javiti?" · format: paper/beat grid (kosa-raste)
+14. Barber who can't read his own handwriting in the sveska → Raspored with clear names (Edin, Emir) · hook: "Piše 17h... Edin ili Emir?" · format: flat illustrated (poziv)
+15. Barber who slept through the night while a client booked at 23h → client booking lands as a "Novi termin" push he sees in the morning · hook: "Spavao si, a salon ti je radio." · format: 3D room (off-the-clock)

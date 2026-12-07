@@ -1,0 +1,12 @@
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url(fonts/inter-latin-700-normal.woff2) format("woff2"); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0b; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+.cap { position: absolute; pointer-events: none; text-align: center; }
+/* review overlay: platform safe zones (top 10 %, bottom 20 %, right rail) — only with ?safe */
+#safe { position: absolute; inset: 0; display: none; pointer-events: none; }
+.safe #safe { display: block; }
+#safe i { position: absolute; background: rgba(255,0,0,.18); }

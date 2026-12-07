@@ -21,7 +21,10 @@ import { needKey } from "./env.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = (...a) => path.join(ROOT, ...a);
 const ctx = { window: {} };
-vm.runInNewContext(readFileSync(P("config.js"), "utf8"), ctx);
+vm.createContext(ctx);
+// lib/cta.js (the shared end CTA) defines window.ChairoCTA, which config.js uses for its CTA lines and cues
+if (existsSync(P("lib/cta.js"))) { vm.runInContext(readFileSync(P("lib/cta.js"), "utf8"), ctx); ctx.ChairoCTA = ctx.window.ChairoCTA; }
+vm.runInContext(readFileSync(P("config.js"), "utf8"), ctx);
 const Z = ctx.window.Z;
 const SR = 48000;
 const r3 = (v) => Math.round(v * 1000) / 1000;
@@ -35,7 +38,13 @@ const voiceOf = (line) => (Z.voice.provider === "recording" ? Z.voice : { ...Z.v
 /* Recording mode: voice.file + voice.words = one take with every speaker in script order (film keeps its pauses), or
    voice.files = { <who>: { file, words }, … } = one take per speaker (lines cut out of each, laid out with gap), or
    voice.lines = "snimak/tts/{id}.mp3" = one file per line (trimmed to its speech, laid out with gap). */
+/* A line with its own file (line.file, e.g. the shared CTA voice in assets/vo/cta/, see lib/cta.js) is never spoken:
+   it is placed from that file in every voice mode (fileLine below). If the file doesn't exist yet (the DM CTA has no
+   recording), TTS modes speak a stand-in for it and say so; recording modes stop. */
+const hasFile = (line) => line.file && existsSync(P(line.file));
 for (const line of Z.voice.provider === "recording" ? [] : Z.vo) {
+  if (hasFile(line)) continue;
+  if (line.file) process.stdout.write(`${line.id}: ${line.file} not recorded yet → stand-in voice\n`);
   const text = clean(line.say);
   const V = voiceOf(line);
   const { tempo: _t, ...voiceKey } = V; // tempo is applied afterwards, so changing it does not re-speak
@@ -129,26 +138,18 @@ function speechFrames(a) {
   for (let f = 0; f < nf;) { if (!on[f]) { f++; continue; } let g = f; while (g < nf && on[g]) g++; if (g - f < 4) on.fill(0, f, g); f = g; }
   return on;
 }
-if (Z.voice.provider === "recording" && Z.voice.lines) {
-  /* One file per line (e.g. ElevenLabs v3 takes made by hand): voice.lines = "snimak/tts/{id}.mp3" ({id} = line id), words
-     next to each file as <same name>.json (node tools/transcribe.mjs <file>; or voice.words = "snimak/tts/{id}.json").
-     Each file is trimmed to its speech: first/last sample over −50 dBFS (TTS files have a clean −100 dB floor, so this is
-     the voice itself), + a short head/tail (line.head / line.tail override) and fades so cuts don't click. Lines are then
-     laid out on the film's clock with config gap, like TTS. voice.tempo (a number, or { <who>: number }) / line.tempo speeds a
-     file up after the fact (ffmpeg atempo, pitch kept); its word times are scaled to match. */
-  /* line.file = this line's own take (instead of the {id} pattern). line.join = true: the line is the next stretch of the
-     PREVIOUS line's take (same file): it starts exactly where that line's audio ends (gap ignored), no fades at the seam and
-     one shared level, so the two read as one uninterrupted take (set the previous line's to + tail: 0 at a pause). */
-  const thr = 10 ** (-50 / 20);
-  let prevLine = null;
-  for (const line of Z.vo) {
+/* One line from one file, trimmed to its speech and laid out on the film clock after the previous line (gap), or joined on.
+   Used by the per-line layout (c3) and, in every mode, by lines that bring their own file (line.file). */
+const fileThr = 10 ** (-50 / 20);
+let prevLine = null;
+function fileLine(line, tempoDefault) {
     const file = line.file ?? Z.voice.lines.replaceAll("{id}", line.id);
     const wfile = line.file ? line.file.replace(/\.[^.]+$/, ".json") : Z.voice.words ? Z.voice.words.replaceAll("{id}", line.id) : file.replace(/\.[^.]+$/, ".json");
     if (!existsSync(P(file))) throw new Error(`${line.id}: missing ${file}`);
     if (!existsSync(P(wfile))) throw new Error(`${line.id}: missing ${wfile} (node tools/transcribe.mjs ${file})`);
-    const vt = Z.voice.tempo, tempo = line.tempo ?? (typeof vt === "object" ? vt[line.who] : vt) ?? 1;
+    const tempo = line.tempo ?? tempoDefault ?? 1;
     const audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
-    const loud = (i) => Math.abs(audio.L[i]) > thr || Math.abs(audio.R[i]) > thr;
+    const thr = fileThr, loud = (i) => Math.abs(audio.L[i]) > thr || Math.abs(audio.R[i]) > thr;
     // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
     let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;
     let i1 = Math.min(audio.n, Math.round(((line.to ?? Infinity) / tempo) * SR)) - 1; while (i1 > i0 && !loud(i1)) i1--;
@@ -166,7 +167,19 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
       trim0, trim1, audio, fadeIn: pj ? 0 : Math.max(0.003, Math.min(0.008, head)), fadeOut: 0.05, joinOf: pj ? pj.id : null };
     prevLine = line;
     process.stdout.write(`${line.id.padEnd(5)} ${(line.who || "").padEnd(6)} file ${trim0.toFixed(3)}–${trim1.toFixed(3)} (speech ${(i0 / SR).toFixed(3)}–${((i1 + 1) / SR).toFixed(3)}, words ${x.s0.toFixed(2)}–${x.e1.toFixed(2)}) → film ${start.toFixed(2)}–${t.toFixed(2)}${tempo !== 1 ? ` ×${tempo}` : ""}  ${x.text}\n`);
-  }
+}
+if (Z.voice.provider === "recording" && Z.voice.lines) {
+  /* One file per line (e.g. ElevenLabs v3 takes made by hand): voice.lines = "snimak/tts/{id}.mp3" ({id} = line id), words
+     next to each file as <same name>.json (node tools/transcribe.mjs <file>; or voice.words = "snimak/tts/{id}.json").
+     Each file is trimmed to its speech: first/last sample over −50 dBFS (TTS files have a clean −100 dB floor, so this is
+     the voice itself), + a short head/tail (line.head / line.tail override) and fades so cuts don't click. Lines are then
+     laid out on the film's clock with config gap, like TTS. voice.tempo (a number, or { <who>: number }) / line.tempo speeds a
+     file up after the fact (ffmpeg atempo, pitch kept); its word times are scaled to match. */
+  /* line.file = this line's own take (instead of the {id} pattern). line.join = true: the line is the next stretch of the
+     PREVIOUS line's take (same file): it starts exactly where that line's audio ends (gap ignored), no fades at the seam and
+     one shared level, so the two read as one uninterrupted take (set the previous line's to + tail: 0 at a pause). */
+  const vt = Z.voice.tempo;
+  for (const line of Z.vo) fileLine(line, typeof vt === "object" ? vt[line.who] : vt);
 } else if (Z.voice.provider === "recording" && Z.voice.files) {
   /* Several takes, one per speaker (voice.files[who] = { file, words }): each speaker's lines, in script order, are matched
      letter by letter against that speaker's transcript only. Each line is cut out of its take at the silences around it
@@ -177,7 +190,7 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   const HEAD = 0.06, TAIL = 0.2;
   const cut = {};
   for (const [who, take] of Object.entries(Z.voice.files)) {
-    const vl = Z.vo.filter((l) => l.who === who);
+    const vl = Z.vo.filter((l) => l.who === who && !l.file);
     if (!vl.length) continue;
     const audio = decode(P(take.file)), on = speechFrames(audio), nf = on.length;
     const fr = (x) => Math.max(0, Math.min(nf - 1, Math.round(x * 100)));
@@ -200,6 +213,7 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
     });
   }
   for (const line of Z.vo) {
+    if (line.file) { fileLine(line); continue; }
     const c = cut[line.id];
     if (!c) throw new Error(`${line.id}: no recording for speaker "${line.who}" (voice.files has: ${Object.keys(Z.voice.files).join(", ")})`);
     t += line.gap ?? 0.3;
@@ -213,14 +227,16 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   /* One continuous recording (all lines, all speakers, in script order) + its word timestamps. Film time = recording
      time, so the film keeps your own rhythm and pauses; gap is ignored. */
   const rec = decode(P(Z.voice.file));
-  const al = alignTake(Z.vo, Z.voice.words, "the recording");
+  const al = alignTake(Z.vo.filter((l) => !l.file), Z.voice.words, "the recording");
   al.forEach((x, li) => {
     const prevEnd = li ? al[li - 1].e1 : 0, nextStart = li + 1 < al.length ? al[li + 1].s0 : rec.dur;
     const trim0 = Math.max(t, li ? (prevEnd + x.s0) / 2 : 0, x.s0 - 0.12), trim1 = Math.min(rec.dur, Math.max(nextStart - 0.02, x.e1), x.e1 + 0.22);
     lines[x.line.id] = { id: x.line.id, start: r3(trim0), end: r3(trim1), text: x.text, times: x.times.map(r3), trim0, trim1, audio: rec };
     t = trim1;
   });
+  for (const line of Z.vo) if (line.file) fileLine(line); // own-file lines (CTA) go after the take
 } else for (const line of Z.vo) {
+  if (hasFile(line)) { fileLine(line); continue; }
   const meta = JSON.parse(readFileSync(P("assets/vo", `${line.id}.json`), "utf8"));
   const al = meta.alignment, chars = al.characters;
   const tempo = voiceOf(line).tempo || 1;
@@ -235,7 +251,7 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   // the cache is keyed on the clean text, the times index into the same string
   lines[line.id] = { id: line.id, start: r3(start), end: r3(t), text: meta.text, times: st.map((x) => r3(start + x - trim0)), trim0, trim1, audio };
 }
-const TOTAL = r3(t + Z.endHold + Z.endSeconds);
+let TOTAL = r3(t + (Z.endHold ?? 0) + (Z.endSeconds ?? 0));
 if (Z.maxLength && TOTAL > Z.maxLength) throw new Error(`film is ${TOTAL} s, over the ${Z.maxLength} s limit: cut a line, shorten gaps, or raise voice.tempo`);
 const L = {
   endHold: Z.endHold,
@@ -250,6 +266,11 @@ const L = {
 };
 const cues = Z.cues(L);
 for (const [k, v] of Object.entries(cues)) cues[k] = Array.isArray(v) ? v.map(r3) : r3(v);
+// a cue named filmEnd (lib/cta.js sets it: the brand close's last frame) sets the film length instead of endHold + endSeconds
+if (cues.filmEnd != null) {
+  TOTAL = r3(Math.max(cues.filmEnd, t + 0.3));
+  if (Z.maxLength && TOTAL > Z.maxLength) throw new Error(`film is ${TOTAL} s, over the ${Z.maxLength} s limit: cut a line, shorten gaps, or raise voice.tempo`);
+}
 
 // subtitles: one chunk per "|" part, from its first spoken letter to the next chunk
 const caps = [];
@@ -383,7 +404,7 @@ if (M.synth) {
       hat(tt, 0.85); hat(tt + B * SW, 0.5);
     } else hat(tt + B * SW, 0.4);
   }
-  if (Z.endSeconds > 0 && cues.endLogo != null) {
+  if (cues.endLogo != null && cues.endIn != null) {
     [60, 64, 67, 71, 74].forEach((m, i) => bell(cues.endLogo + 0.1 + i * 0.1, m + 12, 0.9, (i - 2) * 0.28));
     kick(cues.endIn + 0.05, 0.7);
     bass(cues.endIn + 0.05, TOTAL - cues.endIn - 0.6, 41, 0.7);

@@ -1,0 +1,68 @@
+# Idea log
+
+Picked and dropped idea cards. The idea round reads this to learn.
+
+
+- 2026-11-29 DROPPED zaboravio-termin: aimed at clients; marketing is for barbers.
+- 2026-11-29 DROPPED zaboravio-termin — Zaboravio termin
+- 2026-11-29 PICKED najjaci-dan — Najjači dan u sedmici
+- 2026-11-29 DROPPED masinica-u-ruci — Mašinica u ruci
+- 2026-11-29 PICKED koliko-je-fade — Koliko je fade?
+- 2026-11-29 DROPPED sutra-pun — Sutra ti je već pun
+- 2026-11-29 PICKED sletis-s-mora — Sletiš s mora (feedback: so this needs to be built with the flat people, like barber on beach and has to answer phone to book people, with app he does not need to as its all automatic, bookings do not stop and depend on him while he is resting everyone goes on with their lives he goes back to the shop as normal fully recovered instead of wasting half his holiday for booking after it
+
+the video must have a nice hook be fast paces, strong, no pauses in between or really little, similar art style we used like before with the people, maybe at some point the comparison frame barber on beach with app on top, without app stressing below answering everyone
+
+its ok if video is a bit longer than 30s dont stress about that)
+- 2026-12-02 DROPPED di-si-nestao — Brate, di si nestao? (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED baba-je-bolesna — Baba je opet bolesna (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED trideset-prvi — 31. decembar (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED ko-je-bio-prvi — Ko je bio prvi? (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED nova-usluga — Nova usluga, a niko ne zna (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED koliko-si-zaradio — Koliko si zaradio, brate? (owner: "all bad": each was problem → one app screen; wants hook → reward → re-hook → reward → CTA, out-of-pocket hooks OK, app mentioned casually and cool, never "Chairo, app za frizere")
+- 2026-12-02 DROPPED rjecnik-frizerskog — Rječnik frizerskog (owner, round 2: "hooks are dogshit… all lines NPC, nothing cool, you do not surprise"; also wants fast pace: camera moving a lot, many angles, characters jumping/moving)
+- 2026-12-02 DROPPED frizer-u-divljini — Frizer u divljini (owner, round 2: "hooks are dogshit… all lines NPC, nothing cool, you do not surprise"; also wants fast pace: camera moving a lot, many angles, characters jumping/moving)
+- 2026-12-02 DROPPED tier-lista — Tier lista klijenata (owner, round 2: "hooks are dogshit… all lines NPC, nothing cool, you do not surprise"; also wants fast pace: camera moving a lot, many angles, characters jumping/moving)
+- 2026-12-02 DROPPED instagram-vs-petak — Instagram vs petak 18:47 (owner, round 2: "hooks are dogshit… all lines NPC, nothing cool, you do not surprise"; also wants fast pace: camera moving a lot, many angles, characters jumping/moving)
+- 2026-12-02 DROPPED prenos-uzivo — Prenos uživo (owner, round 2: "hooks are dogshit… all lines NPC, nothing cool, you do not surprise"; also wants fast pace: camera moving a lot, many angles, characters jumping/moving)
+- 2026-12-02 DROPPED sesnaest-pedeset-osam — 16:58 (owner, round 2: "hooks are dogshit… all lines NPC, nothing cool, you do not surprise"; also wants fast pace: camera moving a lot, many angles, characters jumping/moving)
+- 2026-12-02 DROPPED imam-drugu — Imam drugu (owner, round 3: "everything is fucking bad")
+- 2026-12-02 PICKED pet-sest-il-sedam — Pet, šest il' sedam (owner: "everything is fucking bad, but idea 2 can have potential maybe, if we do a landmine or bomb defusal something like that"; built in its own session)
+- 2026-12-02 DROPPED zabranjen-ulaz — Zabranjen ulaz (owner, round 3: "everything is fucking bad")
+- 2026-12-02 DROPPED salter-3 — Šalter 3 (owner, round 3: "everything is fucking bad")
+- 2026-12-02 DROPPED skidaj-se-s-mene — Skidaj se s mene (owner, round 3: "everything is fucking bad")
+- 2026-12-02 DROPPED sisaj-ih-lose — Šišaj ih loše (owner, round 3: "everything is fucking bad")
+- 2026-12-02 PICKED pet-sest-il-sedam — Pet, šest il' sedam (owner: whole round 3 bad, this one "can have potential maybe, if we do a landmine or bomb defusal"; keep the vague DM as the bomb + it really blows up; girlfriend ending dropped; bomb vs mine tone left to the directions)
+- 2026-12-02 PICKED pljacka — Pljačka (round 5; owner picked it over mec/dvoboj/pit-stop; built via /new-video)
+- 2026-12-02 NOT PICKED mec — Meč (round 5; no reason given)
+- 2026-12-02 NOT PICKED dvoboj — Dvoboj u podne (round 5; no reason given)
+- 2026-12-02 NOT PICKED pit-stop — Pit stop (round 5; no reason given)
+- 2026-12-02 NOT PICKED opsada — Opsada (round 5; no reason given)
+- 2026-12-02 NOT PICKED avion — Frizer u avionu (round 5; no reason given)
+- 2026-12-04 DROPPED umro-si-u-devet — Umro si u 9:00 (round 6; owner: "isn't related, I would implement the app there really hard" — genre premises with the app bolted on; wants hook → funny reward → mid re-hook → reward/funny promo → CTA)
+- 2026-12-04 DROPPED apokalipsa — Apokalipsa (round 6; owner: "isn't related, I would implement the app there really hard" — genre premises with the app bolted on; wants hook → funny reward → mid re-hook → reward/funny promo → CTA)
+- 2026-12-04 DROPPED podmornica — Podmornica (round 6; owner: "isn't related, I would implement the app there really hard" — genre premises with the app bolted on; wants hook → funny reward → mid re-hook → reward/funny promo → CTA)
+- 2026-12-04 DROPPED dan-47 — Dan 47 (round 6; owner: "isn't related, I would implement the app there really hard" — genre premises with the app bolted on; wants hook → funny reward → mid re-hook → reward/funny promo → CTA)
+- 2026-12-04 DROPPED crna-rupa — Crna rupa (round 6; not shown in the picker, same genre-premise problem as the rest)
+- 2026-12-04 DROPPED oko-pet — Oko pet (round 6; not shown in the picker, same genre-premise problem as the rest)
+- 2026-12-04 PICKED sahrana — Sahrana (round 7; real barber-day premise: funeral for a lapsed regular, lapsed-client push)
+- 2026-12-04 PICKED zatvoreno — Zatvoreno (round 7; hiding in his own shop at 20:01, knockers book themselves)
+- 2026-12-04 NOT PICKED lik-iz-teretane — Lik iz teretane (pravi) (round 7; top council score 30, no reason given)
+- 2026-12-04 NOT PICKED sisam-zrak — Šišam zrak (round 7; no reason given)
+- 2026-12-04 NOT PICKED javicu-se — Javiću se (round 7; no reason given)
+- 2026-12-04 NOT PICKED stanar — Stanar (round 7; no reason given)
+- 2026-12-05 DROPPED taksimetar — Taksimetar (round 8; owner: "these ideas don't at all fit the theme" — the napravio-si-chairo format is a sincere walkthrough of a barber's everyday problem: real problem → the real fix barbers actually use → its real limit → better fix → … → Chairo; no absurd gag fixes like taxi meters, loudspeaker cars, dates shaved into heads)
+- 2026-12-05 DROPPED oko-pet — Oko pet (round 8; owner: "these ideas don't at all fit the theme" — the napravio-si-chairo format is a sincere walkthrough of a barber's everyday problem: real problem → the real fix barbers actually use → its real limit → better fix → … → Chairo; no absurd gag fixes like taxi meters, loudspeaker cars, dates shaved into heads)
+- 2026-12-05 DROPPED vece-prije — Veče prije (round 8; owner: "these ideas don't at all fit the theme" — the napravio-si-chairo format is a sincere walkthrough of a barber's everyday problem: real problem → the real fix barbers actually use → its real limit → better fix → … → Chairo; no absurd gag fixes like taxi meters, loudspeaker cars, dates shaved into heads)
+- 2026-12-05 DROPPED cetvrtak-u-sest — Četvrtak u šest (round 8; owner: "these ideas don't at all fit the theme" — the napravio-si-chairo format is a sincere walkthrough of a barber's everyday problem: real problem → the real fix barbers actually use → its real limit → better fix → … → Chairo; no absurd gag fixes like taxi meters, loudspeaker cars, dates shaved into heads)
+- 2026-12-05 DROPPED na-potiljku — Na potiljku (round 8; owner: "these ideas don't at all fit the theme" — the napravio-si-chairo format is a sincere walkthrough of a barber's everyday problem: real problem → the real fix barbers actually use → its real limit → better fix → … → Chairo; no absurd gag fixes like taxi meters, loudspeaker cars, dates shaved into heads)
+- 2026-12-05 DROPPED rupa-u-dva — Rupa u dva (round 8; owner: "these ideas don't at all fit the theme" — the napravio-si-chairo format is a sincere walkthrough of a barber's everyday problem: real problem → the real fix barbers actually use → its real limit → better fix → … → Chairo; no absurd gag fixes like taxi meters, loudspeaker cars, dates shaved into heads)
+- 2026-12-05 PICKED telefon-zvoni — Telefon zvoni (corrected round 8, ulica format: calls mid-cut → stopped answering → DMs → story → double booking → clients see free slots and book themselves, "Novi termin"; built with _template-ulica)
+- 2026-12-05 LATER ne-dodje — Ne dođe (full chain in ideas/saved/ne-dodje.md; owner: "2 is good but we can do it later": no-show chain → calling everyone the day before → messages unread → "javi ako ne možeš" → reminder "Sutra imaš termin" + client moves the booking himself; ulica format)
+- 2026-12-06 PICKED ne-dodje — Ne dođe (owner: "we will build this one"; chain in ideas/saved/ne-dodje.md + the 2-hours-before "Termin uskoro" reminder; ulica format)
+- 2026-12-07 PICKED od-kupatila — Od kupatila (owner's own origin-story idea, refined: bathroom at 14 → inspekcija → salon → speakers + console café, "Ko je sljedeći?" all hands up → own times; ulica format)
+- 2026-12-07 NOT PICKED rodbina — Rodbina (no reason given)
+- 2026-12-07 NOT PICKED mama-sekretarica — Mama sekretarica (no reason given)
+- 2026-12-07 NOT PICKED godine-prolaze — Godine prolaze (no reason given)
+- 2026-12-07 NOT PICKED prvi-dan-na-svom — Prvi dan na svom (no reason given)
+- 2026-12-07 NOT PICKED ko-je-sljedeci — Ko je sljedeći? (no reason given)

@@ -1,0 +1,571 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 4,
+    "findings": [
+      {
+        "selector": "#cap0 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 207.73,
+          "y": 1086,
+          "width": 664.52,
+          "height": 70
+        },
+        "time": 4.999,
+        "rect": {
+          "left": 207.73,
+          "top": 1086,
+          "right": 872.25,
+          "bottom": 1156,
+          "width": 664.52,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Fade, četvorka sa strane.",
+        "message": "<div> \"Fade, četvorka sa strane.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.999,
+        "lastSeen": 4.999,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.999
+        ]
+      },
+      {
+        "selector": "#cap1 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 267.92,
+          "y": 1086,
+          "width": 544.16,
+          "height": 70
+        },
+        "time": 8.333,
+        "rect": {
+          "left": 267.92,
+          "top": 1086,
+          "right": 812.08,
+          "bottom": 1156,
+          "width": 544.16,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Svake druge subote.",
+        "message": "<div> \"Svake druge subote.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.333,
+        "lastSeen": 8.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.333
+        ]
+      },
+      {
+        "selector": "div.a",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 189.36,
+          "y": 540.52,
+          "width": 701.27,
+          "height": 187.95
+        },
+        "time": 21.665,
+        "rect": {
+          "left": 189.36,
+          "top": 540.52,
+          "right": 890.63,
+          "bottom": 728.47,
+          "width": 701.27,
+          "height": 187.95
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Besplatno",
+        "message": "<div> \"Besplatno\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.665,
+        "lastSeen": 21.665,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.665
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 6.536,
+        "selector": "#cap0 > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 207.73,
+          "top": 1086,
+          "right": 872.25,
+          "bottom": 1156,
+          "width": 664.52,
+          "height": 70
+        },
+        "containerSelector": "#cap1 > div:nth-of-type(1)",
+        "text": "Fade, četvorka sa strane.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 207.73,
+          "y": 1086,
+          "width": 664.52,
+          "height": 70
+        },
+        "firstSeen": 6.536,
+        "lastSeen": 6.536,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.536
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 13.071,
+        "selector": "#cap3 > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 405.27,
+          "top": 1086,
+          "right": 674.73,
+          "bottom": 1156,
+          "width": 269.46,
+          "height": 70
+        },
+        "containerSelector": "#cap4 > div:nth-of-type(1)",
+        "text": "Nije umro.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 405.27,
+          "y": 1086,
+          "width": 269.46,
+          "height": 70
+        },
+        "firstSeen": 13.071,
+        "lastSeen": 13.071,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.071
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 14.412,
+        "selector": "#cap4 > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 283.05,
+          "top": 1086,
+          "right": 796.95,
+          "bottom": 1156,
+          "width": 513.9,
+          "height": 70
+        },
+        "containerSelector": "#cap5 > div:nth-of-type(1)",
+        "text": "Šiša se kod drugog.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 283.05,
+          "y": 1086,
+          "width": 513.9,
+          "height": 70
+        },
+        "firstSeen": 14.412,
+        "lastSeen": 14.412,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.412
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 21.665,
+        "selector": "#cc-free",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -6.86,
+          "top": 560.25,
+          "right": 1086.86,
+          "bottom": 801,
+          "width": 1093.72,
+          "height": 240.75
+        },
+        "containerSelector": "#cc",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 6.86,
+          "right": 6.86
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -6.86,
+          "y": 560.25,
+          "width": 1093.72,
+          "height": 240.75
+        },
+        "firstSeen": 21.665,
+        "lastSeen": 21.665,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.665
+        ]
+      }
+    ],
+    "duration": 29.997,
+    "samples": [
+      1.666,
+      4.999,
+      8.333,
+      11.666,
+      14.999,
+      18.332,
+      21.665,
+      24.998,
+      28.331
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 7,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.666,
+      8.333,
+      14.999,
+      21.665,
+      28.331
+    ],
+    "checked": 8,
+    "passed": 8
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Šišaj.\" (1 word) is on screen 1.96 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Šišaj.",
+        "selector": "#cc-c0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 452.15,
+          "y": 969.93,
+          "width": 175.69999999999993,
+          "height": 91.63999999999999
+        },
+        "time": 28.036,
+        "words": 1,
+        "seconds": 1.965,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 27.747,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.872,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.997,
+            "opacity": 0.08,
+            "heightPx": 91
+          },
+          {
+            "time": 28.122,
+            "opacity": 0.78,
+            "heightPx": 92
+          },
+          {
+            "time": 28.247,
+            "opacity": 0.98,
+            "heightPx": 92
+          },
+          {
+            "time": 28.372,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 28.497,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 29.497,
+            "opacity": 1,
+            "heightPx": 94
+          },
+          {
+            "time": 29.622,
+            "opacity": 1,
+            "heightPx": 94
+          },
+          {
+            "time": 29.747,
+            "opacity": 1,
+            "heightPx": 94
+          },
+          {
+            "time": 29.872,
+            "opacity": 1,
+            "heightPx": 94
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Ne dopisuj se.\" (3 words) is on screen 1.76 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Ne dopisuj se.",
+        "selector": "#cc-c1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 309.14,
+          "y": 1058.9,
+          "width": 461.7099999999999,
+          "height": 91.84999999999991
+        },
+        "time": 28.239,
+        "words": 3,
+        "seconds": 1.762,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 27.872,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.997,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.122,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.247,
+            "opacity": 0.52,
+            "heightPx": 92
+          },
+          {
+            "time": 28.372,
+            "opacity": 0.92,
+            "heightPx": 92
+          },
+          {
+            "time": 28.497,
+            "opacity": 0.99,
+            "heightPx": 92
+          },
+          {
+            "time": 28.622,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 29.497,
+            "opacity": 1,
+            "heightPx": 94
+          },
+          {
+            "time": 29.622,
+            "opacity": 1,
+            "heightPx": 94
+          },
+          {
+            "time": 29.747,
+            "opacity": 1,
+            "heightPx": 94
+          },
+          {
+            "time": 29.872,
+            "opacity": 1,
+            "heightPx": 94
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"chairo.app\" (2 words) is on screen 1.60 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "chairo.app",
+        "selector": "#cc-url",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 429.81,
+          "y": 1186.32,
+          "width": 220.37000000000006,
+          "height": 53.73000000000002
+        },
+        "time": 28.403,
+        "words": 2,
+        "seconds": 1.598,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 28.122,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.247,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.372,
+            "opacity": 0.43,
+            "heightPx": 54
+          },
+          {
+            "time": 28.497,
+            "opacity": 0.83,
+            "heightPx": 54
+          },
+          {
+            "time": 28.622,
+            "opacity": 0.99,
+            "heightPx": 54
+          },
+          {
+            "time": 28.747,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 28.872,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 29.497,
+            "opacity": 1,
+            "heightPx": 55
+          },
+          {
+            "time": 29.622,
+            "opacity": 1,
+            "heightPx": 55
+          },
+          {
+            "time": 29.747,
+            "opacity": 1,
+            "heightPx": 55
+          },
+          {
+            "time": 29.872,
+            "opacity": 1,
+            "heightPx": 55
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 240
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

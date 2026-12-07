@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Koliko je fade?</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #AFC4A3; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #AFC4A3;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+
+      /* ---- the shop + the phone in Kenan's hand: ONE continuous camera (#cam) and the rig (phone + hand) ---- */
+      #cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+      #shop { position: absolute; inset: 0; }
+      #shop svg, #hand-back, #hand-front { position: absolute; overflow: visible; }
+      /* polish v7: the gripping fingers sit ABOVE the phone frame (the .iph-ring is z 46 inside the rig) */
+      #hand-front { z-index: 50; }
+      #rig, #rig2 { position: absolute; left: 540px; top: 960px; width: 0; height: 0; }
+      /* v2: the client's phone lives in its own room (#client), whipped in over the shop; terracotta case = clearly another phone */
+      #client { position: absolute; inset: 0; z-index: 48; overflow: hidden; visibility: hidden; }
+      /* v6: the night (split: Kenan on the sofa on top, his phone below), the door shot (Dino walks in), the counter insert */
+      #dip { position: absolute; inset: 0; z-index: 46; background: #10151F; opacity: 0; visibility: hidden; }
+      #night { position: absolute; inset: 0; z-index: 47; overflow: hidden; visibility: hidden; }
+      #night-in { position: absolute; inset: 0; opacity: 0; }
+      #night-top { position: absolute; left: 0; top: -60px; width: 1080px; height: 820px; overflow: hidden; }
+      #night-bot { position: absolute; left: 0; top: 760px; width: 1080px; height: 1160px; overflow: hidden; }
+      #rig3, #rig4 { position: absolute; width: 0; height: 0; }
+      #rig3 { left: 540px; top: 590px; }
+      #rig4 { left: 540px; top: 960px; }
+      #rigw3 { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #rig3 .host, #rig4 .host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; }
+      #hand-back3, #hand-front3 { position: absolute; overflow: visible; }
+      #hand-front3 { z-index: 50; }
+      .nb { position: absolute; left: 9px; right: 9px; top: 52px; height: 74px; border-radius: 22px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 12px;
+        background: #34343C; box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.45); font-size: 16px; color: #F2EFE6; z-index: 30; opacity: 0; }
+      .nb b { font-size: 16px; font-weight: 700; }
+      .nb > div { font-size: 18px; }
+      .nb .dav { width: 42px; height: 42px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #141414; }
+      .mb { position: absolute; max-width: 280px; padding: 11px 18px 13px; border-radius: 24px; font-size: 23px; font-weight: 500; line-height: 1.25; }
+      .mb.in { left: 14px; background: #2C2C2F; color: #F2EFE6; border-bottom-left-radius: 8px; }
+      .mb.out { right: 14px; background: #E8C46A; color: #141414; font-weight: 700; border-bottom-right-radius: 8px; opacity: 0; }
+      .kb { position: absolute; left: 0; right: 0; bottom: 0; height: 300px; background: #1C1C1F; padding: 12px 4px 0; }
+      .kr { display: flex; justify-content: center; gap: 6px; margin-bottom: 11px; }
+      .kk { width: 32px; height: 44px; border-radius: 6px; background: #3A3A3E; color: #F2EFE6; font-size: 19px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+      #entry { position: absolute; inset: 0; z-index: 49; overflow: hidden; visibility: hidden; }
+      #entry svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      #desk { position: absolute; inset: 0; z-index: 49; overflow: hidden; visibility: hidden; }
+      #desk-bg { position: absolute; left: 0; top: 0; }
+      #ph4-shadow { position: absolute; left: -205px; top: -420px; width: 410px; height: 864px; border-radius: 70px; background: rgba(40, 22, 8, 0.45); filter: blur(18px); }
+      #client-bg { position: absolute; left: 0; top: 0; }
+      #hand-back2, #hand-front2 { position: absolute; overflow: visible; }
+      #hand-front2 { z-index: 50; }
+      #client .iph-rim { inset: -15px; border-radius: 70px; padding: 8px;
+        background: linear-gradient(#030303, #030303) content-box, linear-gradient(140deg, #D9785C 0%, #B8563C 45%, #C8654A 100%) border-box; }
+      /* DM notifications on Kenan's lock screen (generic cards, no messenger look) */
+      .dmn { position: absolute; left: 0; right: 0; top: 0; height: 78px; border-radius: 22px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 12px;
+        background: #34343C; box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.16); font-size: 16px; color: #F2EFE6; }
+      .dmn b { font-size: 16px; font-weight: 700; }
+      .dmn .dav { width: 42px; height: 42px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #141414; }
+      .dmn .dtx { font-size: 16px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #rigw, #rigw2 { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #rig .host, #rig2 .host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; }
+      .iph-content .ph { width: 390px; height: 844px; border-radius: 0 !important; box-shadow: none !important; }
+      .callpill-unused { display: inline-block; padding: 1px 9px; border-radius: 12px; background: #34C759; color: #fff; }
+      /* v3: a soft-edged white band BEHIND the text (z −1 inside an isolated card): full row height, the text keeps its colour */
+      /* v4: the band fills its rounded host (overflow hidden + radius, set in film.js stripe()), feathered top/bottom by a mask */
+      .wave { position: absolute; top: 0; bottom: 0; left: 0; width: 140px; z-index: -1; border-radius: 999px; opacity: 0; pointer-events: none;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0));
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 24%, #000 76%, transparent 100%); }
+      /* v8/v9: the highlight is a soft sheen that passes once (owner R7, R8): .hl clips it to the item's radius, .sheen is the band */
+      .hl { position: absolute; z-index: 5; box-sizing: border-box; overflow: hidden; opacity: 0; pointer-events: none; isolation: isolate; }
+      .sheen { position: absolute; left: 0; top: -30%; bottom: -30%; pointer-events: none; will-change: transform;
+        /* v9 (owner R8: "too thin"): a wide Gaussian falloff, peak 0.25 white, 21 stops so no edge is ever visible */
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.000) 0%, rgba(255, 255, 255, 0.001) 5%, rgba(255, 255, 255, 0.003) 10%, rgba(255, 255, 255, 0.008) 15%, rgba(255, 255, 255, 0.021) 20%, rgba(255, 255, 255, 0.044) 25%, rgba(255, 255, 255, 0.083) 30%, rgba(255, 255, 255, 0.134) 35%, rgba(255, 255, 255, 0.190) 40%, rgba(255, 255, 255, 0.233) 45%, rgba(255, 255, 255, 0.250) 50%, rgba(255, 255, 255, 0.233) 55%, rgba(255, 255, 255, 0.190) 60%, rgba(255, 255, 255, 0.134) 65%, rgba(255, 255, 255, 0.083) 70%, rgba(255, 255, 255, 0.044) 75%, rgba(255, 255, 255, 0.021) 80%, rgba(255, 255, 255, 0.008) 85%, rgba(255, 255, 255, 0.003) 90%, rgba(255, 255, 255, 0.001) 95%, rgba(255, 255, 255, 0.000) 100%); }
+      .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      /* question bubbles: generic speech bubbles (no messenger look) */
+      #bubbles { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 45; pointer-events: none; }
+      .bub { position: absolute; left: 0; top: 0; max-width: 360px; padding: 20px 32px 24px; border-radius: 44px; background: #F2EFE6; color: #141414; font-size: 46px; font-weight: 800;
+        letter-spacing: -1.4px; line-height: 1.08; text-align: center; box-shadow: 0 14px 34px rgba(20, 20, 20, 0.22); opacity: 0; }
+      .bub.dk { background: #141414; color: #F2EFE6; }
+      .bub.hero { max-width: 720px; font-size: 84px; letter-spacing: -3px; padding: 26px 46px 32px; border-radius: 56px; white-space: nowrap; }
+      .bub::after { content: ""; position: absolute; left: 44px; bottom: -16px; width: 30px; height: 30px; background: inherit; border-radius: 0 0 0 26px; transform: skewX(-24deg) rotate(0deg); z-index: -1; }
+      .bub.kn { background: #B98A2E; color: #141414; font-size: 50px; padding: 18px 34px 22px; } /* v4: Kenan's own answer (his shirt colour) */
+      .bub.r::after { left: auto; right: 44px; transform: skewX(24deg); border-radius: 0 0 26px 0; }
+      /* subtitles: solid dark box on the cape */
+      #caps { position: absolute; left: 0; right: 0; top: 650px; height: 200px; z-index: 62; } /* v7: above the rising sveska (z 61) too; no caps during the CTA */
+      .capw { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
+      /* v3: the two story lines are cream boxes (they sit on the ink cape / over dimmed ink bubbles), big */
+      .cap-v02 { position: relative; top: 360px; }
+      .cap-v05 { position: relative; top: 520px; }
+      .cap-v02b { position: relative; top: 42px; }
+      .cap.cap-v02, .cap.cap-v02b, .cap.cap-v05 { background: #F2EFE6; color: #141414; font-size: 84px; letter-spacing: -3px; padding: 24px 46px 30px; border-radius: 44px; max-width: 980px; white-space: nowrap; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35); }
+      .cap { max-width: 760px; padding: 20px 36px 22px; border-radius: 34px; background: #141414; color: #F2EFE6; text-align: center;
+        font-size: 60px; font-weight: 800; letter-spacing: -1.6px; line-height: 1.14; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+
+      /* ---- brand beat (house end card, now in the gap before the CTA) + CTA on the same dark ground ---- */
+      #dark { position: absolute; inset: 0; background: #141414; z-index: 60; opacity: 0; }
+      #brand { position: absolute; inset: 0; z-index: 63; color: #F2EFE6; visibility: hidden; }
+      #e-wrap { position: absolute; left: 0; right: 0; top: 520px; display: flex; flex-direction: column; align-items: center; }
+      #e-logo { width: 300px; height: 268px; }
+      #e-word { font-weight: 800; font-size: 104px; letter-spacing: -4px; margin-top: 40px; opacity: 0; }
+      .e-line { font-weight: 700; font-size: 72px; letter-spacing: -2.4px; line-height: 1.12; opacity: 0; }
+      #e-l0 { margin-top: 70px; }
+      #e-url { font-weight: 600; font-size: 42px; letter-spacing: -0.5px; color: rgba(242, 239, 230, 0.85); margin-top: 48px; opacity: 0; }
+
+      /* CTA: copied from komentar/index.html */
+      .av { border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #141414; }
+      #cta { position: absolute; inset: 0; z-index: 62; perspective: 1600px; perspective-origin: 540px 950px; visibility: hidden; color: #F2EFE6; }
+      #stream { position: absolute; inset: 0; z-index: 0; opacity: 1; isolation: isolate; } /* v4: flat (2D) so the pills always sort BEHIND the big FRIZER */
+      .cm { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 16px; padding: 16px 26px 16px 16px; border-radius: 36px; background: rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12); white-space: nowrap; opacity: 0; }
+      /* v4: small floating pills (komentar/poziv stream): people who DMed FRIZER */
+      .cm .av { width: 58px; height: 58px; font-size: 26px; }
+      .cm .n { font-size: 22px; font-weight: 600; color: rgba(242, 239, 230, 0.6); line-height: 1.1; }
+      .cm .w { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
+      #dmp { position: absolute; z-index: 2; left: 50px; top: 500px; width: 980px; height: 880px; border-radius: 60px; background: #1E1E20;
+        box-shadow: 0 0 0 2px rgba(242, 239, 230, 0.12), 0 30px 70px rgba(0, 0, 0, 0.45); opacity: 0; }
+      #dmp .hd { position: absolute; left: 0; right: 0; top: 0; height: 170px; display: flex; align-items: center; gap: 24px; padding: 0 34px; border-bottom: 2px solid rgba(242, 239, 230, 0.08); }
+      #dmp .nm { font-size: 64px; font-weight: 800; letter-spacing: -1px; }
+      #dm-sent { position: absolute; right: 40px; bottom: 300px; padding: 30px 60px 36px; border-radius: 60px 60px 16px 60px; background: #E8C46A; color: #141414;
+        font-size: 120px; font-weight: 800; letter-spacing: 1px; opacity: 0; transform-origin: 100% 100%; }
+      #dm-seen { position: absolute; right: 46px; bottom: 236px; font-size: 38px; font-weight: 600; color: rgba(242, 239, 230, 0.5); opacity: 0; }
+      #pill { position: absolute; left: 30px; right: 30px; bottom: 30px; height: 170px; border-radius: 85px; background: #2C2C2F; display: flex; align-items: center; gap: 22px; padding: 0 16px 0 40px;
+        box-shadow: 0 0 0 2px rgba(242, 239, 230, 0.12); }
+      #pill .av { width: 84px; height: 84px; background: #F2EFE6; }
+      #pill .f { flex: 1; position: relative; height: 90px; display: flex; align-items: center; font-size: 72px; font-weight: 800; letter-spacing: 1px; }
+      #pill .pph { position: absolute; left: 0; color: rgba(242, 239, 230, 0.42); font-weight: 600; letter-spacing: -0.5px; }
+      #pill .car { display: inline-block; width: 6px; height: 76px; background: #E8C46A; margin-left: 4px; border-radius: 3px; }
+      #pill .go { width: 130px; height: 130px; border-radius: 50%; background: #E8C46A; display: flex; align-items: center; justify-content: center; flex: none; }
+      .kt { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; z-index: 2; }
+      #bigw { position: absolute; inset: 0; z-index: 2; perspective: 1600px; perspective-origin: 540px 950px; } /* v8: opacity lives here (flat parent), so #big keeps its 3D extrusion while fading */
+      #big { position: absolute; left: 0; right: 0; top: 720px; height: 240px; transform-style: preserve-3d; }
+      #big .L { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: 220px; font-weight: 800; letter-spacing: -6px; line-height: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+      <div id="cam">
+        <div id="shop"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+        <div id="rig"><div id="rigw">
+          <svg id="hand-back" style="left:0;top:0" width="1" height="1"></svg>
+          <div class="host" id="ph-host"></div>
+          <svg id="hand-front" style="left:0;top:0" width="1" height="1"></svg>
+        </div></div>
+      </div>
+
+      <div id="client">
+        <svg id="client-bg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+        <div id="rig2"><div id="rigw2">
+          <svg id="hand-back2" style="left:0;top:0" width="1" height="1"></svg>
+          <div class="host" id="ph2-host"></div>
+          <svg id="hand-front2" style="left:0;top:0" width="1" height="1"></svg>
+        </div></div>
+      </div>
+
+      <div id="dip"></div>
+      <div id="night"><div id="night-in">
+        <div id="night-top"><svg id="night-svg" width="1080" height="860" viewBox="0 0 1080 860"></svg></div>
+        <div id="night-bot"><svg id="night-bg2" width="1080" height="1160" viewBox="0 0 1080 1160" style="position:absolute;left:0;top:0"></svg>
+          <div id="rig3"><div id="rigw3">
+            <svg id="hand-back3" style="left:0;top:0" width="1" height="1"></svg>
+            <div class="host" id="ph3-host"></div>
+            <svg id="hand-front3" style="left:0;top:0" width="1" height="1"></svg>
+          </div></div>
+        </div>
+        <div style="position:absolute;left:0;right:0;top:756px;height:8px;background:#0b0b0b"></div>
+      </div></div>
+
+      <div id="entry"><svg id="entry-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="dino-bub" class="bub"><span></span></div></div>
+
+      <div id="desk"><svg id="desk-bg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+        <div id="rig4"><div id="ph4-shadow"></div><div class="host" id="ph4-host"></div></div>
+        <svg id="desk-fg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;pointer-events:none"></svg>
+      </div>
+
+      <div id="bubbles"></div>
+
+      <div id="caps"></div>
+
+      <div id="dark"></div>
+      <!-- v14: no brand close on this film (owner R13: end at 0:30) -->
+
+      <div id="cta">
+        <div id="stream" data-layout-allow-overlap></div>
+        <div class="kt" id="k-free" style="top:640px"><div id="k-mark" style="display:flex;justify-content:center;margin-bottom:40px"></div><div style="font-size:150px;font-weight:800;letter-spacing:-6px;line-height:1">Besplatno</div><div style="font-size:58px;font-weight:700;letter-spacing:-1.5px;color:rgba(242,239,230,.75);margin-top:18px">za tvoj salon</div></div>
+        <div id="dmp">
+          <div class="hd"><span class="av" id="dm-av" style="width:110px;height:110px;background:#F2EFE6"></span><div class="nm">Chairo</div></div>
+          <div id="dm-sent">FRIZER</div><div id="dm-seen">Poslano</div>
+          <div id="pill"><div class="f"><span class="pph" id="pill-ph">Poruka…</span><span id="pill-tx"></span><span class="car" id="pill-car"></span></div><span class="go" id="pill-go"></span></div>
+        </div>
+        <div class="kt" id="k-nap" style="top:580px;font-size:76px;font-weight:700;letter-spacing:-2.5px;color:rgba(242,239,230,.85)">Pošalji nam</div>
+        <div id="bigw" data-layout-allow-overlap><div id="big" data-layout-allow-overlap></div></div>
+        <div class="kt" id="k-kom" style="top:985px;font-size:76px;font-weight:700;letter-spacing:-2.5px;color:rgba(242,239,230,.85)">u DM</div>
+        <div class="kt" id="k-chip" style="top:1130px"><span style="display:inline-flex;align-items:center;height:84px;padding:0 38px;border-radius:42px;background:#E8C46A;color:#141414;font-size:42px;font-weight:800;letter-spacing:-1px">besplatno za tvoj salon</span></div>
+      </div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="30" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/people.js"></script>
+    <script src="lib/dz.js"></script>
+    <script src="lib/film.js"></script>
+  </body>
+</html>
