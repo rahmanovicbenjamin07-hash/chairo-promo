@@ -3,6 +3,13 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 21 · 2026-12-05 · new shop → video/final/Chairo x Hodža Fades.mp4
+- New shop Hodža Fades, code HODZAFADES (code from the user; the name "Hodža Fades" is how Sara says it, exact spelling not confirmed).
+  Sara takes Downloads 12:52 / 12:53 → snimak/sara/v5213 (v02) + v5304 (v03b), identified with Parakeet. Code said as two words, so
+  the say joins them ("Hodžafades"). Everything else is the round-19 Sara film.
+- Snap strip checked (snaps/shops/hodza.jpg): sign, chat, mirror card, Kod salona field, confirm sheet, end card, chairo.app/book/hodzafades fit.
+- Film 36.1 s, −14 LUFS, −1.8 dBTP, voice ≥ 10.7 dB over music. Sound NOT heard.
+
 ## Round 20 · 2026-12-04 · two new shops → video/final/Chairo x Hajder Barbershop.mp4, Chairo x Barber Krle.mp4
 - New shops: Hajder Barbershop (code HAJDERBARBERSHOP) and Barber Krle (code BARBERKRLE). Sara takes from Downloads 07:43–07:48 →
   snimak/sara/u4359 + u4810 (hajder), u4436 + u4722 (krle), identified with Parakeet. The code is one word on screen; Sara says it as two,
