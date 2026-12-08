@@ -29,3 +29,12 @@ on Kenan's lock screen, Mirza sits at 17:00, "GOL!", Senad at 17:30, sign flip, 
 **Weakest shot:** v09 (the phone over the couch): the price board sits behind the caption, the couch phones are partly behind
 the big phone, and the three pushes arrive 0.3 s apart (stack readable ~1.0 s before the drop). Then the hook: the kid's clipper
 reads, but the cut is small in a wide-ish bathroom frame.
+
+## Round 2 (v2, 2026-12-08)
+Owner: "lets just replace the outro cta, we can use the one from … preko-puta, it has an updated outro cta; it blurs bg and most of it appears at the same time, so users can see the actual cta on time."
+- Done: lib/cta.js copied from preko-puta (`quick` + `glass`); config.js `cta` block + END cues (card = end of v12 + 0.08, ctaType, ctaAll, filmEnd = end of v12 + 2.8) as in preko-puta; the `cardCta` pop removed; film.js fades the last caption and mounts ChairoCTA instead of K.endCard(). Film 24.3 s (v1 25.5 s).
+
+## Round 3 (v3, 2026-12-08)
+Owner: the ElevenLabs one-take (`~/Downloads/fifa.mp3` → snimak/tts/full.mp3) + a separate "Čestitam…" take, "its better" (`cestitke.mp3` → snimak/tts/retake-v12.mp3).
+- Done: Scribe word timings, split-take into v01–v12; v12 = the separate take (one-take line kept as v12-take.mp3), gain −0.6 dB to match; voice → recording, `speak` fields removed; all cues re-timed from the words. Film 26.9 s.
+- Note: Scribe hears "tko" (v08) and "svatko" (v09); captions show the script's "Ko" / "svako". Owner to confirm by ear.
