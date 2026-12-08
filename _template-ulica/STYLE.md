@@ -251,6 +251,10 @@ The **sign's bulbs** chase the whole film: 3 phases, one in three dark, a step e
 - (ne-dodje r6) Lock-screen time/date off-centre after it changes (20:00 → 15:00) → a value that changes in place is a `.stk`
   stack, now an inline-grid with every child in one centred cell (index.html). Never position a later value `absolute; left: 0`
   inside the first one's box; snapshot every lock screen and measure the clock's centre against the phone's.
+- (preko-puta v7) Held plates/cups swinging behind the holder's body (or the next person's), a barber partly behind his own
+  barber chair, a person overlapping a standing sign board ("looks like he's on top of the sign") → a held prop is drawn in
+  FRONT of the holder (arm + prop above the torso) and of whoever stands next to him, visible through the whole eating swing;
+  nobody is ever behind (or partly hidden by) a barber chair or overlaps a sign board, in any shot, wide or close.
 
 ## 13. Open questions (ask the owner, don't decide)
 
