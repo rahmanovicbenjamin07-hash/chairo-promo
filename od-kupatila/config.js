@@ -140,10 +140,14 @@ window.Z = {
     c.rest12 = c.sign + 0.36;
     c.barOut = L.s("v12") + 0.1;
 
-    /* ---- END (keep): the card rises 0.22 s after the last word, the written FRIZER CTA 1.25 s later ---- */
-    c.card = L.e("v12") + 0.22;
-    c.cardCta = c.card + 1.25;
-    c.filmEnd = c.card + 3.7;
+    /* ---- END (v2, owner: use preko-puta's updated outro): right after the last word the scene keeps playing behind the
+       glass (lib/cta.js quick + glass); "Chairo" typed from ctaType, the whole CTA at ctaAll (fully on ~0.55 s after card),
+       held to the end ---- */
+    c.card = L.e("v12") + 0.08;
+    c.cta = c.card;
+    c.ctaType = c.cta + 0.08;
+    c.ctaAll = c.cta + 0.3;
+    c.filmEnd = L.e("v12") + 2.8;
     return c;
   },
 
@@ -179,7 +183,6 @@ window.Z = {
     ["sign", "sparkle.mp3", 0, 0.4, 0.1],
     // the reference's own end-card tone (cut raw from its silent tail): every ulica film ends on it
     ["card", "assets/sfx/ref/end-tone.wav", 0, 0.75, 0.25],
-    ["cardCta", "pop.mp3", 0, 0.38, 0.12],
   ],
   ambience: [],
   // one sound repeated at a list of cue times: [cue array name, file, volume, peak]
@@ -247,6 +250,11 @@ window.Z = {
   ],
   say8: "Ko je sljedeći?",
   stamp: "ZATVORENO",
+  /* END CTA (v2, copied from preko-puta): lib/cta.js comment mode, `quick` + `glass`: the scene keeps playing behind a dark
+     blur; chair + "Chairo" typed, then Napiši / FRIZER / u komentar + chip + chairo.app as one block, held. No voice, no
+     stagger. zIndex 75: over the captions (70) */
+  cta: { mode: "comment", quick: true, glass: true, glassDark: 0.5, glassBlur: 14, ask: false, kicker: false, lines: { l1: "Napiši", l2: "u komentar" },
+    url: "chairo.app", zIndex: 75, chip: "i dobij aplikaciju besplatno" },
   card: { name: "Chairo", url: "chairo.app", l1: "Napiši", word: "FRIZER", l2: "u komentar", chip: "besplatno za tvoj salon" },
   booking: { appFont: "Plus Jakarta Sans", statusTime: "16:52", barbers: [], days: [], timesPick: [], done: { rows: [] } },
 };
