@@ -182,3 +182,19 @@ chair) · 22.05–24.5 (k2 clear of the board, Mirza's bumps) · 25.4 (M8) · 27
 
 **Weakest shot:** v07: with k2 now beside the grill the street between the grill and Dino's chair is narrower, so Mirza's two
 bumps are short lunges (35 / 45 px) and he stands close to p6 the whole line; reads, but less of a "walk to each door".
+
+## v8 · 2026-12-08 · renders/v8-final.mp4 (46.4 s)
+- Owner's note: "the voice over doesn't at all match the subtitles towards the end, like last 10 s".
+- Cause: local Whisper word times on the owner's take were early: v11 up to ~0.5 s ("Bez ćevapa" both clamped onto the line start, the rest early), v12 ~0.2 s, v13 "upravo" ~0.2 s, v10 "Adnan" ~0.2 s. The audio was placed correctly; only captions (and word cues) were early.
+- Fix: v10–v13 .json word times set from the audio pauses (originals kept as *.whisper.json). Checked every phrase start against the vo.wav loudness: no caption more than 0.12 s ahead of the voice.
+- Not changed: audio, picture, line placement. Word cues on v11/v12 (flip11, sign12) move later with the words.
+
+## v9 · 2026-12-08 · renders/v9-final.mp4 (46.4 s)
+- Owner's note: "on the last 'a dino...' it's still too fast, it shows all words until the narrator even finishes like 3".
+- Cause: in v8 I read v12's quiet start (0.10–0.35 s, the tail of v11 "cijeni" spilling into the file) as "A Dino", so v12 captions ran ~0.6–0.9 s early. Real: "A Dino?" 0.75–1.27, then "Njemu je bolje da otvori ćevabdžinicu" fast in 1.60–3.05.
+- Fix: v11, v12, v13 word times read from spectrograms (v12 cross-checked with Whisper large-v3: within ~0.1 s on da/otvori/ćevabdžinicu). Originals in *.whisper.json.
+
+## v10 · 2026-12-08 · renders/v10-final.mp4 (46.6 s)
+- Owner's note: "wtf happened at the end, 'njemu je bolje da otvori ćevab' where is the remaining 'džinicu'".
+- Cause: (1) split-take cut v12|v13 at 44.049 s in full.mp3 at −31 dB, i.e. inside "-cu" (0.22 s of speech lost); (2) the music's next groove bar and the flip's bell run landed on the word's quiet tail (music ≈ voice level there).
+- Fix: v12.mp3 re-cut from full.mp3 41.000–44.400 (old file kept as v12-cut-short.mp3), last word end 3.27 s; the bell run now starts after v12 ends (tools/build.mjs tRun); new `line.duck` option, v12 duck −16 dB (music 8–12 dB under the tail). Film 46.6 s (+0.22 s).

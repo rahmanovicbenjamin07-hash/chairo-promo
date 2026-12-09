@@ -29,7 +29,7 @@ window.Z = {
     { id: "v09", gap: 0.05, say: "Pa si napravio da raja sama vidi kad si slobodan i zakaže." },
     { id: "v10", gap: 0.05, say: "Ujutro: Mirza u devet, Senad u pola deset, Adnan u deset." },
     { id: "v11", gap: 0.05, say: "Bez ćevapa. Bez harmonike. Po staroj cijeni." },
-    { id: "v12", gap: 0.05, say: "A Dino? Njemu je bolje da otvori ćevabdžinicu." },
+    { id: "v12", gap: 0.05, duck: -16, say: "A Dino? Njemu je bolje da otvori ćevabdžinicu." },
     // "Chairo" is said "Čero" (speak = stand-in only; the owner's take says it himself; captions keep the script)
     // v3 (owner: hold the ĆEVABDŽINICA sign longer, ≥ ~1.3 s readable before the whip): v13 waits 1.0 s after v12 (no voice sped up)
     { id: "v13", gap: 0.45, gain: -3, say: "Čestitam, upravo si napravio Chairo.", speak: "Čestitam, upravo si napravio Čero." },

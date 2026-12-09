@@ -358,6 +358,7 @@ const F1 = 1 / 30; // a sound lands one frame after its picture
 // ---- voice: each line trimmed, levelled to the same speech RMS, 10 ms fades ----
 const TARGET_RMS = 10 ** (-19 / 20);
 const voActive = new Uint8Array(Math.ceil(N / 480) + 1); // 10 ms blocks with speech (for ducking)
+const voDuck = new Float32Array(Math.ceil(N / 480) + 1); // per-block duck dB from line.duck (0 = global)
 // joined lines (line.join) share one level (measured over the whole group) and sit sample-exact after each other
 // voice.oneLevel: every line cut from the same take shares ONE gain (measured over all of them), so the take keeps its
 // own dynamics instead of each line being levelled on its own (lines with their own file keep their own level)
@@ -375,7 +376,9 @@ for (const ln of Object.values(lines)) {
     const env = Math.min(1, fi ? k / fi : 1, fo ? (n - k) / fo : 1);
     voL[o + k] += a.L[i0 + k] * g * env; voR[o + k] += a.R[i0 + k] * g * env;
   }
-  for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) voActive[b] = 1;
+  // line.duck (dB, e.g. -14): a deeper music dip under this one line (default: the global -7 dB below)
+  const dk = Z.vo.find((l) => l.id === ln.id)?.duck;
+  for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) { voActive[b] = 1; if (dk != null) voDuck[b] = dk; }
 }
 
 // ---- effects ----
@@ -501,7 +504,9 @@ if (M.synth && M.arc) {
     if (bar % 2 === 1 && pos === 0) HOOK.forEach(([o, m]) => bell(tt + o * B, m, 0.55, 0.25));
   }
   // 4. the ćevabdžinica flip: a quick bell run up (the sign's new face lands at sign12 + 0.16)
-  [72, 76, 79, 84, 88].forEach((m, i) => bell(cues.sign12 + 0.18 + i * 0.055, m, 0.6, (i - 2) * 0.2));
+  // v10: the run waits for the voice to finish "ćevabdžinicu" (on the word it buried the quiet end "-džinicu")
+  const tRun = Math.max(cues.sign12 + 0.18, lines.v12.end + 0.03);
+  [72, 76, 79, 84, 88].forEach((m, i) => bell(tRun + i * 0.055, m, 0.6, (i - 2) * 0.2));
   // 5. the final hit on "Chairo", carried into the CTA: the held F chord, a light pulse to the end
   kick(tHit, 1.1); crash(tHit, 1.1); bass(tHit, tEnd - tHit - 0.4, 41, 0.75);
   pad(tHit, tEnd - tHit - 0.8, [53, 57, 60, 64, 67, 72], 1700, 1.2, 0.05, 1.0);
@@ -556,7 +561,7 @@ if (M.synth) { reverb(rvL, muL, 0); reverb(rvR, muR, 23); }
   let g = 1; const down = 10 ** (-7 / 20), aA = 1 - Math.exp(-1 / (0.12 * SR)), aR = 1 - Math.exp(-1 / (0.35 * SR));
   const look = idx(0.08);
   for (let i = 0; i < N; i++) {
-    const tgt = voActive[Math.floor((i + look) / 480)] ? down : 1;
+    const bk = Math.floor((i + look) / 480), tgt = voActive[bk] ? (voDuck[bk] ? 10 ** (voDuck[bk] / 20) : down) : 1;
     g += (tgt - g) * (tgt < g ? aA : aR);
     muL[i] *= g; muR[i] *= g;
   }
