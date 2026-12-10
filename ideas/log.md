@@ -67,3 +67,6 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-07 NOT PICKED prvi-dan-na-svom — Prvi dan na svom (no reason given)
 - 2026-12-07 NOT PICKED ko-je-sljedeci — Ko je sljedeći? (no reason given)
 - 2026-12-07 PICKED preko-puta — Preko puta (owner's pick from the out-of-pocket brainstorm; turn reworked so the app is the solution: price war → both shops full, nobody gets cut → bookable beats cheaper; ćevapi/janje instead of rakija, halal)
+- 2026-12-10 PICKED recepcija — Recepcija (owner, from a "Nije X, nego Y" hook set: "Ti nisi frizer. Ti si recepcioner sa makazama." → re-hook ~2.5 s whip to the client with half a fade → admin chain → app does the receptionist job (booking, reminder, client moves booking) → desk pushed out; ulica format, kupatilo/preko-puta whips)
+- 2026-12-10 NOT PICKED semafor, call-centar, subota-u-10, mjesto-zlocina, kosa-pare (same set; no reason given)
+- 2026-12-10 recepcija: owner after v5: "i cant say i like this video" — do not reuse its structure/choices as a model
