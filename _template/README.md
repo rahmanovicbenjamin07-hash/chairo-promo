@@ -215,6 +215,15 @@ can end at `c.ctaFree` (the dark is fully down by then). The CTA runs ~9–10 s 
 ## 5. House rules (learned from earlier films; add to these)
 
 **Story**
+- **Build the story as loops** (owner's framework):
+  1. **Stakes:** a hero to root for, something at risk, and urgency.
+  2. **A big question** the context makes pop up.
+  3. **A head fake:** the viewer assumes A, then the story snaps to B.
+  4. **A rehook:** the next loop opens straight away.
+
+  Aim for cascading loops. Write the loop chain before the lines.
+  The hero is on screen from frame 0. No stretch of pure explanation.
+  Chairo should be the B of a head fake, not a demo segment.
 - The viewer must always know what's going on and why. No abstract devices that need explaining.
 - One idea per shot, held long enough to read. One app selling point per film.
 - Open on a first-frame hook: full light, something already on screen (frame 0 is the thumbnail), a line about the viewer.

@@ -251,6 +251,21 @@ The **sign's bulbs** chase the whole film: 3 phases, one in three dark, a step e
 - (ne-dodje r6) Lock-screen time/date off-centre after it changes (20:00 → 15:00) → a value that changes in place is a `.stk`
   stack, now an inline-grid with every child in one centred cell (index.html). Never position a later value `absolute; left: 0`
   inside the first one's box; snapshot every lock screen and measure the clock's centre against the phone's.
+- (dijaspora-crtano r3, 2026-12-10) A queue shown as loose groups or a near-empty place → ONE clear row in front of the
+  barbershop, long, the camera travelling along/through it to the door. A flashback line ("prošle zime") → show time going
+  back, not just a cut — r4: a VHS REWIND (picture plays backwards, ◀◀ + the year rolling back), not a clock. A window → a real shop front (frames, transom, door, lettering),
+  the people outside in FULL, the room filled (floor, chairs, props). The ending never shows the problem Chairo just solved
+  (no queue after the fix).
+- (dijaspora-crtano r4, 2026-12-10) Text on a door card must FIT its door (widen the door, not shrink the font). Snow/caps on
+  a character are drawn INTO the character's SVG, never as floating patches. In a depth-layered crowd every layer carries its
+  own piece of ground, or the floor looks stuck while people slide. Interiors: low eye height (sofa level), a foreground
+  object cut by the frame, a room corner + window + shelf; never a top-down view of the whole rug/table. Speech bubbles are OK
+  for a shouted line in one scene. "Unhappy" photos: every face set before the flash. End cards may carry a short offer
+  ("Još samo 25 slobodnih mjesta" + FRIZER comment CTA) on a dark backing.
+- (dijaspora-crtano r5, 2026-12-10) A FLOOR in a multiplane interior is never painted on the back wall: build it as one board
+  row per depth layer (planks parallel to the wall, seams = layer seams), put hair/props/people on the row where their feet
+  are, else the floor stands still on a push-in and people float. Sign text gets a fixed textLength inside its frame. A
+  talk() helper resets the mood at the line end: set a mood change AFTER the line ends, or it is silently undone.
 
 ## 13. Open questions (ask the owner, don't decide)
 
