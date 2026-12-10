@@ -16,7 +16,25 @@
    Seek-safe (HyperFrames renders frames out of order): no Math.random / Date.now, no setTimeout, no callbacks that depend
    on the previous frame. Anything computed per frame is baked into keyframes (bake()). The phone root moves with GSAP only. */
 (function () {
-  const Z = window.Z, T = Z.T, c = T.cues, DZ = window.DZ, Fit = window.Fit;
+  const Z = window.Z;
+  // 2026-12-08: a shop with lang (e.g. "en") swaps the copy (config.js Z.applyLang; the build did the same for the voice + cues)
+  if (Z.shop && Z.shop.lang && Z.applyLang) Z.applyLang(Z.shop.lang);
+  const T = Z.T, c = T.cues, DZ = window.DZ, Fit = window.Fit;
+  // tr("Bosnian text") → the active language's text (identity in Bosnian); translateDom does every text node under a root
+  const I18N = Z.i18n || {}, I18P = Z.i18nPrefix || [];
+  const tr = (s) => { if (Z.lang !== "en" && Z.lang !== "sl") return s; if (I18N[s] != null) return I18N[s]; for (const [a, b] of I18P) if (s.startsWith(a)) return b + s.slice(a.length); return s; };
+  const translateDom = (root) => {
+    if (Z.lang !== "en") return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    for (const n of nodes) {
+      const raw = n.nodeValue, t = raw.trim(); if (!t) continue;
+      // "Vidimo se<br>u <span>petak</span> u 17:30": the "u" before the day is "on", the one before the time "at"
+      let e = t === "u" && n.nextSibling && n.nextSibling.textContent.trim() === "petak" ? "on" : tr(t);
+      for (const [bs, en] of Object.entries(Z.names || {})) e = e.replace(new RegExp("(^|[^\\p{L}])" + bs + "(?![\\p{L}])", "gu"), "$1" + en); // round 21: English names
+      if (e !== t) n.nodeValue = raw.replace(t, e);
+    }
+  };
   const $ = (s) => document.querySelector(s);
   const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const lerp = (a, b, p) => a + (b - a) * p;
@@ -280,7 +298,7 @@
       <g id="sp-body"><rect x="${P.x - 2}" y="${P.y - 2}" width="${P.w + 4}" height="${P.h + 4}" rx="17" fill="#A9ABB1"/><rect x="${P.x}" y="${P.y}" width="${P.w}" height="${P.h}" rx="15" fill="#101012"/>
         <rect x="${P.x + 4}" y="${P.y + 4}" width="${P.w - 8}" height="${P.h - 8}" rx="11" fill="url(#sp-scr)"/>
         <rect x="${mx - 13}" y="${P.y + 9}" width="26" height="7" rx="3.5" fill="#000"/>
-        <g id="sp-call"><text x="${mx}" y="${P.y + 38}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13.5" fill="#fff" letter-spacing="-0.2">Dolazni poziv</text>
+        <g id="sp-call"><text x="${mx}" y="${P.y + 38}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13.5" fill="#fff" letter-spacing="-0.2">${tr("Dolazni poziv")}</text>
           <circle cx="${mx}" cy="${P.y + 82}" r="21" fill="#8E8E93"/><circle cx="${mx}" cy="${P.y + 76}" r="7.5" fill="#D6D6DA"/><path d="M${mx - 13} ${P.y + 96} C${mx - 12} ${P.y + 85} ${mx + 12} ${P.y + 85} ${mx + 13} ${P.y + 96} Z" fill="#D6D6DA"/>
           <circle cx="${P.x + 25}" cy="${P.y + P.h - 30}" r="13.5" fill="#FF3B30"/><circle cx="${P.x + P.w - 25}" cy="${P.y + P.h - 30}" r="13.5" fill="#34C759"/>
           <path d="M${P.x + 19} ${P.y + P.h - 30} h12 M${P.x + P.w - 31} ${P.y + P.h - 32} q6 7 12 0" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/></g></g>
@@ -338,7 +356,7 @@
     row("QWERTYUIOP", 5, KB.top + 8); row("ASDFGHJKL", 5 + KB.pitch / 2, KB.top + 62); row("ZXCVBNM", (390 - (7 * KB.pitch - 5.2)) / 2, KB.top + 116);
     h += `<div class="k fn" style="left:5px;top:116px;width:42px"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4 L20 12 H15.5 V20 H8.5 V12 H4 Z" fill="#fff"/></svg></div>`;
     h += `<div class="k fn" style="left:343px;top:116px;width:42px"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5 H20 V19 H8 L2 12 Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 9 L16 15 M16 9 L11 15" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>`;
-    h += `<div class="k fn" id="k-123" style="left:5px;top:170px;width:88px">123</div><div class="k" style="left:99px;top:170px;width:192px;font-size:16px">razmak</div><div class="k fn" style="left:297px;top:170px;width:88px">Idi</div>`;
+    h += `<div class="k fn" id="k-123" style="left:5px;top:170px;width:88px">123</div><div class="k" style="left:99px;top:170px;width:192px;font-size:16px">${tr("razmak")}</div><div class="k fn" style="left:297px;top:170px;width:88px">${tr("Idi")}</div>`;
     // the digits a code may carry (4–20 letters, digits or dashes): on iOS they are one layer away; here they light the "123" key
     for (const ch of "0123456789-") KEYS[ch] = { x: 5, y: KB.top + 170, w: 88, h: KB.kh, alt: true };
     return h;
@@ -350,11 +368,11 @@
     <div class="lay" id="L-chat"><div class="ch">
       <div class="hd"><svg class="bk" width="14" height="24" viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2 L3 12 L12 22" fill="none" stroke="#FF5A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="av">${esc(nameAv)}</div><div class="nm" style="font-size:${fit(SHOP.name, "Inter|700", 20, 270, -0.015)}px${SHOP.address ? "" : ";top:73px"}">${esc(SHOP.name)}</div>${SHOP.address ? `<div class="st">${esc(SHOP.address)}</div>` : ""}</div>
-      <div class="day"><span>Danas</span></div>
+      <div class="day"><span>${tr("Danas")}</span></div>
       <div class="bb" id="bb">${esc(Z.chat.out)}<span class="tm">${Z.chat.at}</span></div>
       <div class="bb" id="bb2" style="opacity:0">${esc(Z.chat.out2)}<span class="tm">${Z.chat.at2}</span></div>
       <div class="seen" id="seen">${esc(Z.chat.seen)}</div>
-      <div class="bar"><div class="fld">Poruka</div><div class="snd"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <div class="bar"><div class="fld">${tr("Poruka")}</div><div class="snd"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
     </div></div>
     <div class="lay" id="L-join"><div class="dk">
       <div class="ttl">${esc(A.join.title)}</div>
@@ -389,25 +407,26 @@
         <circle cx="300" cy="470" r="46" fill="#E8B07A" opacity=".9"/><path d="M0 560 C90 500 170 520 240 560 C300 530 350 520 390 540 V844 H0 Z" fill="#3D5A5B"/>
         <path d="M0 650 C110 600 220 640 390 610 V844 H0 Z" fill="#2E4746"/><path d="M0 740 C120 710 260 740 390 720 V844 H0 Z" fill="#22383A"/></svg>
       <div class="ld">${esc(A.lockDate)}</div><div class="lt">${esc(A.lockTime)}</div>
-      <div id="nf"><span class="ch-ic">${LOGO(26)}</span><div class="tx" id="nf-tx"><div class="h"><span>${esc(A.reminder.title)}</span><span>sada</span></div><div class="m">${esc(A.reminder.body)}</div></div></div>
+      <div id="nf"><span class="ch-ic">${LOGO(26)}</span><div class="tx" id="nf-tx"><div class="h"><span>${esc(A.reminder.title)}</span><span>${tr("sada")}</span></div><div class="m">${esc(A.reminder.body)}</div></div></div>
     </div></div>
     <div id="black"></div>`;
+  translateDom(ph.content);
   const touch = document.createElement("div"); touch.className = "touch"; ph.screen.append(touch);
   /* round 5: the selected shop in the board screens. (1) the header: the shop's name next to the no-photo tile, fitted to the space
      left by the right-hand cluster; (2) the welcome chip "Dobro došli u salon <shop>" fitted to the hero card; (3) no address →
      the "<address> / Upute do salona" row goes (home.tsx renders it only `if (address)`). */
   document.querySelectorAll(".shoptile").forEach((t) => { const s = t.parentElement; s.style.fontSize = `${fit(SHOP.name, "Plus Jakarta Sans|700", 16, 206)}px`; s.style.whiteSpace = "nowrap"; });
-  ph.content.querySelectorAll("span").forEach((s) => { if (s.children.length === 0 && s.textContent.startsWith("Dobro došli u salon")) { s.style.fontSize = `${fit(s.textContent, "Plus Jakarta Sans|600", 13, 300)}px`; s.style.whiteSpace = "nowrap"; } });
-  if (!SHOP.address) ph.content.querySelectorAll("div").forEach((d) => { if (d.children.length === 0 && d.textContent.trim() === "Upute do salona") { const row = d.parentElement.parentElement; if (row && row.classList.contains("r")) row.remove(); } });
+  ph.content.querySelectorAll("span").forEach((s) => { if (s.children.length === 0 && s.textContent.startsWith(tr("Dobro došli u salon ").trim())) { s.style.fontSize = `${fit(s.textContent, "Plus Jakarta Sans|600", 13, 300)}px`; s.style.whiteSpace = "nowrap"; } });
+  if (!SHOP.address) ph.content.querySelectorAll("div").forEach((d) => { if (d.children.length === 0 && d.textContent.trim() === tr("Upute do salona")) { const row = d.parentElement.parentElement; if (row && row.classList.contains("r")) row.remove(); } });
   // "Gdje" on Zakazano shows the address, or the shop's name when there is none (fitted next to the "Upute" chip)
-  ph.content.querySelectorAll("#L-zak div").forEach((d) => { if (d.children.length === 0 && d.textContent === WHERE && d.previousElementSibling && d.previousElementSibling.textContent === "Gdje") d.style.fontSize = `${fit(WHERE, "Plus Jakarta Sans|700", 16, 214)}px`; });
+  ph.content.querySelectorAll("#L-zak div").forEach((d) => { if (d.children.length === 0 && d.textContent === WHERE && d.previousElementSibling && d.previousElementSibling.textContent === tr("Gdje")) d.style.fontSize = `${fit(WHERE, "Plus Jakarta Sans|700", 16, 214)}px`; });
 
   // positions inside the screen (phone points), measured before anything is transformed
   const C0 = ph.content.getBoundingClientRect();
   const P = (sel) => { const r = (typeof sel === "string" ? $(sel) : sel).getBoundingClientRect(); return { x: r.left - C0.left + r.width / 2, y: r.top - C0.top + r.height / 2, w: r.width, h: r.height }; };
   /* round 2: the booking's date comes from config (the board says "Petak, 9. oktobar"); the Termini header is laid out so its hero
      card sits at EXACTLY the same y as on Početna (round 1 jumped ~20 px on the tab switch) */
-  $("#L-zak").querySelectorAll("span").forEach((e) => { if (e.textContent.trim() === "Petak, 9. oktobar") e.textContent = A.bookDate; });
+  $("#L-zak").querySelectorAll("span").forEach((e) => { if (e.textContent.trim() === "Petak, 9. oktobar") e.textContent = A.bookDate; }); // (a date: not in the i18n table → config app.bookDate)
   const kidsBefore = (scr, hero) => { const k = [...scr.children]; return k.slice(0, k.indexOf(hero)); };
   const HEAD_B = kidsBefore($("#L-booked .scr"), $("#dz-hero")), HEAD_T = kidsBefore($("#L-tm .scr"), $("#dz-thero"));
   {
@@ -711,9 +730,10 @@
       [c.tmIn + 0.04, 0.68, stageF(midY(pPom, pOtk), 1.92, -1.5)],                   // Termini: in on Pomjeri / Upute / Otkaži (round 8: 0.85 → 0.68 s, one eased move)
       // round 13 (web booking): back out a little with the app switch, the focused address bar + keyboard around the frame centre ·
       // the page: the card's steps in the middle of the frame, the link bar at the bottom of the phone (≤ y 1450, above the Reels band; the slow creep adds ≈ 2 %) · done: a turn to face the camera
+      ...(c.webIn != null ? [
       [c.webIn, c.webInD + 0.1, stageF({ x: 195 }, 1.7, 1.5)],
       [c.webLoad - 0.02, 0.6, stageF({ x: 195 }, 1.6, -1.2)],
-      [c.wDone - 0.04, 0.7, stageF({ x: 195 }, 1.62, 0)],
+      [c.wDone - 0.04, 0.7, stageF({ x: 195 }, 1.62, 0)]] : []),
     ];
     const ease = gsap.parseEase("sine.inOut"), keys = ["x", "y", "scale", "rotationY"];
     /* v4: between two moves the camera never stops dead (the audit found 0.6 s still holds on the lock screen and at the end of
@@ -799,8 +819,8 @@
   {
     /* v4: Sarah says "Zakazano!" as the check pops: the "Zakazano" label comes up to full white and the stripe runs over IT on the
        spoken word, then over the headline (the day + time), then over Dan. (Round 3's Vrijeme stripe is gone: 17:30 is in the headline.) */
-    const zl = [...$("#L-zak").querySelectorAll("div")].find((d) => d.textContent.trim() === "Zakazano");
-    const head = [...$("#L-zak").querySelectorAll("div")].find((d) => d.textContent.trim().startsWith("Vidimo se") && d.children.length <= 3);
+    const zl = [...$("#L-zak").querySelectorAll("div")].find((d) => d.textContent.trim() === tr("Zakazano"));
+    const head = [...$("#L-zak").querySelectorAll("div")].find((d) => d.textContent.trim().startsWith(tr("Vidimo se")) && d.children.length <= 3);
     zl.style.display = "inline-block"; zl.style.alignSelf = "flex-start"; zl.style.fontWeight = "600";
     tl.fromTo(zl, { opacity: 0.6 }, { opacity: 1, duration: 0.15, ease: "power1.out", immediateRender: false }, c.zlStripe - 0.1);
     stripe(zl, c.zlStripe, 0.36, { pad: true });
@@ -867,8 +887,8 @@
      (bsaas-landing: AuthCard, StepHeader with the 5-step bar, StepTitle, OptionRow…, the `bs` copy word for word): Izaberi frizera →
      Kenan · Izaberi uslugu → Fade + brada · Izaberi dan i vrijeme → pet 11 → 17:30 · ("Tvoji podaci" + the email code skipped) →
      "Termin je zakazan" + the summary card, the white stripe over the title. Every box is placed here in screen points (390 × 844). */
-  {
-    const W = A.web, url = W.url.replaceAll("{code}", CODE.toLowerCase());
+  if (c.webIn != null) {
+    const W = A.web, url = window.Z.bookUrl();   // the language is in the path (chairo.app/sl/book/<code>)
     const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
     const ab = (x, y, w, h, cls, html, st = "") => `<div class="ab ${cls}" style="left:${x}px;top:${y}px;${w != null ? `width:${w}px;` : ""}${h != null ? `height:${h}px;` : ""}${st}">${html}</div>`;
     const ico = (d, sz, col, sw = 2) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><g fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
@@ -915,7 +935,7 @@
     wk += `<div class="k fn" style="left:5px;top:116px;width:42px"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4 L20 12 H15.5 V20 H8.5 V12 H4 Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>`;
     wk += `<div class="k fn" style="left:343px;top:116px;width:42px"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5 H20 V19 H8 L2 12 Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 9 L16 15 M16 9 L11 15" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div>`;
     wk += `<div class="k fn" id="wk-123" style="left:5px;top:170px;width:52px">123</div><div class="k" id="wk-sl" style="left:63px;top:170px;width:42px">/</div>` +
-      `<div class="k" style="left:111px;top:170px;width:132px;font-size:16px">razmak</div><div class="k" id="wk-dot" style="left:249px;top:170px;width:42px">.</div><div class="k fn" id="wk-go" style="left:297px;top:170px;width:88px">Idi</div>`;
+      `<div class="k" style="left:111px;top:170px;width:132px;font-size:16px">${tr("razmak")}</div><div class="k" id="wk-dot" style="left:249px;top:170px;width:42px">.</div><div class="k fn" id="wk-go" style="left:297px;top:170px;width:88px">${tr("Idi")}</div>`;
     WK["/"] = { x: 63, y: KB.top + 170, w: 42, el: "wk-sl" }; WK["."] = { x: 249, y: KB.top + 170, w: 42, el: "wk-dot" };
     for (const ch of "0123456789-") WK[ch] = { x: 5, y: KB.top + 170, w: 52, el: "wk-123", alt: true };
     const hdr = `<div class="ab" id="wb-back" style="left:${X0 - 8}px;top:206px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;opacity:0">${ico(ARROW_L, 20, "rgba(242,239,230,.7)")}</div>` +
@@ -1050,7 +1070,7 @@
     e1.style.top = `${at[6]}px`;
     const e0 = $("#e-l0"); e0.style.fontSize = `${l0fs}px`; e0.innerHTML = l0.map((l) => `<div>${esc(l)}</div>`).join(""); e0.style.top = `${at[8]}px`;
     // round 13: the small line is the shop's web booking link chairo.app/book/<code> (lower case, as the user wrote it)
-    const eu = $("#e-url"); eu.textContent = E.url.replaceAll("{code}", CODE.toLowerCase()); eu.style.top = `${at[10]}px`; eu.style.fontSize = "34px";
+    const eu = $("#e-url"); eu.textContent = window.Z.bookUrl(); eu.style.top = `${at[10]}px`; eu.style.fontSize = "34px"; // round 23: a shop may give its own link (shops[id].url)
     // the chair draws itself stroke by stroke while the Chairo mark travels up; the last stroke lands on the lock
     const strokes = [...document.querySelectorAll("#e-logo path")];
     const lens = strokes.map((p) => p.getTotalLength()), maxLen = Math.max(...lens);

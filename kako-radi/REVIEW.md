@@ -3,6 +3,23 @@
 <!-- One section per round, newest at the top. A round = one render you watched + your notes + what was changed.
      Renders are never overwritten: renders/v1.mp4, v2.mp4 … so you can always compare. -->
 
+## Round 22 · 2026-12-09 · first SLOVENIAN versions → Chairo x Inas (SLO).mp4, Chairo x Ali Fades (SLO).mp4
+- Shops inas_sl / alifades_sl (same names + codes as the Bosnian inas / alifades: INAS, ALIFADES), lang "sl" → Z.applySlovenian
+  (end of config.js). One Sara take per shop, Downloads 14:32:48 (Ali Fades) / 14:33:35 (Inas) → snimak/sl/s3248 / s3335.mp3,
+  identified with Parakeet on the name line. Script: ELEVENLABS-SLOVENSKO.md.
+- My prompt sheet had the names wrong ("Ines", "Ali Fejds Tu"), so the takes are patched: ali.wav = "Tu" cut out; inas.wav = "Ines"
+  replaced by Sara's own "Inas" from the Bosnian take x3228. Both re-checked with Parakeet. Neither take speaks the code: it is
+  typed over "našo kodo" and her pause after it.
+- Word times: Parakeet's Slovenian is unusable (Cyrillic / look-alikes) and Scribe has 0 credits → tools/sl-words.mjs lays every
+  sentence between its measured silences + the clear Parakeet words, letters spread evenly.
+- The app has no Slovenian (bs + en), so the app screens, the web booking page and the reminder push stay Bosnian; the chat
+  ("Imaš jutri prosto?", "Prebrano", "Danes", "Sporočilo"), lock date, keyboards ("presledek", "Pojdi"), "Dohodni klic", the
+  mirror card ("Koda salona") and the end card are Slovenian. lib/film.js: tr() also runs for "sl"; the web keyboard's keys now go
+  through tr() too.
+- v08a "Ne moreš priti?" duck −8 dB (the music swells in the 0.25 s gap before it): 8.7 → 10.4 dB over the music.
+- Inas 31.9 s, Ali Fades 32.6 s, −14.1 LUFS, ≤ −1.7 dBTP, voice ≥ 10.2 dB over music. npm run check 0 errors. Snaps snaps/sl-*.
+- NOT heard: the two spliced name lines ("pri Inas", "Ali Fejds · zdaj") — check by ear; regenerate line 2 when credits are back.
+
 ## Round 21 · 2026-12-05 · new shop → video/final/Chairo x Hodža Fades.mp4
 - New shop Hodža Fades, code HODZAFADES (code from the user; the name "Hodža Fades" is how Sara says it, exact spelling not confirmed).
   Sara takes Downloads 12:52 / 12:53 → snimak/sara/v5213 (v02) + v5304 (v03b), identified with Parakeet. Code said as two words, so
@@ -954,3 +971,42 @@ Runner-up: the end of the app part feels like a lot of taps in a row (16–22 s)
 - **Measured:** every line −19.0 LUFS before the mix; voice over music 12.3–15.1 dB; mix −14.1 LUFS, −1.4 dBFS sample peak (final.mjs). Length 38.1 s. `npm run check`: 0 errors. Hard cuts only at 2.0, 8.2, 32.83 and 35.2 s (the intended ones).
 - **Not verified:** the narration is checked by speech-to-text and level measurements only; nobody has listened yet.
 - **Final:** `renders/kako-radi-v5-final.mp4`
+
+---
+
+## Round 20 · 2026-12-08 · first ENGLISH version: Young Clippers (code 12345678)
+- **Voice:** one ElevenLabs Sara take in English (Downloads → `snimak/en/young.mp3`, Parakeet words `young.json`), cut at its silences into the same line slots (config `Z.applyLang`, tempo 1.0). The user asked that the code is **not spoken**: the take's "Enter our code Youngclippers and you're straight in with us." is cut out; after "First time?" the code 12345678 is typed on screen in silence (cues: `c.keys` at an even pace when there is no v03b). No web-link line in the take → the web montage is left out (cues / film.js skip it when w01 is absent).
+- **Copy:** every screen in the app's own English (bsaas-app `src/i18n/locales/en`, push copy.ts for the reminder); board-only demo text translated plainly; prices stay KM. `Z.i18n` + `translateDom` in film.js; the Bosnian versions are unchanged (lang only on shops that set it).
+- **Measured:** film 27.8 s; mix −14.2 LUFS, peak −1.3 dBFS; voice over music 10.7–14.3 dB; the Book stripe lands on the spoken "Book" (v04 gap 2.85). `check`: 0 errors. Speech-to-text of the final: the code line is not in it.
+- **Not verified:** not listened to by a person; the 2.8 s silent stretch (typing + "Is this your shop?" + Join) before "On Home…" is the weakest part.
+- **Final:** `renders/kako-radi-youngclippers-final.mp4` → `video/Chairo x Young Clippers.mp4`
+
+## Round 21 · 2026-12-08 · Young Clippers: "Enter our code" kept, English names
+- **Voice (the user):** keep the sentence, cut only the spoken code: "Enter our code" (take 8.70–9.47) · pause, the code 12345678 is typed in it (8 keys, 9.30–10.10) · "and you're straight in with us." (10.33–11.76). The cut at 9.47 sits after the "d" of "code"; speech-to-text of clips cut at 9.42–9.57 hears no "Young". v04 gap 0.3 (Book stripe on "Book").
+- **Names (the user: "everything English"):** Kenan → Jake, Mirza → Ryan in every app text node (`Z.names`, film.js translateDom) + the reminder. Prices still KM.
+- **Measured:** 28.6 s; −14.0 LUFS, peak −1.5 dBFS; `check` 0 errors; transcript of the final: "…First time? Enter our code, and you're straight in with us. On Home, tap Book appointment…".
+- **Not verified:** not listened to by a person (the "code" → pause seam is checked by speech-to-text and the loudness envelope only).
+- **Final:** `video/Chairo x Young Clippers.mp4` (+ Downloads\Chairo videi); the round-20 renders are in renders/old/.
+
+## Round 22 · 2026-12-08 · new take of the code line
+- The user re-made "Enter our code … and you're straight in with us." without the code (snimak/en/code.mp3), cut at its own pause; the code is typed in the pause. Film 29.5 s. Not listened to by a person.
+
+## Round 23 · 2026-12-08 · code YOUNGSCUTS (spoken), own link
+- Code YOUNGSCUTS; the user's take "Enter our code Youngscuts and you're straight in with us." (snimak/en/code2.mp3), typed on the spoken word. End card link = shops.youngclippers.url "chairo.app/en/book/youngsclipers" (as the user wrote it). Film 29.0 s. Not listened to by a person.
+
+## 2026-12-09 — Babakartell → Babacartell
+The user: K → C, "Cartell" with two L. Shop id/name/code now babacartell / Babacartell / BABACARTELL (sign, messenger, typed code, mirror card, join sheet, web URL, end card all checked in frames). Voice take unchanged (Sara says "Baba Kartel" — sounds the same). Delivered video/Chairo x Babacartell.mp4 + Downloads\Chairo videi; the old Babakartell copies were removed there (render kept in renders/).
+
+## 2026-12-09 — four new shops (Sara, [playful] only)
+Cut by Andrija (CUTBYANDRIJA), Svjetlost Barbershop (MIKI), Ali Fades (ALIFADES), Harun Cutz (HARUNCUTZ). Takes: Downloads ElevenLabs_2026-12-09T10_42_13…10_45_17 → snimak/sara/y<mmss> (Parakeet words, each take checked against its line). Frames checked: sign, messenger, typed code, mirror card, join sheet, web URL, end card. 35.9–36.4 s. Delivered to video/ + Downloads\Chairo videi.
+
+## 2026-12-09 — language in the booking link (Slovenian)
+- The user: the Slovenian films must show /sl in the link, and the prefix must follow the film's language.
+- New `Z.bookUrl()` (config.js): chairo.app/sl/book/<code> (sl), chairo.app/en/book/<code> (en), chairo.app/book/<code> (bs, no prefix); a shop's own `url` still wins.
+  Used by the typed URL in the web beat (cues urlKeys + lib/film.js) and the end card.
+- Re-rendered inas_sl + alifades_sl → video/Chairo x Inas (SLO).mp4, Chairo x Ali Fades (SLO).mp4 (old ones in video/old/). Checked: build + check 0 errors; snapshots of the typed URL and end card; end frame of the Inas final.
+- NOT verified: that chairo.app/sl/... loads. The local bsaas-landing (2026-11-29) has only the bs + en locales.
+
+## 2026-12-09 — new shop Hrca (HRCA, Bosnian, Sara)
+Takes: Downloads ElevenLabs_2026-12-09T18_42_29 (v02) / 18_42_49 (v03b) → snimak/sara/z4229 / z4249. Parakeet heard "…хърца…Cejro" / "Unesi naš kod hrca i odmah si kod nas", so the .json files hold the script's words at Parakeet's times.
+Frames checked: sign, messenger, mirror card, Početna, end card (chairo.app/book/hrca). Delivered to video/ + Downloads\Chairo videi.

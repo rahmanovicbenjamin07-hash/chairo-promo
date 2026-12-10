@@ -1,7 +1,8 @@
 # Kako radi: layout for a new shop (ElevenLabs)
 
 Only these two lines change per shop. Replace [IME SALONA] and [KOD], one generation per line.
-Voice: Sara – Sharp & Professional · Eleven v3 · Croatian (or Bosnian) · stability Natural. "Ceiro" = how Chairo is said.
+Voice: Sara – Sharp & Professional · Eleven v3 · Bosnian · stability Natural.
+Spelling for the voice (the user, 2026-12-09): "Čeiro" = how Chairo is said (not "Ceiro"); "Termiine" with a double i.
 
-1. `[playful] [warm] Termine kod [IME SALONA] sad zakazuješ u aplikaciji Ceiro.`
-2. `[playful] [friendly] Unesi naš kod [KOD] i odmah si kod nas.`
+1. `[playful] Termiine kod [IME SALONA] sad zakazuješ u aplikaciji Čeiro.`
+2. `[playful] Unesi naš kod [KOD] i odmah si kod nas.`

@@ -28,6 +28,8 @@ const Z = ctx.window.Z;
 const SHOP_ID = process.env.SHOP || Z.defaultShop;
 if (!Z.shops || !Z.shops[SHOP_ID]) throw new Error(`SHOP=${SHOP_ID}: no such shop in config.shops (${Object.keys(Z.shops || {}).join(", ")})`);
 Z.shop = { id: SHOP_ID, ...Z.shops[SHOP_ID], code: String(Z.shops[SHOP_ID].code).toUpperCase() };
+// 2026-12-08: a shop with lang (e.g. "en") swaps the script, voice and copy (config.js → Z.applyLang); lib/film.js does the same
+if (Z.shop.lang && Z.applyLang) Z.applyLang(Z.shop.lang);
 if (!/^[A-Z0-9-]{4,20}$/.test(Z.shop.code)) throw new Error(`${SHOP_ID}: code "${Z.shop.code}" is not a shop code (4–20 letters, digits or dashes)`);
 if (Z.shop.code.length > 10) console.warn(`⚠ ${SHOP_ID}: code "${Z.shop.code}" is longer than the 10 characters the layout was tested with: check the snapshots`);
 /* round 9 (v10): the shop's own recorded lines. A vo line with `shop: true` takes its file from Z.shop.voice.file and its
