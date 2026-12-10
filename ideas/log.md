@@ -68,3 +68,7 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-07 NOT PICKED ko-je-sljedeci — Ko je sljedeći? (no reason given)
 - 2026-12-07 PICKED cekam-tebe — Čekat ću ja tebe (round 2026-12-07; owner: "choose the best idea… create me the best video" in the ulica style of od-kupatila/ne-dodje; top ulica card, 28/40)
 - 2026-12-08 PICKED trideset-prvi — Trideset prvi (new idea, not from a card: owner asked for a researched, current Balkan barber problem + real app features in the ulica problem chain; Dec-31 rush + 2026 price rises: sveska full → story 200 DMs → holiday price "Prošli put je bilo deset!" → client sees free times + price, Novi termin, Neradni dan 1.1.)
+- 2026-12-07 PICKED preko-puta — Preko puta (owner's pick from the out-of-pocket brainstorm; turn reworked so the app is the solution: price war → both shops full, nobody gets cut → bookable beats cheaper; ćevapi/janje instead of rakija, halal)
+- 2026-12-10 PICKED recepcija — Recepcija (owner, from a "Nije X, nego Y" hook set: "Ti nisi frizer. Ti si recepcioner sa makazama." → re-hook ~2.5 s whip to the client with half a fade → admin chain → app does the receptionist job (booking, reminder, client moves booking) → desk pushed out; ulica format, kupatilo/preko-puta whips)
+- 2026-12-10 NOT PICKED semafor, call-centar, subota-u-10, mjesto-zlocina, kosa-pare (same set; no reason given)
+- 2026-12-10 recepcija: owner after v5: "i cant say i like this video" — do not reuse its structure/choices as a model

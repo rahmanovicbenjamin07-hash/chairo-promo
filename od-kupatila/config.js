@@ -10,8 +10,8 @@ window.Z = {
      (snimak/tts/full.mp3 + full.json, see snimak/tts/PROMPTS.md), cut it into lines with
        node tools/split-take.mjs snimak/tts/full.mp3
      and swap to the recording line below. oneLevel: one gain for the whole take (keeps its dynamics). */
-  voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+15%" },
-  // voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true },
+  // voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+15%" },   // the stand-in (v1–v2)
+  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true }, // v3: the owner's ElevenLabs v3 one-take (fifa.mp3), split
 
   /* THE SCRIPT. One short line per beat, at the voice's natural speed: never a per-line rate/tempo to cram a line
      (owner: "less words instead of making it weirdly fast"). Captions are built from `say`, one word at a time; the last
@@ -24,14 +24,15 @@ window.Z = {
     { id: "v04", gap: 0.05, say: "Pa si otvorio pravi salon." },
     { id: "v05", gap: 0.05, say: "Ali raji dosadno dok čeka." },
     // speak: the stand-in reads the brand as written ("Plej-stej-šn"); captions keep "PlayStation" (the owner's wording)
-    { id: "v06", gap: 0.05, say: "Pa si dodao zvučnike i PlayStation.", speak: "Pa si dodao zvučnike i Plejstejšn." },
+    { id: "v06", gap: 0.05, say: "Pa si dodao zvučnike i PlayStation." },
     { id: "v07", gap: 0.05, say: "Sad je salon pun, a niko se ne šiša." },
     { id: "v08", gap: 0.05, say: "Pitaš: „Ko je sljedeći?“" },
     { id: "v09", gap: 0.05, say: "Pa si napravio da svako sam uzme svoje vrijeme." },
     { id: "v10", gap: 0.05, say: "I sjedne tačno kad je red." },
     { id: "v11", gap: 0.05, say: "A FIFA? FIFA ostaje." },
-    // "Chairo" is said "Čero" (speak = stand-in only; the owner's take says it himself)
-    { id: "v12", gap: 0.05, say: "Čestitam, upravo si napravio Chairo.", speak: "Čestitam, upravo si napravio Čero." },
+    // v3: the owner's separate take (cestitke.mp3 → snimak/tts/v12.mp3; the one-take's line kept as v12-take.mp3). gain = matched
+    // to the one-take line's speech level. Captions/sign keep "Chairo" (Scribe hears "čejro").
+    { id: "v12", gap: 0.05, gain: -0.6, say: "Čestitam, upravo si napravio Chairo." },
   ],
   /* no gaps (owner v5: "fully dynamic, no stopping"): each line trimmed to its real signal (−40 dBFS, 0.02 s head, 0.05 s
      tail); any pause inside a line over 0.15 s is cut down to 0.13 s, in the silence only. Applies to TTS AND recordings. */
@@ -140,10 +141,14 @@ window.Z = {
     c.rest12 = c.sign + 0.36;
     c.barOut = L.s("v12") + 0.1;
 
-    /* ---- END (keep): the card rises 0.22 s after the last word, the written FRIZER CTA 1.25 s later ---- */
-    c.card = L.e("v12") + 0.22;
-    c.cardCta = c.card + 1.25;
-    c.filmEnd = c.card + 3.7;
+    /* ---- END (v2, owner: use preko-puta's updated outro): right after the last word the scene keeps playing behind the
+       glass (lib/cta.js quick + glass); "Chairo" typed from ctaType, the whole CTA at ctaAll (fully on ~0.55 s after card),
+       held to the end ---- */
+    c.card = L.e("v12") + 0.08;
+    c.cta = c.card;
+    c.ctaType = c.cta + 0.08;
+    c.ctaAll = c.cta + 0.3;
+    c.filmEnd = L.e("v12") + 2.8;
     return c;
   },
 
@@ -179,7 +184,6 @@ window.Z = {
     ["sign", "sparkle.mp3", 0, 0.4, 0.1],
     // the reference's own end-card tone (cut raw from its silent tail): every ulica film ends on it
     ["card", "assets/sfx/ref/end-tone.wav", 0, 0.75, 0.25],
-    ["cardCta", "pop.mp3", 0, 0.38, 0.12],
   ],
   ambience: [],
   // one sound repeated at a list of cue times: [cue array name, file, volume, peak]
@@ -247,6 +251,11 @@ window.Z = {
   ],
   say8: "Ko je sljedeći?",
   stamp: "ZATVORENO",
+  /* END CTA (v2, copied from preko-puta): lib/cta.js comment mode, `quick` + `glass`: the scene keeps playing behind a dark
+     blur; chair + "Chairo" typed, then Napiši / FRIZER / u komentar + chip + chairo.app as one block, held. No voice, no
+     stagger. zIndex 75: over the captions (70) */
+  cta: { mode: "comment", quick: true, glass: true, glassDark: 0.5, glassBlur: 14, ask: false, kicker: false, lines: { l1: "Napiši", l2: "u komentar" },
+    url: "chairo.app", zIndex: 75, chip: "i dobij aplikaciju besplatno" },
   card: { name: "Chairo", url: "chairo.app", l1: "Napiši", word: "FRIZER", l2: "u komentar", chip: "besplatno za tvoj salon" },
   booking: { appFont: "Plus Jakarta Sans", statusTime: "16:52", barbers: [], days: [], timesPick: [], done: { rows: [] } },
 };

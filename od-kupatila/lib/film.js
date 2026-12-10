@@ -412,7 +412,11 @@
   /* ====================================== END BEATS ====================================== */
 
   K.captions();
-  K.endCard();
+  // the last caption fades out before the glass starts (preko-puta v3: no faint double "Chairo" under the glass)
+  { const cw = document.querySelectorAll("#caps .cw"), last = cw[cw.length - 1]; tl.to(last, { autoAlpha: 0, duration: 0.1, ease: "power1.in" }, c.card - 0.1); }
+  // v2 end: preko-puta's CTA over the continuing scene (lib/cta.js quick + glass), replaces the white card (K.endCard)
+  ChairoCTA.mount($("#root"), Z.cta);
+  ChairoCTA.animate(tl, c, Z.cta);
 
   K.publish("main"); // registers the film at config.speed (lib/kit.js)
 })();

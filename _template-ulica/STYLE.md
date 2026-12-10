@@ -266,6 +266,10 @@ The **sign's bulbs** chase the whole film: 3 phases, one in three dark, a step e
   row per depth layer (planks parallel to the wall, seams = layer seams), put hair/props/people on the row where their feet
   are, else the floor stands still on a push-in and people float. Sign text gets a fixed textLength inside its frame. A
   talk() helper resets the mood at the line end: set a mood change AFTER the line ends, or it is silently undone.
+- (preko-puta v7) Held plates/cups swinging behind the holder's body (or the next person's), a barber partly behind his own
+  barber chair, a person overlapping a standing sign board ("looks like he's on top of the sign") → a held prop is drawn in
+  FRONT of the holder (arm + prop above the torso) and of whoever stands next to him, visible through the whole eating swing;
+  nobody is ever behind (or partly hidden by) a barber chair or overlaps a sign board, in any shot, wide or close.
 
 ## 13. Open questions (ask the owner, don't decide)
 
