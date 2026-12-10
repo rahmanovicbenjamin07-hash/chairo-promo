@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Jedanaest Mirzi</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans + Inter, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url(assets/fonts/caveat-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url(assets/fonts/caveat-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #6FB4E6; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #6FB4E6;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+
+      /* ---- the camera: screen = (540, 960) + s · (world − focus) ---- */
+      #cam { position: absolute; left: 540px; top: 960px; width: 0; height: 0; }
+      #zoom { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+      #world { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      .wo { position: absolute; }
+      .wo > svg { display: block; }
+      #sky { background: linear-gradient(180deg, #2A78C6 0%, #3A8AD3 40%, #4FA3E3 66%, #79BCEC 86%, #A6D5F5 100%); }
+      /* r3: blue day sky (owner: "make the background sky to be normally blue"); a soft neutral shadow keeps the shop off it; the sign is gone: the bar took its place */
+      /* r7 (owner: declutter): the flower pot by the station is gone (kept in the DOM for the kit's build list) */
+      #plant { display: none !important; }
+      #facade > svg { filter: drop-shadow(0 0 22px rgba(15, 35, 70, 0.28)); }
+      .person { position: absolute; left: 0; top: 0; }
+      .person svg { display: block; overflow: visible; }
+
+      /* shop sign */
+      .signface { position: absolute; left: 0; top: 16px; width: 744px; height: 214px; }
+      .signface > svg { position: absolute; left: 0; top: 0; }
+      .signtxt { position: absolute; left: 0; right: 0; top: 56px; text-align: center; font-weight: 800; font-size: 92px; line-height: 1; letter-spacing: 2px;
+        background: linear-gradient(180deg, #F2FAFF 0%, #A9DEFA 55%, #63B6E8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.28)); }
+      .signlogo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 26px; color: #F2EFE6; font-weight: 800; font-size: 104px; letter-spacing: -3px; }
+      .signlogo .ic { display: flex; width: 132px; height: 132px; border-radius: 30px; background: #141414; align-items: center; justify-content: center; box-shadow: inset 0 0 0 3px rgba(242, 239, 230, 0.15); }
+
+      /* price board */
+      .board { width: 100%; height: 100%; background: #2B2F2C; border: 11px solid #6B4527; border-radius: 8px; padding: 16px 16px 0; color: #F2EFE6; box-shadow: 4px 8px 0 rgba(0, 0, 0, 0.12); }
+      .board .bt { text-align: center; color: #E2B550; font-weight: 800; font-size: 30px; letter-spacing: 1px; }
+      .board .bl { height: 2px; background: rgba(226, 181, 80, 0.6); margin: 8px 18px 16px; }
+      .board .br { display: flex; align-items: baseline; gap: 6px; font-weight: 700; font-size: 17px; margin-bottom: 18px; white-space: nowrap; }
+      .board .br i { flex: 1; border-bottom: 3px dotted rgba(242, 239, 230, 0.35); }
+      .board .br b { color: #E2B550; font-weight: 800; }
+
+      /* notebook rows (handwriting) */
+      .nbrow { position: absolute; left: 92px; width: 330px; height: 54px; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 4px;
+        font-family: "Caveat", cursive; font-weight: 700; font-size: 52px; color: #1F3F95; line-height: 1; }
+      .nbrow .nbt { font-size: 50px; position: relative; display: inline-block; }
+      .nbrow .nbt > span { display: inline-block; }
+      .nbrow .nbt .n { position: absolute; left: 0; bottom: 0; color: #1C8A50; }
+
+      /* the bottom feature bar (left + width + top are set by lib/kit.js; top 1390 keeps it above the TikTok/Reels caption UI) */
+      #bar { position: absolute; left: 105px; top: 220px; width: 870px; height: 136px; z-index: 54; border-radius: 44px; background: rgba(14, 30, 54, 0.9);
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.07), 0 10px 30px rgba(0, 0, 0, 0.25); opacity: 0; }
+      #barLogo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; opacity: 0;
+        color: #F2EFE6; font-weight: 800; font-size: 72px; letter-spacing: -2px; }
+      #barLogo .ic { display: flex; width: 92px; height: 92px; border-radius: 24px; background: #141414; align-items: center; justify-content: center;
+        box-shadow: 0 0 0 3px #7CCBF5, 0 0 24px rgba(124, 203, 245, 0.6); }
+      .slot { position: absolute; top: 27px; width: 82px; height: 82px; }
+      .slot .st { position: absolute; inset: 0; border-radius: 22px; display: flex; align-items: center; justify-content: center; }
+      .slot .dim { border: 2px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.03); }
+      .slot .dim svg { opacity: 0.32; }
+      .slot .gold { border: 3px solid #E7C266; background: #4A3E1C; box-shadow: 0 0 18px rgba(231, 194, 102, 0.55); opacity: 0; }
+      .slot .red { border: 3px solid #E86870; background: #5E1F26; box-shadow: 0 0 18px rgba(232, 104, 112, 0.5); opacity: 0; }
+      .slot .grn { border: 3px solid #7CCBF5; background: #1B4A73; box-shadow: 0 0 20px rgba(124, 203, 245, 0.65); opacity: 0; }
+      .slot .red::after { content: ""; position: absolute; left: 14px; right: 14px; top: 39px; height: 5px; border-radius: 3px; background: #E86870; transform: rotate(38deg); }
+      .slot .ck { position: absolute; right: -8px; top: -8px; width: 28px; height: 28px; border-radius: 50%; background: #7CCBF5; display: flex; align-items: center; justify-content: center; opacity: 0; }
+
+      /* one-word captions: heavy rounded white, dark outline + drop, upper third */
+      #caps { position: absolute; left: 0; right: 0; top: 0; height: 0; z-index: 70; }
+      .cw { position: absolute; left: 0; width: 1080px; top: 447px; height: 140px; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; }
+      .cw span { display: block; font-weight: 800; font-size: 130px; letter-spacing: -2.5px; line-height: 1; white-space: nowrap; color: #fff;
+        text-shadow: 8.0px 0.0px 0 #1a1a1a,7.4px 3.1px 0 #1a1a1a,5.6px 5.6px 0 #1a1a1a,3.1px 7.4px 0 #1a1a1a,0.0px 8.0px 0 #1a1a1a,-3.1px 7.4px 0 #1a1a1a,-5.6px 5.6px 0 #1a1a1a,-7.4px 3.1px 0 #1a1a1a,-8.0px 0.0px 0 #1a1a1a,-7.4px -3.1px 0 #1a1a1a,-5.6px -5.6px 0 #1a1a1a,-3.1px -7.4px 0 #1a1a1a,-0.0px -8.0px 0 #1a1a1a,3.1px -7.4px 0 #1a1a1a,5.6px -5.6px 0 #1a1a1a,7.4px -3.1px 0 #1a1a1a,0 10px 0 rgba(0,0,0,.38),4px 10px 0 rgba(0,0,0,.38),-4px 10px 0 rgba(0,0,0,.38); }
+      .cw.brand span { color: #7CCBF5; }
+
+      /* phone overlay (screen space). v4: the real Chairo client home at its real proportions (as in v2 / lib/screens.js) */
+      #phoneHost { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 55; }
+      .ap { position: absolute; inset: 0; background: linear-gradient(180deg, #141414, #0b0b0b); color: #F2EFE6; font-family: "Inter", system-ui, sans-serif; overflow: hidden; }
+      .ap .top { position: absolute; left: 18px; right: 18px; top: 60px; display: flex; justify-content: space-between; align-items: center; }
+      .ap .shop { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 16px; }
+      .ap .bellb { position: relative; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; }
+      .ap .hi { position: absolute; left: 18px; top: 116px; font-size: 24px; font-weight: 700; letter-spacing: -0.6px; }
+      .ap .card { position: absolute; left: 18px; right: 18px; top: 160px; height: 330px; border-radius: 30px; overflow: hidden; }
+      .ap .pill { position: absolute; top: 14px; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+      .ap .tm { font-size: 64px; font-weight: 700; letter-spacing: -3px; line-height: 1; font-feature-settings: "tnum"; }
+      .ap .acts { display: flex; gap: 8px; }
+      .ap .acts span { padding: 8px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-size: 13px; font-weight: 600; }
+      .ap .dur { position: absolute; left: 18px; right: 18px; top: 506px; height: 64px; border-radius: 20px; background: rgba(255, 255, 255, 0.09);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; overflow: hidden; opacity: 0; }
+      .ap .dur .k { font-size: 13px; color: rgba(242, 239, 230, 0.6); font-weight: 600; }
+      .ap .dur .v { font-size: 17px; font-weight: 700; font-feature-settings: "tnum"; }
+      .ap .dur .c { padding: 6px 11px; border-radius: 999px; background: #F2EFE6; color: #141414; font-size: 13px; font-weight: 700; }
+      /* a stack of values in one place (status time, lock date/clock, countdown): every child sits in the same grid cell,
+         centred, so a narrower later value stays centred (r6: was absolute left:0 inside the first value's box → "15:00" and
+         "Petak, 23. oktobar" sat left of centre under the wider "20:00" / "Četvrtak, 22. oktobar") */
+      .stk { display: inline-grid; justify-items: center; align-items: start; }
+      .stk > span { grid-area: 1 / 1; display: inline-block; }
+      .stk > span + span { opacity: 0; }
+      .stripe { position: absolute; top: -30px; bottom: -30px; left: 0; width: 80px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: skewX(-18deg); opacity: 0; }
+      /* lock screen; the reminder is the shared lib/notif.js card (ChairoNotif) */
+      .lk { position: absolute; inset: 0; color: #fff; font-family: -apple-system, system-ui, sans-serif; opacity: 0;
+        background: radial-gradient(60% 38% at 18% 88%, #1b2754 0%, transparent 70%), radial-gradient(55% 34% at 88% 66%, #35184a 0%, transparent 70%), radial-gradient(70% 45% at 50% 6%, #0f1530 0%, transparent 75%), #04050a; }
+      .lk .ldate { position: absolute; top: 86px; left: 0; right: 0; text-align: center; font-weight: 600; font-size: 21px; color: rgba(255, 255, 255, 0.82); }
+      .lk .ltime { position: absolute; top: 108px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 106px; line-height: 1; letter-spacing: -2px; color: rgba(255, 255, 255, 0.92); }
+
+      /* end card (the reference's white card), with the FRIZER CTA */
+      #card { position: absolute; left: 90px; top: 960px; width: 900px; height: 760px; z-index: 80; border-radius: 54px; background: #F6F8F5;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); display: flex; flex-direction: column; align-items: center; padding-top: 52px; opacity: 0; }
+      #card .ic { width: 150px; height: 150px; border-radius: 36px; background: #141414; display: flex; align-items: center; justify-content: center; }
+      #card .nm { margin-top: 20px; font-weight: 800; font-size: 96px; letter-spacing: -3px; line-height: 1; color: #141414; }
+      #card .url { margin-top: 14px; font-weight: 700; font-size: 34px; color: #515151; }
+      #card .cta { margin-top: 34px; display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 50px; letter-spacing: -1.5px; color: #141414; opacity: 0; }
+      #card .cta b { padding: 8px 22px 10px; border-radius: 18px; background: #141414; color: #F2EFE6; }
+      #card .chip { margin-top: 18px; padding: 10px 24px; border-radius: 999px; background: #7CCBF5; color: #0E2648; font-weight: 800; font-size: 30px; opacity: 0; }
+      #card .tag { margin-top: 26px; display: flex; align-items: center; gap: 10px; padding: 12px 26px 14px; border-radius: 22px; border: 3px solid #7CCBF5;
+        background: #EAF6FD; color: #17396A; font-weight: 800; font-size: 38px; letter-spacing: -1px; opacity: 0; }
+      /* r5: the in-film comment CTA sticker stands in the bar's place (y 236–340) while the bar steps away; the sign has the band under it */
+      .ctaMid { position: absolute; left: 150px; top: 236px; width: 740px; z-index: 60; display: flex; align-items: center; gap: 18px; padding: 16px 24px;
+        border-radius: 30px; background: #fff; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.14); opacity: 0; }
+      .ctaMid .av { flex-shrink: 0; width: 72px; height: 72px; border-radius: 50%; background: #141414; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #7CCBF5; }
+      .ctaMid .q { font-weight: 800; font-size: 40px; letter-spacing: -1px; line-height: 1.05; color: #141414; }
+      .ctaMid .s { margin-top: 4px; font-weight: 700; font-size: 28px; color: #2A6FB0; }
+      /* r4 end screen (owner: "blur background… only one logo with the app name… everything centered… write FRIZER in the
+         comments to get the app for free… 27 free seats left"): the street blurs behind a navy tint; one centred column */
+      #endBlur { position: absolute; inset: 0; z-index: 78; opacity: 0; background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(8, 24, 48, 0.5), rgba(8, 24, 48, 0.74)); }
+      #end { position: absolute; left: 108px; top: 0; width: 864px; height: 1920px; z-index: 82; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; pointer-events: none; }
+      #end .eIc { width: 196px; height: 196px; border-radius: 52px; background: #141414; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 5px rgba(124, 203, 245, 0.9), 0 18px 50px rgba(0, 0, 0, 0.4); opacity: 0; }
+      #end .eNm { margin-top: 26px; font-weight: 800; font-size: 116px; letter-spacing: -4px; line-height: 1; color: #fff; opacity: 0; }
+      #end .eL { font-weight: 800; font-size: 46px; letter-spacing: -1.5px; line-height: 1.2; color: #fff; opacity: 0; }
+      #end .eL1 { margin-top: 48px; display: flex; align-items: center; gap: 14px; }
+      #end .eL1 b { padding: 4px 20px 8px; border-radius: 16px; background: #fff; color: #141414; }
+      #end .eL2 { margin-top: 10px; }
+      #end .eFree { margin-top: 2px; font-weight: 800; font-size: 78px; letter-spacing: -3px; line-height: 1.05; color: #7CCBF5; opacity: 0; }
+      #end .eSeats { margin-top: 36px; display: flex; align-items: center; gap: 16px; padding: 14px 30px 16px; border-radius: 999px; border: 3px solid #7CCBF5; background: rgba(14, 38, 72, 0.85);
+        font-weight: 800; font-size: 32px; letter-spacing: -0.5px; color: #fff; opacity: 0; }
+      #end .eSeats .dot { width: 18px; height: 18px; border-radius: 50%; background: #E5484D; box-shadow: 0 0 0 6px rgba(229, 72, 77, 0.25); }
+      #end .eSeats .n { display: inline-block; min-width: 44px; color: #7CCBF5; }
+      /* ---- cekam-tebe additions (from telefon-zvoni / od-kupatila) ---- */
+      /* a speech bubble over a head ("Sljedeći!"): white, tail down, never a cloud */
+      .sb { position: absolute; padding: 10px 22px 12px; border-radius: 26px; background: #fff; color: #141414; font-weight: 800; font-size: 44px; letter-spacing: -1px;
+        line-height: 1.1; white-space: nowrap; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12); transform-origin: 50% 100%; }
+      .sb::after { content: ""; position: absolute; left: 50%; bottom: -16px; margin-left: -12px; border: 12px solid transparent; border-top: 16px solid #fff; border-bottom: 0; }
+      /* ---- jedanaest-mirzi: the sveska rows (pen, Caveat) and the chat bubbles over Kenan ---- */
+      .svr { position: absolute; left: 92px; width: 370px; height: 78px; font-family: "Caveat", cursive; font-weight: 700; color: #1F3F95; line-height: 1; }
+      .svr .l1 { display: flex; align-items: baseline; gap: 14px; height: 50px; padding-top: 4px; font-size: 46px; white-space: nowrap; }
+      .svr .tm { font-size: 40px; color: #2b4a8f; }
+      .svr .nk { position: relative; display: inline-block; color: #1F3F95; isolation: isolate; }
+      .svr .nk .hl { position: absolute; left: -6px; right: -6px; top: 10px; bottom: 2px; background: rgba(255, 214, 0, 0.55); border-radius: 6px; z-index: -1; }
+      .svr .nk .stk { position: absolute; left: -6px; right: -6px; top: 26px; height: 6px; border-radius: 3px; background: #1F3F95; transform: rotate(-4deg); }
+      .svr .ph { padding-left: 94px; font-size: 30px; color: #4a5f8c; white-space: nowrap; }
+      .chb { max-width: 470px; padding: 14px 24px 16px; border-radius: 30px 30px 30px 8px; background: #fff; color: #141414; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12); }
+      .chb .fr { font-weight: 700; font-size: 24px; color: #6b7280; margin-bottom: 4px; white-space: nowrap; }
+      .chb .tx { font-weight: 800; font-size: 46px; letter-spacing: -1px; line-height: 1.08; white-space: nowrap; }
+      .chb.out { border-radius: 30px 30px 8px 30px; background: #7CCBF5; color: #0E2648; }
+      .chb.big { width: 560px; max-width: none; }
+      .chb.big .tx { white-space: normal; font-size: 50px; }
+      /* phone screens (points, 390 × 844): the lock screen of Amel's phone (the clock/date are .stk-free single values) */
+      .scr { position: absolute; inset: 0; }
+      .scr .wpk { position: absolute; inset: 0; background: radial-gradient(60% 38% at 18% 88%, #1b2754 0%, transparent 70%), radial-gradient(55% 34% at 88% 66%, #35184a 0%, transparent 70%), radial-gradient(70% 45% at 50% 6%, #0f1530 0%, transparent 75%), #04050a; }
+      .scr .ld { position: absolute; top: 86px; left: 0; right: 0; text-align: center; font-family: -apple-system, system-ui, sans-serif; font-weight: 600; font-size: 21px; color: rgba(255, 255, 255, 0.82); }
+      .scr .lt { position: absolute; top: 108px; left: 0; right: 0; text-align: center; font-family: -apple-system, system-ui, sans-serif; font-weight: 700; font-size: 106px; line-height: 1; letter-spacing: -2px; color: rgba(255, 255, 255, 0.92); }
+      /* the white stripe inside a barber card's next-free-time pill (the eye goes to the time, never bigger type) */
+      .npill { position: relative; overflow: hidden; }
+      .npill .stripe { top: -10px; bottom: -10px; width: 46px; }
+      #touch, #touchD { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      #ripple { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.122" data-width="1080" data-height="1920">
+      <div id="cam"><div id="zoom"><div id="world"></div></div></div>
+      <div id="phoneHost"></div>
+      <div id="bar"></div>
+      <div id="caps"></div>
+      <div id="card"></div><div id="endBlur"></div><!-- end column: bbox x 319–795, y ≤ 1300, inside the house safe box (right buttons x 900+, caption zone y 1520+) --><div id="end" data-layout-allow-safe-zone></div>
+      <div class="ctaMid" id="ctaMid1"></div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="37.122" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="lib/cta.js"></script>
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/notif.js"></script>
+    <script src="lib/screens.js"></script>
+    <script src="lib/world.js"></script>
+    <script src="lib/kit.js"></script>
+    <script src="lib/film.js"></script>
+  </body>
+</html>
