@@ -1,0 +1,223 @@
+/* lib/people2d.js — the drawn figures (ported from zaradi-vise/lib/world.js World.person, the "ulica" figure language): chunky,
+   front-facing, 160 × 440 box, feet at y 432, big round head, dot eyes with a highlight, solid matte fills, one soft shade, no
+   outlines. New for the winter film: the puffer jacket (quilted, high collar), the wool coat, Mama's cardigan + blouse + pearls,
+   the sweater, the headscarf, the wild "caveman" mop + scruffy beard, the moustache, glasses, and a BACK view (over-the-shoulder).
+   P2.svg(id, look) → the figure's inner SVG; P2.el(id, look) → a positioned box; P2.pose(box, state) sets one frame (seek-safe:
+   a pure function of the state, every attribute rewritten each frame). */
+(function () {
+  const SKIN = { a: "#F2C6A0", b: "#E4AE84", c: "#C98B62", d: "#A86E4A" };
+  const dark = "rgba(0,0,0,.16)", lite = "rgba(255,255,255,.28)", shade = "rgba(0,0,0,.13)";
+  const TORSO = "M30 218 Q30 188 60 186 L100 186 Q130 188 130 218 L128 306 L32 306Z";
+
+  /* ---------- hair (front) ---------- */
+  const HAIR = {
+    curly: (c) => `<g fill="${c}"><circle cx="40" cy="70" r="24"/><circle cx="64" cy="54" r="26"/><circle cx="94" cy="52" r="26"/><circle cx="120" cy="68" r="24"/><circle cx="80" cy="60" r="28"/><circle cx="30" cy="92" r="14"/><circle cx="130" cy="92" r="14"/></g>`,
+    /* overgrown curly (a year without a cut): taller, wider, over the ears */
+    long: (c) => `<g fill="${c}"><circle cx="34" cy="74" r="28"/><circle cx="58" cy="46" r="30"/><circle cx="94" cy="42" r="31"/><circle cx="124" cy="66" r="28"/><circle cx="80" cy="50" r="32"/><circle cx="24" cy="104" r="18"/><circle cx="136" cy="104" r="18"/><circle cx="22" cy="128" r="12"/><circle cx="138" cy="128" r="12"/><circle cx="50" cy="28" r="18"/><circle cx="110" cy="26" r="18"/></g>`,
+    /* the caveman mop: huge, wild, strands sticking out (deterministic) */
+    wild: (c) => {
+      let g = "";
+      const pts = [[80, 30, 44], [36, 50, 38], [124, 50, 38], [14, 92, 30], [146, 92, 30], [6, 136, 24], [154, 136, 24], [56, 14, 30], [106, 12, 30], [80, 2, 24], [28, 22, 22], [132, 22, 22], [10, 170, 16], [150, 170, 16]];
+      for (const [x, y, r] of pts) g += `<circle cx="${x}" cy="${y}" r="${r}"/>`;
+      const sp = [[-6, 60, -34, 40], [166, 60, 194, 40], [40, -10, 26, -34], [120, -10, 136, -36], [80, -20, 84, -48], [-4, 120, -30, 122], [164, 120, 190, 124]];
+      for (const [x1, y1, x2, y2] of sp) g += `<path d="M${x1} ${y1} Q${(x1 + x2) / 2 + 6} ${(y1 + y2) / 2 - 8} ${x2} ${y2}" stroke="${c}" stroke-width="12" stroke-linecap="round" fill="none"/>`;
+      return `<g fill="${c}">${g}</g>`;
+    },
+    short: (c) => `<path d="M22 104 Q20 46 80 44 Q140 46 138 104 Q132 78 112 72 Q84 82 46 72 Q28 80 22 104Z" fill="${c}"/>`,
+    side: (c) => `<path d="M21 108 Q16 44 82 42 Q142 44 139 104 Q136 84 126 76 Q102 66 70 76 Q60 62 46 70 Q28 80 21 108Z" fill="${c}"/><path d="M70 76 Q84 58 112 60" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/>`,
+    /* the fresh fade: a neat top, short sides that fade into skin, a crisp line-up */
+    fade: (c) => `<path d="M26 100 Q24 48 80 44 Q136 48 134 100 Q128 74 112 70 Q80 62 48 70 Q32 74 26 100Z" fill="${c}"/><path d="M22 104 Q20 84 28 74 L30 104Z M138 104 Q140 84 132 74 L130 104Z" fill="${c}" opacity=".45"/><path d="M48 70 Q80 58 112 70" stroke="rgba(255,255,255,.14)" stroke-width="4" fill="none"/>`,
+    buzz: (c) => `<path d="M22 100 Q22 46 80 45 Q138 46 138 100 Q130 66 80 63 Q30 66 22 100Z" fill="${c}"/>`,
+    bald: (c) => `<path d="M24 108 Q20 80 34 66 Q28 92 30 112Z M136 108 Q140 80 126 66 Q132 92 130 112Z" fill="${c}"/>`,
+    none: () => "",
+  };
+  /* ---------- hair (back view: the head seen from behind) ---------- */
+  const HAIRB = {
+    curly: (c) => `<g fill="${c}"><circle cx="40" cy="74" r="28"/><circle cx="64" cy="54" r="28"/><circle cx="96" cy="52" r="28"/><circle cx="120" cy="72" r="28"/><circle cx="80" cy="70" r="40"/><circle cx="34" cy="108" r="22"/><circle cx="126" cy="108" r="22"/><circle cx="58" cy="126" r="24"/><circle cx="102" cy="126" r="24"/><circle cx="80" cy="134" r="24"/></g>`,
+    fade: (c) => `<path d="M22 112 Q18 46 80 44 Q142 46 138 112 Q128 132 80 132 Q32 132 22 112Z" fill="${c}"/><path d="M26 118 Q80 150 134 118 L132 140 Q80 166 28 140Z" fill="${c}" opacity=".4"/>`,
+    buzz: (c) => `<path d="M22 112 Q18 46 80 44 Q142 46 138 112 Q128 150 80 152 Q32 150 22 112Z" fill="${c}"/>`,
+  };
+  HAIRB.long = HAIRB.curly; HAIRB.wild = HAIRB.curly; HAIRB.short = HAIRB.buzz; HAIRB.side = HAIRB.buzz;
+
+  /* ---------- tops (over the torso) ---------- */
+  const quilt = (c) => [212, 236, 260, 284].map((y) => `<path d="M32 ${y} Q80 ${y + 7} 128 ${y}" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`).join("");
+  const TOP = {
+    tee: (id, L) => `<path d="M62 186 Q80 200 98 186" fill="none" stroke="${L.acc2 || dark}" stroke-width="7" stroke-linecap="round"/>`,
+    /* the puffer: quilted, a zip, a high collar */
+    puffer: (id, L) => `${quilt("rgba(0,0,0,.14)")}<path d="M80 196 V306" stroke="rgba(0,0,0,.2)" stroke-width="3"/>
+          <path d="M50 196 Q50 176 80 176 Q110 176 110 196 L106 204 Q80 196 54 204Z" fill="${L.shirt}"/><path d="M54 204 Q80 196 106 204" stroke="rgba(0,0,0,.14)" stroke-width="3" fill="none"/>`,
+    /* the wool coat: lapels, two buttons, longer hem */
+    coat: (id, L) => `<path d="M60 186 L80 226 L100 186" fill="${L.acc2 || "#E9E4D8"}"/><path d="M60 186 L72 240 L80 226Z M100 186 L88 240 L80 226Z" fill="rgba(0,0,0,.14)"/>
+          <circle cx="80" cy="258" r="4" fill="rgba(0,0,0,.3)"/><circle cx="80" cy="282" r="4" fill="rgba(0,0,0,.3)"/>`,
+    /* Mama: an open cardigan over a cream blouse, pearls */
+    cardigan: (id, L) => `<path d="M64 186 Q80 194 96 186 L94 306 L66 306Z" fill="${L.acc2 || "#F4EEE2"}"/>
+          <path d="M64 186 L66 306 M96 186 L94 306" stroke="rgba(0,0,0,.14)" stroke-width="3"/>
+          ${[214, 240, 266, 292].map((y) => `<circle cx="61" cy="${y}" r="3.2" fill="rgba(255,255,255,.55)"/>`).join("")}
+          <g fill="#FBF6EC">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => { const a = Math.PI * (0.15 + 0.7 * k / 8); return `<circle cx="${(80 - 22 * Math.cos(a)).toFixed(1)}" cy="${(188 + 16 * Math.sin(a)).toFixed(1)}" r="4"/>`; }).join("")}</g>`,
+    /* Tata: a knit sweater with a band of zigzag */
+    sweater: (id, L) => `<path d="M58 186 Q80 200 102 186" fill="none" stroke="${L.acc2 || dark}" stroke-width="9" stroke-linecap="round"/>
+          <path d="M33 232 L43 242 L53 232 L63 242 L73 232 L83 242 L93 232 L103 242 L113 232 L123 242 L128 236" stroke="${L.acc2 || "#E8D9B8"}" stroke-width="5" fill="none" stroke-linejoin="round"/>
+          <path d="M32 296 H128" stroke="rgba(0,0,0,.14)" stroke-width="8"/>`,
+    shirt: (id, L) => `<path d="M66 186 L80 204 L94 186" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="4"/><path d="M80 204 V250" stroke="rgba(0,0,0,.16)" stroke-width="3"/><circle cx="80" cy="218" r="3" fill="rgba(0,0,0,.22)"/><circle cx="80" cy="234" r="3" fill="rgba(0,0,0,.22)"/>`,
+  };
+  const LONG = { puffer: 1, coat: 1, cardigan: 1, sweater: 1, hoodie: 1 };
+  const SLEEVE = {
+    puffer: (x) => `<path d="M${x} 222 H${x + 26} M${x} 252 H${x + 26} M${x} 280 H${x + 26}" stroke="rgba(0,0,0,.14)" stroke-width="3.5"/><rect x="${x + 1}" y="286" width="24" height="12" rx="5" fill="rgba(0,0,0,.18)"/>`,
+    coat: (x) => `<rect x="${x + 1}" y="282" width="24" height="10" rx="4" fill="rgba(0,0,0,.14)"/>`,
+    cardigan: (x) => `<rect x="${x + 1}" y="286" width="24" height="10" rx="4" fill="rgba(255,255,255,.2)"/>`,
+    sweater: (x) => `<rect x="${x + 1}" y="284" width="24" height="12" rx="4" fill="rgba(0,0,0,.14)"/>`,
+    tee: (x) => `<rect x="${x}" y="236" width="26" height="6" rx="2" fill="${dark}"/>`,
+    shirt: () => "",
+  };
+
+  /* look: { shirt, skin, hair, hairC, beard, beardC, stache, apron, pants, top, acc2, scarf, beanie, headscarf, glasses, clipper } */
+  function arm(L, side, sk) {
+    const x = side ? 122 : 14, sh = L.shirt, long = LONG[L.top];
+    return `<g class="arm${side ? "R" : "L"}">${long ? "" : `<rect x="${x + 2}" y="240" width="22" height="60" rx="11" fill="${sk}"/>`}<rect x="${x}" y="190" width="26" height="${long ? 108 : 60}" rx="12" fill="${sh}"/>${L.top && SLEEVE[L.top] ? SLEEVE[L.top](x, L) : ""}<circle cx="${x + 13}" cy="304" r="12" fill="${sk}"/>${L.clipper && side ? `<g class="clip"><rect x="${x + 4}" y="296" width="18" height="40" rx="6" fill="#3d4146"/><rect x="${x + 6}" y="330" width="14" height="6" fill="#c9ced3"/></g>` : ""}${L.mitten ? `<circle cx="${x + 13}" cy="304" r="13" fill="${L.mitten}"/>` : ""}</g>`;
+  }
+  function legs(L) {
+    const pants = L.pants || "#1F2B48", dk = "#1c1c1c", boot = L.boot || dk;
+    return `<ellipse cx="80" cy="432" rx="66" ry="9" fill="rgba(0,0,0,.16)"/>
+        <g class="legs">
+          <g class="legL"><rect x="50" y="298" width="27" height="122" rx="9" fill="${pants}"/><path d="M58 312 V414" stroke="rgba(255,255,255,.12)" stroke-width="2"/><ellipse cx="60" cy="424" rx="22" ry="10" fill="${boot}"/></g>
+          <g class="legR"><rect x="83" y="298" width="27" height="122" rx="9" fill="${pants}"/><path d="M102 312 V414" stroke="rgba(255,255,255,.12)" stroke-width="2"/><ellipse cx="100" cy="424" rx="22" ry="10" fill="${boot}"/></g>
+        </g>`;
+  }
+  const scarfF = (c) => `<path d="M48 184 Q80 206 112 184 L114 202 Q80 224 46 202Z" fill="${c}"/><path d="M60 204 L54 266 Q64 270 74 266 L76 208Z" fill="${c}"/><path d="M54 254 H74 M55 260 H73" stroke="rgba(255,255,255,.35)" stroke-width="2.5"/><path d="M48 184 Q80 206 112 184" stroke="rgba(0,0,0,.12)" stroke-width="3" fill="none"/>`;
+  const beanieF = (c) => `<path d="M22 92 Q20 34 80 32 Q140 34 138 92Z" fill="${c}"/><path d="M38 58 V88 M58 44 V88 M80 40 V88 M102 44 V88 M122 58 V88" stroke="rgba(0,0,0,.12)" stroke-width="4"/><rect x="18" y="80" width="124" height="22" rx="11" fill="${c}"/><rect x="18" y="80" width="124" height="22" rx="11" fill="rgba(255,255,255,.16)"/><circle cx="80" cy="26" r="14" fill="#F2EFE6"/>`;
+  const headscarfBack = (c) => `<path d="M12 110 Q8 30 80 26 Q152 30 148 110 L156 214 Q80 236 4 214Z" fill="${c}"/>`;
+  const headscarfFront = (c, d) => `<path fill-rule="evenodd" d="M10 112 Q8 28 80 24 Q152 28 150 112 Q150 160 120 178 L40 178 Q10 160 10 112Z M80 52 Q36 54 34 108 Q36 160 80 168 Q124 160 126 108 Q124 54 80 52Z" fill="${c}"/>
+        <g fill="${d}">${[[40, 40], [64, 32], [96, 32], [120, 40], [22, 80], [138, 80], [20, 124], [140, 124], [80, 36]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5"/>`).join("")}</g>
+        <path d="M34 108 Q36 54 80 52 Q124 54 126 108" stroke="${d}" stroke-width="5" fill="none"/>`;
+
+  function svg(id, L) {
+    const sk = L.skin || SKIN.a, sh = L.shirt;
+    const bc = L.beardC || L.hairC || "#2a1d15";
+    const beard = L.beard === "wild"
+      ? `<path d="M18 100 Q14 196 80 204 Q146 196 142 100 Q132 130 112 140 Q96 132 80 134 Q64 132 48 140 Q28 130 18 100Z" fill="${bc}"/><g fill="${bc}"><circle cx="40" cy="176" r="14"/><circle cx="80" cy="200" r="14"/><circle cx="120" cy="176" r="14"/></g><path d="M56 140 Q80 128 104 140 Q96 150 80 146 Q64 150 56 140Z" fill="${bc}"/>`
+      : L.beard ? `<path d="M24 104 Q24 172 80 176 Q136 172 136 104 Q128 128 112 136 Q96 128 80 130 Q64 128 48 136 Q32 128 24 104Z" fill="${bc}"/><path d="M58 138 Q80 128 102 138 Q96 146 80 142 Q64 146 58 138Z" fill="${bc}"/>` : "";
+    const stache = L.stache ? `<path d="M54 136 Q66 124 80 132 Q94 124 106 136 Q94 142 80 138 Q66 142 54 136Z" fill="${L.stache}"/>` : "";
+    const apron = L.apron ? `<path d="M40 206 L120 206 L124 318 L36 318Z" fill="${L.apron}"/><path d="M52 206 L56 186 M108 206 L104 186" stroke="${L.apron}" stroke-width="8"/><rect x="66" y="236" width="28" height="18" rx="3" fill="rgba(0,0,0,.14)"/><path d="M72 236 V230 M80 236 V226 M88 236 V230" stroke="#c9ced3" stroke-width="3"/>` : "";
+    const glasses = L.glasses ? `<g fill="none" stroke="#3a2a22" stroke-width="4"><circle cx="60" cy="106" r="17"/><circle cx="100" cy="106" r="17"/><path d="M77 104 Q80 100 83 104 M43 102 L26 98 M117 102 L134 98"/></g>` : "";
+    return `<ellipse class="shad" cx="80" cy="432" rx="0" ry="0"/>${legs(L)}
+        <g class="upper">
+          ${L.headscarf ? headscarfBack(L.headscarf) : ""}
+          <g class="armsDown">${arm(L, 0, sk)}${arm(L, 1, sk)}</g>
+          <rect x="68" y="160" width="24" height="34" fill="${sk}"/>
+          <path d="${TORSO}" fill="${sh}"/>
+          <path d="M112 188 Q130 192 130 218 L128 306 L108 306Z" fill="${shade}"/>
+          ${L.top ? TOP[L.top](id, L) : TOP.shirt(id, L)}
+          ${apron}
+          ${L.scarf ? scarfF(L.scarf) : ""}
+          ${L.belt === false ? "" : `<rect x="32" y="294" width="96" height="14" fill="${L.beltC || "#4A3020"}"/>`}
+          <g class="snowS" opacity="0"><path d="M34 204 Q40 186 60 186 L62 192 Q44 194 38 210Z M126 204 Q120 186 100 186 L98 192 Q116 194 122 210Z" fill="#F7F9FB"/></g>
+          <g class="armsPhone" opacity="0">
+            <rect x="14" y="190" width="26" height="56" rx="12" fill="${sh}"/><rect x="120" y="190" width="26" height="56" rx="12" fill="${sh}"/>
+            <path d="M27 240 Q30 268 62 266" stroke="${sh}" stroke-width="24" stroke-linecap="round" fill="none"/>
+            <path d="M133 240 Q130 268 98 266" stroke="${sh}" stroke-width="24" stroke-linecap="round" fill="none"/>
+            <rect x="56" y="214" width="48" height="80" rx="9" fill="#141414"/>
+            <rect class="pscr" x="60" y="220" width="40" height="68" rx="6" fill="#F2EFE6"/>
+            <rect x="64" y="226" width="32" height="8" rx="3" fill="#2f7a4a"/><rect x="64" y="240" width="22" height="6" rx="3" fill="#cfc8bb"/><rect x="70" y="252" width="26" height="6" rx="3" fill="#cfc8bb"/><rect x="64" y="264" width="18" height="6" rx="3" fill="#cfc8bb"/>
+            <circle cx="62" cy="266" r="12" fill="${sk}"/><circle cx="98" cy="266" r="12" fill="${sk}"/>
+          </g>
+          <g class="head">
+            <circle cx="22" cy="110" r="12" fill="${sk}"/><circle cx="138" cy="110" r="12" fill="${sk}"/>
+            <circle cx="80" cy="106" r="60" fill="${sk}"/>
+            <path d="M110 56 Q140 80 138 118 Q132 150 104 162 Q128 128 110 56Z" fill="rgba(0,0,0,.07)"/>
+            ${L.headscarf ? "" : HAIR[L.hair || "short"](L.hairC || "#2a1d15")}
+            ${L.beanie ? beanieF(L.beanie) : ""}
+            ${beard}
+            <g class="cheeks"><ellipse cx="46" cy="130" rx="11" ry="7" fill="#F08F7D" opacity=".45"/><ellipse cx="114" cy="130" rx="11" ry="7" fill="#F08F7D" opacity=".45"/></g>
+            <g class="eyesO"><circle cx="60" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="100" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><g class="pup"><circle cx="61" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="101" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="63" cy="105" r="2" fill="#fff"/><circle cx="103" cy="105" r="2" fill="#fff"/></g></g>
+            <g class="eyesH" opacity="0" fill="none" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"><path d="M49 110 Q60 98 71 110"/><path d="M89 110 Q100 98 111 110"/></g>
+            <g class="eyesC" opacity="0" fill="none" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"><path d="M49 108 H71"/><path d="M89 108 H111"/></g>
+            <g class="browN" fill="none" stroke="${L.browC || "#2a1d15"}" stroke-width="5" stroke-linecap="round"><path d="M48 86 Q60 80 72 85"/><path d="M88 85 Q100 80 112 86"/></g>
+            <g class="browA" opacity="0" fill="none" stroke="${L.browC || "#2a1d15"}" stroke-width="5.5" stroke-linecap="round"><path d="M48 84 L72 93"/><path d="M88 93 L112 84"/></g>
+            <g class="browS" opacity="0" fill="none" stroke="${L.browC || "#2a1d15"}" stroke-width="5" stroke-linecap="round"><path d="M48 90 L72 82"/><path d="M88 82 L112 90"/></g>
+            <g class="browU" opacity="0" fill="none" stroke="${L.browC || "#2a1d15"}" stroke-width="5" stroke-linecap="round"><path d="M48 80 Q60 72 72 79"/><path d="M88 79 Q100 72 112 80"/></g>
+            <path d="M76 112 Q80 124 84 114" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3" stroke-linecap="round"/>
+            ${glasses}
+            <path class="mS" d="M64 138 Q80 152 96 138" fill="none" stroke="#5a2a22" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="mG" opacity="0"><path d="M60 134 Q80 164 100 134Z" fill="#4a1f1a"/><path d="M63 135 L97 135 L95 141 L65 141Z" fill="#fff"/></g>
+            <path class="mF" opacity="0" d="M68 144 H92" stroke="#5a2a22" stroke-width="4.5" stroke-linecap="round"/>
+            <path class="mD" opacity="0" d="M66 148 Q80 136 94 148" fill="none" stroke="#5a2a22" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="mT" opacity="0"><ellipse cx="80" cy="144" rx="12" ry="10" fill="#4a1f1a"/><ellipse cx="80" cy="150" rx="7" ry="3.5" fill="#D9675A"/></g>
+            ${stache}
+            ${L.headscarf ? headscarfFront(L.headscarf, L.scarfDot || "#E7C266") : ""}
+            <g class="snowH" opacity="0"><path d="M30 70 Q40 36 80 34 Q120 36 130 70 Q118 58 104 62 Q92 50 80 56 Q66 48 56 60 Q42 56 30 70Z" fill="#F7F9FB"/></g>
+          </g>
+          <g class="pose"></g>
+        </g>`;
+  }
+  /* the back of the person (over-the-shoulder shots): no face, the hair covers the head, the scarf + collar */
+  function svgBack(id, L) {
+    const sk = L.skin || SKIN.a, sh = L.shirt;
+    return `${legs(L)}<g class="upper">
+          <g class="armsDown">${arm(L, 0, sk)}${arm(L, 1, sk)}</g>
+          <rect x="68" y="160" width="24" height="34" fill="${sk}"/>
+          <path d="${TORSO}" fill="${sh}"/><path d="M30 218 Q30 192 48 188 L52 306 L32 306Z" fill="${shade}"/>
+          ${L.top === "puffer" ? quilt("rgba(0,0,0,.14)") + `<path d="M48 198 Q48 172 80 172 Q112 172 112 198 Q80 206 48 198Z" fill="${sh}"/>` : ""}
+          ${L.scarf ? `<path d="M46 186 Q80 170 114 186 L112 204 Q80 190 48 204Z" fill="${L.scarf}"/>` : ""}
+          <g class="snowS" opacity="0"><path d="M34 204 Q40 186 60 186 L62 192 Q44 194 38 210Z M126 204 Q120 186 100 186 L98 192 Q116 194 122 210Z" fill="#F7F9FB"/></g>
+          <g class="head">
+            <circle cx="20" cy="112" r="12" fill="${sk}"/><circle cx="140" cy="112" r="12" fill="${sk}"/>
+            <circle cx="80" cy="106" r="60" fill="${sk}"/>
+            ${(HAIRB[L.hair] || HAIRB.buzz)(L.hairC || "#2a1d15")}
+          </g></g>`;
+  }
+  const wrap = (body, w = 160, h = 440) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="visible" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+  /* a positioned figure box (feet at layer point x, y); returns the HTML */
+  const el = (id, L, x, y, back) => `<div class="pp" id="${id}" style="left:${x - 80}px;top:${y - 432}px">${wrap(back ? svgBack(id, L) : svg(id, L))}</div>`;
+
+  /* ---------- per-frame pose ---------- */
+  const FACE = ["eyesO", "eyesH", "eyesC", "browN", "browA", "browS", "browU", "mS", "mG", "mF", "mD", "mT"];
+  const MOOD = {
+    smile: ["eyesO", "browN", "mS"], happy: ["eyesH", "browN", "mG"], grin: ["eyesO", "browN", "mG"], bored: ["eyesO", "browS", "mF"],
+    angry: ["eyesO", "browA", "mD"], sad: ["eyesO", "browS", "mD"], shock: ["eyesO", "browU", "mT"], flat: ["eyesO", "browN", "mF"],
+    surprised: ["eyesO", "browU", "mS"], closed: ["eyesC", "browN", "mS"],
+  };
+  const cache = new WeakMap();
+  function parts(box) {
+    let p = cache.get(box);
+    if (p) return p;
+    const q = (c) => box.querySelector("." + c);
+    p = { box, legL: q("legL"), legR: q("legR"), upper: q("upper"), head: q("head"), armL: q("armL"), armR: q("armR"), armsDown: q("armsDown"),
+      armsPhone: q("armsPhone"), pup: q("pup"), snowH: q("snowH"), snowS: q("snowS"), face: {} };
+    FACE.forEach((f) => (p.face[f] = q(f)));
+    cache.set(box, p);
+    return p;
+  }
+  const f2 = (v) => (Math.round(v * 100) / 100).toString();
+  const setT = (e, v) => { if (e && e.__t !== v) { e.setAttribute("transform", v); e.__t = v; } };
+  const setO = (e, v) => { if (e && e.__o !== v) { e.setAttribute("opacity", v); e.__o = v; } };
+  /* st: { x, y (box offset in layer px), s (scale), on, legL, legR (deg), bob (px up), lean (deg), head (deg), headY, armL, armR (deg; + = outwards… see
+     the shoulder pivots), mood, talk (0..1: the mouth opens), blink (0/1), look (px pupils dx), phone (0/1), snow (0..1), flip (mirror) } */
+  function pose(box, st) {
+    const p = parts(box);
+    const tr = `translate(${f2(st.x || 0)}px,${f2(st.y || 0)}px) scale(${f2((st.flip ? -1 : 1) * (st.s || 1))},${f2(st.s || 1)})`;
+    if (box.__tr !== tr) { box.style.transform = tr; box.__tr = tr; }
+    const vis = st.on === false ? "hidden" : "visible";
+    if (box.__v !== vis) { box.style.visibility = vis; box.__v = vis; }
+    if (st.on === false) return;
+    setT(p.legL, `rotate(${f2(st.legL || 0)} 63 300)`);
+    setT(p.legR, `rotate(${f2(st.legR || 0)} 97 300)`);
+    setT(p.upper, `translate(0 ${f2(-(st.bob || 0) + (st.sit || 0))}) rotate(${f2(st.lean || 0)} 80 300)`);
+    setT(p.head, `translate(${f2(st.headX || 0)} ${f2(st.headY || 0)}) rotate(${f2(st.head || 0)} 80 170)`);
+    setT(p.armL, `rotate(${f2(st.armL || 0)} 28 198)`);
+    setT(p.armR, `rotate(${f2(st.armR || 0)} 132 198)`);
+    if (p.armsPhone) { setO(p.armsPhone, st.phone ? 1 : 0); setO(p.armsDown, st.phone ? 0 : 1); }
+    if (p.snowH) { setO(p.snowH, f2(st.snow || 0)); setT(p.snowH, `translate(0 ${f2(14 * (1 - (st.snow || 0)))})`); }
+    if (p.snowS) setO(p.snowS, f2(Math.min(1, (st.snow || 0) * 1.4)));
+    if (p.pup) setT(p.pup, `translate(${f2(st.look || 0)} ${f2(st.lookY || 0)})`);
+    const m = MOOD[st.mood || "smile"], talk = st.talk || 0;
+    FACE.forEach((f) => {
+      let on = m.includes(f) ? 1 : 0;
+      if (talk > 0.02 && f[0] === "m") on = f === "mT" ? 1 : 0;
+      if (st.blink && f === "eyesO") on = 0;
+      if (st.blink && f === "eyesC") on = 1;
+      setO(p.face[f], on);
+    });
+    if (talk > 0.02) setT(p.face.mT, `translate(80 140) scale(1 ${f2(0.35 + 0.85 * talk)}) translate(-80 -140)`);
+  }
+  window.P2 = { SKIN, svg, svgBack, wrap, el, pose, parts };
+})();
