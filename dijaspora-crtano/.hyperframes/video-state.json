@@ -1,0 +1,960 @@
+{
+  "version": 1,
+  "historyId": "fd035145-ffe7-4ece-8df0-c3eb4c47d7ec",
+  "currentRevision": "d0938e15-337c-483f-92f9-75443d5f28f6",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "209429ae0096a4691d2ebe37f652a193ed22c9d2b2e99dea48b38baba2d170d3",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\20\\209429ae0096a4691d2ebe37f652a193ed22c9d2b2e99dea48b38baba2d170d3"
+    },
+    "CLAUDE.md": {
+      "hash": "209429ae0096a4691d2ebe37f652a193ed22c9d2b2e99dea48b38baba2d170d3",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\20\\209429ae0096a4691d2ebe37f652a193ed22c9d2b2e99dea48b38baba2d170d3"
+    },
+    "HYPERFRAMES.md": {
+      "hash": "e8de891b03e6e46e0c196128c3910812b4cae381d68d9195116570f3d8de95fa",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\e8\\e8de891b03e6e46e0c196128c3910812b4cae381d68d9195116570f3d8de95fa"
+    },
+    "STYLE.md": {
+      "hash": "b04d5b4c76d8004950fd8f506279e79b8666c7ef18442b0bf3b0b80d993a7c24",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\b0\\b04d5b4c76d8004950fd8f506279e79b8666c7ef18442b0bf3b0b80d993a7c24"
+    },
+    "assets/audio/levels.json": {
+      "hash": "1a13ede1315ed100e802fcd01ab68ea0d794a632450768849e769561c558d062",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\1a\\1a13ede1315ed100e802fcd01ab68ea0d794a632450768849e769561c558d062"
+    },
+    "assets/audio/sfx-events.json": {
+      "hash": "db4a43ad4d1c1e43d3e86da0af8241640633ed9c604d68437f60ed2ec9196c47",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\db\\db4a43ad4d1c1e43d3e86da0af8241640633ed9c604d68437f60ed2ec9196c47"
+    },
+    "assets/fonts/caveat-latin-700-normal.woff2": {
+      "hash": "15f9638095ad5ec9816f93d66805ca1a87e71dc5a76b596bfce1c78d4704c405",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\15\\15f9638095ad5ec9816f93d66805ca1a87e71dc5a76b596bfce1c78d4704c405"
+    },
+    "assets/fonts/caveat-latin-ext-700-normal.woff2": {
+      "hash": "f97b55783e417e37fce40600ad946b11eb63741a1cfdb2cd3907febc3cd8927f",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\f9\\f97b55783e417e37fce40600ad946b11eb63741a1cfdb2cd3907febc3cd8927f"
+    },
+    "assets/fonts/inter-latin-400-normal.woff2": {
+      "hash": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\89\\8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    "assets/fonts/inter-latin-500-normal.woff2": {
+      "hash": "f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\f3\\f3779f1efccc4bdcdf9c0a02ab95bf6bd092ed09c48c08cedc725889edd1d19f"
+    },
+    "assets/fonts/inter-latin-600-normal.woff2": {
+      "hash": "f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\f9\\f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a"
+    },
+    "assets/fonts/inter-latin-700-normal.woff2": {
+      "hash": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\6f\\6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+    },
+    "assets/fonts/inter-latin-ext-400-normal.woff2": {
+      "hash": "6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\67\\6744a7f509ebc6ab220a6cd4ea77e898adf014f03d88dcda5d45d8a9feefb4e9"
+    },
+    "assets/fonts/inter-latin-ext-500-normal.woff2": {
+      "hash": "2c6fbc42d315528beb06c1096df45487bf4186c4b78b8111d12c9c951f8acca2",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\2c\\2c6fbc42d315528beb06c1096df45487bf4186c4b78b8111d12c9c951f8acca2"
+    },
+    "assets/fonts/inter-latin-ext-600-normal.woff2": {
+      "hash": "e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\e4\\e4bdf67b0cd15ca9e184509275be95db942195d3cc2b17f6a0452f2adf75d0bf"
+    },
+    "assets/fonts/inter-latin-ext-700-normal.woff2": {
+      "hash": "143f9504f1377012aa3e39c90c4354ef429cb0494b9ac0e1437f1a81e5412236",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\14\\143f9504f1377012aa3e39c90c4354ef429cb0494b9ac0e1437f1a81e5412236"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-400-normal.woff2": {
+      "hash": "221a4135d06a4b33abbd535e9a0da4e565d19545ddd9267c4e678a916d54d9b6",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\22\\221a4135d06a4b33abbd535e9a0da4e565d19545ddd9267c4e678a916d54d9b6"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-500-normal.woff2": {
+      "hash": "bad081c8dbc15aed6c5e4cde5461914f7b3bdc295b7a7aed177e4beddb79bffa",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\ba\\bad081c8dbc15aed6c5e4cde5461914f7b3bdc295b7a7aed177e4beddb79bffa"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-600-normal.woff2": {
+      "hash": "8872bb5c9111df9bd3162c2394aee6354d782b13408a4dd5bbf65c48207206e6",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\88\\8872bb5c9111df9bd3162c2394aee6354d782b13408a4dd5bbf65c48207206e6"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-700-normal.woff2": {
+      "hash": "2050755bf475817c96ac7d914c7f07cc3c2d11ff4b3fb4747b8d41de584aad17",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\20\\2050755bf475817c96ac7d914c7f07cc3c2d11ff4b3fb4747b8d41de584aad17"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-800-normal.woff2": {
+      "hash": "5f301a8ef9c266c8b596e6793d3cc826daeff9849c5af035f5386439137955ad",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\5f\\5f301a8ef9c266c8b596e6793d3cc826daeff9849c5af035f5386439137955ad"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2": {
+      "hash": "65b5680bf2ba9c6c42af74ddd2e8aadde93af7c523454ebb3d4e32fdba3f94db",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\65\\65b5680bf2ba9c6c42af74ddd2e8aadde93af7c523454ebb3d4e32fdba3f94db"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2": {
+      "hash": "d1584f50c388cae7e570bed35be331fa4a9afd6832ef45a32fa8bf81930e6db9",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\d1\\d1584f50c388cae7e570bed35be331fa4a9afd6832ef45a32fa8bf81930e6db9"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2": {
+      "hash": "080a1fea8589c2bd4fa08750d0d99b3388be63df8c41a649de05cb2dda1ec007",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\08\\080a1fea8589c2bd4fa08750d0d99b3388be63df8c41a649de05cb2dda1ec007"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2": {
+      "hash": "b202ec87899e78825db955e6ab43858b88c0cd444abe2dfac2e763f837b8f234",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\b2\\b202ec87899e78825db955e6ab43858b88c0cd444abe2dfac2e763f837b8f234"
+    },
+    "assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2": {
+      "hash": "7c27e3fd36e9c1d6a2f354943b32993b01dc0b1e64e8275bdd5122b260ca6a24",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\7c\\7c27e3fd36e9c1d6a2f354943b32993b01dc0b1e64e8275bdd5122b260ca6a24"
+    },
+    "assets/sfx/click-soft.mp3": {
+      "hash": "075e17bdac5c13662a1c9530050e0046f81d4138e00eb3bf30427a7b4404103d",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\07\\075e17bdac5c13662a1c9530050e0046f81d4138e00eb3bf30427a7b4404103d"
+    },
+    "assets/sfx/es/doorbell-cut.wav": {
+      "hash": "394221d6720b03591615d26b7245e5c59aeae19966406e24888c8be8d689ab71",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\39\\394221d6720b03591615d26b7245e5c59aeae19966406e24888c8be8d689ab71"
+    },
+    "assets/sfx/es/horn-cut.wav": {
+      "hash": "64eb4979796649481abd1e60f4a113cc946e1230aab5910b8489938178e3922e",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\64\\64eb4979796649481abd1e60f4a113cc946e1230aab5910b8489938178e3922e"
+    },
+    "assets/sfx/es/lock-cut.wav": {
+      "hash": "f258d7b03910ca468f4dc7a4dd7217573432b77e891190e9ab0a43454787ad40",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\f2\\f258d7b03910ca468f4dc7a4dd7217573432b77e891190e9ab0a43454787ad40"
+    },
+    "assets/sfx/es/shutter-cut.wav": {
+      "hash": "9f54ad80f0e6b77f9fef1419fbe603a0f0f57ab54fe2c9ef0141e14387bab127",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\9f\\9f54ad80f0e6b77f9fef1419fbe603a0f0f57ab54fe2c9ef0141e14387bab127"
+    },
+    "assets/sfx/pop.mp3": {
+      "hash": "19ab7193f626ff57fdeef60b45543bac416fcbcec803cfb417abe4b271c1b352",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\19\\19ab7193f626ff57fdeef60b45543bac416fcbcec803cfb417abe4b271c1b352"
+    },
+    "assets/sfx/ting.wav": {
+      "hash": "32f136e70a702a412caee5211316adc963ff65be08558473c9ed668a0962011f",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\32\\32f136e70a702a412caee5211316adc963ff65be08558473c9ed668a0962011f"
+    },
+    "assets/sfx/whoosh-short.mp3": {
+      "hash": "c2efd9d902a59bf9ec5019035d7deadd17762136896b6e3cb6dd99ea50997a30",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\c2\\c2efd9d902a59bf9ec5019035d7deadd17762136896b6e3cb6dd99ea50997a30"
+    },
+    "assets/vo-takes/v01.mp3": {
+      "hash": "68486c90d4f11d34f9bc954ad584fe249b3cc9d3c4b6e5ee27904073e591a252",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\68\\68486c90d4f11d34f9bc954ad584fe249b3cc9d3c4b6e5ee27904073e591a252"
+    },
+    "assets/vo-takes/v02.mp3": {
+      "hash": "9a73f028a2578cfb1b621a4b0b1a090cab5bf3b043efe4fc9fa0c0d3f777e31c",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\9a\\9a73f028a2578cfb1b621a4b0b1a090cab5bf3b043efe4fc9fa0c0d3f777e31c"
+    },
+    "assets/vo-takes/v03.mp3": {
+      "hash": "9e46538038547f2c8790096eb0a792f659aadf4404d29fead6629d7ad6ad1613",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\9e\\9e46538038547f2c8790096eb0a792f659aadf4404d29fead6629d7ad6ad1613"
+    },
+    "assets/vo-takes/v05.mp3": {
+      "hash": "32ec09bb370798158d4c294833db62c585faf4c0e421352418b09c876bfc4852",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\32\\32ec09bb370798158d4c294833db62c585faf4c0e421352418b09c876bfc4852"
+    },
+    "assets/vo-takes/v06.mp3": {
+      "hash": "0c4f8bda458c5d6bd1f9c9a8d1f37a7ff5ca0cf932e0762ff75cadec06896df3",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\0c\\0c4f8bda458c5d6bd1f9c9a8d1f37a7ff5ca0cf932e0762ff75cadec06896df3"
+    },
+    "assets/vo-takes/v06f.mp3": {
+      "hash": "a05432ecb1af5c1a0c387a0feb11fc75892ab61efc96f5cd24c16a040dfd0f3c",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\a0\\a05432ecb1af5c1a0c387a0feb11fc75892ab61efc96f5cd24c16a040dfd0f3c"
+    },
+    "assets/vo-takes/v07.mp3": {
+      "hash": "ff8c9a2de991c44ce4db5dfc739679ff2e7cfced902236f4623e42fc7ea4bfe2",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\ff\\ff8c9a2de991c44ce4db5dfc739679ff2e7cfced902236f4623e42fc7ea4bfe2"
+    },
+    "assets/vo-takes/v09.mp3": {
+      "hash": "a0e315617191bda10e908933aec00e65c13530bdbce4694c2e1158fa7a85431f",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\a0\\a0e315617191bda10e908933aec00e65c13530bdbce4694c2e1158fa7a85431f"
+    },
+    "assets/vo-takes/v10.mp3": {
+      "hash": "58c0b39dca7aad9755fbd8d67418ec22ed385a41289f026072e116e590b79808",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\58\\58c0b39dca7aad9755fbd8d67418ec22ed385a41289f026072e116e590b79808"
+    },
+    "assets/vo-takes/v11.mp3": {
+      "hash": "ec867fe4a3c3e4fd8943f672ad457cdc50478fb6beaec26cfb44617d63aa03a4",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\ec\\ec867fe4a3c3e4fd8943f672ad457cdc50478fb6beaec26cfb44617d63aa03a4"
+    },
+    "assets/vo-takes/v13.mp3": {
+      "hash": "19168b520ba02ccb2bbdf6c7bdc8d283a60a42d0796548599e9b62240f9164f3",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\19\\19168b520ba02ccb2bbdf6c7bdc8d283a60a42d0796548599e9b62240f9164f3"
+    },
+    "assets/vo-takes/words.json": {
+      "hash": "0895e7c43eeba1a9fe89f5a023415e28be692843318929f42796858169f5ac0d",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\08\\0895e7c43eeba1a9fe89f5a023415e28be692843318929f42796858169f5ac0d"
+    },
+    "config.js": {
+      "hash": "5ff11186af98e8dc1a3ce48f96338775b3662774ffef02b683e6dfbdd8e97307",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\5f\\5ff11186af98e8dc1a3ce48f96338775b3662774ffef02b683e6dfbdd8e97307"
+    },
+    "hyperframes.json": {
+      "hash": "15fdc9a3e26a2840a007d82965f5072a32d5ade83b2119a396508e2baabd61b0",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\15\\15fdc9a3e26a2840a007d82965f5072a32d5ade83b2119a396508e2baabd61b0"
+    },
+    "index.html": {
+      "hash": "fc4d5c9688e4dc45ad45b1dbcbbc99e090bcd6124b508d31ee0b5fa709b7c9d7",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\fc\\fc4d5c9688e4dc45ad45b1dbcbbc99e090bcd6124b508d31ee0b5fa709b7c9d7"
+    },
+    "lib/cta.js": {
+      "hash": "aea64770c8116ba5ad08f225cb5779e935ab713fe976efa1bbaa9c8fbef6bf6a",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\ae\\aea64770c8116ba5ad08f225cb5779e935ab713fe976efa1bbaa9c8fbef6bf6a"
+    },
+    "lib/film.js": {
+      "hash": "f9a5d4bd0bb931302576c56ea7e3b921cd387ad408acb0572c36733e39747161",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\f9\\f9a5d4bd0bb931302576c56ea7e3b921cd387ad408acb0572c36733e39747161"
+    },
+    "lib/iphone.js": {
+      "hash": "e1b2c88da5c66b2e18d57b46ff2e7cf8d9f8cb5d8428341862ff725a2620a7b3",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\e1\\e1b2c88da5c66b2e18d57b46ff2e7cf8d9f8cb5d8428341862ff725a2620a7b3"
+    },
+    "lib/plane.js": {
+      "hash": "38995ad9f6956f95b8126d914fe61322dea618b2b742a26733a44a1370e5ba49",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\38\\38995ad9f6956f95b8126d914fe61322dea618b2b742a26733a44a1370e5ba49"
+    },
+    "lib/screens.js": {
+      "hash": "5564d2c67f89b4ab04c8f7a7733b322198cb18ad0f96f09ea55b04cadbfaf52b",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\55\\5564d2c67f89b4ab04c8f7a7733b322198cb18ad0f96f09ea55b04cadbfaf52b"
+    },
+    "lib/sets.js": {
+      "hash": "92327530a776da41c85f8d8a4da2528eae0916647fd3ad090c8de832ede21f41",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\92\\92327530a776da41c85f8d8a4da2528eae0916647fd3ad090c8de832ede21f41"
+    },
+    "lib/world.js": {
+      "hash": "4225a559534c01de856a707aad76caee7375fe17c64a5b036fb98c97a62e800d",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\42\\4225a559534c01de856a707aad76caee7375fe17c64a5b036fb98c97a62e800d"
+    },
+    "meta.json": {
+      "hash": "f88f41bc059e6604188d2272296c532a90d2fb51635ac8c0d02d3a45f9f9b7e9",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\f8\\f88f41bc059e6604188d2272296c532a90d2fb51635ac8c0d02d3a45f9f9b7e9"
+    },
+    "package.json": {
+      "hash": "5d3b8799b01da3c43772b7249cababab8b477705bfaf67520f715565ed2495b7",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\5d\\5d3b8799b01da3c43772b7249cababab8b477705bfaf67520f715565ed2495b7"
+    },
+    "timing.js": {
+      "hash": "c5e348c62ee9620b9ca75f741bf69b4c6d84b97ca7e1f77a04b2a1ac0a78b2c0",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\c5\\c5e348c62ee9620b9ca75f741bf69b4c6d84b97ca7e1f77a04b2a1ac0a78b2c0"
+    },
+    "tools/build.mjs": {
+      "hash": "6a934a2adf97415017403b44f6c49921107d38146bbe9ace4ba3b682b3e0cacc",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\6a\\6a934a2adf97415017403b44f6c49921107d38146bbe9ace4ba3b682b3e0cacc"
+    },
+    "tools/env.mjs": {
+      "hash": "b46c764e0d1df957e3e8e8a7d300b3e750aca568f84a5129012b3b8a6fcb1f60",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\b4\\b46c764e0d1df957e3e8e8a7d300b3e750aca568f84a5129012b3b8a6fcb1f60"
+    },
+    "tools/final.mjs": {
+      "hash": "16c01542fdd842070590a8aa36ff5a0cdc7db54c0a1b311a3c318695445fe03c",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\16\\16c01542fdd842070590a8aa36ff5a0cdc7db54c0a1b311a3c318695445fe03c"
+    },
+    "tools/qa-sheet.sh": {
+      "hash": "7583fd68dd056f8d97d942cbebed4e70d333af009669c99dc11a7843e045402c",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\75\\7583fd68dd056f8d97d942cbebed4e70d333af009669c99dc11a7843e045402c"
+    },
+    "tools/qa-snap.cjs": {
+      "hash": "76f1a28bc24e90a2b44406511a01ddf5606a1c4b4da7c53e98d07621cfe1432b",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\76\\76f1a28bc24e90a2b44406511a01ddf5606a1c4b4da7c53e98d07621cfe1432b"
+    },
+    "tools/qa-snap.sh": {
+      "hash": "e73933b14ce1731de1416f75f3c23f3774e4f324854bd99e11e69dd283ba1364",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\e7\\e73933b14ce1731de1416f75f3c23f3774e4f324854bd99e11e69dd283ba1364"
+    },
+    "tools/sara-words.mjs": {
+      "hash": "7f60ce80e1ce7f3b118dac2ba178075484fe398d8360e7aeb5ad35948943c431",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\7f\\7f60ce80e1ce7f3b118dac2ba178075484fe398d8360e7aeb5ad35948943c431"
+    },
+    "tools/transcribe.mjs": {
+      "hash": "ea1c2ace0ebffa78641f1817da1590447ea5ad64e4ee8b84f5aa15f145bf5558",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\ea\\ea1c2ace0ebffa78641f1817da1590447ea5ad64e4ee8b84f5aa15f145bf5558"
+    },
+    "tools/tts.py": {
+      "hash": "22668b2ef31c49245aa8c3aed6d7afd377686bb3588f0e36aae151a6e3bd331a",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\22\\22668b2ef31c49245aa8c3aed6d7afd377686bb3588f0e36aae151a6e3bd331a"
+    },
+    "assets/audio/fx.wav": {
+      "hash": "5003e1bf2e979e246d064c2a1288bc9642a12714732a54ae9a881d6f5ff7dc1b",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\50\\5003e1bf2e979e246d064c2a1288bc9642a12714732a54ae9a881d6f5ff7dc1b"
+    },
+    "assets/audio/mix.wav": {
+      "hash": "4da2136791cd11f9b49a817b294e13dc3631062e66d870c9ab0d7d1222b92eb2",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\4d\\4da2136791cd11f9b49a817b294e13dc3631062e66d870c9ab0d7d1222b92eb2"
+    },
+    "assets/audio/music-dijaspora.wav": {
+      "hash": "5a5621b818834fc24e417484aa6bc6b643a8f2e7e5abd09c77891d441c178b2f",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\5a\\5a5621b818834fc24e417484aa6bc6b643a8f2e7e5abd09c77891d441c178b2f"
+    },
+    "assets/audio/music.wav": {
+      "hash": "344cb08241477960c686f3ae0781d7e2eea76d01e8979275471f4eb4f3322264",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\34\\344cb08241477960c686f3ae0781d7e2eea76d01e8979275471f4eb4f3322264"
+    },
+    "assets/audio/vo.wav": {
+      "hash": "04f4d52ebd0d70c531f4cd7b3391e3a04dd5e057fa3551b77153ee6dd92fe25f",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\04\\04f4d52ebd0d70c531f4cd7b3391e3a04dd5e057fa3551b77153ee6dd92fe25f"
+    },
+    "assets/sfx/es/clipper-cut.wav": {
+      "hash": "351aa057126ba7806f3213829c98ace15ea88848a20bd66b33fabacb6a15bb39",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\35\\351aa057126ba7806f3213829c98ace15ea88848a20bd66b33fabacb6a15bb39"
+    },
+    "REVIEW.md": {
+      "hash": "7365aa7861ae4a37ac0beaac81d58b1b0aa9c334359a58ec85f01711747225f7",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\73\\7365aa7861ae4a37ac0beaac81d58b1b0aa9c334359a58ec85f01711747225f7"
+    },
+    "video/Dijaspora crtano v1 (TikTok).mp4": {
+      "hash": "7f285ffe854f7f549d68a6bd02770c43526e7bfb56cc15b21126cb9a05366251",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\7f\\7f285ffe854f7f549d68a6bd02770c43526e7bfb56cc15b21126cb9a05366251"
+    },
+    "video/Dijaspora crtano v1.mp4": {
+      "hash": "9694f75775ae8facdf7903e5d3071d26d106b835816774ef1d1cc650f1b32cfb",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\96\\9694f75775ae8facdf7903e5d3071d26d106b835816774ef1d1cc650f1b32cfb"
+    },
+    "video/Dijaspora crtano v2 (TikTok).mp4": {
+      "hash": "a686fe6c267e664f3c9d55e5128a29e26160b3785b3d90157879852648fad3c7",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\a6\\a686fe6c267e664f3c9d55e5128a29e26160b3785b3d90157879852648fad3c7"
+    },
+    "video/Dijaspora crtano v2.mp4": {
+      "hash": "1ae09c7b221cd95a914c17946a7360bfdccc0f8160c70f251fa5c981319064c1",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\1a\\1ae09c7b221cd95a914c17946a7360bfdccc0f8160c70f251fa5c981319064c1"
+    },
+    "assets/img/ig1.jpg": {
+      "hash": "5c96198e3fe2e70bb4c51fe4e6b578ef017e5ec91766d6541dc4cbed51744fd8",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\5c\\5c96198e3fe2e70bb4c51fe4e6b578ef017e5ec91766d6541dc4cbed51744fd8"
+    },
+    "assets/img/ig2.jpg": {
+      "hash": "830dacaf00db959448979bd768bafbb4d71f6978d3f3bb292369948a6584592a",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\83\\830dacaf00db959448979bd768bafbb4d71f6978d3f3bb292369948a6584592a"
+    },
+    "assets/img/ig3.jpg": {
+      "hash": "61ca7e3561320ef411d01ee6c927f0b7fbd36d42c279d346bd270aeee96cb9f6",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\61\\61ca7e3561320ef411d01ee6c927f0b7fbd36d42c279d346bd270aeee96cb9f6"
+    },
+    "assets/img/ig4.jpg": {
+      "hash": "8d057ae0ee78b59214c7b691ec9b4f49f2ceea36c8b3fe7fb3d6b9768995b2d6",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\8d\\8d057ae0ee78b59214c7b691ec9b4f49f2ceea36c8b3fe7fb3d6b9768995b2d6"
+    },
+    "assets/img/ig5.jpg": {
+      "hash": "c4fcb0c6d97a8f80ca4611d9bbf0977fbd53f0465447670a6d341ff038ad3f1c",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\c4\\c4fcb0c6d97a8f80ca4611d9bbf0977fbd53f0465447670a6d341ff038ad3f1c"
+    },
+    "assets/img/ig6.jpg": {
+      "hash": "e3f99b7139ac3073149d61ef77d97f1cc0b6c6384a6622d7829bd41e81555df7",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\e3\\e3f99b7139ac3073149d61ef77d97f1cc0b6c6384a6622d7829bd41e81555df7"
+    },
+    "assets/img/ig7.jpg": {
+      "hash": "597c5bf32e8ccd7ec3a4665d5fd95446ed7691b885add3d3359344c24956515c",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\59\\597c5bf32e8ccd7ec3a4665d5fd95446ed7691b885add3d3359344c24956515c"
+    },
+    "assets/img/ig8.jpg": {
+      "hash": "8d2100c07e8e421b289c5897d391cd41028ad9b399581ece6769d98aef6ed4f1",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\8d\\8d2100c07e8e421b289c5897d391cd41028ad9b399581ece6769d98aef6ed4f1"
+    },
+    "assets/img/ig9.jpg": {
+      "hash": "9dfdbb1a385c150ad95eb29ab43ec1eb4b30ee279567c08f265e89544fd317b1",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\9d\\9dfdbb1a385c150ad95eb29ab43ec1eb4b30ee279567c08f265e89544fd317b1"
+    },
+    "assets/img/SOURCES.md": {
+      "hash": "eef28f2ec997e5f9242f6d6746e06c7754615d199f29ee4b3f4113ed9b1d174c",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\ee\\eef28f2ec997e5f9242f6d6746e06c7754615d199f29ee4b3f4113ed9b1d174c"
+    },
+    "video/Dijaspora crtano v3 (TikTok).mp4": {
+      "hash": "6c9751c1795dd0dc8987c0f9ffd6208d02bc3408678cba26909dc730a7283dae",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\6c\\6c9751c1795dd0dc8987c0f9ffd6208d02bc3408678cba26909dc730a7283dae"
+    },
+    "video/Dijaspora crtano v3.mp4": {
+      "hash": "8c06b6b21f9c0f6ce5d20a7a96ca1291b3312237b05dcd7f6ab8a53b20dce8f7",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\8c\\8c06b6b21f9c0f6ce5d20a7a96ca1291b3312237b05dcd7f6ab8a53b20dce8f7"
+    },
+    "video/Dijaspora crtano v4 (TikTok).mp4": {
+      "hash": "fc0f052770338be9b7422a45bdf3f12addb58ec0c6bdb959e2b68cf295db4b93",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\fc\\fc0f052770338be9b7422a45bdf3f12addb58ec0c6bdb959e2b68cf295db4b93"
+    },
+    "video/Dijaspora crtano v4.mp4": {
+      "hash": "3716de9fcc5952e4df9e1fa35bb105ccadddc3ca6dbf91cd355b53a56930c4f4",
+      "content": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\37\\3716de9fcc5952e4df9e1fa35bb105ccadddc3ca6dbf91cd355b53a56930c4f4"
+    }
+  },
+  "revisions": {
+    "9f90e2c9-4bd7-4198-8fdc-ccea8be47508": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796845298284,
+      "endedAt": 1796845298291,
+      "files": {
+        "lib/film.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\fe\\fe6680561ff2c232f806f6532c68db01cb43aa1199c3103f89c74ffedfb57ad5",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\8d\\8da37d2dc1a84fbf5dc3805ead82217fc7c77b50b487d86a45c6af51c8dae382"
+        },
+        "lib/plane.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\3b\\3bc81c1ee7e1c07f4b1aade81777c02dda830f4a7db4c3b621d726adc41049b4",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\38\\38995ad9f6956f95b8126d914fe61322dea618b2b742a26733a44a1370e5ba49"
+        }
+      }
+    },
+    "faec23e1-82fe-40af-8428-d01a1c2dfed1": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796845507846,
+      "endedAt": 1796845507849,
+      "files": {
+        "lib/film.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\8d\\8da37d2dc1a84fbf5dc3805ead82217fc7c77b50b487d86a45c6af51c8dae382",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\37\\37db113d9ffeac5a9596a3de26296528aa7d15c14e635af43167bb3f52342bad"
+        }
+      }
+    },
+    "796058f0-6b5a-4fbf-9358-19c1fd4cf86e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796880254361,
+      "endedAt": 1796880255317,
+      "files": {
+        "lib/film.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\37\\37db113d9ffeac5a9596a3de26296528aa7d15c14e635af43167bb3f52342bad",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\5f\\5f05b0cbae96a3ebe0d5c19a9fb2c995b87eb58c5fe8d7e06600dde66640df6c"
+        },
+        "lib/sets.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\c8\\c8fc80e6e92a4551f900780fc7a9186bcc3fc56416093e8070def94bf75a09a8",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\ef\\efd5269e47922cdda683796fb00e7aa3ac1eef60ba3190838b54ec0750a190ff"
+        },
+        "REVIEW.md": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\67\\67235d33da07cbdf6c7653bf7040cef62c3b078f8c367203d6bf971cc1d79e08"
+        },
+        "video/Dijaspora crtano v1 (TikTok).mp4": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\7f\\7f285ffe854f7f549d68a6bd02770c43526e7bfb56cc15b21126cb9a05366251"
+        },
+        "video/Dijaspora crtano v1.mp4": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\96\\9694f75775ae8facdf7903e5d3071d26d106b835816774ef1d1cc650f1b32cfb"
+        }
+      }
+    },
+    "6a49a0c0-86ce-4aae-bbc2-ba339bd61abd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796880497601,
+      "endedAt": 1796880497603,
+      "files": {
+        "lib/film.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\5f\\5f05b0cbae96a3ebe0d5c19a9fb2c995b87eb58c5fe8d7e06600dde66640df6c",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\1b\\1b741261f3faaf30e0849ad392b20ff116c804f1c613b4411c9690e2aa3348cb"
+        }
+      }
+    },
+    "3c53be30-3359-4057-8807-19542a9be9db": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796882384753,
+      "endedAt": 1796882385211,
+      "files": {
+        "lib/film.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\1b\\1b741261f3faaf30e0849ad392b20ff116c804f1c613b4411c9690e2aa3348cb",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\1a\\1a8df4384667e81af4f1ef8b565809b05690ab013a3ca58476a5951baea143e1"
+        },
+        "REVIEW.md": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\67\\67235d33da07cbdf6c7653bf7040cef62c3b078f8c367203d6bf971cc1d79e08",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\00\\00f77c534763368d655dc0760fa91a7f2b52908e1a6e3ae1f6343f170a1e43b3"
+        },
+        "video/Dijaspora crtano v2 (TikTok).mp4": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\a6\\a686fe6c267e664f3c9d55e5128a29e26160b3785b3d90157879852648fad3c7"
+        },
+        "video/Dijaspora crtano v2.mp4": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\1a\\1ae09c7b221cd95a914c17946a7360bfdccc0f8160c70f251fa5c981319064c1"
+        }
+      }
+    },
+    "fb49622c-5af9-4cc1-91ef-daa84c5dfb13": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796882569720,
+      "endedAt": 1796882569722,
+      "files": {
+        "lib/film.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\1a\\1a8df4384667e81af4f1ef8b565809b05690ab013a3ca58476a5951baea143e1",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\b6\\b6495141a626c9190b143bdf18ed41afb1e7ff6d123b93819c1de469a52f9c33"
+        }
+      }
+    },
+    "cf05cac3-e909-4b25-908e-f5b96d28ba21": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796882728231,
+      "endedAt": 1796882728233,
+      "files": {
+        "REVIEW.md": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\00\\00f77c534763368d655dc0760fa91a7f2b52908e1a6e3ae1f6343f170a1e43b3",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\30\\30712a66c67bbf6b8b6f12968079812868c2183d478e7c5e77fa44ec051c26cb"
+        }
+      }
+    },
+    "3098d321-f8d0-4f65-b295-2e4cb02ed776": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796884136850,
+      "endedAt": 1796884137338,
+      "files": {
+        "assets/img/ig1.jpg": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\5c\\5c96198e3fe2e70bb4c51fe4e6b578ef017e5ec91766d6541dc4cbed51744fd8"
+        },
+        "assets/img/ig2.jpg": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\83\\830dacaf00db959448979bd768bafbb4d71f6978d3f3bb292369948a6584592a"
+        },
+        "assets/img/ig3.jpg": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\61\\61ca7e3561320ef411d01ee6c927f0b7fbd36d42c279d346bd270aeee96cb9f6"
+        },
+        "assets/img/ig4.jpg": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\8d\\8d057ae0ee78b59214c7b691ec9b4f49f2ceea36c8b3fe7fb3d6b9768995b2d6"
+        },
+        "assets/img/ig5.jpg": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\c4\\c4fcb0c6d97a8f80ca4611d9bbf0977fbd53f0465447670a6d341ff038ad3f1c"
+        },
+        "assets/img/ig6.jpg": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\e3\\e3f99b7139ac3073149d61ef77d97f1cc0b6c6384a6622d7829bd41e81555df7"
+        },
+        "assets/img/ig7.jpg": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\59\\597c5bf32e8ccd7ec3a4665d5fd95446ed7691b885add3d3359344c24956515c"
+        },
+        "assets/img/ig8.jpg": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\8d\\8d2100c07e8e421b289c5897d391cd41028ad9b399581ece6769d98aef6ed4f1"
+        },
+        "assets/img/ig9.jpg": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\9d\\9dfdbb1a385c150ad95eb29ab43ec1eb4b30ee279567c08f265e89544fd317b1"
+        },
+        "assets/img/SOURCES.md": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\ee\\eef28f2ec997e5f9242f6d6746e06c7754615d199f29ee4b3f4113ed9b1d174c"
+        },
+        "config.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\50\\505154b5c98c48dbd48b3fd11c9c552cfa4cbb4e8f572e5abeb8300e1562a16c",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\5f\\5ff11186af98e8dc1a3ce48f96338775b3662774ffef02b683e6dfbdd8e97307"
+        },
+        "index.html": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\9d\\9dbeca8446a1452d0af61fac947375209ee50177b2b595d07119b6c24be336eb",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\fc\\fc4d5c9688e4dc45ad45b1dbcbbc99e090bcd6124b508d31ee0b5fa709b7c9d7"
+        },
+        "lib/film.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\b6\\b6495141a626c9190b143bdf18ed41afb1e7ff6d123b93819c1de469a52f9c33",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\6a\\6a5d9257789719ea0e625449280f0917761110e037d0cb8904953d44edabe013"
+        },
+        "lib/sets.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\ef\\efd5269e47922cdda683796fb00e7aa3ac1eef60ba3190838b54ec0750a190ff",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\e4\\e4db0fe66995be5817fc5cf10390089edcce61c919b916ff0329ec9deffa7825"
+        },
+        "timing.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\19\\19bfe28dbdfc4d9106ca14dbd306ce1f98509693f2a74562c75d2900189218d2",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\c5\\c5e348c62ee9620b9ca75f741bf69b4c6d84b97ca7e1f77a04b2a1ac0a78b2c0"
+        },
+        "video/Dijaspora crtano v3 (TikTok).mp4": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\6c\\6c9751c1795dd0dc8987c0f9ffd6208d02bc3408678cba26909dc730a7283dae"
+        },
+        "video/Dijaspora crtano v3.mp4": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\8c\\8c06b6b21f9c0f6ce5d20a7a96ca1291b3312237b05dcd7f6ab8a53b20dce8f7"
+        }
+      }
+    },
+    "a4db5727-73ea-4f2d-8b28-50dfe5e075cc": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796884294762,
+      "endedAt": 1796884294763,
+      "files": {
+        "REVIEW.md": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\30\\30712a66c67bbf6b8b6f12968079812868c2183d478e7c5e77fa44ec051c26cb",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\73\\7365aa7861ae4a37ac0beaac81d58b1b0aa9c334359a58ec85f01711747225f7"
+        }
+      }
+    },
+    "d0938e15-337c-483f-92f9-75443d5f28f6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796886247137,
+      "endedAt": 1796886247374,
+      "files": {
+        "lib/film.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\6a\\6a5d9257789719ea0e625449280f0917761110e037d0cb8904953d44edabe013",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\f9\\f9a5d4bd0bb931302576c56ea7e3b921cd387ad408acb0572c36733e39747161"
+        },
+        "lib/sets.js": {
+          "before": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\e4\\e4db0fe66995be5817fc5cf10390089edcce61c919b916ff0329ec9deffa7825",
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\92\\92327530a776da41c85f8d8a4da2528eae0916647fd3ad090c8de832ede21f41"
+        },
+        "video/Dijaspora crtano v4 (TikTok).mp4": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\fc\\fc0f052770338be9b7422a45bdf3f12addb58ec0c6bdb959e2b68cf295db4b93"
+        },
+        "video/Dijaspora crtano v4.mp4": {
+          "before": null,
+          "after": "C:\\Users\\Korisnik\\.cache\\hyperframes\\history\\fd035145-ffe7-4ece-8df0-c3eb4c47d7ec\\blobs\\37\\3716de9fcc5952e4df9e1fa35bb105ccadddc3ca6dbf91cd355b53a56930c4f4"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "d0938e15-337c-483f-92f9-75443d5f28f6",
+      "id": "27571250-42b4-4ac1-bc7f-52e3d07a235d"
+    },
+    "revisions": {
+      "9f90e2c9-4bd7-4198-8fdc-ccea8be47508": [
+        {
+          "id": "f8499f9c-30f8-4f55-9278-e6029b3e4dba",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796845408409,
+          "contentHash": "4df52520461642c1c9d6073ca4e0e4fb6dbfc33d8cffe466514a1fb730ad2bf2",
+          "revision": "9f90e2c9-4bd7-4198-8fdc-ccea8be47508",
+          "inputFingerprint": "d5131084b4ef66380db3580beb43df9410dd023acc9709e347d83a671761c605",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "c2a89cb3-07d3-4cab-9ab8-1903b4b02198"
+        }
+      ],
+      "faec23e1-82fe-40af-8428-d01a1c2dfed1": [
+        {
+          "id": "67f43758-e33e-454c-8484-dd0ff890d0d6",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796845619100,
+          "contentHash": "e34ad798121c365302c1f2c96c0bdf2e49efba946e5a376984fdbb57dab96893",
+          "revision": "faec23e1-82fe-40af-8428-d01a1c2dfed1",
+          "inputFingerprint": "205afa509c3deacf52b47c76caa6389585c8f04948708a7b591995f4225f0c88",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "b869ed50-1fba-48d6-a963-84529bb32d39"
+        }
+      ],
+      "796058f0-6b5a-4fbf-9358-19c1fd4cf86e": [
+        {
+          "id": "f9a8ceb8-36db-4c2b-8d80-86fc977489db",
+          "scope": "project",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796880407793,
+          "contentHash": "648759f6ad7afb366483a273c8e1d42fd528345d62645ca1dfc4a26bcda341d6",
+          "revision": "796058f0-6b5a-4fbf-9358-19c1fd4cf86e",
+          "inputFingerprint": "73fe19e2e0d9dbd4b585c822386260e2ab14b81fca56b7dfaf1c0a73ad1ad1e4",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "c2a89cb3-07d3-4cab-9ab8-1903b4b02198"
+        }
+      ],
+      "d0938e15-337c-483f-92f9-75443d5f28f6": [
+        {
+          "id": "27571250-42b4-4ac1-bc7f-52e3d07a235d",
+          "scope": "project",
+          "report": "C:\\Users\\Korisnik\\Downloads\\chairo-promo-20261104T123530Z-1-001\\chairo-promo\\dijaspora-crtano\\.hyperframes\\artifacts\\checks\\27571250-42b4-4ac1-bc7f-52e3d07a235d.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796886468550,
+          "contentHash": "15e6f0cd7ac39aff4b3d5e7a1a3d526d917bf22540fcfcb5c92944a4e0eea7b7",
+          "revision": "d0938e15-337c-483f-92f9-75443d5f28f6",
+          "inputFingerprint": "26087b74dcf664185e26e051a37ac4ee8a738777e729228caaed3a14f8a9e0d6",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "858f9627-a852-4ab2-b369-8685764a2c4b",
+        "scope": "project",
+        "report": "C:\\Users\\Korisnik\\Downloads\\chairo-promo-20261104T123530Z-1-001\\chairo-promo\\dijaspora-crtano\\.hyperframes\\artifacts\\checks\\858f9627-a852-4ab2-b369-8685764a2c4b.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796845253520,
+        "contentHash": "2e0c5b5178d033f5132f5631af0910b0a444efe4c6785df76a24305960f4f684",
+        "revision": null,
+        "inputFingerprint": "6d86ef6ac22972f7034fc2f46004e07e7dfc8479a8a45a98db74306194c7ac0a",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "59f8242f-508a-4269-abd1-d14b61faf1ca",
+        "scope": "project",
+        "report": "C:\\Users\\Korisnik\\Downloads\\chairo-promo-20261104T123530Z-1-001\\chairo-promo\\dijaspora-crtano\\.hyperframes\\artifacts\\checks\\59f8242f-508a-4269-abd1-d14b61faf1ca.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796882536672,
+        "contentHash": "b2548d909c0655129ed38c9689148987e981c955bb4784f40d32e453b2b995f7",
+        "revision": null,
+        "inputFingerprint": "fe8ce50b786bf84a940900243bae74fed48df1ecd48beda7fa209086afd57f29",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "id": "45dd3398-cf0c-4a33-ac0e-ee7b838774da",
+        "scope": "project",
+        "report": "C:\\Users\\Korisnik\\Downloads\\chairo-promo-20261104T123530Z-1-001\\chairo-promo\\dijaspora-crtano\\.hyperframes\\artifacts\\checks\\45dd3398-cf0c-4a33-ac0e-ee7b838774da.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796882718852,
+        "contentHash": "24d19bfa95a2f2e00bcd70422ed83600b67f5ca185814501c9e775164835450f",
+        "revision": null,
+        "inputFingerprint": "0ec9ad4c832dd6931a378e7dcbcfeef38b31be0349c6b8e522baa2e60da3a688",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "id": "173bf056-1a8f-45d3-937c-d42f90e473e6",
+        "scope": "project",
+        "report": "C:\\Users\\Korisnik\\Downloads\\chairo-promo-20261104T123530Z-1-001\\chairo-promo\\dijaspora-crtano\\.hyperframes\\artifacts\\checks\\173bf056-1a8f-45d3-937c-d42f90e473e6.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796884280849,
+        "contentHash": "3b1b4ad4e26f3099d1121b2cf7cd0d8a0b90666f3e8ee06c2f78834d50ae9b2f",
+        "revision": null,
+        "inputFingerprint": "9b90d7f3c6ed8df528ea0974dc1a137fa08b8d330e5521d2321cb6f2fb86367a",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "74227203-adb1-4a63-b70c-c052f20e7fc6",
+      "completedAt": 1796886640041,
+      "output": "C:\\Users\\Korisnik\\Downloads\\chairo-promo-20261104T123530Z-1-001\\chairo-promo\\dijaspora-crtano\\renders\\v6.mp4",
+      "status": "completed",
+      "revision": "d0938e15-337c-483f-92f9-75443d5f28f6"
+    },
+    "retainedRevisions": [
+      "d0938e15-337c-483f-92f9-75443d5f28f6",
+      "a4db5727-73ea-4f2d-8b28-50dfe5e075cc"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

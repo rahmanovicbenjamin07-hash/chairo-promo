@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Dijaspora crtano</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #DCE5EC; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #DCE5EC;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+
+      /* ---- the multiplane (lib/plane.js): a scene = layers at their own depth ---- */
+      .scn { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .scr0 { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .ly { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .pp { position: absolute; }
+      .pp > svg { display: block; overflow: visible; }
+      .person { position: absolute; left: 0; top: 0; }
+      .person svg { display: block; overflow: visible; }
+      .snowL { position: absolute; left: -1620px; top: -2880px; width: 4320px; height: 7680px; background-size: 1080px 1080px; background-repeat: repeat; }
+      .sky { position: absolute; left: -3000px; top: -3000px; width: 7080px; height: 7000px; }
+      .gnd { position: absolute; }
+      /* the door's OTVORENO / ZATVORENO card */
+      .dsg { position: absolute; inset: 0; border-radius: 10px; background: #FBF8F0; display: flex; align-items: center; justify-content: center;
+        font-weight: 800; letter-spacing: -0.5px; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14); backface-visibility: hidden; }
+      .print { position: absolute; background: #FBF9F4; border-radius: 10px; box-shadow: 0 18px 40px rgba(20, 30, 40, 0.28); }
+      .print .ph { position: absolute; overflow: hidden; background: #2b2b2b; }
+      .print .dt { position: absolute; right: 26px; bottom: 26px; font-family: "Plus Jakarta Sans"; font-weight: 700; font-size: 34px; color: #C8423B; letter-spacing: 1px; }
+      .tagp { position: absolute; left: 50%; top: 270px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 18px 34px 20px;
+        border-radius: 999px; background: #FBF8F0; color: #141414; font-weight: 800; font-size: 44px; letter-spacing: -1px; white-space: nowrap;
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.14); z-index: 60; opacity: 0; }
+      .tagp i { width: 22px; height: 22px; border-radius: 50%; background: #C8423B; }
+      #flash { position: absolute; inset: 0; background: #FFFDF7; z-index: 90; opacity: 0; pointer-events: none; }
+
+      /* the phone (lib/iphone.js), centred at x 540 */
+      #phoneHost { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 55; pointer-events: none; }
+      .scrn { position: absolute; inset: 0; overflow: hidden; }
+      /* the family group chat (a plain messenger, light) */
+      .gc { position: absolute; inset: 0; background: #F1EDE6; font-family: "Inter", system-ui, sans-serif; color: #141414; }
+      .gc .hd { position: absolute; left: 0; right: 0; top: 0; height: 128px; padding-top: 58px; background: #FBF9F4; display: flex; align-items: center; gap: 12px; padding-left: 14px; border-bottom: 1px solid #E4DED3; }
+      .gc .hd .bk { font-size: 38px; line-height: 1; color: #2E7D57; margin-top: -6px; }
+      .gc .hd .av { width: 46px; height: 46px; border-radius: 50%; background: #C8423B; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+      .gc .hd b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+      .gc .hd span { display: block; font-size: 13px; color: #7a746a; font-weight: 500; margin-top: 2px; }
+      .gc .list { position: absolute; left: 0; right: 0; top: 128px; bottom: 90px; overflow: hidden; }
+      .gc .m { position: absolute; left: 12px; max-width: 300px; padding: 9px 13px 8px; border-radius: 18px 18px 18px 6px; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+      .gc .m .fr { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+      .gc .m .tx { font-size: 17px; font-weight: 500; line-height: 1.25; white-space: nowrap; }
+      .gc .m .tm { font-size: 11px; color: #9a948a; text-align: right; margin-top: 2px; }
+      .gc .pic { position: absolute; left: 12px; width: 236px; padding: 6px; border-radius: 18px 18px 18px 6px; background: #fff; }
+      .gc .pic .fr { font-size: 13px; font-weight: 700; color: #C8423B; margin: 2px 4px 5px; }
+      .gc .pic .im { width: 224px; height: 280px; border-radius: 12px; overflow: hidden; position: relative; background: #ddd; }
+      .gc .typ { position: absolute; left: 12px; right: 12px; bottom: 30px; height: 46px; border-radius: 23px; background: #fff; display: flex; align-items: center; padding-left: 18px; font-size: 16px; color: #9a948a; }
+      /* the barber's profile (light, a generic social profile) */
+      .pf { position: absolute; inset: 0; background: #fff; font-family: "Inter", system-ui, sans-serif; color: #141414; }
+      .pf .hd { position: absolute; left: 0; right: 0; top: 58px; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 700; font-size: 19px; }
+      .pf .row1 { position: absolute; left: 16px; right: 16px; top: 118px; display: flex; align-items: center; gap: 22px; }
+      .pf .av { width: 92px; height: 92px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #C8423B; flex-shrink: 0; }
+      .pf .st { flex: 1; display: flex; justify-content: space-around; text-align: center; }
+      .pf .st b { display: block; font-size: 18px; font-weight: 700; } .pf .st span { font-size: 13px; color: #555; }
+      .pf .nm { position: absolute; left: 16px; top: 228px; font-weight: 700; font-size: 15px; }
+      .pf .bio { position: absolute; left: 16px; top: 250px; font-size: 14px; color: #333; }
+      .pf .lnk { position: absolute; left: 12px; top: 272px; display: flex; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 8px; font-size: 15px; font-weight: 700; color: #1F5FA8; overflow: hidden; }
+      .pf .bt { position: absolute; top: 312px; height: 34px; border-radius: 9px; background: #EFEFEF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; }
+      .pf .grid { position: absolute; left: 0; right: 0; top: 362px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+      .pf .grid i { display: block; height: 128px; }
+      .stripe { position: absolute; top: -10px; bottom: -10px; left: 0; width: 60px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-18deg); opacity: 0; }
+      .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      .touch.dk { background: rgba(20, 20, 20, 0.22); box-shadow: 0 0 0 1.5px rgba(20, 20, 20, 0.45); }
+
+      /* the end: the Chairo mark over the night street */
+      #endT { position: absolute; inset: 0; z-index: 80; opacity: 0; background: radial-gradient(ellipse 75% 45% at 50% 52%, rgba(16, 22, 40, 0.78), rgba(16, 22, 40, 0.84)); }
+      #end { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 82; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; }
+      #end .ic { width: 220px; height: 220px; border-radius: 56px; background: #141414; display: flex; align-items: center; justify-content: center; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); }
+      #end .of1 { margin-top: 50px; font-weight: 800; font-size: 62px; text-shadow: 0 3px 0 rgba(0,0,0,.35); letter-spacing: -1px; color: #F3ECDD; }
+      #end .of1 b { color: #E8B84A; }
+      #end .of2 { margin-top: 26px; font-weight: 700; font-size: 50px; text-shadow: 0 3px 0 rgba(0,0,0,.35); line-height: 1.25; text-align: center; color: #F3ECDD; }
+      #end .of2 b { display: inline-block; padding: 2px 18px 6px; border-radius: 14px; background: #E8B84A; color: #141414; font-weight: 800; }
+      #end .nm { margin-top: 30px; font-weight: 800; font-size: 128px; letter-spacing: -4px; line-height: 1; color: #F3ECDD; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.59" data-width="1080" data-height="1920">
+      <div id="stage"></div>
+      <div id="phoneHost"></div>
+      <div class="tagp" id="tag"><i></i><span id="tagTx"></span></div>
+      <div id="endT"></div>
+      <div id="end" data-layout-allow-safe-zone><div class="ic" id="endIc"></div><div class="nm">Chairo</div><div class="of1">Još samo <b>25</b> slobodnih mjesta</div><div class="of2">Napiši <b>FRIZER</b> u komentar<br>i dobij ga besplatno</div></div>
+      <div id="flash"></div>
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="38.59" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+    <script src="lib/cta.js"></script>
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/screens.js"></script>
+    <script src="lib/world.js"></script>
+    <script src="lib/plane.js"></script>
+    <script src="lib/sets.js"></script>
+    <script src="lib/film.js"></script>
+  </body>
+</html>
