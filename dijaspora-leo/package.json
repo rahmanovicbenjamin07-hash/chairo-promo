@@ -1,0 +1,13 @@
+{
+  "name": "chairo-dijaspora",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs && node tools/mouth.mjs",
+    "dev": "npx --yes hyperframes@0.9.94 preview",
+    "check": "npx --yes hyperframes@0.9.94 check",
+    "render": "npx --yes hyperframes@0.9.94 render",
+    "final": "node tools/final.mjs",
+    "publish": "npx --yes hyperframes@0.9.94 publish"
+  }
+}
