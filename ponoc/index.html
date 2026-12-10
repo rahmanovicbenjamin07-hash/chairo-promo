@@ -26,6 +26,7 @@
       #bcam { position: absolute; inset: 0; transform-origin: 540px 1000px; z-index: 1; }
       #bcam > svg, #bcam > .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
       .ov { pointer-events: none; opacity: 0; }
+      #ovNight, #ovLamp { width: 1400px !important; }   /* round 5: past the right edge with the drawing (the ring drift) */
       #ovNight { background: #7088C6; mix-blend-mode: multiply; }
       #ovPhone { background: radial-gradient(70% 22% at 92% 54%, rgba(190, 215, 255, 0.75) 0%, rgba(190, 215, 255, 0.35) 50%, rgba(190, 215, 255, 0) 100%); mix-blend-mode: screen; }
       #ovLamp { background: #FFE2B8; mix-blend-mode: multiply; }
@@ -71,6 +72,10 @@
         background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
       .rpl { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); opacity: 0; }
 
+      /* round 12: the transition veil (lib/film.js dip()): a short eased dissolve through the scene's background colour.
+         Over every scene layer (kshot 10, mrig 20), under the rewind clock (30), the hook (50), the subtitles (52) and the CTA (75) */
+      #xf { position: absolute; inset: 0; z-index: 28; background: #0b0b0b; opacity: 0; pointer-events: none; }
+
       /* ---- the rewind clock (2nd pattern break): 00:12 rolls back to 23:59 ---- */
       #rw { position: absolute; left: 0; right: 0; top: 760px; z-index: 30; display: flex; justify-content: center; opacity: 0; }
       #rw .bx { position: relative; padding: 18px 48px 22px; border-radius: 44px; background: rgba(20, 20, 20, 0.92); color: #F2EFE6;
@@ -91,7 +96,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="37.22" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.554" data-width="1080" data-height="1920">
       <div id="bcam">
         <svg id="bed-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
         <div class="ov" id="ovNight"></div>
@@ -103,8 +108,10 @@
 
       <div id="mroom"><div id="mroom-in"><svg id="m-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><svg id="m-pov" width="1080" height="1920" viewBox="0 0 1080 1920" style="visibility:hidden"></svg></div><div id="mdim"></div><div id="seam"></div></div>
 
-      <div id="kshot"><svg id="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><svg id="k-am" width="1080" height="1920" viewBox="0 0 1080 1920" style="visibility:hidden;filter:blur(14px);transform:scale(1.06);transform-origin:540px 960px"></svg><div class="ov" id="kNight" style="background:#4A5F94;mix-blend-mode:multiply"></div><div id="kHost"></div></div>
+      <div id="kshot"><svg id="k-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><svg id="k-am" width="1080" height="1920" viewBox="0 0 1080 1920" style="visibility:hidden"></svg><div class="ov" id="kNight" style="background:#4A5F94;mix-blend-mode:multiply"></div><div id="kHost"></div></div>
       <div id="mrig"><svg id="mhb" width="1" height="1"></svg><div class="host" id="mHost"></div><svg id="mhf" width="1" height="1"></svg></div>
+
+      <div id="xf"></div>
 
       <div id="rw"><div class="bx"><div class="ic" id="rw-ic"></div><span class="stk" id="rw-stk"></span></div></div>
 
@@ -112,7 +119,7 @@
       <div id="caps"></div>
 
       <!-- BEGIN:timeline -->
-      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="37.22" data-track-index="2" data-volume="1"></audio>
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="36.554" data-track-index="2" data-volume="1"></audio>
       <!-- END:timeline -->
     </div>
 
@@ -123,7 +130,6 @@
     <script src="lib/notif.js"></script>
     <script src="lib/screens.js"></script>
     <script src="lib/people.js"></script>
-    <script src="lib/hand.js"></script>
     <script src="lib/dz.js"></script>
     <script src="lib/film.js"></script>
   </body>

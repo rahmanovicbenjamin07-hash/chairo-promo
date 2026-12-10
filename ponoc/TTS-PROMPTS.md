@@ -10,7 +10,7 @@ Each line separately, 3–4 takes, keep the best. Save as `ponoc/snimak/tts/<fil
 and every line end for a chopped word (memory.md, 2026-12-08).
 
 Tips: write `frizer` in lowercase; `...` = a short pause; tags in English, text in Bosnian. The hook (v01, v02) has no slow start.
-The CTA lines are already Katie's shared takes (`assets/vo/cta/`): don't make them again.
+Round 5: the CTA is the narrator's own voice (below), not the shared `assets/vo/cta/` take. Round 6: two lines, ctaQ + ctaC (they replace cta1); v11 is split into v11a + v11b (no long pause between the sentences). Round 12 (owner): v11b "Tvoj telefon šuti." is removed from the film (snimak/tts/v11b.mp3 is unused).
 
 ## Narrator: Katie (as poziv), warm, a friend telling a story
 
@@ -20,9 +20,11 @@ The CTA lines are already Katie's shared takes (`assets/vo/cta/`): don't make th
 | v02a.mp3 | `[hushed] Ponoć je, ti i žena...` |
 | v02b.mp3 | `[frustrated] [disappointed] [angry] A opet telefon!` (said strongly; round 3, the owner's wording "a opet". The edge stand-in can only go lower, faster and louder: the real emotion comes with this take) |
 | v08.mp3 | `[knowing] [playful] A mogao je zakazati sam.` |
-| v09.mp3 | `[warm] U ponoć, za deset sekundi. [softly] A ti spavaš.` |
+| v09.mp3 | `[warm] U ponoć, za deset sekundi, dok ti spavaš.` (round 7: ONE flowing sentence, commas only, no stop in the middle; the build closes any pause inside it to 0.12 s with `maxPause`) |
 | v10.mp3 | `[cheerful] Ujutru samo vidiš: novi termin.` |
-| v11.mp3 | `[confident] [warm] Klijenti zakazuju sami. [satisfied] Tvoj telefon šuti.` |
+| v11a.mp3 | `[confident] [warm] Klijenti zakazuju sami.` (round 6: v11 split. Round 12: v11b is cut, so ctaQ follows this line ≈0.4 s later) |
+| ctaQ.mp3 | `[playful] [curious] Hoćeš i ti da spavaš sa ženom?` (a real question, the pitch rising on "ženom"; round 6, the owner's wording. The edge stand-in falls at the end. Round 7: it opens the outro, ≈0.4 s after the previous line; round 12: that is v11a "Klijenti zakazuju sami.") |
+| ctaC.mp3 | `[warm] Napiši frizer u komentar... i dobij aplikaciju besplatno!` (warm, not shouted; ≈0.15 s after ctaQ) |
 
 Optional: v01 + v02a + v02b as ONE take (no gaps between them, round 3) (`[energetic] [playful] Zamisli da si frizer. [hushed] Ponoć je, ti i žena... [frustrated] A opet telefon!`) split with `to` + `join`
 (README §4 C), like poziv v9.

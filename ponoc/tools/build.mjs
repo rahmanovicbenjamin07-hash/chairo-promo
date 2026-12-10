@@ -70,6 +70,38 @@ for (const line of Z.voice.provider === "recording" ? [] : Z.vo) {
   } else throw new Error(`unknown voice provider "${V.provider}"`);
 }
 
+/* ponoc round 7: line.maxPause (s) closes every silence INSIDE a TTS take that is longer than maxPause (edge puts ≈0.3–0.8 s
+   at a comma/full stop). Silence = 5 ms frames under −40 dBFS RMS between the first and last speech frame; a long run keeps
+   maxPause/2 on each side (the word tails stay whole) and the middle is cut out. The letter times shift with the audio, so
+   cues and subtitles follow. The cached mp3/json stay as spoken (the cut is done here, every build). */
+function closePauses(line, audio, st, en, maxPause) {
+  const F = Math.round(SR * 0.005), nf = Math.floor(audio.n / F), thr = 10 ** (-40 / 20);
+  const quiet = new Uint8Array(nf);
+  for (let f = 0; f < nf; f++) {
+    let s = 0; for (let i = f * F; i < (f + 1) * F; i++) s += (audio.L[i] * audio.L[i] + audio.R[i] * audio.R[i]) / 2;
+    quiet[f] = Math.sqrt(s / F) < thr ? 1 : 0;
+  }
+  let f0 = 0; while (f0 < nf && quiet[f0]) f0++;
+  let f1 = nf - 1; while (f1 > f0 && quiet[f1]) f1--;
+  const cuts = [];   // [from, to) in samples, removed
+  const keep = Math.round((maxPause / 2) * SR);
+  for (let f = f0; f <= f1; f++) {
+    if (!quiet[f]) continue;
+    let g = f; while (g <= f1 && quiet[g]) g++;
+    const a = f * F, b = g * F;
+    if (b - a > maxPause * SR) cuts.push([a + keep, b - keep]);
+    f = g;
+  }
+  if (!cuts.length) return { audio, st, en };
+  const removed = cuts.reduce((s, [a, b]) => s + (b - a), 0), n = audio.n - removed;
+  const L = new Float32Array(n), R = new Float32Array(n);
+  let o = 0, p = 0;
+  for (const [a, b] of [...cuts, [audio.n, audio.n]]) { L.set(audio.L.subarray(p, a), o); R.set(audio.R.subarray(p, a), o); o += a - p; p = b; }
+  const map = (x) => { let s = x * SR, d = 0; for (const [a, b] of cuts) { if (s >= b) d += b - a; else if (s > a) d += s - a; } return (s - d) / SR; };
+  process.stdout.write(`${line.id}: closed ${cuts.length} pause(s) to ${maxPause} s (${cuts.map(([a, b]) => `${(a / SR).toFixed(2)}+${((b - a) / SR).toFixed(2)}`).join(", ")} s cut)\n`);
+  return { audio: { L, R, n, dur: n / SR }, st: st.map(map), en: en.map(map) };
+}
+
 // decode any audio file to Float32 stereo @ 48 kHz
 function decode(file, af) {
   const raw = execFileSync("ffmpeg", ["-v", "error", "-i", file, ...(af ? ["-af", af] : []), "-f", "f32le", "-ac", "2", "-ar", String(SR), "-"], { maxBuffer: 1 << 30 });
@@ -148,13 +180,19 @@ function fileLine(line, tempoDefault) {
     if (!existsSync(P(file))) throw new Error(`${line.id}: missing ${file}`);
     if (!existsSync(P(wfile))) throw new Error(`${line.id}: missing ${wfile} (node tools/transcribe.mjs ${file})`);
     const tempo = line.tempo ?? tempoDefault ?? 1;
-    const audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
+    let audio = decode(P(file), tempo !== 1 ? `atempo=${tempo}` : null);
+    const [x0] = alignTake([line], wfile, file);
+    let x = { ...x0, s0: x0.s0 / tempo, e1: x0.e1 / tempo, times: x0.times.map((v) => v / tempo) };
+    // round 9: line.maxPause works on recorded takes too (v09: the owner's take has two ≈0.2 s comma pauses). Not with join/to/from.
+    if (line.maxPause != null) {
+      if (line.join || line.to != null || line.from != null) throw new Error(`${line.id}: maxPause can't be combined with join / to / from`);
+      const r = closePauses(line, audio, [x.s0, x.e1, ...x.times], [x.s0, x.e1, ...x.times], line.maxPause);
+      audio = r.audio; x = { ...x, s0: r.st[0], e1: r.st[1], times: r.st.slice(2) };
+    }
     const thr = fileThr, loud = (i) => Math.abs(audio.L[i]) > thr || Math.abs(audio.R[i]) > thr;
     // line.from / line.to (seconds in the file, before tempo): skip a breath the take opens or ends with
     let i0 = Math.round(((line.from ?? 0) / tempo) * SR); while (i0 < audio.n && !loud(i0)) i0++;
     let i1 = Math.min(audio.n, Math.round(((line.to ?? Infinity) / tempo) * SR)) - 1; while (i1 > i0 && !loud(i1)) i1--;
-    const [x0] = alignTake([line], wfile, file);
-    const x = { ...x0, s0: x0.s0 / tempo, e1: x0.e1 / tempo, times: x0.times.map((v) => v / tempo) };
     const head = line.head ?? 0.015, tail = line.tail ?? 0.06;
     const pj = line.join ? lines[prevLine?.id] : null;
     if (line.join && (!pj || pj.file !== file)) throw new Error(`${line.id}: join needs the previous line on the same file`);
@@ -164,7 +202,7 @@ function fileLine(line, tempoDefault) {
     t = start + (trim1 - trim0);
     if (pj) pj.fadeOut = 0;
     lines[line.id] = { id: line.id, start: r3(start), end: r3(t), endExact: t, file, text: x.text, times: x.times.map((v) => r3(start + Math.max(0, v - trim0))),
-      trim0, trim1, audio, fadeIn: pj ? 0 : Math.max(0.003, Math.min(0.008, head)), fadeOut: 0.05, joinOf: pj ? pj.id : null };
+      trim0, trim1, audio, gain: line.gain, fadeIn: pj ? 0 : Math.max(0.003, Math.min(0.008, head)), fadeOut: 0.05, joinOf: pj ? pj.id : null };
     prevLine = line;
     process.stdout.write(`${line.id.padEnd(5)} ${(line.who || "").padEnd(6)} file ${trim0.toFixed(3)}–${trim1.toFixed(3)} (speech ${(i0 / SR).toFixed(3)}–${((i1 + 1) / SR).toFixed(3)}, words ${x.s0.toFixed(2)}–${x.e1.toFixed(2)}) → film ${start.toFixed(2)}–${t.toFixed(2)}${tempo !== 1 ? ` ×${tempo}` : ""}  ${x.text}\n`);
 }
@@ -240,8 +278,9 @@ if (Z.voice.provider === "recording" && Z.voice.lines) {
   const meta = JSON.parse(readFileSync(P("assets/vo", `${line.id}.json`), "utf8"));
   const al = meta.alignment, chars = al.characters;
   const tempo = voiceOf(line).tempo || 1;
-  const audio = decode(P("assets/vo", `${line.id}.mp3`), tempo !== 1 ? `atempo=${tempo}` : null);
-  const st = al.character_start_times_seconds.map((x) => x / tempo), en = al.character_end_times_seconds.map((x) => x / tempo);
+  let audio = decode(P("assets/vo", `${line.id}.mp3`), tempo !== 1 ? `atempo=${tempo}` : null);
+  let st = al.character_start_times_seconds.map((x) => x / tempo), en = al.character_end_times_seconds.map((x) => x / tempo);
+  if (line.maxPause != null) ({ audio, st, en } = closePauses(line, audio, st, en, line.maxPause));
   const first = chars.findIndex((c) => c.trim() !== "");
   let last = chars.length - 1; while (last > 0 && chars[last].trim() === "") last--;
   // round 3: trim to the voice itself (first/last sample over −50 dBFS, as fileLine does), not edge's word boundaries, which sat
@@ -291,7 +330,9 @@ Z.vo.forEach((line, li) => {
   parts.forEach((_, k) => {
     const a = k ? starts[k] - 0.06 : Math.max(ln.start - 0.12, 0);
     const b = k + 1 < parts.length ? starts[k + 1] - 0.08 : Math.min(ln.end + 0.45, next - 0.1);
-    caps.push([r3(a), r3(b), shown[k] ?? parts[k]]);
+    const txt = shown[k] ?? parts[k];
+    if (txt === "") return;   // round 5: an empty cap part = no subtitle for that part (cta1: the CTA text is on screen)
+    caps.push([r3(a), r3(b), txt]);
   });
 });
 const timing = {
@@ -494,9 +535,31 @@ function reverb(inp, out, tweak) {
 }
 if (M.synth) { reverb(rvL, muL, 0); reverb(rvR, muR, 23); }
 if (M.synth && Number.isFinite(cues.rewind)) {
-  // round 2: the music stops dead for the rewind (the DJ rewind SFX is the sound, config.sfx "rewind"), then the groove picks up again
+  /* round 4 (owner: the DJ sample "feels out of place"): the bed ITSELF spins back, the way a DJ drags a record backwards.
+     The last REW_SRC s of the bed before cues.rewind are read backwards with a varispeed (speed and pitch move together,
+     like vinyl): fast at first (×R0), slowing to ×R1 at the end, so it covers REW_SRC s of music in REW_OUT s. Then a short
+     silence, and the groove comes back on the 23:59 scene (cues.mroom = rewind + rewindD). Done before the voice duck (no
+     voice runs under the rewind), so it sits at the bed's own level; REW_GAIN trims it. The old sample (assets/sfx/dj-rewind.wav)
+     is kept, unused. The rate curve is r(u) = R1 + (R0 − R1)·(1 − u)^1.3 (u = 0…1 over the output), scaled so ∫r = REW_SRC. */
+  const REW_SRC = 1.2, REW_GAP = 0.14, REW_GAIN = 0.95;
   const i0 = idx(cues.rewind), n = idx(cues.rewindD || 0.8), fe = idx(0.03);
-  for (let k = 0; k < n && i0 + k < N; k++) { const g = Math.max(0, 1 - Math.min(k / fe, (n - k) / fe)); muL[i0 + k] *= g; muR[i0 + k] *= g; }
+  const nOut = n - idx(REW_GAP), src = idx(REW_SRC);
+  const srcL = muL.slice(i0 - src, i0), srcR = muR.slice(i0 - src, i0);
+  // the music stops under the whole rewind window (its own short fades), then the groove fades back in over 30 ms
+  for (let k = 0; k < n + fe && i0 + k < N; k++) { const g = k < n ? 0 : (k - n) / fe; muL[i0 + k] *= g; muR[i0 + k] *= g; }
+  const shape = (u) => (1 - u) ** 1.3;
+  let area = 0; for (let k = 0; k < nOut; k++) area += shape(k / nOut);
+  const R1 = 0.5, R0 = (src - R1 * nOut) / area + R1;   // R0 chosen so the read head travels exactly REW_SRC s
+  let p = src - 1;   // the read head starts at the last sample before the cut and moves backwards
+  for (let k = 0; k < nOut; k++) {
+    const u = k / nOut, r = R1 + (R0 - R1) * shape(u);
+    const j = Math.floor(p), f = p - j, a = Math.max(0, j), b = Math.min(src - 1, j + 1);
+    const env = Math.min(1, k / idx(0.012)) * Math.min(1, (nOut - k) / idx(0.09));   // a click-free grab, and a soft stop as it slows
+    muL[i0 + k] += (srcL[a] * (1 - f) + srcL[b] * f) * env * REW_GAIN;
+    muR[i0 + k] += (srcR[a] * (1 - f) + srcR[b] * f) * env * REW_GAIN;
+    p -= r; if (p < 1) break;
+  }
+  console.log(`rewind: the bed spun back ${REW_SRC} s in ${(nOut / SR).toFixed(2)} s (×${R0.toFixed(2)} → ×${R1}), then ${REW_GAP} s silence`);
 }
 // duck the music under the voice (−11 dB as poziv v2, 120 ms attack, 350 ms release)
 {

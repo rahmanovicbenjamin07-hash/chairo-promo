@@ -26,7 +26,12 @@ window.Z = {
             per line: file (own take instead of {id}), from / to (file seconds: skip a breath), head / tail (seconds
             kept around the speech), tempo, join: true (continue the previous line's take, same file, no gap / fade)
      tempo: 1.08 speeds a TTS voice up after generation without re-speaking it (edge / elevenlabs; c3 too). */
-  voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+8%", tempo: 1.05 }, // tempo: atempo after the TTS (pitch kept), mild (≤ ×1.05)
+  // round 9: the owner's ElevenLabs v3 takes (snimak/tts/, one file per line; v01-02.mp3 = v01+v02a+v02b in ONE take, split below
+  // with to + join). No tempo: every line plays as recorded. Word times: snimak/tts/<id>.json (local Whisper, fixed by hand from the
+  // loudness envelope; the raw Whisper output is <id>.whisper.json). The 1.05× delivery speed is applied to the final file
+  // (node tools/final.mjs --speed 1.05), not here, so the cues stay on the recorded clock.
+  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3" },
+  // edge stand-in (rounds 1–8): voice: { provider: "edge", id: "bs-BA-VesnaNeural", rate: "+8%", tempo: 1.05 } + voices{} below
   /* Stand-ins per speaker (round 2: Bosnian voices only, every line transcribed back; REVIEW.md round 2).
      Final = the owner's recording or ElevenLabs v3 per line (TTS-PROMPTS.md). */
   voices: {
@@ -39,28 +44,39 @@ window.Z = {
   /* ---------- 2. the script (NARACIJA.md is the readable copy; approved 2026-12-09) ---------- */
   vo: [
     // ---- 1. hook: the bedroom at night, both asleep (frame 0 readable moonlit blue) ----
-    { id: "v01", who: "nar", gap: 0, say: "Zamisli da si frizer.", noCap: true },
+    // round 9: ONE take (v01-02.mp3). v01 = file start → the breath after "frizer." (1.46–1.94 s, quiet at 1.90); v02a joins on
+    // sample-exact up to the silence before "A" (4.02 s); v02b = the rest. No gaps, no fades, one level: the take's own pacing.
+    { id: "v01", who: "nar", gap: 0, file: "snimak/tts/v01-02.mp3", head: 0.005, to: 1.90, tail: 0.1, say: "Zamisli da si frizer.", noCap: true },
     // round 3: three lines back to back (no gaps): v01 → v02a → v02b; v02b strong, disappointed, a bit angry ("a opet", the owner's wording)
-    { id: "v02a", who: "nar", gap: 0, say: "Ponoć je, ti i žena…", cap: "Ponoć je, ti i žena…" },
-    { id: "v02b", who: "nar", gap: 0, say: "A opet telefon!", gain: 2.5,
-      voice: { rate: "+22%", pitch: "-14Hz", volume: "+40%" } },     // edge-tts can't act: lower, faster, louder is as angry as it gets (final voice: TTS-PROMPTS.md)
+    { id: "v02a", who: "nar", file: "snimak/tts/v01-02.mp3", join: true, to: 4.03, tail: 0.12, say: "Ponoć je, ti i žena…", cap: "Ponoć je, ti i žena…" },
+    { id: "v02b", who: "nar", file: "snimak/tts/v01-02.mp3", join: true, say: "A opet telefon!" },
+    // round 4: gap 0.5 → 0.3 (the phone close-up is gone: lamp → he grabs the phone → split, no shot between)
     // gap = RE-HOOK: the ring starts on "A opet", the lamp clicks on "telefon!" (full warm light, the wife sits up glaring); Kenan reaches for the phone
-    { id: "v03", who: "kenan", gap: 0.5, say: "Halo…?", cap: "Halo?" },
+    { id: "v03", who: "kenan", gap: 0.3, say: "Halo…?", cap: "Halo?" },
     // round 3: the call flows like a real phone chat, 0.1–0.25 s between lines (gaps are now real silence: build.mjs trims edge lines to the voice)
     { id: "v04a", who: "mirza", gap: 0.1, say: "Brate, jesi budan?" },
     { id: "v04b", who: "mirza", gap: 0.1, say: "Ima li šta sutra za fade?" },
     { id: "v05", who: "zena", gap: 0.12, say: "Reci mu da spavaš." },
-    { id: "v06", who: "kenan", gap: 0.1, say: "Spavam, Mirza.", voice: { pitch: "-3Hz", rate: "-6%" } },
+    { id: "v06", who: "kenan", gap: 0.1, say: "Spavam, Mirza." },
     { id: "v07", who: "mirza", gap: 0.1, say: "Dobro, u koliko onda?" },
     // gap = 2nd pattern break: the tape rewind, 00:12 → 23:59
     { id: "v08", who: "nar", gap: 1.15, say: "A mogao je zakazati sam.", noCap: true },
     // gap = Mirza books: Kenan → Fade → sutra → 17:00 → Zakaži → "Zakazano" (taps, no voice)
-    { id: "v09", who: "nar", gap: 2.2, say: "U ponoć, za deset sekundi. | A ti spavaš." },
+    // round 7: ONE sentence, ONE subtitle, ONE take; maxPause closes edge's comma pauses inside it to 0.12 s (tools/build.mjs)
+    { id: "v09", who: "nar", gap: 2.2, say: "U ponoć, za deset sekundi, dok ti spavaš.", maxPause: 0.12 },
     { id: "v10", who: "nar", gap: 0.6, say: "Ujutru samo vidiš, novi termin.", noCap: true },
-    { id: "v11", who: "nar", gap: 0.2, say: "Klijenti zakazuju sami. | Tvoj telefon šuti." },
-    // ---- the CTA lines are added below from lib/cta.js (ChairoCTA.vo): shared Katie takes in assets/vo/cta/ ----
+    // round 6: v11 split in two (edge left a long sentence pause between them); gap 0.02 + the 0.08/0.02 trim pads ≈ 0.15 s heard silence
+    { id: "v11a", who: "nar", gap: 0.2, to: 1.72, say: "Klijenti zakazuju sami." },
+    // round 12 (owner): v11b "Tvoj telefon šuti." removed completely; ctaQ follows v11a with the approved ≈0.4 s heard pause
+    // ---- the CTA (round 6, owner's wording): two narrator lines back to back (no 0.8 s edge sentence pause any more).
+    //      ctaQ (a question) gets a subtitle over the clear morning shot; ctaC has none (the CTA block carries it). The glass starts on "Napiši".
+    // round 7: ctaQ STARTS the outro: a ≈0.4 s pause after the line before (round 12: v11a), the glass on "Hoćeš", the question is the CTA's
+    //          own top line (lib/cta.js focus `question`), so no subtitle; on "Napiši" it swaps in place for the CTA block
+    { id: "ctaQ", who: "nar", gap: 0.32, say: "Hoćeš i ti da spavaš sa ženom?", noCap: true },
+    { id: "ctaC", who: "nar", gap: 0.08, say: "Napiši frizer u komentar… i dobij aplikaciju besplatno!", noCap: true },
   ],
   maxLength: 40,
+  delivery: { speed: 1.05 },   // round 9 (owner): the delivery file plays at 1.05× (node tools/final.mjs → renders/ponoc-<name>-1.05x.mp4)
   endHold: 0,
   endSeconds: 0,
 
@@ -69,7 +85,16 @@ window.Z = {
             "dm":      "Pošalji nam frizer u DM… i dobij je besplatno!" (DM thread; stand-in voice until assets/vo/cta/cta-dm.mp3 exists)
      ask    true: "Hoćeš li je za svoj salon?" first · closeLines: the two lines under "Chairo" on the brand close
      more:  names / words (the sender stream), lines { l1, l2 }, kicker, chip, bpm (snap the close to the beat), hold */
-  cta: { mode: "comment", ask: true, closeLines: ["Klijenti zakazuju sami.", "Ti spavaš."] },
+  /* round 4 (owner: "blur the background and show our usual CTA"): preko-puta's quick + glass CTA. The last scene (Kenan's
+     Raspored in his hand, the morning bedroom) keeps playing behind the dark glass; chair + "Chairo" typed, then
+     Napiši / FRIZER / u komentar + chip + chairo.app as ONE block, held to the last frame. No brand close.
+     Voice: ONE line, the shared cta-comment take (ask: false drops "Hoćeš li je za svoj salon?"). zIndex 75 > the captions (52). */
+  /* round 5 (owner: "too much branding and big letters, I don't know what to look at"): ONE focal point. No wordmark, no chair,
+     no 3D FRIZER, no chip, no url: "Napiši u komentar" / a comment pill with FRIZER typed into it / "i dobij aplikaciju besplatno",
+     centred, one block (lib/cta.js `focus`). The voice is config vo ctaQ + ctaC since round 6 (ChairoCTA.vo is no longer used). */
+  cta: { mode: "comment", focus: true, glass: true, glassDark: 0.5, glassBlur: 14, ask: false, zIndex: 75,
+    lines: { l1: "Napiši u komentar", l2: "i dobij aplikaciju besplatno" }, placeholder: "Dodaj komentar…",
+    question: "Hoćeš i ti da spavaš sa ženom?" },   // round 7: shown on ctaQ in the l1 slot, swaps for the block on cues.ctaSwap
 
   /* ---------- 3. music ----------
      false                                  voice + sound effects only
@@ -86,14 +111,14 @@ window.Z = {
     c.hookWords = ["Zamisli", "da", "si", "frizer."].map((w, i) => (i ? L.w("v01", w) - 0.04 : 0));
     c.hookOut = L.s("v02a") - 0.08;            // the hook box is gone before "Ponoć je, ti i žena…" (its subtitle takes over)
     // round 3: the ring starts on "A opet": cut to his phone ringing on the nightstand (00:12, "Mirza")
-    c.ring = L.s("v02b") - 0.03;
+    c.ring = L.s("v02b") - 0.03;              // round 4: NO cut; the ring is heard over the bed shot, the nightstand phone glows + buzzes
     c.rings = [c.ring];                       // one double ring; he answers before a second one
     c.stir = c.ring;                           // Kenan frowns in his sleep (seen when we're back on the bed)
     // RE-HOOK: the lamp clicks ON "telefon!" → full warm light, the wife sits up glaring; 3-frame freeze; the music drops in
     c.hit = L.w("v02b", "telefon!") - 0.02;
     c.freeze = 0.1;
-    c.grab = c.hit + 0.3;                      // Kenan's arm goes to the nightstand, the phone to his ear
-    c.ear = c.grab + 0.75;
+    c.grab = c.hit + 0.22;                     // Kenan's arm goes to the nightstand, the phone to his ear (round 4: tighter, no phone shot)
+    c.ear = c.grab + 0.62;
     // 2. the call: split, Mirza on top
     c.split = Math.max(L.s("v03") - 0.2, c.ear - 0.1);
     c.splitDur = 0.6;
@@ -117,20 +142,40 @@ window.Z = {
     c.doneStripe = c.done + 0.55;
     // 4. back in the bedroom (night, both asleep, his phone dark); the wife pulls the blanket over him
     c.bed2 = Math.max(L.s("v09") - 0.2, c.done + 0.75);
-    c.blanket = L.w("v09", "A") - 0.05;
+    // round 7: ONE continuous eased motion over the whole line (no second action on a word): her hand + his blanket edge
+    // move from blanket to blanketEnd (the cut to the morning), lib/film.js
+    c.blanket = Math.max(L.s("v09") - 0.05, c.bed2);   // never before the cut back to the bedroom
     // 5. morning: sun, Kenan stretches, the wife brings coffee; his lock screen: "Novi termin"
-    c.morning = Math.max(L.e("v09") + 0.05, L.s("v10") - 0.3); // never while "A ti spavaš." is still on screen
+    c.morning = Math.max(L.e("v09") + 0.05, L.s("v10") - 0.3); // never while v09 is still on screen
+    c.blanketEnd = c.morning;
+    // round 8: the pull (her hand gripping his blanket edge) runs over the whole line and ends with it; then she lets go
+    // (her fingers come out from under the edge, the hand rests on his blanket) until the cut
+    c.letGo = Math.min(L.e("v09"), c.blanketEnd - 0.25);
     c.stretch = c.morning + 0.05;
     c.coffee = c.stretch + 0.7;               // round 2: stretch first, the coffee as his arms come down, then the phone
     c.lockAM = Math.max(L.w("v10", "novi") - 0.3, c.coffee + 0.75);
     c.ban = Math.max(L.w("v10", "novi") - 0.12, c.lockAM + 0.3);
     c.bell = c.ban + 0.1;
     // 6. Raspored: his phone unlocks onto Thursday, Mirza's 17:00 row with the white stripe
-    c.rasp = Math.max(L.s("v11") - 0.1, c.ban + 0.8);
-    c.rowStripe = L.w("v11", "zakazuju") - 0.05;
-    c.proof = L.w("v11", "Tvoj") - 0.05;      // a chained band over the other rows booked in the app
-    // the CTA + brand close (lib/cta.js)
-    Object.assign(c, window.ChairoCTA.cues(L, window.Z.cta, { start: L.e("v11") + 0.15 }));
+    c.rasp = Math.max(L.s("v11a") - 0.1, c.ban + 0.8);
+    c.rowStripe = L.w("v11a", "zakazuju") - 0.05;
+    // the CTA (lib/cta.js focus): round 6, "Hoćeš i ti da spavaš sa ženom?" plays over the clear morning shot; the glass + the one CTA block
+    // come in on "Napiši"; FRIZER types into the pill with the spoken "frizer"; the film ends 1.2 s after the voice
+    // round 7: the glass + the question (the CTA's top line) on "Hoćeš"; the in-place swap to the CTA block on "Napiši"
+    c.cta = L.w("ctaQ", "Hoćeš") - 0.06;
+    c.ctaSwap = L.w("ctaC", "Napiši") - 0.06;
+    c.card = c.cta;
+    c.ctaType = Math.max(L.w("ctaC", "frizer") - 0.02, c.ctaSwap + 0.3);
+    c.filmEnd = L.e("ctaC") + 1.2;
+    // round 12 (owner: "transitions rough, hard to watch"): calm scene changes. Each one is a short eased dissolve through the
+    // scene's background colour (lib/film.js dip()): the picture swaps at the cue itself, fully covered; xfD = the whole dip.
+    c.xfD = 0.36;
+    c.xfSplit = c.split;            // bed → split: the top half dissolves through dark into Mirza's room
+    c.xfRwIn = c.rewind;            // split → rewind: the top half dissolves back to the bed (the tape shudder eases in)
+    c.xfRwOut = c.mroom;            // rewind → Mirza's room 23:59 (full frame)
+    c.xfBed2 = c.bed2;              // Mirza's room → the bedroom, night
+    c.xfMorning = c.morning;        // night → morning (same bedroom)
+    c.xfLockAM = c.lockAM;          // morning wide → his phone POV (dissolve through the warm wall colour)
     return c;
   },
 
@@ -140,7 +185,7 @@ window.Z = {
   sfx: [
     ["hit", "click-soft.mp3", 0, 0.9, 0.073],      // the lamp click (the music drops in on the same frame)
     ["grab", "flap-short.wav", 0.3, 0.18, 0],       // the phone off the nightstand (soft)
-    ["rewind", "dj-rewind.wav", 0, 0.85, 0],        // DJ vinyl rewind (CC0, richienoodles, freesound.org/people/richienoodles/sounds/178555), the music stops under it
+    // round 4: the DJ sample (assets/sfx/dj-rewind.wav, kept, unused) is gone; the rewind is the bed itself spun back (tools/build.mjs)
     ["tapB", "click-soft.mp3", 0, 0.6, 0.073],
     ["tapS", "click-soft.mp3", 0, 0.6, 0.073],
     ["tapZ", "click-soft.mp3", 0, 0.7, 0.073],
@@ -149,11 +194,9 @@ window.Z = {
     ["ban", "haptic.wav", 0.1, 0.55, 0],           // the push buzzes in his hand
     ["rasp", "click-soft.mp3", 0, 0.45, 0.073],
     ["cta", "whoosh-short.mp3", 0.1, 0.3, 0.162],
-    ["ctaPost", "pop.mp3", 0, 0.35, 0.12],
-    ["endWord", "chime.mp3", 0, 0.42, 0.42],
   ],
   ambience: [["room-night.wav", 0, "hit", 0.5], ["room-night.wav", "bed2", "morning", 0.4]],
-  sfxLists: [["rings", "ring.wav", 0.16, 0], ["ctaKeys", "key-press.mp3", 0.3, 0]],
+  sfxLists: [["rings", "ring.wav", 0.16, 0]],
 
   /* ---------- 6. look + copy ---------- */
   colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", warm: "#AFC4A3" },
@@ -192,6 +235,5 @@ window.Z = {
     },
   },
 };
-// the CTA voice lines go last (lib/cta.js is loaded before this file, in index.html and in tools/build.mjs)
-window.Z.vo.push(...window.ChairoCTA.vo(window.Z.cta));
+// round 6: the CTA voice is vo ctaQ + ctaC (above; round 5 was cta1); ChairoCTA.vo (the shared cta-comment take) is not pushed any more
 window.CHAIRO = { colors: { bg: "#141414", bgDeep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", black: "#000" }, booking: window.Z.booking };

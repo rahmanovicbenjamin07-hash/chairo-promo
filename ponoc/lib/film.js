@@ -23,6 +23,16 @@
   const flip = (target, prop, from, to, t) => tl.fromTo(target, { [prop]: from }, { [prop]: to, duration: 0, ...IR }, t);
   function move(sel, from, to, t, d, ease) { tl.fromTo(sel, from, Object.assign({}, to, { duration: d, ease: ease || "sine.inOut", ...IR }), t); }
   function fadeIn(sel, t, d, y) { tl.fromTo(sel, { opacity: 0, y: y ?? 24 }, { opacity: 1, y: 0, duration: d || 0.45, ease: "power3.out", ...IR }, t); }
+  /* round 12: a calm scene change = a short eased dissolve through a background colour (#xf). The veil rises over the first half,
+     is fully opaque ON the cue (where the picture swaps, so no frame of either scene is ever double-exposed), and clears over the
+     second half. clip: limit it to a part of the frame (the split's top half). */
+  const XF_TOP = "inset(0px 0px 1060px 0px)", XF_ALL = "inset(0px 0px 0px 0px)";
+  function dip(T, color, clip) {
+    const h = c.xfD / 2;
+    tl.set("#xf", { backgroundColor: color || "#0b0b0b", clipPath: clip || XF_ALL }, T - h - 0.002);
+    tl.fromTo("#xf", { opacity: 0 }, { opacity: 1, duration: h - 0.01, ease: "sine.inOut", ...IR }, T - h);
+    tl.fromTo("#xf", { opacity: 1 }, { opacity: 0, duration: h - 0.01, ease: "sine.inOut", ...IR }, T + 0.01);
+  }
   function bake(target, t0, t1, fn, fps) {
     const n = Math.max(1, Math.ceil((t1 - t0) * (fps || 30))), dt = (t1 - t0) / n;
     tl.set(target, fn(t0), t0);
@@ -77,13 +87,52 @@
       <path d="M-50 -56 C-30 -84 10 -96 50 -82" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
       <path d="M-24 -96 C0 -104 30 -100 52 -86" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="6" stroke-linecap="round"/>`,
   });
-  // a hand cupping a phone at an ear (poziv's Senad hand, its geometry relative to the wrist at 0,0); mirror with scale(-1 1)
-  function earHand(skin, phoneCol) {
+  // round 11: the phone at the ear = ne-dodje-b's night-call hand (round 2 there, "fix the hand", approved), ported as is:
+  // drawn along the forearm (wrist at the origin, local x = toward the fingers): the back of the hand, the thumb on its top edge,
+  // the phone's back in the grip behind it, three fingers curled over the lower edge. Here the forearm comes up from below, so the
+  // ne-dodje-b drawing is turned −90° (fingers up; the thumb on the outer side, the curled fingers on the face side) and scaled to
+  // these heads (ne-dodje-b head 1.22 ↔ hand ≈ 0.3 head width). `cuff` = the sleeve colour band at the wrist (null: bare wrist).
+  // `phoneId` lets the phone be hidden while the hand is still reaching (Kenan).
+  function earHand(skin, phoneId, cuff) {
     const [sl, sd] = skin;
-    return `<g transform="rotate(-14 31 -153)"><rect x="4" y="-238" width="54" height="170" rx="14" fill="${phoneCol || "#1B1B1E"}"/><rect x="10" y="-232" width="8" height="158" rx="4" fill="#fff" opacity=".12"/></g>
-      <path d="M-24 -30 C-36 -70 -28 -108 -2 -120 C20 -130 50 -120 56 -96 C64 -68 54 -30 30 -16 C10 -6 -16 -8 -24 -30 Z" fill="${sd}"/>
-      ${[[0, 0], [1, 22], [2, 42]].map(([i, dy]) => `<path d="M${38 - i * 3} ${-108 + dy} C${58 - i * 2} ${-106 + dy} ${60 - i * 2} ${-90 + dy} ${42 - i * 3} ${-86 + dy}" stroke="${sl}" stroke-width="20" fill="none" stroke-linecap="round"/>`).join("")}
-      <path d="M-10 -108 C-8 -128 8 -140 24 -136" stroke="${sl}" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+    return `<g transform="rotate(-90) scale(1.62)">
+        <g ${phoneId ? `id="${phoneId}"` : ""}><rect x="9" y="-24.5" width="92" height="40" rx="9" fill="#1B1B1D"/><rect x="9" y="-24.5" width="92" height="40" rx="9" fill="none" stroke="#55555B" stroke-width="3"/>
+          <rect x="80" y="-19" width="15" height="15" rx="5" fill="#2E2E33"/><circle cx="85" cy="-14" r="3" fill="#0B0B0D"/></g>
+        ${cuff ? `<path d="M-2 -14 L-2 14" stroke="${cuff}" stroke-width="10" stroke-linecap="round"/>` : ""}
+        <rect x="-4" y="-21" width="58" height="42" rx="19" fill="${sl}"/><rect x="-4" y="-21" width="58" height="42" rx="19" fill="none" stroke="${sd}" stroke-width="2.5" opacity=".6"/>
+        <path d="M40 -15 C46 -5 46 5 40 15" stroke="${sd}" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/>
+        <ellipse cx="30" cy="-20" rx="16" ry="8.5" fill="${sl}" stroke="${sd}" stroke-width="2.5" stroke-opacity=".6"/>
+        ${[14, 29, 44].map((x) => `<rect x="${x}" y="1" width="14" height="21" rx="7" fill="${sl}" stroke="${sd}" stroke-width="2.2" stroke-opacity=".7"/>`).join("")}</g>`;
+  }
+  /* round 11: the phone HELD in a hand, ne-dodje-b's rig ported as is (poziv v11 geometry; rig units = phone points: screen ±195 × ±422,
+     rim ±206 × ±433, origin = the phone centre). A LEFT hand: sleeve + forearm from the bottom left → wrist under the phone's
+     lower-left → palm behind the phone; front layer: the thumb up the LEFT edge, four fingertips curled over the RIGHT edge.
+     mirror = a RIGHT hand. sleeve null = a bare forearm (t-shirt): the same forearm band in skin, no cuff. */
+  function rigHand(back, front, id, skin, sleeve, mirror) {
+    const [sl, sd] = skin, M = (x) => mirror ? `<g transform="scale(-1 1)">${x}</g>` : x;
+    const W = { x: -110, y: 510 }, D = { x: -0.62, y: 0.785 }, N = { x: 0.785, y: 0.62 };
+    const pt = (k, n = 0) => `${(W.x + D.x * k + N.x * n).toFixed(1)} ${(W.y + D.y * k + N.y * n).toFixed(1)}`;
+    const arm = sleeve
+      ? `<path d="M${pt(80, -122)} L${pt(1500, -122)} L${pt(1500, 122)} L${pt(80, 122)} Z" fill="${sleeve[0]}"/>
+      <path d="M${pt(100, 98)} L${pt(1500, 98)}" stroke="#000" stroke-opacity=".12" stroke-width="22" fill="none"/>
+      <path d="M${pt(80, -122)} L${pt(80, 122)}" stroke="${sleeve[1]}" stroke-width="12" fill="none" stroke-linecap="round"/>`
+      : `<path d="M${pt(40, -86)} L${pt(1500, -110)} L${pt(1500, 110)} L${pt(40, 86)} Z" fill="url(#${back}-sk)"/>
+      <path d="M${pt(120, 70)} L${pt(1500, 84)}" stroke="#000" stroke-opacity=".08" stroke-width="22" fill="none"/>`;
+    $(`#${back}`).innerHTML = `<defs><linearGradient id="${back}-sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sl}"/><stop offset="1" stop-color="${sd}"/></linearGradient>
+        <clipPath id="${back}-palm"><path id="${back}-palm-p" d="M-196 540 C-232 512 -264 474 -272 424 C-278 380 -268 350 -244 330 C-200 270 -120 160 -20 96 C60 52 140 40 206 60 L214 360 C186 402 120 470 60 530 C20 568 -20 590 -60 598 C-120 606 -168 576 -196 540 Z"/></clipPath></defs>` + M(`
+      <path d="M${pt(-30)} L${pt(90)}" stroke="${sd}" stroke-width="170" fill="none" stroke-linecap="round"/>
+      ${arm}
+      <use href="#${back}-palm-p" fill="url(#${back}-sk)"/>
+      <g clip-path="url(#${back}-palm)"><path d="M-300 446 L260 446" stroke="#000" stroke-opacity=".16" stroke-width="34"/></g>`);
+    const F = [[118, 68, 60], [190, 68, 58], [258, 62, 54], [320, 52, 46]];
+    $(`#${front}`).innerHTML = `<defs><linearGradient id="${front}-sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${sl}"/><stop offset=".7" stop-color="${sl}"/><stop offset="1" stop-color="${sd}"/></linearGradient></defs>` + M(`
+      <path d="M-254 506 C-258 470 -256 432 -246 404" stroke="${sl}" stroke-width="70" fill="none" stroke-linecap="round"/>
+      <path d="M-246 404 C-238 370 -226 344 -212 322" stroke="${sl}" stroke-width="54" fill="none" stroke-linecap="round"/>
+      <path d="M-284 496 C-290 456 -286 420 -276 394" stroke="#000" stroke-opacity=".1" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M-270 404 C-256 396 -240 396 -226 404" stroke="#000" stroke-opacity=".14" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M-222 312 C-214 304 -204 306 -199 316" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="200" y="${F[0][0] - 20}" width="40" height="${F[3][0] - F[0][0] + 40}" rx="20" fill="${sd}"/>
+      ${F.map(([y, hh, w], i) => `<rect x="${182 + i * 1.5}" y="${y - hh / 2}" width="${w}" height="${hh}" rx="${hh / 2}" fill="url(#${front}-sk)"/><path d="M${190 + i} ${y - hh / 2 + 10} C${184 + i} ${y - 6} ${184 + i} ${y + 6} ${190 + i} ${y + hh / 2 - 10}" stroke="#fff" stroke-opacity=".28" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${200 + i} ${y + hh / 2 - 2} L${178 + w - i * 2} ${y + hh / 2 - 2}" stroke="#000" stroke-opacity=".14" stroke-width="4" stroke-linecap="round"/>`).join("")}`);
   }
 
   /* ================= the bedroom (one drawing in true colours; the light is overlays) ================= */
@@ -92,8 +141,8 @@
   const KS = { x: 712, y: 800, s: 1.15 };                                    // Kenan sitting up (morning)
   {
     let s = `<defs><linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EADCC4"/><stop offset="1" stop-color="#DCC9AC"/></linearGradient></defs>
-      <rect width="1080" height="1920" fill="url(#wallG)"/>`;
-    for (let x = 0; x < 1080; x += 120) s += `<rect x="${x}" y="0" width="60" height="1920" fill="#fff" opacity=".05"/>`;
+      <rect width="1400" height="1920" fill="url(#wallG)"/>`;   // round 5: wall, floor and his nightstand run 320 px past the right edge (the ring drift)
+    for (let x = 0; x < 1400; x += 120) s += `<rect x="${x}" y="0" width="60" height="1920" fill="#fff" opacity=".05"/>`;
     // window (upper left): the glass lives in #win-* groups (night sky + moon, or the morning sky + sun)
     s += `<rect x="96" y="150" width="330" height="440" rx="12" fill="#7A5236"/>
       <g id="win-night"><rect x="114" y="168" width="294" height="404" rx="4" fill="#3B4F86"/><circle cx="316" cy="262" r="46" fill="#F6F2E2"/><circle cx="300" cy="250" r="9" fill="#E4DDC5"/><circle cx="330" cy="282" r="6" fill="#E4DDC5"/>
@@ -108,7 +157,7 @@
     s += `<rect x="640" y="250" width="270" height="210" rx="6" fill="#7A5236"/><rect x="656" y="266" width="238" height="178" fill="#F1E9DA"/>
       <path d="M656 396 C710 340 760 350 800 384 C830 360 860 352 894 366 L894 444 L656 444 Z" fill="#AFC4A3"/><circle cx="830" cy="318" r="20" fill="#B98A2E"/>`;
     // the floor at the sides, the headboard
-    s += `<rect x="0" y="1300" width="1080" height="620" fill="#9C7356"/><rect x="0" y="1300" width="1080" height="10" fill="#000" opacity=".12"/>
+    s += `<rect x="0" y="1300" width="1400" height="620" fill="#9C7356"/><rect x="0" y="1300" width="1400" height="10" fill="#000" opacity=".12"/>
       <rect x="150" y="720" width="780" height="420" rx="46" fill="#7E5A41"/><rect x="176" y="746" width="728" height="360" rx="32" fill="#94694C"/>
       <rect x="176" y="746" width="728" height="16" rx="8" fill="#fff" opacity=".1"/>`;
     // the left nightstand + her lamp (shade = #lampShade: pale when off, warm when on; no glow sprite)
@@ -117,20 +166,23 @@
       <rect x="40" y="1060" width="44" height="30" rx="8" fill="#5E3E28"/><rect x="58" y="960" width="8" height="104" fill="#5E3E28"/>
       <path id="lampShade" d="M10 980 L30 870 L94 870 L114 980 Z" fill="#E9DFC9"/><path d="M10 980 L30 870 L40 870 L24 980 Z" fill="#000" opacity=".08"/>`;
     // the right nightstand + Kenan's phone lying on it (screen down to the ceiling: we see its edge; it lights up)
-    s += `<rect x="936" y="1100" width="164" height="820" fill="#9A6B45"/><rect x="930" y="1088" width="170" height="24" rx="4" fill="#7A5236"/>
+    s += `<rect x="936" y="1100" width="464" height="820" fill="#9A6B45"/><rect x="930" y="1088" width="470" height="24" rx="4" fill="#7A5236"/>
       <rect x="956" y="1180" width="124" height="10" rx="5" fill="#000" opacity=".15"/><circle cx="1018" cy="1240" r="8" fill="#5E3E28"/>
-      <g id="nsPhone"><rect x="958" y="1072" width="110" height="16" rx="7" fill="#1B1B1E"/><rect id="nsLit" x="962" y="1072" width="102" height="5" rx="2.5" fill="#D8E8FF" opacity="0"/></g>`;
+      <radialGradient id="nsGlowG"><stop offset="0" stop-color="#CFE2FF" stop-opacity=".85"/><stop offset="1" stop-color="#CFE2FF" stop-opacity="0"/></radialGradient><g id="nsPhone"><ellipse id="nsGlow" cx="1013" cy="1068" rx="120" ry="60" fill="url(#nsGlowG)" opacity="0"/><rect x="958" y="1072" width="110" height="16" rx="7" fill="#1B1B1E"/><rect id="nsLit" x="962" y="1072" width="102" height="5" rx="2.5" fill="#D8E8FF" opacity="0"/></g>`;
     // pillows
     s += `<rect x="${WH.x - 150}" y="${WH.y - 40}" width="300" height="150" rx="60" fill="#F4F0E7"/><rect x="${KH.x - 150}" y="${KH.y - 40}" width="300" height="150" rx="60" fill="#F4F0E7"/>
       <path d="M${WH.x - 130} ${WH.y + 96} Q${WH.x} ${WH.y + 110} ${WH.x + 130} ${WH.y + 96}" stroke="#000" stroke-opacity=".08" stroke-width="10" fill="none"/>
       <path d="M${KH.x - 130} ${KH.y + 96} Q${KH.x} ${KH.y + 110} ${KH.x + 130} ${KH.y + 96}" stroke="#000" stroke-opacity=".08" stroke-width="10" fill="none"/>`;
     // the wife LYING (head on the pillow, sage long-sleeve pyjamas, shoulders above the blanket)
-    s += `<g id="znLie"><path d="M${WH.x - 120} 1190 C${WH.x - 116} 1110 ${WH.x - 70} 1080 ${WH.x} 1078 C${WH.x + 70} 1080 ${WH.x + 116} 1110 ${WH.x + 120} 1190 Z" fill="#8FAE96"/>
-        ${head(Object.assign({ id: "zl", cx: WH.x, cy: WH.y, s: WH.s, mouth: "neutral", neck: 110 }, WIFE), WIFE_HAIR(false))}</g>`;
     // Kenan LYING (mustard t-shirt)
     s += `<g id="knLie"><path d="M${KH.x - 124} 1190 C${KH.x - 120} 1110 ${KH.x - 74} 1080 ${KH.x} 1078 C${KH.x + 74} 1080 ${KH.x + 120} 1110 ${KH.x + 124} 1190 Z" fill="#B98A2E"/>
         <path d="M${KH.x - 40} 1082 Q${KH.x} 1104 ${KH.x + 40} 1082" stroke="#8E6A22" stroke-width="8" fill="none" stroke-linecap="round"/>
         ${head(Object.assign({ id: "kl", cx: KH.x, cy: KH.y, s: KH.s, mouth: "neutral", neck: 110 }, KEN))}</g>`;
+    // the wife LYING (head on the pillow, sage long-sleeve pyjamas, shoulders above the blanket). Round 10: drawn after Kenan, so
+    // when she leans her head onto his shoulder (#znLean, the "U ponoć" shot) her head is in front of his shoulder.
+    s += `<g id="znLie"><g id="znLean"><path d="M${WH.x - 120} 1300 L${WH.x - 120} 1190 C${WH.x - 116} 1110 ${WH.x - 70} 1080 ${WH.x} 1078 C${WH.x + 70} 1080 ${WH.x + 116} 1110 ${WH.x + 120} 1190 L${WH.x + 120} 1300 Z" fill="#8FAE96"/>
+        ${head(Object.assign({ id: "zl", cx: WH.x, cy: WH.y, s: WH.s, mouth: "neutral", neck: 110 }, WIFE), WIFE_HAIR(false))}
+        <g id="zlSmile" opacity="0" transform="translate(${WH.x} ${WH.y}) scale(${WH.s})"><path d="M-15 61 Q0 71 15 61" stroke="#6E3E32" stroke-width="3.6" fill="none" stroke-linecap="round"/></g></g></g>`;
     // the wife SITTING UP (the lamp is on): upright torso, arms down by her sides, long hair over the shoulders
     // her long hair hangs BEHIND her shoulders (drawn before the torso, never over the pyjamas like a bib)
     s += `<g id="znSit" opacity="0"><g transform="translate(${WS.x} ${WS.y}) scale(${WS.s})">${WIFE_HAIR(true).back}</g><path d="M${WS.x - 150} 1200 C${WS.x - 150} 990 ${WS.x - 120} 910 ${WS.x} 905 C${WS.x + 120} 910 ${WS.x + 150} 990 ${WS.x + 150} 1200 Z" fill="#8FAE96"/>
@@ -138,10 +190,10 @@
         <path d="M${WS.x - 36} 912 Q${WS.x} 940 ${WS.x + 36} 912" stroke="#7C9A83" stroke-width="8" fill="none" stroke-linecap="round"/>
         ${head(Object.assign({ id: "zs", cx: WS.x, cy: WS.y, s: WS.s, mouth: "frown", neck: 120 }, WIFE), { front: WIFE_HAIR(true).front })}
         <g id="zsCup" opacity="0"></g></g>`;
-    // Kenan SITTING UP in the morning (the stretch: both arms up, eyes shut, a yawn)
-    s += `<g id="knSit" opacity="0"><g id="ksArms"></g><path d="M${KS.x - 150} 1200 C${KS.x - 150} 990 ${KS.x - 120} 915 ${KS.x} 910 C${KS.x + 120} 915 ${KS.x + 150} 990 ${KS.x + 150} 1200 Z" fill="#B98A2E"/>
+    // Kenan SITTING UP in the morning (round 10b: no arms raised; he rises a little, rested, and smiles)
+    s += `<g id="knSit" opacity="0"><g id="ksBody"><path d="M${KS.x - 150} 1200 C${KS.x - 150} 990 ${KS.x - 120} 915 ${KS.x} 910 C${KS.x + 120} 915 ${KS.x + 150} 990 ${KS.x + 150} 1200 Z" fill="#B98A2E"/>
         <path d="M${KS.x - 40} 916 Q${KS.x} 940 ${KS.x + 40} 916" stroke="#8E6A22" stroke-width="8" fill="none" stroke-linecap="round"/>
-        ${head(Object.assign({ id: "ks", cx: KS.x, cy: KS.y, s: KS.s, mouth: "neutral", neck: 120 }, KEN))}</g>`;
+        ${head(Object.assign({ id: "ks", cx: KS.x, cy: KS.y, s: KS.s, mouth: "neutral", neck: 120 }, KEN))}</g></g>`;
     $("#bed-svg").innerHTML = s;
   }
   // the blanket + everything in front of it (his arm with the phone, her arm pulling the blanket) in a second svg above the overlays' z?
@@ -152,11 +204,9 @@
         <path d="M126 1214 C260 1206 380 1212 540 1210 C700 1206 820 1204 954 1214" stroke="#000" stroke-opacity=".1" stroke-width="8" fill="none"/>
         ${[300, 470, 640, 810].map((x, i) => `<path d="M${x} 1240 C${x - 20} 1450 ${x + 20} 1650 ${x - 10} 1920" stroke="#000" stroke-opacity=".07" stroke-width="14" fill="none"/>`).join("")}
         <path d="M150 1300 C400 1330 700 1320 940 1300" stroke="#fff" stroke-opacity=".08" stroke-width="20" fill="none"/></g>
-      <g id="kBlanket" opacity="0"><path d="M560 1230 C600 1110 650 1068 712 1064 C780 1066 840 1100 880 1170 L900 1250 L560 1250 Z" fill="#6F8FB8"/>
-        <path d="M600 1150 C640 1092 680 1074 712 1072 C760 1074 810 1096 850 1140" stroke="#F4F0E7" stroke-width="26" fill="none" stroke-linecap="round"/></g>
-      <g id="kArm" opacity="0"><path id="kArmU" d="" stroke="#B98A2E" stroke-width="64" fill="none" stroke-linecap="round"/><path id="kArmF" d="" stroke="${KEN.skin[1]}" stroke-width="44" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <g id="kHand"><g transform="scale(-0.72 0.72)">${earHand(KEN.skin)}</g></g></g>
-      <g id="zArm" opacity="0"><path id="zArmP" d="" stroke="#8FAE96" stroke-width="48" fill="none" stroke-linecap="round"/><circle id="zHand" r="20" fill="${WIFE.skin[1]}"/></g>`;
+      <g id="kArm" opacity="0"><path id="kArmF" d="" stroke="#CC9060" stroke-width="36" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="kArmU" d="" stroke="#B97A21" stroke-width="58" fill="none" stroke-linecap="butt"/><circle cx="812" cy="1128" r="29" fill="#B97A21"/>
+        <g id="kHand"><g transform="scale(-0.86 0.86)">${earHand(["#D49865", "#B07C4E"], "kPhE")}</g></g></g>
+`;
     $("#bed-front").innerHTML = f;
   }
   // the morning: her cup (two hands round a mug) and his stretching arms are built below with the morning beat
@@ -168,23 +218,27 @@
   const hd = ["#4B5563", "#363E4A"];
   const ROOM = { wall: "#27324A", wall2: "#2E3B57", led: "#C4B5FD", couch: ["#9C5B45", "#7E4736"], floor: "#3A3348", cab: "#1F2433" };
   // the game on the TV: sky, a scrolling world (hills, blocks, coins), the player, a HUD (bars only, no text). w×h at x,y; #id-world scrolls
+  const GAME = { speed: 60, hop: 1.4, hopH: 16, coinT: 1.1, coinA: 3 };   // round 12: world units/s; the player's hop period/height; coin bob
   function game(id, x, y, w, h) {
     const k = h / 200;
-    let wd = "";
-    for (let i = 0; i < 8; i++) {
+    // round 12 (owner: the game "glitches/resets every 0.5 s"): ONE long world, scrolled linearly on the film clock (GAME.speed
+    // units/s from t = 0, no modulo, so it never jumps back), long enough for the whole film plus the screen width
+    let wd = "", cn = "";
+    const nT = Math.ceil((TOTAL * GAME.speed + w / k) / 160) + 2;
+    for (let i = 0; i < nT; i++) {
       const X = i * 160;
       wd += `<path d="M${X} 160 C${X + 30} ${110 - 20 * hash(i)} ${X + 90} ${110 - 20 * hash(i + 2)} ${X + 160} 160 Z" fill="#4C9A5B"/>
-        <rect x="${X + 40}" y="${92 - 18 * hash(i + 5)}" width="26" height="26" rx="3" fill="#E0A43A"/><rect x="${X + 40}" y="${92 - 18 * hash(i + 5)}" width="26" height="6" fill="#fff" opacity=".25"/>
-        <circle cx="${X + 110}" cy="${84 - 10 * hash(i + 9)}" r="7" fill="#FCD34D"/>`;
+        <rect x="${X + 40}" y="${92 - 18 * hash(i + 5)}" width="26" height="26" rx="3" fill="#E0A43A"/><rect x="${X + 40}" y="${92 - 18 * hash(i + 5)}" width="26" height="6" fill="#fff" opacity=".25"/>`;
+      cn += `<circle cx="${X + 110}" cy="${84 - 10 * hash(i + 9)}" r="7" fill="#FCD34D"/>`;
     }
     return `<defs><clipPath id="${id}-c"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${4 * k}"/></clipPath>
         <linearGradient id="${id}-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F8DF5"/><stop offset="1" stop-color="#A7D3F7"/></linearGradient></defs>
       <g clip-path="url(#${id}-c)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}-sky)"/>
         <g transform="translate(${x} ${y}) scale(${k})">
           <circle cx="${w / k - 50}" cy="40" r="16" fill="#FFF3C4"/>
-          <g id="${id}-world">${wd}</g>
+          <g id="${id}-world">${wd}</g><g id="${id}-coins">${cn}</g>
           <rect x="0" y="160" width="${w / k}" height="40" fill="#8B5A2B"/><rect x="0" y="160" width="${w / k}" height="8" fill="#5FB36D"/>
-          <g transform="translate(${0.36 * w / k} 128)"><rect x="-11" y="0" width="22" height="32" rx="5" fill="#E2483D"/><circle cx="0" cy="-6" r="10" fill="#F2C9A0"/><rect x="-11" y="-16" width="22" height="7" rx="3" fill="#E2483D"/></g>
+          <g transform="translate(${0.36 * w / k} 128)"><g id="${id}-pl"><rect x="-11" y="0" width="22" height="32" rx="5" fill="#E2483D"/><circle cx="0" cy="-6" r="10" fill="#F2C9A0"/><rect x="-11" y="-16" width="22" height="7" rx="3" fill="#E2483D"/></g></g>
           <rect x="10" y="10" width="64" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="12" y="12" width="44" height="6" rx="3" fill="#E2483D"/>
           <rect x="${w / k - 54}" y="10" width="44" height="10" rx="5" fill="#fff" opacity=".85"/>
         </g></g>`;
@@ -222,14 +276,18 @@
     // the headset round his neck (band behind, cups on the collarbones)
     m += `<g id="mzPhones"><path d="M${MH.x - 98} 560 C${MH.x - 104} 624 ${MH.x + 104} 624 ${MH.x + 98} 560" stroke="#1C1D22" stroke-width="16" fill="none" stroke-linecap="round"/>
       ${[-1, 1].map((k) => `<ellipse cx="${MH.x + k * 104}" cy="590" rx="36" ry="42" fill="#1C1D22"/><ellipse cx="${MH.x + k * 104}" cy="590" rx="24" ry="30" fill="#33353D"/><ellipse cx="${MH.x + k * 104}" cy="590" rx="10" ry="12" fill="#A78BFA" opacity=".9"/>`).join("")}</g>`;
-    // his LEFT hand (viewer right): the controller on his lap, thumb on the stick
-    m += `<g id="mzPad"><path d="M${MH.x + 190} 600 C${MH.x + 240} 700 ${MH.x + 220} 790 ${MH.x + 140} 812" stroke="${hd[0]}" stroke-width="76" fill="none" stroke-linecap="round"/>
-        ${pad(MH.x + 40, 812, -4, 1.0)}
-        <ellipse cx="${MH.x + 112}" cy="826" rx="34" ry="30" fill="${MIRZA.skin[1]}"/><path d="M${MH.x + 96} 800 C${MH.x + 84} 790 ${MH.x + 70} 792 ${MH.x + 64} 802" stroke="${MIRZA.skin[0]}" stroke-width="18" fill="none" stroke-linecap="round"/></g>`;
+    // round 10b ("fewer hands"): the controller lies on the couch cushion beside him; his LEFT arm (viewer right) hangs relaxed by his
+    // side, the hoodie sleeve going out of the bottom of the frame (no hand in shot)
+    m += `<g id="mzPad">${pad(1012, 792, -10, 0.64)}</g>
+      <g id="mzArmL"><path d="M${MH.x + 186} 598 C${MH.x + 228} 660 ${MH.x + 240} 760 ${MH.x + 232} 940" stroke="${hd[0]}" stroke-width="76" fill="none" stroke-linecap="round"/>
+        <path d="M${MH.x + 168} 668 C${MH.x + 190} 740 ${MH.x + 198} 820 ${MH.x + 194} 940" stroke="${hd[1]}" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
     // the call pose: his RIGHT hand (viewer left) holding his phone to his ear (Senad's hand, scaled to this head)
-    const K = MH.s / 1.6, wr = { x: MH.x - 143 * K - 4, y: MH.y + 148 * K };
-    m += `<g id="mzEar"><path d="M${MH.x - 170} 600 L${MH.x - 250} 800 L${wr.x} ${wr.y}" stroke="${hd[0]}" stroke-width="78" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(${wr.x} ${wr.y}) scale(${K})">${earHand(MIRZA.skin)}</g></g>`;
+    // round 10: shoulder → ONE bend at the elbow (down by his ribs, a little forward) → the wrist under his ear; one sleeve width
+    // all the way, a darker ribbed cuff at the wrist; the fist + phone beside his face (the phone's top at his ear, clear of the eye)
+    const K = 0.95, SH = { x: MH.x - 170, y: 600 }, EL = { x: MH.x - 238, y: 745 }, wr = { x: MH.x - 128, y: 512 };
+    const cf = (k) => `${(EL.x + (wr.x - EL.x) * k).toFixed(1)} ${(EL.y + (wr.y - EL.y) * k).toFixed(1)}`;
+    m += `<g id="mzEar"><path d="M${SH.x} ${SH.y} L${EL.x} ${EL.y} L${cf(0.97)}" stroke="${hd[0]}" stroke-width="74" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(${wr.x} ${wr.y}) rotate(10) scale(${K})">${earHand(MIRZA.skin, null, hd[1])}</g></g>`;
     $("#m-svg").innerHTML = m;
   }
   {
@@ -248,12 +306,8 @@
       <g id="chips2"><path d="M880 1520 L1010 1500 L1030 1700 L870 1712 Z" fill="#D8442F"/><path d="M880 1520 L1010 1500 L1013 1526 L882 1546 Z" fill="#B53624"/><ellipse cx="950" cy="1610" rx="38" ry="30" fill="#F2C14E"/></g>`;
     $("#m-pov").innerHTML = p;
   }
-  // his LEFT hand holding the phone (round 3: lib/hand.js, one silhouette: thumb across the left bezel, three fingertips past the
-  // right edge, the heel under the phone, the wrist into his ribbed hoodie cuff). Rig units = phone points.
-  {
-    const h = PhoneHand.make({ id: "mh", skin: MIRZA.skin, sleeve: hd });
-    $("#mhb").innerHTML = h.back; $("#mhf").innerHTML = h.front;
-  }
+  // round 11: his RIGHT hand holding the phone over his shoulder: ne-dodje-b's rig (rigHand, mirrored), hoodie sleeve + cuff
+  rigHand("mhb", "mhf", "m", MIRZA.skin, hd, true);
 
   /* ================= Kenan's phone on the nightstand, top-down ================= */
   {
@@ -285,14 +339,14 @@
   const kph = IPhone.create($("#kHost"), { id: "kp", time: RP.clock, battery: 72 });
   const KS_ = 1.55, KY = -90, KROT = 0;   // round 2: upright, centred, the whole phone in frame with margin
   gsap.set(kph.root, { scale: KS_, y: KY, rotation: KROT });
-  // round 3: in the morning the phone is in HIS hand (lib/hand.js, Kenan's skin, bare forearm: t-shirt). The hand lives inside the
+  // round 3: in the morning the phone is in HIS hand (round 11: rigHand, ne-dodje-b's rig, Kenan's skin, bare forearm: t-shirt). The hand lives inside the
   // phone's own element (origin = the phone centre), so it follows every scale / move of the phone.
-  const KAM = { scale: 1.44, y: -40, rScale: 1.5, rY: -60 };   // lock screen / Raspored: upright, centred, margin all round, wrist in frame
+  const KAM = { scale: 1.4, y: -40, rScale: 1.45, rY: -50 };   // round 11: ne-dodje-b's size relation (MAPP 1.4), the room around it
   {
-    const h = PhoneHand.make({ id: "kh", skin: KEN.skin, sleeve: null });
     const mk = (id, z, html) => { const e = document.createElementNS("http://www.w3.org/2000/svg", "svg"); e.id = id; e.setAttribute("width", "1"); e.setAttribute("height", "1");
       e.style.cssText = `position:absolute;left:195px;top:422px;overflow:visible;z-index:${z};visibility:hidden`; e.innerHTML = html; return e; };
-    kph.root.prepend(mk("khb", -1, h.back)); kph.root.append(mk("khf", 60, h.front));
+    kph.root.prepend(mk("khb", -1, "")); kph.root.append(mk("khf", 60, ""));
+    rigHand("khb", "khf", "k", KEN.skin, null, false);   // round 11: ne-dodje-b's rig, his LEFT hand, bare forearm (t-shirt)
   }
   const kRim = kph.root.querySelector(".iph-rim");
   // the Raspored (the board's own, dated Thursday 10.12; Dino's 17:30 row becomes Mirza's 17:00 Fade booking; the 13:00 Mirza is Tarik)
@@ -341,7 +395,7 @@
   mph.screen.append(mTouch, mRip, mDrag);
   gsap.set([mTouch, mRip, mDrag], { xPercent: -50, yPercent: -50 });
   // the rig: phone centre at (540 + x, 960 + y); upright (one small natural hand tilt), the whole phone in frame with margin
-  const RIG = { x: 20, y: -70, scale: 1.36, rotation: -2 };   // round 3: a little smaller and higher, so the wrist and the cuff are in frame
+  const RIG = { x: -20, y: -40, scale: 1.4, rotation: 2 };   // round 11: ne-dodje-b's MAPP framing (the room around the phone)
 
   /* ======================================================================================
      1. HOOK — moonlit bedroom, both asleep; the hook box lands word by word (word 1 on frame 0)
@@ -353,7 +407,17 @@
   // breathing: the sleepers' shoulders + heads rise and fall a little (slow, out of phase)
   const breathe = (sel, a, b, ph, amp) => bake(sel, a, b, (t) => ({ y: amp * Math.sin((t + ph) * 1.6) }), 15);
   breathe("#znLie", 0, c.hit, 0, 2.5); breathe("#knLie", 0, c.hit, 1.2, 2.5);
-  move("#bcam", { scale: 1.0, y: 0 }, { scale: 1.04, y: -10 }, 0, c.ring);
+  /* round 5 (owner: drift toward his nightstand on "A opet"): ONE baked camera path from frame 0 to the split. The slow push-in
+     (sine.inOut, whole hook) + from the ring a drift right toward the nightstand (x −130, +0.02 zoom): a front-loaded ease (velocity 30u(1−u)⁴), so
+     it starts from rest on "A opet", is ~2/3 there on the lamp click, and settles into the split. No snap, no hold, no linear segment. */
+  const CAM1 = { x: -130, scale: 1.04, y: -10 };
+  {
+    const sIO = gsap.parseEase("sine.inOut"), fl = (u) => 1 - Math.pow(1 - u, 5) * (1 + 5 * u);   // velocity 30u(1−u)⁴: 0 at both ends, peak at u 0.2
+    bake("#bcam", 0, c.split, (t) => {
+      const p = sIO(clamp(t / c.split, 0, 1)), d = fl(clamp((t - c.ring) / (c.split - c.ring), 0, 1));
+      return { x: CAM1.x * d, scale: 1 + 0.02 * p + 0.02 * d, y: CAM1.y * p };
+    }, 30);
+  }
   {
     const lines = Z.hook.lines; let k = 0;
     $("#hook-bx").innerHTML = lines.map((ln) => `<div class="ln">${ln.split(" ").map((w) => `<span class="w" id="hw${k++}">${w}</span>`).join(" ")}</div>`).join("");
@@ -361,18 +425,14 @@
     tl.to("#hookbox", { opacity: 0, duration: 0.12, ease: "power1.out" }, c.hookOut);
   }
 
-  /* ---- the ring (round 3: on "A opet"): cut to his phone on the nightstand (top-down), lock screen 00:12, "Mirza" calling;
-     the lamp click on "telefon!" cuts back to the bed ---- */
-  show("#kshot", c.ring, c.hit);
-  tl.set("#caps", { y: 545 }, c.ring); tl.set("#caps", { y: 0 }, c.hit);   // the subtitle under the phone, never on its screen
+  /* ---- the ring (round 4, owner: "just the ringtone, then the barber answering. No scene in between"): NO cut to the phone.
+     The ringtone starts on "A opet" over the bed shot; the nightstand phone glows and buzzes; the lamp click on "telefon!" ---- */
   gsap.set("#kNight", { opacity: 1 });
-  gsap.set("#kCall", { y: -150 });
-  move("#kCall", { y: -150 }, { y: 0 }, c.ring, 0.14, "power3.out");   // the shot is short (≈0.4 s): the banner is in place at once
-  move(kph.root, { scale: KS_ * 0.97 }, { scale: KS_ }, c.ring, c.hit - c.ring, "sine.out");
-  tl.fromTo("#kHost", { x: 0 }, { x: 6, duration: 0.05, yoyo: true, repeat: 7, ease: "sine.inOut", ...IR }, c.ring);
-  tl.fromTo("#kYes", { scale: 1 }, { scale: 1.08, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 1, ...IR }, c.ring);
+  gsap.set("#kCall", { y: 0 });
   // on the bed the phone's edge is lit and buzzes until he takes it
   tl.set("#nsLit", { opacity: 1 }, c.ring);
+  tl.fromTo("#nsGlow", { opacity: 0 }, { opacity: 1, duration: 0.08, ...IR }, c.ring);   // round 4: the screen lights the nightstand while it rings
+  tl.fromTo("#nsPhone", { x: 0 }, { x: 4, duration: 0.05, yoyo: true, repeat: 5, ease: "sine.inOut", ...IR }, c.ring);
   tl.fromTo("#nsPhone", { x: 0 }, { x: 4, duration: 0.05, yoyo: true, repeat: 5, ease: "sine.inOut", ...IR }, c.hit + c.freeze);
   tl.set("#kl-angry", { opacity: 1 }, c.stir); tl.set("#kl-brows", { opacity: 0 }, c.stir);              // ONE set of brows (round 2)
   tl.set("#zl-angry", { opacity: 1 }, c.stir); tl.set("#zl-brows", { opacity: 0 }, c.stir);
@@ -391,21 +451,23 @@
   gsap.set("#zs-eyes", { svgOrigin: "0 4" });
   tl.set("#zs-eyes", { scaleY: 0.62 }, c.hit);
   tl.set(".zs-iris", { x: 6, y: 1 }, c.hit);
-  tl.set("#bcam", { scale: 1.0, y: 0 }, c.hit);        // the frame snaps wide on the click and HOLDS (the freeze)
-  move("#bcam", { scale: 1.0, y: 0 }, { scale: 1.03, y: -6 }, c.hit + c.freeze, c.split - c.hit - c.freeze);
+  // round 5: no snap-wide on the click any more; the ring drift (above) runs through it
   // Kenan wakes: eyes half open (sleepy), the frown stays
   gsap.set("#kl-eyes", { svgOrigin: "0 4" });
   tl.set("#kl-shut", { opacity: 0 }, c.grab - 0.1); tl.set("#kl-eyes", { opacity: 1, scaleY: 0.4 }, c.grab - 0.1);
 
+  // round 10: the arm lives in #bed-front, which the lamp overlay does not tint, so its colours are the lamp-lit ones (his face
+  // and t-shirt measured on a frame: skin ≈ #D49865, t-shirt #B97A21); the arm is only seen in lamp light
   /* ---- his arm: out from under the blanket to the phone on the nightstand, then the phone to his ear (two-bone arm) ---- */
   const S0 = { x: 812, y: 1128 }, L1 = 120, L2 = 112;
-  const HA = { x: 905, y: 1100, r: 90 }, HB = { x: 834, y: 1088, r: 0 };
+  const HA = { x: 958, y: 1092, r: 90 }, HB = { x: 848, y: 1076, r: -6 };   // round 10: the fist at his cheek, the phone's top at his ear
   function armAt(h) {
     const dx = h.x - S0.x, dy = h.y - S0.y, d = clamp(Math.hypot(dx, dy), 20, L1 + L2 - 0.5);
     const a = Math.atan2(dy, dx), cb = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1), e = a + Math.acos(cb); // elbow out to the right, on the mattress (never up at his chin)
     const E = { x: S0.x + L1 * Math.cos(e), y: S0.y + L1 * Math.sin(e) };
-    const M = { x: S0.x + 0.42 * (E.x - S0.x), y: S0.y + 0.42 * (E.y - S0.y) }; // the t-shirt sleeve ends here
-    return { u: `M${S0.x} ${S0.y} L${M.x.toFixed(1)} ${M.y.toFixed(1)}`, f: `M${M.x.toFixed(1)} ${M.y.toFixed(1)} L${E.x.toFixed(1)} ${E.y.toFixed(1)} L${h.x.toFixed(1)} ${h.y.toFixed(1)}`, tr: `translate(${h.x.toFixed(1)} ${h.y.toFixed(1)}) rotate(${h.r.toFixed(1)})` };
+    const M = { x: S0.x + 0.55 * (E.x - S0.x), y: S0.y + 0.55 * (E.y - S0.y) }; // the t-shirt sleeve ends here (a straight hem)
+    // the sleeve: from his shoulder (a round cap, #kShoulder) to a straight hem
+    return { u: `M${S0.x} ${S0.y} L${M.x.toFixed(1)} ${M.y.toFixed(1)}`, f: `M${S0.x} ${S0.y} L${E.x.toFixed(1)} ${E.y.toFixed(1)} L${h.x.toFixed(1)} ${h.y.toFixed(1)}`, tr: `translate(${h.x.toFixed(1)} ${h.y.toFixed(1)}) rotate(${h.r.toFixed(1)})` };
   }
   const H0 = { x: S0.x + 40, y: S0.y + 10, r: 70 };
   const armPose = (p) => { const h = p < 1 ? { x: lerp(H0.x, HA.x, p), y: lerp(H0.y, HA.y, p), r: lerp(H0.r, HA.r, p) } : { x: lerp(HA.x, HB.x, p - 1), y: lerp(HA.y, HB.y, p - 1) - 40 * Math.sin(Math.PI * (p - 1)), r: lerp(HA.r, HB.r, p - 1) }; const A = armAt(h); return A; };
@@ -418,18 +480,12 @@
   { const A = armPose(0); gsap.set("#kArmU", { attr: { d: A.u } }); gsap.set("#kArmF", { attr: { d: A.f } }); gsap.set("#kHand", { attr: { transform: A.tr } }); }
   const grabAt = c.grab + 0.32;
   tl.set("#kArm", { opacity: 1 }, c.grab);
-  tl.set("#kHand", { opacity: 0 }, c.grab);       // the hand+phone shows from the moment it closes on the phone
+  // round 10: the same fist reaches out (no phone in it yet) and closes on the phone: one arm, one continuous motion
+  gsap.set("#kPhE", { opacity: 0 });
   armTween(0, 1, c.grab, grabAt, "power2.out");
-  tl.set("#nsPhone", { opacity: 0 }, grabAt);
-  tl.set("#kHand", { opacity: 1 }, grabAt);
+  tl.set("#nsPhone", { opacity: 0 }, grabAt); tl.set("#nsGlow", { opacity: 0 }, grabAt);
+  tl.set("#kPhE", { opacity: 1 }, grabAt);
   armTween(1, 2, grabAt, c.ear, "power2.inOut");
-  // a bare hand reaching (before the grab): a skin dot at the forearm end
-  {
-    const g = document.createElementNS("http://www.w3.org/2000/svg", "circle"); g.setAttribute("id", "kReach"); g.setAttribute("r", "26"); g.setAttribute("fill", KEN.skin[1]);
-    $("#kArm").appendChild(g);
-    bake("#kReach", c.grab, grabAt, (t) => { const h = { x: lerp(H0.x, HA.x, gsap.parseEase("power2.out")((t - c.grab) / (grabAt - c.grab))), y: lerp(H0.y, HA.y, gsap.parseEase("power2.out")((t - c.grab) / (grabAt - c.grab))) }; return { attr: { cx: h.x, cy: h.y } }; }, 30);
-    tl.set("#kReach", { opacity: 0 }, grabAt);
-  }
 
   /* ======================================================================================
      2. THE CALL — split: Mirza on top (his room, wide awake, chips), the bed below
@@ -438,8 +494,10 @@
   tl.set("#mroom", { visibility: "inherit" }, c.split);
   gsap.set("#mroom", { clipPath: "inset(0px 0px 1060px 0px)" });
   gsap.set("#mroom-in", { y: 0 });
-  move("#mroom", { y: -900 }, { y: 0 }, c.split, c.splitDur, "power2.inOut");
-  move("#bcam", { scale: 1.03, y: -6 }, SPL, c.split, c.splitDur, "power2.inOut");
+  // round 12: no slide-down any more: the top half dissolves through dark (dip), Mirza's room is in place ON the cue
+  gsap.set("#mroom", { y: 0 });
+  dip(c.xfSplit, "#0b0b0b", XF_TOP);
+  move("#bcam", CAM1, Object.assign({ x: 0 }, SPL), c.split, c.splitDur, "power2.inOut");   // round 5: the drift's x comes home in the split
   move("#bcam", SPL, { y: 320, scale: 1.02 }, c.split + c.splitDur, c.rewind - c.split - c.splitDur);
   tl.set("#caps", { y: -180 }, c.capUp);
   // mouths on their own lines; small head moves
@@ -448,10 +506,17 @@
   mouth("#zs-mo", ["v05"], c.split, c.rewind);
   gsap.set("#mz-all", { svgOrigin: `${MH.x} ${MH.y + 180}` });
   bake("#mz-all", c.split, c.rewind, (t) => ({ rotation: 2.2 * Math.sin((t - c.split) * 2.6) }), 30);
-  tl.fromTo("#mzPad", { y: 0 }, { y: -5, duration: 0.1, yoyo: true, repeat: 5, ease: "sine.inOut", ...IR }, c.chip);   // a few button taps on the pad
   // the game keeps playing on the TV (the world scrolls left), on both views of the room
-  bake("#g1-world", c.split, c.rewind, (t) => ({ x: -((t * 90) % 160) }), 15);
-  bake("#g2-world", c.mroom, c.bed2, (t) => ({ x: -((t * 90) % 160) }), 15);
+  // round 12: ONE clock for both TVs (film time t): a linear world scroll + smooth sines for the player's hop and the coins' bob,
+  // baked at 30 fps, so there is no reset anywhere and nothing jumps at the rewind → 23:59 cut
+  const gameAt = (t) => ({
+    world: { x: -GAME.speed * t },
+    coins: { x: -GAME.speed * t, y: GAME.coinA * Math.sin(2 * Math.PI * t / GAME.coinT) },
+    pl: { y: -GAME.hopH * (0.5 - 0.5 * Math.cos(2 * Math.PI * t / GAME.hop)) },
+  });
+  [["g1", c.split - 0.5, c.rewind + 0.5], ["g2", c.mroom - 0.5, c.bed2 + 0.5]].forEach(([g, a, b]) => {
+    ["world", "coins", "pl"].forEach((part) => bake(`#${g}-${part}`, a, b, (t) => gameAt(t)[part], 30));
+  });
   // the wife: "Reci mu da spavaš." — not looking at him (eyes shut, chin up, turned away), then the glare comes back on "Dobro"
   gsap.set("#zs-all", { svgOrigin: `${WS.x} ${WS.y + 160}` });
   tl.to("#zs-all", { rotation: -7, duration: 0.25, ease: "power2.out" }, c.turnAway);
@@ -466,19 +531,27 @@
      ====================================================================================== */
   const RW = c.rewind, RD = c.rewindD, RM = RW + RD * 0.5;
   tl.set("#caps", { y: 0 }, c.mroom);
-  tl.to("#caps", { opacity: 0, duration: 0.1 }, RW); tl.set("#caps", { opacity: 1 }, c.mroom);   // v07's subtitle leaves as the tape starts
-  tl.to("#mroom", { y: -900, duration: RD * 0.45, ease: "power2.in" }, RW);
-  tl.to("#bcam", { y: 0, scale: 1.0, duration: RD * 0.5, ease: "power2.inOut" }, RW);
-  armTween(2, 0, RW, RW + RD * 0.5, "power1.in");
-  tl.set("#nsPhone", { opacity: 1 }, RW + RD * 0.3); tl.set("#kHand", { opacity: 0 }, RW + RD * 0.3);
+  tl.to("#caps", { opacity: 0, duration: 0.15, ease: "sine.inOut" }, RW - c.xfD / 2);   // round 12: gone with the veil, never over the clock tl.set("#caps", { opacity: 1 }, c.mroom);   // v07's subtitle leaves as the tape starts
+  // round 12: Mirza's half no longer flies up: the whole frame dissolves through dark, and the bed is back full frame ON the cue
+  // (the camera is set home under the veil, so no slide of the bed into an empty dark band)
+  dip(c.xfRwIn, "#0b0b0b");
+  tl.set("#mroom", { visibility: "hidden" }, c.xfRwIn);
+  tl.set("#bcam", { y: 0, scale: 1.05 }, RW);   // 1.05: the shudder never shows the frame edge
+  armTween(2, 1, RW, RW + RD * 0.45, "power1.inOut");   // round 10: back to the nightstand only (no folded-elbow pose); gone on the rewind swap
+  tl.set("#nsPhone", { opacity: 1 }, RW + RD * 0.45); tl.set("#kPhE", { opacity: 0 }, RW + RD * 0.45);
+  tl.set("#nsLit", { opacity: 0 }, RW + RD * 0.45);   // round 10: back on the nightstand it stays dark
   tl.set("#kArm", { opacity: 0 }, RW + RD * 0.5);
   // the light goes back to the moon, she lies back down, both asleep again (hard swaps at the middle: it's a rewind)
-  tl.set("#ovLamp", { opacity: 0 }, RM); tl.set("#ovNight", { opacity: 1 }, RM); tl.set("#lampShade", { attr: { fill: "#E9DFC9" } }, RM);
+  tl.fromTo("#ovLamp", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "sine.inOut", ...IR }, RM - 0.1);
+  tl.fromTo("#ovNight", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "sine.inOut", ...IR }, RM - 0.1);
+  tl.set("#lampShade", { attr: { fill: "#E9DFC9" } }, RM);
   tl.set("#znSit", { opacity: 0 }, RM); tl.set("#znLie", { opacity: 1 }, RM);
+  // round 12: the light goes back in 0.2 s (eased), not one hard frame; the poses still swap under the shudder (it's a rewind)
   tl.set(["#kl-angry", "#zl-angry"], { opacity: 0 }, RM); tl.set(["#kl-brows", "#zl-brows"], { opacity: 1 }, RM);
   tl.set("#kl-eyes", { opacity: 0, scaleY: 1 }, RM); tl.set("#kl-shut", { opacity: 1 }, RM);
   // the tape: a shudder sideways, a few frames of skew
-  for (let i = 0; i < Math.round(RD * 30); i++) tl.set("#bcam", { x: (hash(i + 40) - 0.5) * 22, skewX: (hash(i + 90) - 0.5) * 3 }, RW + i / 30);
+  // round 12: the shudder eases in and out (a sine envelope), so the rewind starts and ends calm
+  { const n = Math.round(RD * 30); for (let i = 0; i < n; i++) { const env = Math.sin(Math.PI * (i + 0.5) / n); tl.set("#bcam", { x: env * (hash(i + 40) - 0.5) * 16, skewX: env * (hash(i + 90) - 0.5) * 2 }, RW + i / 30); } }
   tl.set("#bcam", { x: 0, skewX: 0 }, RW + RD);
   // the clock rolls back: 00:12 → 00:11 → … → 00:00 → 23:59 (one per frame-pair), held, then it dissolves
   {
@@ -488,25 +561,23 @@
     const fmt = (v) => `${String(Math.floor(v / 60)).padStart(2, "0")}:${String(v % 60).padStart(2, "0")}`;
     $("#rw-stk").innerHTML = seq.map((v, i) => `<span id="rwt${i}">${fmt(v)}</span>`).join("");
     $("#rw-ic").innerHTML = `<svg width="120" height="56" viewBox="0 0 120 56" aria-hidden="true"><path d="M58 4 L8 28 L58 52 Z M112 4 L62 28 L112 52 Z" fill="#F2EFE6"/></svg>`;
-    tl.fromTo("#rw", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out", ...IR }, RW);
+    tl.fromTo("#rw", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.25, ease: "sine.out", ...IR }, RW);
     const step = (RD - 0.25) / seq.length;
     seq.forEach((_, i) => { tl.set(`#rwt${i}`, { opacity: 1 }, RW + i * step); if (i < seq.length - 1) tl.set(`#rwt${i}`, { opacity: 0 }, RW + (i + 1) * step); });
-    tl.to("#rw", { opacity: 0, duration: 0.2, ease: "power1.in" }, c.mroom);
+    tl.to("#rw", { opacity: 0, duration: 0.25, ease: "sine.inOut" }, c.mroom);
   }
 
   /* ======================================================================================
      3. 23:59, Mirza in his bed: "A mogao je zakazati sam." — he opens Chairo and books himself
      ====================================================================================== */
-  tl.set("#mroom", { y: 0, clipPath: "inset(0px 0px 0px 0px)" }, c.mroom);
+  dip(c.xfRwOut, "#0b0b0b");   // round 12: rewind → 23:59 through dark (the clock stays over the veil and fades as the room comes in)
+  tl.set("#mroom", { y: 0, clipPath: "inset(0px 0px 0px 0px)", visibility: "inherit" }, c.mroom);
   tl.set("#seam", { opacity: 0 }, c.mroom);
   // over his shoulder: the same room, the TV in front of him; his phone comes up in his hand (the controller is already set aside)
   tl.set("#m-svg", { visibility: "hidden" }, c.mroom); tl.set("#m-pov", { visibility: "inherit" }, c.mroom);
   gsap.set("#mroom-in", { transformOrigin: "540px 600px" });
   move("#mroom-in", { scale: 1.0 }, { scale: 1.04 }, c.mroom, c.bed2 - c.mroom);
-  // the room softens a little behind the phone (one tl.set per frame: never a keyframed filter string); the TV still reads
-  for (let i = 0; i <= 8; i++) tl.set("#mroom-in", { filter: `blur(${(i * 0.3).toFixed(1)}px)` }, c.phoneUp + i / 30);
-  tl.set("#mroom-in", { filter: "none" }, c.bed2);
-  tl.to("#mdim", { opacity: 0.3, duration: 0.4, ease: "power1.inOut" }, c.phoneUp);
+  // round 11: the room stays sharp around the phone (ne-dodje-b #mpov): no blur, no dim
   show("#mrig", c.phoneUp, c.bed2);
   gsap.set("#mrig", RIG);
   tl.fromTo("#mrig", { y: RIG.y + 1250, rotation: -8 }, { y: RIG.y, rotation: RIG.rotation, duration: 0.5, ease: "power3.out", ...IR }, c.phoneUp);
@@ -620,24 +691,28 @@
   }
 
   /* ======================================================================================
-     4. Back in the bedroom: asleep, his phone dark; "A ti spavaš." — she pulls the blanket over him
+     4. Back in the bedroom: asleep, his phone dark; "U ponoć, za deset sekundi, dok ti spavaš." — she pulls the blanket over him
      ====================================================================================== */
+  dip(c.xfBed2, "#0b0b0b");    // round 12: Mirza's room → the bedroom at night, through dark
   tl.set("#mroom", { visibility: "hidden" }, c.bed2);
   tl.set("#bcam", { scale: 1.12, y: -30, x: 0 }, c.bed2);
   move("#bcam", { scale: 1.12, y: -30 }, { scale: 1.06, y: -12 }, c.bed2, c.morning - c.bed2);
   breathe("#znLie", c.bed2, c.morning, 0.5, 2.5); breathe("#knLie", c.bed2, c.morning, 1.7, 2.5);
   {
-    // her arm comes out from under the blanket over to his side and pulls his edge of the blanket up to his chin
-    const SH = { x: 470, y: 1180 }, P0 = { x: 520, y: 1176 }, P1 = { x: 640, y: 1150 }, P2 = { x: 650, y: 1080 };
-    const t0 = c.blanket - 0.35, t1 = c.blanket + 0.05, t2 = c.blanket + 0.55;
-    const hp = (t) => (t < t1 ? { x: lerp(P0.x, P1.x, gsap.parseEase("power2.out")((t - t0) / (t1 - t0))), y: lerp(P0.y, P1.y, gsap.parseEase("power2.out")((t - t0) / (t1 - t0))) } : { x: lerp(P1.x, P2.x, gsap.parseEase("power2.inOut")(clamp((t - t1) / (t2 - t1), 0, 1))), y: lerp(P1.y, P2.y, gsap.parseEase("power2.inOut")(clamp((t - t1) / (t2 - t1), 0, 1))) });
-    tl.set("#zArm", { opacity: 1 }, t0);
-    bake("#zArmP", t0, t2, (t) => { const h = hp(t); return { attr: { d: `M${SH.x} ${SH.y} Q${(SH.x + h.x) / 2} ${Math.min(SH.y, h.y) - 30} ${h.x} ${h.y}` } }; }, 30);
-    bake("#zHand", t0, t2, (t) => { const h = hp(t); return { attr: { cx: h.x, cy: h.y } }; }, 30);
-    // his blanket edge rises with her hand
-    tl.set("#kBlanket", { opacity: 1 }, t1);
-    tl.fromTo("#kBlanket", { y: 80 }, { y: 0, duration: t2 - t1, ease: "power2.inOut", ...IR }, t1);
-    tl.to("#zArm", { opacity: 0, duration: 0.25 }, t2 + 0.25);
+    // round 10 ("fewer hands"): no arm, no hand, no blanket pull. She leans her head and shoulders onto his shoulder in ONE slow
+    // eased motion across the whole line (blanket → blanketEnd = the morning cut), both asleep; a small smile comes in as she settles.
+    // His blanket stays put; his phone on the nightstand stays dark. Nothing changes size.
+    const t0 = c.blanket, t2 = c.blanketEnd, LEAN = { x: 32, y: 40, rotation: 18 };
+    gsap.set("#znLean", { x: 0, y: 0, rotation: 0, svgOrigin: `${WH.x} 1260` });
+    tl.fromTo("#znLean", { x: 0, y: 0, rotation: 0 }, { ...LEAN, duration: t2 - t0, ease: "sine.inOut", ...IR }, t0);
+    gsap.set("#kl-all", { rotation: 0, svgOrigin: `${KH.x} ${KH.y + 110}` });
+    tl.fromTo("#kl-all", { rotation: 0 }, { rotation: -4, duration: t2 - t0, ease: "sine.inOut", ...IR }, t0);   // he tilts a little toward her
+    const sm = t0 + (t2 - t0) * 0.55;
+    tl.fromTo("#zl-lips", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "sine.inOut", ...IR }, sm);
+    tl.fromTo("#zlSmile", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut", ...IR }, sm);
+    // round 7: the two-line v09 subtitle box sat right over her hand and his blanket edge (y ≈1070–1230): it sits lower on the
+    // blanket for this shot (≈1270–1430, above the bottom 20 %), so the whole pull is seen
+    tl.set("#caps", { y: 200 }, c.bed2);
     // he smiles in his sleep
     tl.set("#kl-mo", { scaleY: 0.08 }, c.bed2);
   }
@@ -645,10 +720,11 @@
   /* ======================================================================================
      5. MORNING — sun; Kenan sits up and stretches, she brings him a coffee; then his lock screen: "Novi termin"
      ====================================================================================== */
+  dip(c.xfMorning, "#0b0b0b"); // round 12: night → morning, through dark (time passes)
   tl.set("#ovNight", { opacity: 0 }, c.morning);
   tl.set("#ovSun", { opacity: 1 }, c.morning);
   tl.set("#win-night", { opacity: 0 }, c.morning); tl.set("#win-day", { opacity: 1 }, c.morning);
-  tl.set(["#knLie", "#kBlanket", "#zArm"], { opacity: 0 }, c.morning);
+  tl.set("#knLie", { opacity: 0 }, c.morning);
   tl.set("#knSit", { opacity: 1 }, c.morning);
   tl.set("#znLie", { opacity: 0 }, c.morning); tl.set("#znSit", { opacity: 1 }, c.morning);
   tl.set(["#zs-angry", "#zs-shut"], { opacity: 0 }, c.morning); tl.set("#zs-brows", { opacity: 1 }, c.morning);
@@ -657,21 +733,12 @@
   tl.set("#bcam", { scale: 1.0, y: 0 }, c.morning);
   move("#bcam", { scale: 1.0, y: 0 }, { scale: 1.04, y: -8 }, c.morning, c.lockAM - c.morning);
   {
-    // the stretch: both arms up from the shoulders (upper arm + forearm, fists), eyes shut, a yawn
-    const sh = [{ x: KS.x - 118, y: 960 }, { x: KS.x + 118, y: 960 }];
-    $("#ksArms").innerHTML = sh.map((p, i) => `<path id="ksA${i}" d="" stroke="#B98A2E" stroke-width="66" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="ksF${i}" d="" stroke="${KEN.skin[1]}" stroke-width="46" fill="none" stroke-linecap="round"/><circle id="ksH${i}" r="30" fill="${KEN.skin[1]}"/>`).join("");
-    const pose = (p, i) => {
-      const k = i ? 1 : -1, S = sh[i];
-      const E = { x: S.x + k * lerp(70, 110, p), y: S.y + lerp(130, -120, p) }, H = { x: S.x + k * lerp(40, 60, p), y: S.y + lerp(250, -260, p) };
-      return { a: `M${S.x} ${S.y} L${((S.x + E.x) / 2).toFixed(1)} ${((S.y + E.y) / 2).toFixed(1)}`, f: `M${((S.x + E.x) / 2).toFixed(1)} ${((S.y + E.y) / 2).toFixed(1)} L${E.x.toFixed(1)} ${E.y.toFixed(1)} L${H.x.toFixed(1)} ${H.y.toFixed(1)}`, h: H };
-    };
-    const ease = gsap.parseEase("power2.inOut"), t0 = c.stretch, t1 = c.stretch + 0.42, t2 = t1 + 0.25, t3 = t2 + 0.4;
-    const pAt = (t) => (t < t1 ? ease(clamp((t - t0) / (t1 - t0), 0, 1)) : t < t2 ? 1 : 1 - ease(clamp((t - t2) / (t3 - t2), 0, 1)));
-    [0, 1].forEach((i) => {
-      bake(`#ksA${i}`, t0, t3, (t) => ({ attr: { d: pose(pAt(t), i).a } }), 30);
-      bake(`#ksF${i}`, t0, t3, (t) => ({ attr: { d: pose(pAt(t), i).f } }), 30);
-      bake(`#ksH${i}`, t0, t3, (t) => { const h = pose(pAt(t), i).h; return { attr: { cx: h.x, cy: h.y } }; }, 30);
-    });
+    // round 10b: no stretch (no raised arms). He sits up a little, slow and eased: the body rises, the head lifts back to level,
+    // eyes shut → open, then a rested smile. Same window as the old stretch (c.stretch → t3), so the coffee + phone cues are unchanged.
+    const ease = gsap.parseEase("power2.inOut"), t0 = c.stretch, t2 = t0 + 0.67, t3 = t0 + 1.07;
+    gsap.set("#ks-all", { svgOrigin: `${KS.x} ${KS.y + 130}`, rotation: -5 }); gsap.set("#ksBody", { y: 44 });
+    tl.fromTo("#ksBody", { y: 44 }, { y: 0, duration: t3 - t0, ease: "sine.inOut", ...IR }, t0);
+    tl.fromTo("#ks-all", { rotation: -5 }, { rotation: 2, duration: t3 - t0, ease: "sine.inOut", ...IR }, t0);
     tl.set("#ks-eyes", { opacity: 0 }, c.morning); tl.set("#ks-shut", { opacity: 1 }, c.morning);
     // round 3: no yawn: his mouth stays shut while the narrator speaks (a mouth moves only on its own line)
     tl.set("#ks-shut", { opacity: 0 }, t2); tl.set("#ks-eyes", { opacity: 1 }, t2);
@@ -680,7 +747,9 @@
     $("#zsCup").innerHTML = `<path id="zsArmL" d="" stroke="#8FAE96" stroke-width="44" fill="none" stroke-linecap="round"/><path id="zsArmR" d="" stroke="#8FAE96" stroke-width="44" fill="none" stroke-linecap="round"/>
       <g id="zsMug"><rect x="-34" y="-40" width="68" height="80" rx="12" fill="#F2EFE6"/><path d="M34 -18 C58 -18 58 22 34 22" stroke="#F2EFE6" stroke-width="12" fill="none"/>
         <ellipse cx="0" cy="-38" rx="30" ry="7" fill="#6B4226"/><path d="M-10 -58 C-18 -74 -2 -84 -10 -100 M10 -58 C2 -74 18 -84 10 -100" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="-38" cy="6" rx="18" ry="24" fill="${WIFE.skin[1]}"/><ellipse cx="38" cy="10" rx="18" ry="24" fill="${WIFE.skin[1]}"/></g>`;
+        ${[-1, 1].map((k) => `<g transform="scale(${k} 1)"><path d="M-62 -14 C-62 -30 -46 -34 -30 -30 C-20 -28 -16 -18 -18 -6 C-20 8 -16 22 -22 32 C-30 42 -52 40 -60 28 C-66 18 -62 2 -62 -14 Z" fill="#8FAE96"/>
+          <path d="M-56 -26 C-60 -6 -60 16 -54 34" stroke="#7C9A83" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M-26 -18 C-30 -8 -30 4 -27 12 M-26 18 C-29 24 -30 28 -32 32" stroke="#7C9A83" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>`).join("")}</g>`;
     const C0 = { x: WS.x, y: 1060 }, C1 = { x: 540, y: 1010 };
     const cp = (t) => { const p = ease(clamp((t - c.coffee) / 0.6, 0, 1)); return { x: lerp(C0.x, C1.x, p), y: lerp(C0.y, C1.y, p) }; };
     const shL = { x: WS.x - 120, y: 970 }, shR = { x: WS.x + 120, y: 970 };
@@ -690,9 +759,10 @@
     bake("#zsArmR", c.morning, c.lockAM, (t) => { const p = cp(t); return { attr: { d: `M${shR.x} ${shR.y} Q${shR.x + 10} ${p.y + 50} ${p.x + 40} ${p.y + 12}` } }; }, 30);
     tl.set("#zs-mo", { scaleY: 0.08 }, c.morning);
     tl.set("#zs-smile", { opacity: 1 }, c.morning); tl.set("#zs-lips", { opacity: 0 }, c.morning);
-    tl.set("#ks-smile", { opacity: 1 }, t3); tl.set("#ks-lips", { opacity: 0 }, t3);
+    tl.fromTo("#ks-smile", { opacity: 0 }, { opacity: 1, duration: 0.3, ...IR }, t2 + 0.05); tl.fromTo("#ks-lips", { opacity: 1 }, { opacity: 0, duration: 0.3, ...IR }, t2 + 0.05);
   }
   // round 3: his lock screen IN HIS HAND (his POV, sitting up in bed, the morning room blurred behind): "Novi termin" — Mirza: Fade, čet 10.12. u 17:00
+  dip(c.xfLockAM, "#E8D9BE");  // round 12: the morning wide → his phone POV, through the warm wall colour (same room, no ghost)
   show("#kshot", c.lockAM);
   tl.set("#kNight", { opacity: 0 }, c.lockAM);
   tl.set("#k-svg", { visibility: "hidden" }, c.lockAM); tl.set("#k-am", { visibility: "inherit" }, c.lockAM);
@@ -701,7 +771,7 @@
   tl.set("#kLockN", { autoAlpha: 0 }, c.lockAM); tl.set("#kLockD", { autoAlpha: 1 }, c.lockAM);
   tl.fromTo(kph.root, { scale: KAM.scale, y: KAM.y + 160, rotation: 3 }, { y: KAM.y, rotation: KROT, duration: 0.35, ease: "power3.out", ...IR }, c.lockAM);   // he lifts it into view
   bake("#kHost", c.lockAM + 0.35, c.ban - 0.02, (t) => ({ x: 3 * Math.sin((t - c.lockAM) * 1.3) }), 15);                 // a hand is never dead still
-  bake("#kHost", c.ban + 0.6, c.cta, (t) => ({ x: 3 * Math.sin((t - c.lockAM) * 1.3) }), 15);
+  bake("#kHost", c.ban + 0.6, c.filmEnd, (t) => ({ x: 3 * Math.sin((t - c.lockAM) * 1.3) }), 15);
   ChairoNotif.arrive(tl, "#kPush", c.ban, { shake: "#kHost" });
 
   /* ======================================================================================
@@ -727,10 +797,9 @@
     tl.to(w, { opacity: 0, duration: 0.22, ease: "power1.in" }, t + d + hold - 0.22);
   }
   stripe("#dz-dino", c.rowStripe, 0.85, { hold: 0.1 });
-  ["#dz-adnan", "#dz-mirza"].forEach((q, i) => stripe(q, c.proof + i * 0.55, 0.55, { from: -70, to: 150, ease: "none" }));
   // a slow push on the phone while the rows are read; the active rows sit near the frame centre
   tl.to(kph.root, { y: KAM.rY, scale: KAM.rScale, duration: 0.5, ease: "power2.inOut" }, c.rasp);
-  tl.to(kph.root, { y: KAM.rY - 4, scale: KAM.rScale * 1.012, duration: c.cta - c.rasp - 0.5, ease: "sine.inOut" }, c.rasp + 0.5);
+  tl.to(kph.root, { y: KAM.rY - 4, scale: KAM.rScale * 1.012, duration: c.filmEnd - c.rasp - 0.5, ease: "sine.inOut" }, c.rasp + 0.5);   // round 4: keeps moving behind the glass CTA
   tl.set("#caps", { y: 560 }, c.lockAM);   // v11's subtitle sits under the phone (over his wrist), never over the rows
 
   /* ================= the end: CTA + brand close (lib/cta.js) ================= */
@@ -741,7 +810,7 @@
   {
     const host = $("#caps");
     // a subtitle never shows on the shot before its own (round 2b): if a cut comes within 0.45 s after its start, it starts on the cut
-    const CUTS = [c.ring, c.hit, c.split, c.mroom, c.bed2, c.morning, c.lockAM].filter(Number.isFinite);
+    const CUTS = [c.split, c.mroom, c.bed2, c.morning, c.lockAM].filter(Number.isFinite);
     T.caps.forEach(([a, b, text], i) => {
       { const cut = CUTS.find((k) => k > a && k - a <= 0.45); if (cut) a = cut; }
       const w = document.createElement("div");
@@ -749,6 +818,8 @@
       w.innerHTML = `<div class="cap">${text}</div>`;
       host.appendChild(w);
       tl.fromTo(w, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12, ease: "power1.out", ...IR }, a);
+      // round 7b: a subtitle never carries over a cut into the next shot either: it is fully gone ON the first cut after it starts
+      { const cut = CUTS.find((k) => k > a + 0.2 && k < b); if (cut) b = cut; }
       tl.to(w, { autoAlpha: 0, duration: 0.12, ease: "power1.in" }, Math.max(a + 0.2, b - 0.12));
     });
   }
