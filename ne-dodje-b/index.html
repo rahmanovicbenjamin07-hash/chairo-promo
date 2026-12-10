@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Ne dođe B</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #AFC4A3; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #AFC4A3;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+
+      /* the shop: ONE continuous camera (#cam) over one flat illustration (direction A, poziv/) */
+      #cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+      #shop-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      /* split during the call: Mirza at home on top (poziv's Senad panel) */
+      #bed { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; z-index: 30; overflow: hidden;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); transform: translateY(-900px); }
+      #bed svg { position: absolute; left: 0; top: 0; }
+      /* next Saturday 08:00: Mirza's room in morning light, full frame (slides in from the right) */
+      #morn { position: absolute; inset: 0; z-index: 32; overflow: hidden; transform: translateX(1100px); }
+      #morn svg { position: absolute; left: 0; top: 0; }
+      /* round 1: next Saturday, Mirza sitting on the edge of the bed (wide), then over his shoulder (the room sharp in front of him) */
+      #msit, #mpov { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+      #msit { z-index: 33; } #mpov { z-index: 34; }
+      #msit svg, #mpov svg { position: absolute; left: 0; top: 0; }
+      /* the phone HELD in a hand (poziv rig): #rig moves like a camera framing, #rigS buzzes, the hand layers sit under/over the phone */
+      #rig { position: absolute; left: 540px; top: 960px; width: 0; height: 0; z-index: 55; visibility: hidden; }
+      #rigS { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #rig .host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; }
+      #rig svg.hand { position: absolute; left: 0; top: 0; overflow: visible; }
+      #rig svg.hand.front { z-index: 50; }
+      .ap { position: absolute; inset: 0; background: linear-gradient(180deg, #141414, #0b0b0b); color: #F2EFE6; font-family: "Inter", system-ui, sans-serif; overflow: hidden; }
+      .ap .top { position: absolute; left: 18px; right: 18px; top: 60px; display: flex; justify-content: space-between; align-items: center; }
+      .ap .shop { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 16px; }
+      .ap .bellb { position: relative; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; }
+      .ap .hi { position: absolute; left: 18px; top: 116px; font-size: 24px; font-weight: 700; letter-spacing: -0.6px; }
+      .ap .card { position: absolute; left: 18px; right: 18px; top: 160px; height: 330px; border-radius: 30px; overflow: hidden; }
+      .ap .pill { position: absolute; top: 14px; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+      .ap .tm { font-size: 64px; font-weight: 700; letter-spacing: -3px; line-height: 1; font-feature-settings: "tnum"; }
+      .ap .acts { display: flex; gap: 8px; }
+      .ap .acts span { padding: 8px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-size: 13px; font-weight: 600; }
+      .stk { display: inline-grid; justify-items: center; align-items: start; }
+      .stk > span { grid-area: 1 / 1; display: inline-block; }
+      .stk > span + span { opacity: 0; }
+      .scr { position: absolute; inset: 0; }
+      .scr .wpk { position: absolute; inset: 0; background: radial-gradient(60% 38% at 18% 88%, #1b2754 0%, transparent 70%), radial-gradient(55% 34% at 88% 66%, #35184a 0%, transparent 70%), radial-gradient(70% 45% at 50% 6%, #0f1530 0%, transparent 75%), #04050a; }
+      /* Kenan's lock screen: a warm wallpaper, so it never reads as Mirza's phone */
+      .scr .wpk.k { background: radial-gradient(60% 40% at 20% 85%, #5a3a12 0%, transparent 70%), radial-gradient(55% 35% at 85% 60%, #3d4a2a 0%, transparent 70%), radial-gradient(70% 45% at 50% 6%, #2a1d0c 0%, transparent 75%), #0c0904; }
+      .scr .ld { position: absolute; top: 86px; left: 0; right: 0; text-align: center; font-family: -apple-system, system-ui, sans-serif; font-weight: 600; font-size: 21px; color: rgba(255, 255, 255, 0.82); }
+      .scr .lt { position: absolute; top: 108px; left: 0; right: 0; text-align: center; font-family: -apple-system, system-ui, sans-serif; font-weight: 700; font-size: 106px; line-height: 1; letter-spacing: -2px; color: rgba(255, 255, 255, 0.92); }
+      #touch, #touchD { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      #ripple { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); opacity: 0; }
+      /* the white stripe (poziv v3): a soft-edged band BEHIND the text inside an isolated element; the text keeps its colour */
+      .wave { position: absolute; top: -6px; bottom: -6px; left: 0; width: 140px; z-index: -1; border-radius: 14px; opacity: 0; pointer-events: none;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0)); }
+      /* hook box + subtitles: solid dark box, low-middle (the floor of the shop), out of the bottom 20 % */
+      #hookbox { position: absolute; left: 0; right: 0; top: 1290px; z-index: 60; display: flex; justify-content: center; }
+      #hookbox .bx { padding: 24px 44px 28px; border-radius: 40px; background: rgba(20, 20, 20, 0.92); color: #F2EFE6; text-align: center;
+        font-size: 92px; font-weight: 800; letter-spacing: -3px; line-height: 1.05; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+      #hookbox .ln { white-space: nowrap; }
+      #hookbox .w { display: inline-block; opacity: 0; }
+      #caps { position: absolute; left: 0; right: 0; top: 1330px; height: 200px; z-index: 62; }
+      .capw { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
+      .cap { max-width: 900px; padding: 20px 36px 22px; border-radius: 34px; background: #141414; color: #F2EFE6; text-align: center;
+        font-size: 56px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.16; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.839" data-width="1080" data-height="1920">
+      <div id="cam"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+      <div id="bed"><svg id="bed-svg" width="1080" height="860" viewBox="0 0 1080 860"></svg></div>
+      <div id="morn"><svg id="morn-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+      <div id="msit"><svg id="msit-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+      <div id="mpov"><svg id="mpov-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+      <div id="rig"><div id="rigS">
+        <svg class="hand" id="hb-m" width="1" height="1"></svg><svg class="hand" id="hb-k" width="1" height="1"></svg>
+        <div class="host" id="ph-host"></div>
+        <svg class="hand front" id="hf-m" width="1" height="1"></svg><svg class="hand front" id="hf-k" width="1" height="1"></svg>
+      </div></div>
+      <div id="hookbox"><div class="bx" id="hook-bx"></div></div>
+      <div id="caps"></div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="29.839" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="lib/cta.js"></script>
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/screens.js"></script>
+    <script src="lib/notif.js"></script>
+    <script src="lib/people.js"></script>
+    <script src="lib/film.js"></script>
+  </body>
+</html>
