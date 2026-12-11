@@ -72,3 +72,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-10 PICKED recepcija — Recepcija (owner, from a "Nije X, nego Y" hook set: "Ti nisi frizer. Ti si recepcioner sa makazama." → re-hook ~2.5 s whip to the client with half a fade → admin chain → app does the receptionist job (booking, reminder, client moves booking) → desk pushed out; ulica format, kupatilo/preko-puta whips)
 - 2026-12-10 NOT PICKED semafor, call-centar, subota-u-10, mjesto-zlocina, kosa-pare (same set; no reason given)
 - 2026-12-10 recepcija: owner after v5: "i cant say i like this video" — do not reuse its structure/choices as a model
+- 2026-12-11 PROTOTYPING klupa, samo-da-pitam, koliko-je, decembar-31, dvoboj — five parallel nebula sessions (brief: ideas/2026-12-11/prototype-brief.md); preko-puta look + real barber pain for leads; owner's key ask: a fully dressed, intended genre break at ~2.5 s (game show desk + host "47! Čestitamo!", boxing bell ×3 + gloves + face-off), "don't half-ass it"
+- 2026-12-11 DROPPED sedam-godina — Sedam godina (owner: build the other five, not this one; stalni already covered by stalni/)
