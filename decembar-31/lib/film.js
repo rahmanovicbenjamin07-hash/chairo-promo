@@ -364,7 +364,7 @@
      BEATS
      ====================================================================================================== */
 
-  // v01 "Frizeru, trideset prvi decembar. Cijeli grad hoće fade do šest." — frame 0: full light, everything already moving:
+  // v01 "Zamisli da si frizer. Trideset prvi decembar. Cijeli grad hoće fade do šest." — frame 0: full light, everything already moving:
   // Kenan cutting, the couch fidgeting, faces on the window + door glass; one slow push; on "fade do šest" the punch to the
   // clock (16:00) and every head turns to it
   night(0, false);
@@ -376,9 +376,11 @@
   bounce("haris", 0.3, c.whip2, 6, 0.38);
   K.sway("adnan", 0.2, c.clock1, 4);
   K.sway("c1", 0.4, c.clock1, 3);
-  // the window faces press and breathe (the fog grows and shrinks)
-  tl.fromTo("#winFaces .fog", { scale: 0.6, transformOrigin: "50% 50%" }, { scale: 1.15, duration: 0.5, repeat: 7, yoyo: true, ease: "sine.inOut", ...IR }, 0);
-  tl.fromTo("#winFaces", { x: 0 }, { x: 4, duration: 0.3, repeat: 9, yoyo: true, ease: "sine.inOut", ...IR }, 0.1);
+  // the window faces press and breathe (the fog grows and shrinks) until the punch to the clock (Round 6: the longer
+  // "Zamisli da si frizer" hook; an odd repeat count so each ends back at its start)
+  const odd = (n) => { const k = Math.max(1, Math.round(n)); return k % 2 ? k : k + 1; };
+  tl.fromTo("#winFaces .fog", { scale: 0.6, transformOrigin: "50% 50%" }, { scale: 1.15, duration: 0.5, repeat: odd(c.clock1 / 0.5), yoyo: true, ease: "sine.inOut", ...IR }, 0);
+  tl.fromTo("#winFaces", { x: 0 }, { x: 4, duration: 0.3, repeat: odd((c.clock1 - 0.1) / 0.3), yoyo: true, ease: "sine.inOut", ...IR }, 0.1);
   // two faces behind the door glass (outside), bobbing
   const dwA = person("dwA", "red", dwHost, 40, DWF, 0.78, 1), dwB = person("dwB", "faruk", dwHost, 84, DWF - 8, 0.74, 1);
   dress("dwA", "y"); dress("dwB", "b");

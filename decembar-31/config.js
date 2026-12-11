@@ -11,27 +11,32 @@ window.Z = {
        node tools/split-take.mjs snimak/tts/full.mp3
      and swap to the recording line below. oneLevel: one gain for the whole take (keeps its dynamics). */
   // Round 5 (owner): ElevenLabs Eleven v4, "Ivan - Clear Croatian Narrator", per line (/with-timestamps), Bosnian.
-  voice: { provider: "elevenlabs", id: "jJ1MUnCKtrOI23TlUUHc", model: "eleven_v4", language: "bs" },
+  // voice: { provider: "elevenlabs", id: "jJ1MUnCKtrOI23TlUUHc", model: "eleven_v4", language: "bs" }, // Round 5 (v7), per line, default settings
+  /* Round 6 (owner on v7: "talking like someone died … where are the emotions"): the same voice + model, but ONE take of the
+     whole script with audio tags (each line's `speak` below, joined; stability 0.3, similarity 0.75, style 0.5), split with
+     tools/split-take.mjs (snimak/tts/candidates/onetake-stab03-t2) — except v06, a per-line take with a real [laughs]
+     (candidates/lines-stab03/v06-t2, +1.8 dB to match the take). The other takes to audition: snimak/tts/candidates/.
+     `speak` is the TTS prompt only (tags would break the caption letter map in the elevenlabs mode: keep recording mode). */
+  voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true },
   // voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+15%" }, // the stand-in (Rounds 1–4)
-  // voice: { provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true },
 
   /* THE SCRIPT. One short line per beat, at the voice's natural speed: never a per-line rate/tempo to cram a line
      (owner: "less words instead of making it weirdly fast"). Captions are built from `say`, one word at a time; the last
      word (Chairo) is green. gap 0.05 = the next line starts 0.05 s after this one's trimmed tail (no waiting, ever). */
   vo: [
-    { id: "v01", gap: 0.05, say: "Frizeru, trideset prvi decembar. Cijeli grad hoće fade do šest." },
-    { id: "v02", gap: 0.05, say: "Pa si rekao: dođi rano." },
-    { id: "v03", gap: 0.05, say: "I svi su došli u osam. Pa si tad i otvorio." },
+    { id: "v01", gap: 0.05, say: "Zamisli da si frizer. Trideset prvi decembar. Cijeli grad hoće fade do šest.", speak: "[excited] Zamisli da si frizer! Trideset prvi decembar. Cijeli grad hoće fade do šest!" },
+    { id: "v02", gap: 0.05, say: "Pa si rekao: dođi rano.", speak: "[sarcastic] Pa si rekao: dođi rano." },
+    { id: "v03", gap: 0.05, say: "I svi su došli u osam. Pa si tad i otvorio.", speak: "[frustrated] I svi su došli u osam! Pa si tad i otvorio." },
     // Round 4: the 06:00 beat (v04) is gone (owner: "not with the flow"); v03's CCTV leaves straight into v05's night shop.
     // v05 gap 0.2 = the burst's room after "otvorio" before the glitch (v04 had 0.3). The ids keep their numbers (no v04).
-    { id: "v05", gap: 0.2, say: "I šišao si do ponoći." },
-    { id: "v06", gap: 0.05, say: "I Novu godinu dočekao s mašinicom u ruci." },
-    { id: "v07", gap: 0.05, say: "Ove godine, sedmicu ranije, raja vidi kad si slobodan." },
-    { id: "v08", gap: 0.05, say: "Mirza uzme zadnji termin. Pola šest." },
-    { id: "v09", gap: 0.05, say: "Kad se popuni, popunjeno je." },
-    { id: "v10", gap: 0.05, say: "Trideset prvi: Mirza sjedne u pola šest. U šest zaključavaš." },
-    { id: "v11", gap: 0.05, say: "A Novu godinu dočekaš sa svojima." },
-    { id: "v12", gap: 0.05, say: "Čestitam, upravo si napravio Chairo.", speak: "Čestitam, upravo si napravio Čero." },
+    { id: "v05", gap: 0.2, say: "I šišao si do ponoći.", speak: "[exasperated] I šišao si do ponoći." },
+    { id: "v06", gap: 0.05, say: "I Novu godinu dočekao s mašinicom u ruci.", speak: "[laughs] I Novu godinu dočekao s mašinicom u ruci!" },
+    { id: "v07", gap: 0.05, say: "Ove godine, sedmicu ranije, raja vidi kad si slobodan.", speak: "[excited] Ove godine, sedmicu ranije, raja vidi kad si slobodan!" },
+    { id: "v08", gap: 0.05, say: "Mirza uzme zadnji termin. Pola šest.", speak: "[confident] Mirza uzme zadnji termin. Pola šest." },
+    { id: "v09", gap: 0.05, say: "Kad se popuni, popunjeno je.", speak: "Kad se popuni, popunjeno je!" },
+    { id: "v10", gap: 0.05, say: "Trideset prvi: Mirza sjedne u pola šest. U šest zaključavaš.", speak: "[relieved] Trideset prvi: Mirza sjedne u pola šest. U šest zaključavaš!" },
+    { id: "v11", gap: 0.05, say: "A Novu godinu dočekaš sa svojima.", speak: "[warmly] A Novu godinu dočekaš sa svojima." },
+    { id: "v12", gap: 0.05, say: "Čestitam, upravo si napravio Chairo.", speak: "[proud] Čestitam! Upravo si napravio Čero!" },
   ],
   /* no gaps (owner v5: "fully dynamic, no stopping"): each line trimmed to its real signal (−40 dBFS, 0.02 s head, 0.05 s
      tail); any pause inside a line over 0.15 s is cut down to 0.13 s, in the silence only. Applies to TTS AND recordings. */
@@ -57,7 +62,7 @@ window.Z = {
     const c = {};
     const W = (id, w) => L.w(id, w);
     c.chase = 0.16; // the sign's marquee bulbs
-    // v01 "Frizeru, trideset prvi decembar. Cijeli grad hoće fade do šest." — frame 0: the shop dressed for 31.12, Kenan
+    // v01 "Zamisli da si frizer. Trideset prvi decembar. Cijeli grad hoće fade do šest." (Round 6: was "Frizeru, …") — frame 0: the shop dressed for 31.12, Kenan
     // mid-cut, the couch full, faces pressed on the window + the door glass; one slow push; on "fade do šest" the punch to
     // the clock (16:00) and every head turns to it
     c.barIn = 0.02;
@@ -111,7 +116,7 @@ window.Z = {
     c.tapZ = c.pick8 + 0.5;
     c.done8 = c.tapZ + 0.04;
     // v09 "Kad se popuni, popunjeno je." — the phone drops, the dissolve back to Mirza leaning back on his sofa
-    c.drop9 = Math.max(c.done8 + 1.0, W("v09", "popuni") - 0.15);
+    c.drop9 = Math.max(c.done8 + 1.05, W("v09", "popuni") - 0.15); // Round 6: 1.05 story s = Zakazano ≥ 1.0 s real at speed 1.025
     c.iconCal = c.drop9 + 0.35;
     c.barDown = c.drop9 + 0.1;
     // v10 "Trideset prvi: Mirza sjedne u pola šest. U šest zaključavaš." — whip to the shop on 31.12 at 17:30, nobody
@@ -119,7 +124,9 @@ window.Z = {
     // comes off, he leaves; Kenan flips the sign and locks the door
     c.whip10 = L.s("v10") - 0.16;
     c.iconClockG = L.s("v10") + 0.15;
-    c.door10 = W("v10", "prvi") + 0.05;
+    // Round 6: the faster read reaches "sjedne" sooner; the door opens up to ~1 s before it (never before the whip lands) so
+    // Mirza sits on "sjedne" and keeps ~1.1 s in the chair
+    c.door10 = Math.max(c.whip10 + 0.4, Math.min(W("v10", "prvi") + 0.05, W("v10", "sjedne") - 0.99));
     c.in10 = c.door10 + 0.2;
     c.walk10 = c.in10 + 0.22;
     c.sit10 = Math.max(c.walk10 + 0.55, W("v10", "sjedne") - 0.02);

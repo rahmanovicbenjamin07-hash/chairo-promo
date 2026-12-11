@@ -214,3 +214,99 @@ than cheeky, the film feels 4 s longer.
 **Recommendations (not built):**
 - If the read is too calm: try stability 0.0–0.3 + style 0.4 (no length change measured), or a different voice. Don't speed lines up.
 - If v03 sounds like a question: re-generate it with `speak: "I svi su došli u osam. Pa si tad i otvorio!"`.
+
+## Round 6 · 2026-12-11 · renders/v8.mp4 (Telegram copy: renders/v8-tg.mp4)
+
+**Your note (on v7, verbatim):** "bro the narrator talking like someone died tf where are the emotions expressions, we should start video with "Zamisli da si frizer""
+
+**Changed:**
+- **Hook text:** v01 is now "Zamisli da si frizer. Trideset prvi decembar. Cijeli grad hoće fade do šest." (it was "Frizeru, …"). Updated in
+  `config.js` vo[] and NARACIJA.md (SPEC.md doesn't quote it). "Zamisli" is on screen at frame 0 (the kit shows word 1 on frame 0).
+  The hook picture is unchanged. Its cues come from the words, so they moved with them: the push to "Cijeli" is at 2.90 s, and the
+  punch to the clock (16:00, heads turn) is at 3.79 s on "fade" (3.90 s). The window faces' fog and jiggle used to stop at 3.1 s and
+  4.0 s. Their repeat count now runs to the punch (timing only), so nothing holds still during the longer line.
+- **Voice:** the same voice (Ivan, jJ1MUnCKtrOI23TlUUHc) and the same model (eleven_v4), now with ElevenLabs audio tags and lower stability:
+  - the one prompt per line is in `config.js` vo[].speak: [excited] on the hook and the turn, [sarcastic] on "dođi rano", [frustrated] on "osam",
+    [exasperated] on "ponoći", [laughs] on "mašinicom", [confident] on "Pola šest", [relieved] on v10, [warmly] on v11, [proud] on "Čestitam".
+    v09 has no tag. I added `!` where the line should punch.
+  - v8 uses **one take of the whole script** (stability 0.3, style 0.5), split with `tools/split-take.mjs`. The exception is **v06**, which is a
+    per-line take with a real laugh before "I Novu godinu…" (the one-takes skipped the laugh).
+  - `config.voice` is now `{ provider: "recording", lines: "snimak/tts/{id}.mp3", oneLevel: true }`. I didn't keep the tags in the elevenlabs
+    mode, because there they would shift the caption letter map.
+  - Two breaths in the take were trimmed in the files themselves, in the quiet only (under −35 dB RMS, left at 0.12 s): v01 "frizer. | Trideset"
+    and "decembar. | Cijeli" (0.34 → 0.15 s), and two in v10. Squeeze is unchanged.
+- **Cues** (timing only): `drop9` = Zakazano + 1.05 story s (so Zakazano reads ≥ 1.0 s real at speed 1.025). `door10` now opens up to ~1 s before
+  "sjedne" (never before the whip lands), so Mirza sits on "sjedne": the faster read had pushed his sit 0.23 s late.
+
+**What I tried (all takes in `snimak/tts/candidates/`, 3 takes each, Scribe read-back + measures in `candidates/measures.tsv`):**
+- `v7-default/`: the v7 lines (no tags, default settings), as the baseline.
+- `lines-stab0/`, `lines-stab03/`: tags per line, stability 0.0 or 0.3, style 0.5 (v4 accepts both). Very expressive, but each line slows down
+  (2.46 words/s against 2.84 for v7) and the film runs ~4 s longer. At stability 0.0, two of the three v02 takes lost the "P" ("A si rekao") and one v05 came out as a question.
+- `onetake-stab0-t1..3/`, `onetake-stab03-t1..3/`, `onetake-laugh-t1..3/` (with the laugh written mid-line): one take, split. These are as expressive
+  as per-line and as fast as v7. Four of these nine takes cut v02|v03 at −21…−31 dB, which means "rano" and "I" run together and the cut would chop a word,
+  so I ruled them out. I picked **onetake-stab03-t2**: every word right, the fastest pace, and the widest pitch of the clean takes.
+
+**Measured (pitch = YIN F0 per 10 ms; all lines; pace = script words ÷ squeezed speech):**
+
+| | v7 (Round 5) | v8 (chosen) |
+|---|---|---|
+| Median pitch | 146 Hz | 175 Hz (+3.1 semitones: the voice is up and "on") |
+| Pitch movement (sd within line) | 2.55 st | 2.84 st |
+| Pitch range (p5–p95, mean per line) | 8.1 st | 8.8 st |
+| Loudness range (p95–p10) | 18.5 dB | 19.5 dB |
+| Pace | 2.84 words/s | 2.90 words/s (with 3 more words in the hook) |
+| Film | 32.83 s | **32.47 s** (story 33.25 s at speed 1.025) |
+
+Biggest single changes: v01 pitch sd 2.60 → 3.24 st (an excited ask); v07 (the turn) 2.74 → 3.44 st with range 8.8 → 11.8 st; v12 "Čestitam"
+1.45 → 2.66 st, range 4.0 → 6.4 st (v7 read it flat); v09 pitch sd 2.65 → 3.67 st. v06 now opens on a ~0.7 s laugh (Scribe tags it [laughs]).
+
+**Read-back (ElevenLabs Scribe, each line cut from the final assets/audio/vo.wav, with 0.3 s of silence around it):** every line is word-exact.
+- v01 "Zamisli da si frizer. 31. decembar. Cijeli grad hoće fade do šest."
+- v02 "Pa si rekao: „Dođi rano.""
+- v03 "I svi su došli u osam, pa si tad i otvorio." (a statement now, not v7's "?")
+- v05 "I šišao si do ponoći."
+- v06 "[laughs] I Novu godinu dočekao s mašinicom u ruci."
+- v07 "Ove godine sedmicu ranije raja vidi kad si slobodan."
+- v08 "Mirza uzme zadnji termin, pola šest."
+- v09 "Kad se popuni, popunjeno je."
+- v10 "Trideset prvi. Mirza sjedne u pola šest. U šest zaključavaš."
+- v11 "A Novu godinu dočekaš sa svojima."
+- v12 "Čestitam! Upravo si napravio čero."
+On the raw takes Scribe writes "Zamysli". Whisper large-v3 hears "Zamisli" on the same voice, and so does Scribe on the final cut, so the word is fine.
+
+**QA:**
+- `npm run check`: 0 errors.
+- −14.0 LUFS, true peak −1.4 dBTP (v8-tg: −14.1 / −1.4).
+- Split-take cuts used: v02|v03 −66 dB, v08|v09 −62 dB, the rest ≤ −88 dB (v05|v06 doesn't apply, because v06 is its own file).
+- Gaps in vo.wav at −40 dB: all ≤ 0.145 s, except the planned 0.26 s "otvorio → I".
+- At −30 dB: the largest gap is 0.21 s, inside the v06 laugh. v09 "popuni," → "popunjeno" is 0.20 s.
+- Captions vs voice: every phrase start is within 0.07 s of the voice onset, after squeeze cuts and the breath trims too ("Trideset", "Cijeli", "Pa", "dođi",
+  "Pola", "popunjeno", "Mirza", "U", "upravo"). "prvi" (v01) was checked by hand: the p burst is at 2.10 s and the caption at 2.097 s.
+- Beats on their words (real s, cue / word):
+  - 08:00 storm 7.71 / "osam" 7.77
+  - door burst 8.69 / "otvorio" 8.73
+  - colour lands on "I" 9.46
+  - tick 10.54 / "ponoći" 10.59
+  - 00:00 12.03 / "Novu" 12.11
+  - punch 13.42 / "mašinicom" 13.51
+  - Zakazano 19.72 → drop 20.74 (**1.02 s**)
+  - door 21.89, Mirza sits 22.84 / "sjedne" 22.84
+  - 18:00 23.76 / "U šest" 23.85
+  - sign flip 28.74 / "Chairo" 28.79
+  - glass CTA 29.66
+- Frames:
+  - snapshots of frame 0, the hook words, "fade" and "šest", the laugh, 00:00, mašinicom, Zakazano, the door, the sit, "U šest", the sign and the CTA (snaps/r6/)
+  - a contact sheet of the render every 0.5 s
+  - frame-diff (YDIF): no one-frame outliers
+  - the CCTV in/out seams, frame by frame: the feed and its text arrive and leave together, and only the night shop shows behind the glitch
+
+**Not verified:** **Nothing was heard.** The numbers show the read is higher, more varied and faster, but whether it sounds amused or just loud,
+whether the tags land as the emotion named (sarcastic, relieved, proud), and how the laugh feels before v06 are all unheard. The other
+takes are there to audition.
+
+**Weakest shot:** Mirza's sit is back to **0.97 s** (v7 1.2 s). The faster read puts "U šest" closer after "sjedne", and the sit now starts on the word.
+
+**Alternatives to audition** (`snimak/tts/candidates/`, each folder has v01…v12):
+- `onetake-stab0-t1`: the most pitch movement of all (3.03 st). It is not used because its v02|v03 cut chops at −28 dB.
+- `onetake-stab03-t2/v06.mp3`: v06 without the laugh, if the laugh drags.
+- `lines-stab03/`: the most "acted" per line, but slower (~+4 s).
