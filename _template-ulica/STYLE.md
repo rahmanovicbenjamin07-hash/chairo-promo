@@ -7,7 +7,7 @@ Everything below is either measured or something the owner asked for. Don't "imp
 
 Precedence: `.claude/video/memory.md` > this file > `_template/README.md` (workflow, SPEC, review rounds) > the skill's references.
 **Where they disagree, this style wins over `_template/README.md` §5:** whip-pans are allowed here (the owner asked for the
-reference's moves), the captions are one word at a time in the upper third (not a box), and the end card is the white card.
+reference's moves), the captions are one word at a time in the upper third (not a box), and the end is the glass quick CTA (lib/cta.js, no logo).
 
 Start a film: `./new-ulica.sh <slug> "Name"` → `cd <slug> && npm run build && npm run check`.
 Watch the source film first: `napravio-si-chairo/renders/v7.mp4`.
@@ -24,7 +24,7 @@ One narrator tells the barber's story as an escalation, in second person ("ti"):
   Chairo does lights **green with a ✓**. The source film's bar: shop → couch (gold → red) → notebook (gold → red) → phone ✓ →
   time ✓ → timer ✓ → bell ✓.
 - The first line is always the shop building itself ("Otvorio si frizerski salon."). The last line always ends on the word
-  "Chairo": the shop sign flips to the Chairo logo on that word, and the white end card follows.
+  "Chairo": the shop sign flips to the Chairo logo on that word, and the glass CTA follows.
 - Each problem is a visible, funny scene in the world (the couch drops in and fills up; one client boils over and they all
   storm out; four "?" bubbles over four men booked for the same 17:00). The app beat comes out of the story, never a demo.
 - Audience = **barbers / shop owners** (TikTok/Reels, sound on, the captions carry it with sound off).
@@ -172,7 +172,7 @@ The **sign's bulbs** chase the whole film: 3 phases, one in three dark, a step e
   (bar icons, phone up), `whoosh-short` (every push, pull, whip, exit), `door-bell` (first client), `flap-light` (sitting),
   `clipper` (the cut, max 0.9 s), `thud` (a big prop lands), `flip-b` (notebook), `pencil-draw` (writing), `haptic` (phones, the
   buzz), `sparkle` (a green Chairo icon, the sign flip), `tick` (countdown steps), `notification` (the push).
-- **The end tone:** `assets/sfx/ref/end-tone.wav` (cut raw from the reference's tail) on the end card. Always.
+- **The end tone:** `assets/sfx/ref/end-tone.wav` (cut raw from the reference's tail) on the CTA (cue `card`). Always.
 - Mix: −14 LUFS, true peak ≤ −1 dBTP (the build does it). `npm run final` puts the exact mix on the render.
 - **Music: an open question.** The reference has no bed (measured). The source film shipped a light 112 BPM synth groove at volume
   0.32 (`config.music`) and the owner never commented on it. Ask him (see §13).
@@ -270,6 +270,12 @@ The **sign's bulbs** chase the whole film: 3 phases, one in three dark, a step e
   barber chair, a person overlapping a standing sign board ("looks like he's on top of the sign") → a held prop is drawn in
   FRONT of the holder (arm + prop above the torso) and of whoever stands next to him, visible through the whole eating swing;
   nobody is ever behind (or partly hidden by) a barber chair or overlaps a sign board, in any shot, wide or close.
+- (samo-da-pitam r5) The Chairo chair logo + "Chairo" on top of the outro ("too big and isnt needed at all") → the end is
+  always the glass quick CTA with no logo (lib/cta.js `quick`, config `cta`); the white end card (`K.endCard`) is retired.
+- (samo-da-pitam r3) A screen that "fully renders, then staggers" (Zakazano at 00:24, "on all videos") → the items' fade-ins use
+  `immediateRender:false`, so their hidden from-state only lands when each tween starts. Reveal screens with
+  `Screens.reveal(tl, "#done", t)` (lib/screens.js: hides the items 2 ms before the screen shows, then staggers), or pre-hide the
+  same way for any card/screen whose children fade in after it appears. Snapshot the first 2 frames after every screen reveal.
 
 ## 13. Open questions (ask the owner, don't decide)
 

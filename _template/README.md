@@ -267,7 +267,7 @@ can end at `c.ctaFree` (the dark is fully down by then). The CTA runs ~9–10 s 
 
 **Brand**
 - Ink `#141414`, deep `#0b0b0b`, cream `#F2EFE6`, accent `#515151`. Plus Jakarta Sans 600–800, tight tracking.
-- End: the CTA (§4b, `lib/cta.js`): FRIZER + floating pills of the people who sent it, then dark, the chair logo draws itself stroke by stroke, "Chairo", two short lines, `chairo.app`. The logo draw always closes.
+- End: the glass quick CTA (§4b, `lib/cta.js`, `cta: { quick: true, glass: true, chip }`): over the blurred last scene, "Napiši / FRIZER / u komentar" + the chip + `chairo.app` as one block, then still to the last frame. **No chair logo and no "Chairo" wordmark on top** (owner 2026-12-11: "too big and isnt needed at all"; make it look the same always). The old logo-draw close is retired.
 - Generic messenger only (no WhatsApp/Viber/iMessage look). No logo in a corner. No emoji in titles.
 - Films a shop posts are made **per shop** (kako-radi round 5): the shop's name + its join CODE from the admin panel live in
   `config.js → shops` and are swapped everywhere (a sign in the shop, app screens, the end card "{shop} × Chairo"); a shop with no
@@ -275,6 +275,10 @@ can end at `c.ctaFree` (the dark is fully down by then). The CTA runs ~9–10 s 
   Names and codes are auto-fitted (measured glyph widths, `lib/fit.js`), never measured in the page (fonts load after the timeline is built).
 
 **Render glitches (šest klijenata v3)**
+- A screen that shows fully and then staggers in (samo-da-pitam r3, "on all videos"): a `fromTo(..., immediateRender:false)`
+  stagger only applies its hidden from-state when each item's tween starts. Reveal app screens with `Screens.reveal(tl, sel, t)`
+  (`lib/screens.js`), which hides the items 2 ms before the screen appears; do the same pre-hide for any container whose children
+  fade in after it shows. Check the first frames after each reveal in a snapshot.
 - Never drive a CSS `filter` string (e.g. `brightness() blur()` on the 3D layer) with one GSAP keyframes tween: on seeks it can resolve to
   `brightness(0)` for whole stretches (v3: frames 2–49 black; the "one black frame" of earlier renders was the same bug). Use one
   `tl.set` per frame. If a render shows black frames, snap the same times with `tools/qa-snap.sh`: if the stills are black too, it is the page, not the renderer.

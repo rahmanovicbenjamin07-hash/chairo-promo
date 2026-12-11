@@ -64,7 +64,8 @@
   /* ====================================== END BEATS ====================================== */
 
   K.captions();
-  K.endCard();
+  ChairoCTA.mount(document.querySelector("#root"), Z.cta); // the glass quick CTA, no logo (owner 2026-12-11)
+  ChairoCTA.animate(tl, c, Z.cta);
 
   K.publish("main"); // registers the film at config.speed (lib/kit.js)
 })();

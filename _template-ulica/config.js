@@ -86,10 +86,12 @@ window.Z = {
     const span = c.lock - 0.1 - (c.phoneUp + 0.4);
     c.ticks = span >= 0.4 ? [1, 2, 3].map((i) => c.phoneUp + 0.4 + (span * i) / 3) : [];
 
-    /* ---- END (keep): the card rises 0.22 s after the last word, the written FRIZER CTA 1.25 s later ---- */
-    c.card = L.e("v04") + 0.22;
-    c.cardCta = c.card + 1.25;
-    c.filmEnd = c.card + 3.7;
+    /* ---- END (keep): the glass CTA (lib/cta.js quick + glass) 0.3 s after the last word, over the still-playing last scene;
+       no logo / "Chairo" on top (owner 2026-12-11: "too big and isnt needed at all"). The old white end card (K.endCard) is retired. */
+    c.card = L.e("v04") + 0.3;
+    c.cta = c.card;
+    c.ctaAll = c.cta + 0.3;
+    c.filmEnd = c.card + 2.7;
     return c;
   },
 
@@ -111,7 +113,6 @@ window.Z = {
     ["sign", "sparkle.mp3", 0, 0.4, 0.1],
     // the reference's own end-card tone (cut raw from its silent tail): every ulica film ends on it
     ["card", "assets/sfx/ref/end-tone.wav", 0, 0.75, 0.25],
-    ["cardCta", "pop.mp3", 0, 0.38, 0.12],
   ],
   ambience: [],
   // one sound repeated at a list of cue times: [cue array name, file, volume, peak]
@@ -139,7 +140,9 @@ window.Z = {
   app: { shop: "Brko Barber", hi: "Ćao Mirza", day: "Danas · petak", time: "17:00", line: "Kenan · fade · 15 KM", dur: "17:00 – 17:30 · 30 min",
     left: [40, 30, 20, 15], status: ["16:20", "16:30", "16:40", "16:45"], lockDate: "Petak, 9. oktobar" },
   push: { title: "Termin uskoro", body: "Fade · Kenan, danas u 17:00", app: "Chairo", when: "sada" },
-  card: { name: "Chairo", url: "chairo.app", l1: "Napiši", word: "FRIZER", l2: "u komentar", chip: "besplatno za tvoj salon" },
+  // the end: the glass quick CTA (lib/cta.js), the same in every film: Napiši / FRIZER / u komentar + chip + chairo.app, no logo
+  cta: { mode: "comment", quick: true, glass: true, glassDark: 0.5, glassBlur: 14, ask: false, kicker: false, lines: { l1: "Napiši", l2: "u komentar" },
+    url: "chairo.app", zIndex: 75, chip: "i dobij aplikaciju besplatno" },
   booking: { appFont: "Plus Jakarta Sans", statusTime: "16:20", barbers: [], days: [], timesPick: [], done: { rows: [] } },
 };
 window.CHAIRO = { colors: { bg: "#141414", bgDeep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", black: "#000" }, booking: window.Z.booking };

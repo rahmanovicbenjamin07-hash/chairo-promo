@@ -57,7 +57,9 @@ window.Z = {
             "dm":      "Pošalji nam frizer u DM… i dobij je besplatno!" (DM thread; stand-in voice until assets/vo/cta/cta-dm.mp3 exists)
      ask    true: "Hoćeš li je za svoj salon?" first · closeLines: the two lines under "Chairo" on the brand close
      more:  names / words (the sender stream), lines { l1, l2 }, kicker, chip, bpm (snap the close to the beat), hold */
-  cta: { mode: "comment", ask: true, closeLines: ["Šišaj.", "Ne dopisuj se."] },
+  // the end: the glass quick CTA, the same in every film, no logo (owner 2026-12-11). The old logo-draw close: mode "comment", ask: true, closeLines.
+  cta: { mode: "comment", quick: true, glass: true, glassDark: 0.5, glassBlur: 14, ask: false, kicker: false, lines: { l1: "Napiši", l2: "u komentar" },
+    url: "chairo.app", zIndex: 75, chip: "i dobij aplikaciju besplatno" },
 
   /* ---------- 3. music ----------
      false                                  voice + sound effects only
@@ -81,8 +83,7 @@ window.Z = {
     c.tap = L.w("v04", "zakaže") - 0.05;
     c.rowIn = c.tap + 0.04;
     c.wave = L.w("v04", "rasporedu.") - 0.1; // the white stripe passes over the new row
-    // 4. CTA + brand close: all its cues come from the CTA voice lines (cta, ctaFree, ctaIn, ctaKeys, ctaPost, ctaFinal,
-    //    ctaChip, brand, endIn, endLogo, endWord, endLines, endLine2, endUrl, filmEnd); start = when the dark comes down
+    // 4. CTA: the glass quick CTA (cta, ctaAll, filmEnd from lib/cta.js); start = when the glass comes down
     Object.assign(c, window.ChairoCTA.cues(L, window.Z.cta, { start: L.e("v04") + 0.15 }));
     return c;
   },
@@ -97,13 +98,12 @@ window.Z = {
     ["wave", "sparkle.mp3", 0, 0.25, 0.1],
     // the CTA (lib/cta.js cues)
     ["cta", "whoosh-short.mp3", 0.1, 0.3, 0.162],
-    ["ctaPost", "pop.mp3", 0, 0.35, 0.12],
-    ["endWord", "chime.mp3", 0, 0.42, 0.42],
+    ["ctaAll", "pop.mp3", 0, 0.35, 0.12],
   ],
   // looping room tone under a stretch: [file, from cue, to cue, volume]
   ambience: [["shop-ambience.mp3", "hookIn", "phoneIn", 0.24]],
   // one sound repeated at a list of cue times: [cue array name, file, volume, peak]
-  sfxLists: [["pings", "pop.mp3", 0.32, 0.12], ["ctaKeys", "key-press.mp3", 0.3, 0]],
+  sfxLists: [["pings", "pop.mp3", 0.32, 0.12]],
 
   /* ---------- 6. look + copy ---------- */
   colors: { ink: "#141414", deep: "#0b0b0b", cream: "#F2EFE6", accent: "#515151", warm: "#AFC4A3" },

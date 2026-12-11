@@ -254,11 +254,26 @@
       <div class="hi"></div></div>`;
   }
 
+  /* Reveal a screen and stagger its items in (owner 2026-12-11: "fully renders, then staggers… on all videos").
+     With immediateRender:false a stagger tween's from-state only applies when THAT tween starts, so the moment the screen
+     shows, every item sat at full opacity, then blinked to 0 and faded in. reveal() hides the items 2 ms before the screen
+     shows (seek-safe fromTo), then shows the screen and staggers them. Always use it (or the same pre-hide) for a screen
+     or card whose children fade in after it appears. Default items = the Zakazano screen: .rise .rise2 .rise3 .rise4.
+       Screens.reveal(tl, "#done", t)  or  Screens.reveal(tl, "#x", t, { items: [[".a", 0.06], [".b", 0.14]], y: 18 }) */
+  function reveal(tl, sel, t, o = {}) {
+    const IR = { immediateRender: false };
+    const items = o.items || [[".rise", 0.06], [".rise2", 0.14], [".rise3", 0.24], [".rise4", 0.34]];
+    const y = o.y ?? -25, all = items.map(([s]) => `${sel} ${s}`).join(", ");
+    tl.fromTo(all, { opacity: 0, y }, { opacity: 0, y, duration: 0.001, ...IR }, t - 0.002);
+    tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: o.fade ?? 0.01, ...IR }, t);
+    items.forEach(([s, d]) => tl.fromTo(`${sel} ${s}`, { opacity: 0, y }, { opacity: 1, y: 0, duration: o.dur ?? 0.38, ease: "power3.out", ...IR }, t + d));
+  }
+
   function injectCss() {
     const s = document.createElement("style");
     s.textContent = CSS + LOCK_CSS;
     document.head.appendChild(s);
   }
 
-  window.Screens = { injectCss, lock, flow, done, drum, titleHTML, GEO, portrait };
+  window.Screens = { injectCss, lock, flow, done, drum, titleHTML, GEO, portrait, reveal };
 })();
