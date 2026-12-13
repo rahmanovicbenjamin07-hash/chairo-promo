@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo — Telefon daje otkaz</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #AFC4A3; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #AFC4A3;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+
+      /* the shop: ONE continuous camera (#cam) over one flat illustration (direction A, poziv/ + ne-dodje-b) */
+      #cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+      #shop-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      /* the phone character: one origin at the phone's centre (points); limbs + props in SVG around the lib/iphone.js phone */
+      .bot { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+      /* z-index 0 = its own stacking context: lib/iphone.js's ring (z 46) / status bar (z 40) stay INSIDE the phone, so the
+         props + hands svg after it (sunglasses, bag, arms) always draw in front of the frame (v2 note 4) */
+      .bot .host { position: absolute; left: -195px; top: -422px; width: 390px; height: 844px; z-index: 0; }
+      .bot svg.lb { position: absolute; left: 0; top: 0; overflow: visible; }
+      .bot .iph-rim { box-shadow: 0 0 0 .75px #8b8b90, inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 0 2.5px #1a1a1c !important; }
+      /* the wall left of the doorway + the left jamb, drawn IN FRONT of the walking phone: it disappears through the door (v2 note 5) */
+      #wallL { position: absolute; left: -480px; top: -200px; overflow: visible; }
+      /* over Kenan's shoulder (the app) and the beach: full-frame layers */
+      #ots, #beach { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+      #ots { z-index: 40; } #beach { z-index: 45; }
+      #ots svg.bg, #beach svg.bg { position: absolute; left: 0; top: 0; }
+      .face { position: absolute; inset: 0; }
+      .ap { position: absolute; inset: 0; background: linear-gradient(180deg, #141414, #0b0b0b); color: #F2EFE6; font-family: "Inter", system-ui, sans-serif; overflow: hidden; }
+      .ap .top { position: absolute; left: 18px; right: 18px; top: 60px; display: flex; justify-content: space-between; align-items: center; }
+      .ap .shop { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 16px; }
+      .ap .bellb { position: relative; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; }
+      .ap .hi { position: absolute; left: 18px; top: 116px; font-size: 24px; font-weight: 700; letter-spacing: -0.6px; }
+      .ap .card { position: absolute; left: 18px; right: 18px; top: 160px; height: 330px; border-radius: 30px; overflow: hidden; }
+      .ap .pill { position: absolute; top: 14px; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+      .ap .tm { font-size: 64px; font-weight: 700; letter-spacing: -3px; line-height: 1; font-feature-settings: "tnum"; }
+      .ap .acts { display: flex; gap: 8px; }
+      .ap .acts span { padding: 8px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-size: 13px; font-weight: 600; }
+      .stk { display: inline-grid; justify-items: center; align-items: start; }
+      .stk > span { grid-area: 1 / 1; display: inline-block; }
+      .stk > span + span { opacity: 0; }
+      .scr { position: absolute; inset: 0; }
+      .scr .wpk { position: absolute; inset: 0; background: radial-gradient(60% 38% at 18% 88%, #1b2754 0%, transparent 70%), radial-gradient(55% 34% at 88% 66%, #35184a 0%, transparent 70%), radial-gradient(70% 45% at 50% 6%, #0f1530 0%, transparent 75%), #04050a; }
+      /* Kenan's lock screen: a warm wallpaper, so it never reads as Mirza's phone */
+      .scr .wpk.k { background: radial-gradient(60% 40% at 20% 85%, #5a3a12 0%, transparent 70%), radial-gradient(55% 35% at 85% 60%, #3d4a2a 0%, transparent 70%), radial-gradient(70% 45% at 50% 6%, #2a1d0c 0%, transparent 75%), #0c0904; }
+      .scr .ld { position: absolute; top: 86px; left: 0; right: 0; text-align: center; font-family: -apple-system, system-ui, sans-serif; font-weight: 600; font-size: 21px; color: rgba(255, 255, 255, 0.82); }
+      .scr .lt { position: absolute; top: 108px; left: 0; right: 0; text-align: center; font-family: -apple-system, system-ui, sans-serif; font-weight: 700; font-size: 106px; line-height: 1; letter-spacing: -2px; color: rgba(255, 255, 255, 0.92); }
+      /* the missed-call badge on the shop phone's lock screen (v2 note 2): iOS Phone icon + red count badge, in screen points */
+      .scr .mc { position: absolute; left: 50%; top: 330px; width: 184px; height: 184px; margin-left: -92px; }
+      .scr .mc-ic { position: absolute; inset: 0; border-radius: 42px; background: linear-gradient(180deg, #5BF675, #1DC93F); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+      .scr .mc-b { position: absolute; right: -58px; top: -54px; min-width: 132px; height: 132px; padding: 0 22px; border-radius: 66px; background: #FF3B30;
+        color: #fff; font-family: -apple-system, "Inter", system-ui, sans-serif; font-weight: 700; font-size: 84px; line-height: 132px; text-align: center; letter-spacing: -2px;
+        box-shadow: 0 0 0 6px rgba(12, 9, 4, .9); }
+      #touch, #touchD, .touchD { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      #ripple { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; z-index: 43; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); opacity: 0; }
+      /* the white stripe (poziv v3): a soft-edged band BEHIND the text inside an isolated element; the text keeps its colour */
+      .wave { position: absolute; top: -6px; bottom: -6px; left: 0; width: 140px; z-index: -1; border-radius: 14px; opacity: 0; pointer-events: none;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.36) 32%, rgba(255, 255, 255, 0.36) 68%, rgba(255, 255, 255, 0)); }
+      /* hook box + subtitles: solid dark box, low-middle (the floor of the shop), out of the bottom 20 % */
+      #hookbox, #hookbox2 { position: absolute; left: 0; right: 0; top: 1290px; z-index: 60; display: flex; justify-content: center; }
+      #hookbox .bx, #hookbox2 .bx { padding: 24px 44px 28px; border-radius: 40px; background: rgba(20, 20, 20, 0.92); color: #F2EFE6; text-align: center;
+        font-size: 92px; font-weight: 800; letter-spacing: -3px; line-height: 1.05; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); }
+      #hookbox .ln, #hookbox2 .ln { white-space: nowrap; }
+      #hookbox .w, #hookbox2 .w { display: inline-block; opacity: 0; }
+      #caps { position: absolute; left: 0; right: 0; top: 1330px; height: 200px; z-index: 62; }
+      .capw { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; visibility: hidden; }
+      .cap { max-width: 900px; padding: 20px 36px 22px; border-radius: 34px; background: #141414; color: #F2EFE6; text-align: center;
+        font-size: 56px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.16; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26.249" data-width="1080" data-height="1920">
+      <div id="cam"><svg id="shop-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div class="bot" id="botW"></div><svg id="wallL" width="526" height="1610" viewBox="-480 -200 526 1610"></svg></div>
+      <div id="ots"><svg class="bg" id="ots-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div class="bot" id="botO"></div><svg class="bg" id="ots-fg" data-layout-allow-overflow width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+      <div id="beach"><svg class="bg" id="beach-svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div class="bot" id="botB"></div><svg class="bg" id="beach-fg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+      <div id="hookbox"><div class="bx" id="hook-a"></div></div><div id="hookbox2"><div class="bx" id="hook-b"></div></div>
+      <div id="caps"></div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="26.249" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="lib/cta.js"></script>
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/screens.js"></script>
+    <script src="lib/notif.js"></script>
+    <script src="lib/people.js"></script>
+    <script src="lib/film.js"></script>
+  </body>
+</html>

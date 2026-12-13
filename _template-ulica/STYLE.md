@@ -260,8 +260,8 @@ The **sign's bulbs** chase the whole film: 3 phases, one in three dark, a step e
   a character are drawn INTO the character's SVG, never as floating patches. In a depth-layered crowd every layer carries its
   own piece of ground, or the floor looks stuck while people slide. Interiors: low eye height (sofa level), a foreground
   object cut by the frame, a room corner + window + shelf; never a top-down view of the whole rug/table. Speech bubbles are OK
-  for a shouted line in one scene. "Unhappy" photos: every face set before the flash. End cards may carry a short offer
-  ("Još samo 25 slobodnih mjesta" + FRIZER comment CTA) on a dark backing.
+  for a shouted line in one scene. "Unhappy" photos: every face set before the flash. End cards: FRIZER comment CTA only, no
+  "još N mjesta" counter (retired 2026-12-13).
 - (dijaspora-crtano r5, 2026-12-10) A FLOOR in a multiplane interior is never painted on the back wall: build it as one board
   row per depth layer (planks parallel to the wall, seams = layer seams), put hair/props/people on the row where their feet
   are, else the floor stands still on a push-in and people float. Sign text gets a fixed textLength inside its frame. A
