@@ -75,4 +75,4 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-11 PROTOTYPING klupa, samo-da-pitam, koliko-je, decembar-31, dvoboj — five parallel nebula sessions (brief: ideas/2026-12-11/prototype-brief.md); preko-puta look + real barber pain for leads; owner's key ask: a fully dressed, intended genre break at ~2.5 s (game show desk + host "47! Čestitamo!", boxing bell ×3 + gloves + face-off), "don't half-ass it"
 - 2026-12-11 DROPPED sedam-godina — Sedam godina (owner: build the other five, not this one; stalni already covered by stalni/)
 - 2026-12-14 PICKED mama-iz-malmoa — Mama slijeće u dva (round seeded by the viral "njenog oca" film; ja-sam-prvi style; built in its own nebula session)
-- 2026-12-14 NOT PICKED bolovanje, pedeset-godina, ko-da-sam-ucio, pet-do-pet, brat-pod-peskirom (same round; no reason given)
+- 2026-12-14 DROPPED bolovanje, pedeset-godina, ko-da-sam-ucio, pet-do-pet, brat-pod-peskirom (owner: "so boring, such a boomer thing, no joke, no pain point, nothing": sick-leave boss, old men's feud, professor, cop, proposal brother = situational sitcom without a real booking pain or a real joke; mama-iz-malmoa was picked)
