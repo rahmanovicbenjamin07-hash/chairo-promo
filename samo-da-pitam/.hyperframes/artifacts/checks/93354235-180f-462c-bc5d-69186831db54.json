@@ -1,0 +1,6049 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 9,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#doorLeaf\" for scaleX between 0.00s and 0.16s.",
+        "selector": "#doorLeaf",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/samo-da-pitam/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#lt\" for opacity between 0.00s and 0.01s.",
+        "selector": "#lt",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/samo-da-pitam/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#doorLeaf\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#doorLeaf",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/samo-da-pitam/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#epicFx\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#epicFx",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/samo-da-pitam/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#world\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#world",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/samo-da-pitam/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#barT\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#barT",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/samo-da-pitam/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#barB\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#barB",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/samo-da-pitam/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#lt\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#lt",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/samo-da-pitam/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#stepview\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#stepview",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/samo-da-pitam/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 2,
+    "warningCount": 78,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 16.226,
+        "selector": "div.signtxt",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": -273.15,
+          "top": 88.51,
+          "right": 561.06,
+          "bottom": 230.46,
+          "width": 834.21,
+          "height": 141.94
+        },
+        "containerSelector": "#barT",
+        "text": "BRKO BARBER",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.22,
+        "lifetime": {
+          "start": 0,
+          "end": 32.451
+        },
+        "dataAttributes": {
+          "data-layout-allow-overflow": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -273.15,
+          "y": 88.51,
+          "width": 834.21,
+          "height": 141.94
+        },
+        "firstSeen": 5.409,
+        "lastSeen": 30.648,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          5.409,
+          16.226,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 27.043,
+        "selector": "#doorLeaf > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 971.91,
+          "top": 973.79,
+          "right": 1072.19,
+          "bottom": 995.52,
+          "width": 100.28,
+          "height": 21.72
+        },
+        "containerSelector": "#wash",
+        "text": "OTVORENO",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 32.451
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 971.91,
+          "y": 973.79,
+          "width": 100.28,
+          "height": 21.72
+        },
+        "firstSeen": 27.043,
+        "lastSeen": 30.648,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 1.803,
+        "selector": "#sh2",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 632.75,
+          "top": -459.18,
+          "right": 2146.7,
+          "bottom": 2265.68,
+          "width": 1513.95,
+          "height": 2724.86
+        },
+        "containerSelector": "#epicFx",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 632.75,
+          "y": -459.18,
+          "width": 1513.95,
+          "height": 2724.86
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "warning",
+        "time": 1.803,
+        "selector": "#barB",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -40,
+          "top": 1620,
+          "right": 1120,
+          "bottom": 1920,
+          "width": 1160,
+          "height": 300
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -40,
+          "y": 1620,
+          "width": 1160,
+          "height": 300
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          16.226,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "warning",
+        "time": 1.803,
+        "selector": "#barT",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -40,
+          "top": 0,
+          "right": 1120,
+          "bottom": 300,
+          "width": 1160,
+          "height": 300
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -40,
+          "y": 0,
+          "width": 1160,
+          "height": 300
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          16.226,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(11)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": -46.74,
+          "right": 1641.25,
+          "bottom": -12.41,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": -46.74,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(20)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 15.06,
+          "right": 1641.25,
+          "bottom": 49.39,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 15.06,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(29)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 76.86,
+          "right": 1641.25,
+          "bottom": 111.19,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 76.86,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(38)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 138.66,
+          "right": 1641.25,
+          "bottom": 172.99,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 138.66,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(47)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 200.45,
+          "right": 1641.25,
+          "bottom": 234.78,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 200.45,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(56)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 262.25,
+          "right": 1641.25,
+          "bottom": 296.58,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 262.25,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(65)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 324.05,
+          "right": 1641.25,
+          "bottom": 358.38,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 324.05,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(74)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 385.85,
+          "right": 1641.25,
+          "bottom": 420.18,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 385.85,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(83)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 447.64,
+          "right": 1641.25,
+          "bottom": 481.98,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 447.64,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(92)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 509.44,
+          "right": 1641.25,
+          "bottom": 543.77,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 509.44,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(101)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 571.24,
+          "right": 1641.25,
+          "bottom": 605.57,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 571.24,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(110)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 633.04,
+          "right": 1641.25,
+          "bottom": 667.37,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 633.04,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(119)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 694.83,
+          "right": 1641.25,
+          "bottom": 729.17,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 694.83,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(128)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 756.63,
+          "right": 1641.25,
+          "bottom": 790.96,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 756.63,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(137)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 818.43,
+          "right": 1641.25,
+          "bottom": 852.76,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 818.43,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(146)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 880.23,
+          "right": 1641.25,
+          "bottom": 914.56,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 880.23,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(155)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 942.02,
+          "right": 1641.25,
+          "bottom": 976.36,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 942.02,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(164)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 1003.82,
+          "right": 1641.25,
+          "bottom": 1038.15,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 1003.82,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(173)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 1065.62,
+          "right": 1641.25,
+          "bottom": 1099.95,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 1065.62,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(182)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 1127.42,
+          "right": 1641.25,
+          "bottom": 1161.75,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 1127.42,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(191)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 1189.21,
+          "right": 1641.25,
+          "bottom": 1223.55,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 1189.21,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(200)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 1251.01,
+          "right": 1641.25,
+          "bottom": 1285.34,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 1251.01,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(9) > svg:nth-of-type(1) > rect:nth-of-type(209)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1613.78,
+          "top": 1312.81,
+          "right": 1641.25,
+          "bottom": 1347.14,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(9) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1158.31,
+          "top": -92.51,
+          "right": 1638.96,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1441.94
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1613.78,
+          "y": 1312.81,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(11)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 113.48,
+          "right": -2112.38,
+          "bottom": 147.81,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 113.48,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(20)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 175.28,
+          "right": -2112.38,
+          "bottom": 209.61,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 175.28,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(29)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 237.07,
+          "right": -2112.38,
+          "bottom": 271.41,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 237.07,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(38)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 298.87,
+          "right": -2112.38,
+          "bottom": 333.2,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 298.87,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(47)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 360.67,
+          "right": -2112.38,
+          "bottom": 395,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 360.67,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(56)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 422.47,
+          "right": -2112.38,
+          "bottom": 456.8,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 422.47,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(65)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 484.26,
+          "right": -2112.38,
+          "bottom": 518.6,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 484.26,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(74)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 546.06,
+          "right": -2112.38,
+          "bottom": 580.39,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 546.06,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(83)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 607.86,
+          "right": -2112.38,
+          "bottom": 642.19,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 607.86,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(92)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 669.66,
+          "right": -2112.38,
+          "bottom": 703.99,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 669.66,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(101)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 731.45,
+          "right": -2112.38,
+          "bottom": 765.79,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 731.45,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(110)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 793.25,
+          "right": -2112.38,
+          "bottom": 827.58,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 793.25,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(119)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 855.05,
+          "right": -2112.38,
+          "bottom": 889.38,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 855.05,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(128)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 916.85,
+          "right": -2112.38,
+          "bottom": 951.18,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 916.85,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(137)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 978.64,
+          "right": -2112.38,
+          "bottom": 1012.98,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 978.64,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(146)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 1040.44,
+          "right": -2112.38,
+          "bottom": 1074.77,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 1040.44,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(155)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 1102.24,
+          "right": -2112.38,
+          "bottom": 1136.57,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 1102.24,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(164)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 1164.04,
+          "right": -2112.38,
+          "bottom": 1198.37,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 1164.04,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(173)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 1225.84,
+          "right": -2112.38,
+          "bottom": 1260.17,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 1225.84,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#world > div:nth-of-type(10) > svg:nth-of-type(1) > rect:nth-of-type(182)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -2139.85,
+          "top": 1287.63,
+          "right": -2112.38,
+          "bottom": 1321.96,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "containerSelector": "#world > div:nth-of-type(10) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -2595.32,
+          "top": 67.7,
+          "right": -2114.67,
+          "bottom": 1349.43,
+          "width": 480.65,
+          "height": 1281.73
+        },
+        "overflow": {
+          "right": 2.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -2139.85,
+          "y": 1287.63,
+          "width": 27.47,
+          "height": 34.33
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#facade > svg:nth-of-type(1) > g:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -333.99,
+          "top": 448.79,
+          "right": 1143.43,
+          "bottom": 934.01,
+          "width": 1477.42,
+          "height": 485.23
+        },
+        "containerSelector": "#facade > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -420.96,
+          "top": 321.76,
+          "right": 1140,
+          "bottom": 1271.61,
+          "width": 1560.96,
+          "height": 949.85
+        },
+        "overflow": {
+          "right": 3.43
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -333.99,
+          "y": 448.79,
+          "width": 1477.42,
+          "height": 485.23
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#clock > svg:nth-of-type(1) > circle:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 144.37,
+          "top": 558.65,
+          "right": 368.67,
+          "bottom": 782.95,
+          "width": 224.3,
+          "height": 224.3
+        },
+        "containerSelector": "#clock > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 136.36,
+          "top": 548.35,
+          "right": 365.24,
+          "bottom": 777.23,
+          "width": 228.88,
+          "height": 228.88
+        },
+        "overflow": {
+          "right": 3.43,
+          "bottom": 5.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 144.37,
+          "y": 558.65,
+          "width": 224.3,
+          "height": 224.3
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 19.831,
+        "selector": "#chairFront > svg:nth-of-type(1) > path:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 564.37,
+          "top": 1257.88,
+          "right": 617.01,
+          "bottom": 1276.19,
+          "width": 52.64,
+          "height": 18.31
+        },
+        "containerSelector": "#chairFront > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 571.23,
+          "top": 1006.11,
+          "right": 823,
+          "bottom": 1337.99,
+          "width": 251.77,
+          "height": 331.88
+        },
+        "overflow": {
+          "left": 6.86
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 564.37,
+          "y": 1257.88,
+          "width": 52.64,
+          "height": 18.31
+        },
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "div.signtxt",
+        "dataAttributes": {
+          "data-layout-allow-overflow": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -255.16,
+          "y": -241.5,
+          "width": 1123.48,
+          "height": 191.16
+        },
+        "time": 1.803,
+        "rect": {
+          "left": -255.16,
+          "top": -241.5,
+          "right": 868.32,
+          "bottom": -50.34,
+          "width": 1123.48,
+          "height": 191.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "BRKO BARBER",
+        "message": "<div> \"BRKO BARBER\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "div.bt",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -415.89,
+          "y": 463.31,
+          "width": 178.29,
+          "height": 63.17
+        },
+        "time": 1.803,
+        "rect": {
+          "left": -415.89,
+          "top": 463.31,
+          "right": -237.6,
+          "bottom": 526.48,
+          "width": 178.29,
+          "height": 63.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CIJENE",
+        "message": "<div> \"CIJENE\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "div.board > div:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -458.07,
+          "y": 569.7,
+          "width": 68.63,
+          "height": 36.57
+        },
+        "time": 1.803,
+        "rect": {
+          "left": -458.07,
+          "top": 569.7,
+          "right": -389.44,
+          "bottom": 606.27,
+          "width": 68.63,
+          "height": 36.57
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Fade",
+        "message": "<span> \"Fade\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "div.board > div:nth-of-type(3) > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -274.72,
+          "y": 569.7,
+          "width": 79.3,
+          "height": 36.57
+        },
+        "time": 1.803,
+        "rect": {
+          "left": -274.72,
+          "top": 569.7,
+          "right": -195.42,
+          "bottom": 606.27,
+          "width": 79.3,
+          "height": 36.57
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "15 KM",
+        "message": "<b> \"15 KM\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "div.board > div:nth-of-type(4) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -458.07,
+          "y": 636.19,
+          "width": 116.73,
+          "height": 36.57
+        },
+        "time": 1.803,
+        "rect": {
+          "left": -458.07,
+          "top": 636.19,
+          "right": -341.34,
+          "bottom": 672.76,
+          "width": 116.73,
+          "height": 36.57
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Klasično",
+        "message": "<span> \"Klasično\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "div.board > div:nth-of-type(4) > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -274.23,
+          "y": 636.19,
+          "width": 78.81,
+          "height": 36.57
+        },
+        "time": 1.803,
+        "rect": {
+          "left": -274.23,
+          "top": 636.19,
+          "right": -195.42,
+          "bottom": 672.76,
+          "width": 78.81,
+          "height": 36.57
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "12 KM",
+        "message": "<b> \"12 KM\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "div.board > div:nth-of-type(5) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -458.07,
+          "y": 702.68,
+          "width": 178.68,
+          "height": 36.58
+        },
+        "time": 1.803,
+        "rect": {
+          "left": -458.07,
+          "top": 702.68,
+          "right": -279.39,
+          "bottom": 739.26,
+          "width": 178.68,
+          "height": 36.58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Fade + brada",
+        "message": "<span> \"Fade + brada\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "div.board > div:nth-of-type(5) > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -259.45,
+          "y": 702.68,
+          "width": 86.91,
+          "height": 36.58
+        },
+        "time": 1.803,
+        "rect": {
+          "left": -259.45,
+          "top": 702.68,
+          "right": -172.54,
+          "bottom": 739.26,
+          "width": 86.91,
+          "height": 36.58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "20 KM",
+        "message": "<b> \"20 KM\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "#doorLeaf > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1196.17,
+          "y": 950.37,
+          "width": 145.79,
+          "height": 31.58
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 1196.17,
+          "top": 950.37,
+          "right": 1341.96,
+          "bottom": 981.95,
+          "width": 145.79,
+          "height": 31.58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "OTVORENO",
+        "message": "<text> \"OTVORENO\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          23.437,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "#cnt1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 682.73,
+          "y": 2088,
+          "width": 20.11,
+          "height": 14.72
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 682.73,
+          "top": 2088,
+          "right": 702.84,
+          "bottom": 2102.72,
+          "width": 20.11,
+          "height": 14.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "1/3",
+        "message": "<span> \"1/3\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 19.831,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831
+        ]
+      },
+      {
+        "selector": "#tl0 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 377.16,
+          "y": 2144.12,
+          "width": 173.33,
+          "height": 32.2
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 377.16,
+          "top": 2144.12,
+          "right": 550.49,
+          "bottom": 2176.32,
+          "width": 173.33,
+          "height": 32.2
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Kod koga ćeš?",
+        "message": "<div> \"Kod koga ćeš?\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 19.831,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831
+        ]
+      },
+      {
+        "selector": "#bi0 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 499.69,
+          "y": 2534.2,
+          "width": 80.62,
+          "height": 34.96
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 499.69,
+          "top": 2534.2,
+          "right": 580.31,
+          "bottom": 2569.16,
+          "width": 80.62,
+          "height": 34.96
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Kenan",
+        "message": "<div> \"Kenan\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 19.831,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831
+        ]
+      },
+      {
+        "selector": "#bi0 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 503.53,
+          "y": 2568.24,
+          "width": 72.92,
+          "height": 16.56
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 503.53,
+          "top": 2568.24,
+          "right": 576.45,
+          "bottom": 2584.8,
+          "width": 72.92,
+          "height": 16.56
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Fade, brada",
+        "message": "<div> \"Fade, brada\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 19.831,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831
+        ]
+      },
+      {
+        "selector": "#bi0 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 499.86,
+          "y": 2600.44,
+          "width": 80.26,
+          "height": 14.72
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 499.86,
+          "top": 2600.44,
+          "right": 580.12,
+          "bottom": 2615.16,
+          "width": 80.26,
+          "height": 14.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Danas u 17:00",
+        "message": "<div> \"Danas u 17:00\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 19.831,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831
+        ]
+      },
+      {
+        "selector": "#cta0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 512.54,
+          "y": 2733.84,
+          "width": 54.9,
+          "height": 20.24
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 512.54,
+          "top": 2733.84,
+          "right": 567.44,
+          "bottom": 2754.08,
+          "width": 54.9,
+          "height": 20.24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Nastavi",
+        "message": "<span> \"Nastavi\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 19.831,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831
+        ]
+      },
+      {
+        "selector": "div.tm",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 399.61,
+          "y": 2037.4,
+          "width": 43.42,
+          "height": 18.4
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 399.61,
+          "top": 2037.4,
+          "right": 443.03,
+          "bottom": 2055.8,
+          "width": 43.42,
+          "height": 18.4
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "16:44",
+        "message": "<div> \"16:44\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 30.648,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          5.409,
+          9.014,
+          12.62,
+          16.226,
+          19.831,
+          27.043,
+          30.648
+        ]
+      },
+      {
+        "selector": "div.nm",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 1341,
+          "width": 348.69,
+          "height": 125
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 96,
+          "top": 1341,
+          "right": 444.69,
+          "bottom": 1466,
+          "width": 348.69,
+          "height": 125
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "K E N A N",
+        "message": "<div> \"K E N A N\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 27.043,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          16.226,
+          27.043
+        ]
+      },
+      {
+        "selector": "#ltSub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 1473,
+          "width": 370.09,
+          "height": 58
+        },
+        "time": 1.803,
+        "rect": {
+          "left": 96,
+          "top": 1473,
+          "right": 466.09,
+          "bottom": 1531,
+          "width": 370.09,
+          "height": 58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Brko Barber · Sarajevo",
+        "message": "<div> \"Brko Barber · Sarajevo\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.803,
+        "lastSeen": 27.043,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.803,
+          16.226,
+          27.043
+        ]
+      },
+      {
+        "selector": "#callchip",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 390.13,
+          "y": 86.5,
+          "width": 345.75,
+          "height": 43
+        },
+        "time": 5.409,
+        "rect": {
+          "left": 390.13,
+          "top": 86.5,
+          "right": 735.88,
+          "bottom": 129.5,
+          "width": 345.75,
+          "height": 43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Brko Barber · zvučnik",
+        "message": "<div> \"Brko Barber · zvučnik\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5.409,
+        "lastSeen": 5.409,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.409
+        ]
+      },
+      {
+        "selector": "#dmB > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 765.64,
+          "y": 850.51,
+          "width": 52.11,
+          "height": 27.5
+        },
+        "time": 9.014,
+        "rect": {
+          "left": 765.64,
+          "top": 850.51,
+          "right": 817.75,
+          "bottom": 878.01,
+          "width": 52.11,
+          "height": 27.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "16:41",
+        "message": "<span> \"16:41\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.014,
+        "lastSeen": 9.014,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.014
+        ]
+      },
+      {
+        "selector": "div.tx",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 610.4,
+          "y": 885.16,
+          "width": 327.15,
+          "height": 61.6
+        },
+        "time": 9.014,
+        "rect": {
+          "left": 610.4,
+          "top": 885.16,
+          "right": 937.55,
+          "bottom": 946.76,
+          "width": 327.15,
+          "height": 61.6
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Koliko je fade?",
+        "message": "<div> \"Koliko je fade?\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.014,
+        "lastSeen": 9.014,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.014
+        ]
+      },
+      {
+        "selector": "span.len",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 874.67,
+          "y": 870.44,
+          "width": 104.09,
+          "height": 62.95
+        },
+        "time": 16.226,
+        "rect": {
+          "left": 874.67,
+          "top": 870.44,
+          "right": 978.76,
+          "bottom": 933.39,
+          "width": 104.09,
+          "height": 62.95
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "4:12",
+        "message": "<span> \"4:12\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.226,
+        "lastSeen": 16.226,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.226
+        ]
+      },
+      {
+        "selector": "#dw0l",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 390.04,
+          "y": 1256.84,
+          "width": 56.28,
+          "height": 25.76
+        },
+        "time": 23.437,
+        "rect": {
+          "left": 390.04,
+          "top": 1256.84,
+          "right": 446.32,
+          "bottom": 1282.6,
+          "width": 56.28,
+          "height": 25.76
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Danas",
+        "message": "<div> \"Danas\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.437,
+        "lastSeen": 23.437,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.437
+        ]
+      },
+      {
+        "selector": "#dw0 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 390.04,
+          "y": 1280.76,
+          "width": 70.32,
+          "height": 16.56
+        },
+        "time": 23.437,
+        "rect": {
+          "left": 390.04,
+          "top": 1280.76,
+          "right": 460.36,
+          "bottom": 1297.32,
+          "width": 70.32,
+          "height": 16.56
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "23. oktobar",
+        "message": "<div> \"23. oktobar\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.437,
+        "lastSeen": 23.437,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.437
+        ]
+      },
+      {
+        "selector": "#dw1l",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 389.07,
+          "y": 1309.47,
+          "width": 39.58,
+          "height": 16.08
+        },
+        "time": 23.437,
+        "rect": {
+          "left": 389.07,
+          "top": 1309.47,
+          "right": 428.65,
+          "bottom": 1325.55,
+          "width": 39.58,
+          "height": 16.08
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Sutra",
+        "message": "<div> \"Sutra\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.437,
+        "lastSeen": 23.437,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.437
+        ]
+      },
+      {
+        "selector": "#dw1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 390.18,
+          "y": 1326.12,
+          "width": 70.16,
+          "height": 12.5
+        },
+        "time": 23.437,
+        "rect": {
+          "left": 390.18,
+          "top": 1326.12,
+          "right": 460.34,
+          "bottom": 1338.62,
+          "width": 70.16,
+          "height": 12.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "24. oktobar",
+        "message": "<div> \"24. oktobar\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.437,
+        "lastSeen": 23.437,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.437
+        ]
+      },
+      {
+        "selector": "#tb0l",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 542.49,
+          "y": 1242.12,
+          "width": 145.63,
+          "height": 71.76
+        },
+        "time": 23.437,
+        "rect": {
+          "left": 542.49,
+          "top": 1242.12,
+          "right": 688.12,
+          "bottom": 1313.88,
+          "width": 145.63,
+          "height": 71.76
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "17:00",
+        "message": "<div> \"17:00\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.437,
+        "lastSeen": 23.437,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.437
+        ]
+      },
+      {
+        "selector": "#tb1l",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 570.99,
+          "y": 1312.67,
+          "width": 119.45,
+          "height": 43.66
+        },
+        "time": 23.437,
+        "rect": {
+          "left": 570.99,
+          "top": 1312.67,
+          "right": 690.44,
+          "bottom": 1356.33,
+          "width": 119.45,
+          "height": 43.66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "17:30",
+        "message": "<div> \"17:30\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.437,
+        "lastSeen": 23.437,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.437
+        ]
+      },
+      {
+        "selector": "#tb2l",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 570.84,
+          "y": 1376.13,
+          "width": 120.17,
+          "height": 15.46
+        },
+        "time": 23.437,
+        "rect": {
+          "left": 570.84,
+          "top": 1376.13,
+          "right": 691.01,
+          "bottom": 1391.59,
+          "width": 120.17,
+          "height": 15.46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "18:00",
+        "message": "<div> \"18:00\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.437,
+        "lastSeen": 23.437,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.437
+        ]
+      }
+    ],
+    "duration": 32.451,
+    "samples": [
+      1.803,
+      5.409,
+      9.014,
+      12.62,
+      16.226,
+      19.831,
+      23.437,
+      27.043,
+      30.648
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 126,
+    "truncated": true,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.11:1; WCAG AA requires 3:1.",
+        "text": "Najbolji fade u gradu.",
+        "fg": "rgb(246,235,214)",
+        "bg": "rgb(205,155,90)",
+        "ratio": 2.11,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(88,84,76)",
+        "large": true,
+        "selector": "#sub1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 60,
+          "y": 340,
+          "width": 960,
+          "height": 82.078125
+        },
+        "time": 1.803,
+        "times": [
+          1.803
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.81:1; WCAG AA requires 4.5:1.",
+        "text": "16:41",
+        "fg": "rgb(154,154,154)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 2.81,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(118,118,118)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div:nth-of-type(54) > div > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 765.6375122070312,
+          "y": 850.5134887695312,
+          "width": 52.11248779296875,
+          "height": 27.5
+        },
+        "time": 9.014,
+        "times": [
+          9.014
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.24:1; WCAG AA requires 3:1.",
+        "text": "E",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(224,162,28)",
+        "ratio": 2.24,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(91,91,91)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div:nth-of-type(55) > div > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 484.63360595703125,
+          "y": 816.7503662109375,
+          "width": 41.9661865234375,
+          "height": 41.9661865234375
+        },
+        "time": 16.226,
+        "times": [
+          16.226
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.81:1; WCAG AA requires 4.5:1.",
+        "text": "16:43",
+        "fg": "rgb(154,154,154)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 2.81,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(118,118,118)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div:nth-of-type(55) > div > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 628.6802978515625,
+          "y": 822.3047485351562,
+          "width": 63.875,
+          "height": 30.85748291015625
+        },
+        "time": 16.226,
+        "times": [
+          16.226
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.1:1; WCAG AA requires 3:1.",
+        "text": "K",
+        "fg": "rgb(242,239,230)",
+        "bg": "rgb(216,232,233)",
+        "ratio": 1.1,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(133,131,126)",
+        "large": true,
+        "selector": "#ltc0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 1356,
+          "width": 69.625,
+          "height": 96
+        },
+        "time": 16.226,
+        "times": [
+          16.226
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.17:1; WCAG AA requires 3:1.",
+        "text": "E",
+        "fg": "rgb(242,239,230)",
+        "bg": "rgb(215,223,227)",
+        "ratio": 1.17,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(127,126,121)",
+        "large": true,
+        "selector": "#ltc1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 165.625,
+          "y": 1356,
+          "width": 65.5,
+          "height": 96
+        },
+        "time": 16.226,
+        "times": [
+          16.226
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.64:1; WCAG AA requires 3:1.",
+        "text": "N",
+        "fg": "rgb(242,239,230)",
+        "bg": "rgb(178,191,192)",
+        "ratio": 1.64,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(103,102,98)",
+        "large": true,
+        "selector": "#ltc2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 231.125,
+          "y": 1356,
+          "width": 73.84375,
+          "height": 96
+        },
+        "time": 16.226,
+        "times": [
+          16.226
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.1:1; WCAG AA requires 3:1.",
+        "text": "A",
+        "fg": "rgb(242,239,230)",
+        "bg": "rgb(217,232,233)",
+        "ratio": 1.1,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(133,131,126)",
+        "large": true,
+        "selector": "#ltc3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 304.96875,
+          "y": 1356,
+          "width": 65.875,
+          "height": 96
+        },
+        "time": 16.226,
+        "times": [
+          16.226
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.14:1; WCAG AA requires 3:1.",
+        "text": "N",
+        "fg": "rgb(242,239,230)",
+        "bg": "rgb(216,227,230)",
+        "ratio": 1.14,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(130,128,124)",
+        "large": true,
+        "selector": "#ltc4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 370.84375,
+          "y": 1356,
+          "width": 73.84375,
+          "height": 96
+        },
+        "time": 16.226,
+        "times": [
+          16.226
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.2:1; WCAG AA requires 3:1.",
+        "text": "Brko Barber · Sarajevo",
+        "fg": "rgb(240,237,229)",
+        "bg": "rgb(216,218,220)",
+        "ratio": 1.2,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(124,123,119)",
+        "large": true,
+        "selector": "#ltSub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96,
+          "y": 1480,
+          "width": 370.09375,
+          "height": 44
+        },
+        "time": 16.226,
+        "times": [
+          16.226
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.07:1; WCAG AA requires 4.5:1.",
+        "text": "OTVORENO",
+        "fg": "rgb(30,90,60)",
+        "bg": "rgb(93,82,68)",
+        "ratio": 1.07,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(185,204,195)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(1) > div > div > div:nth-of-type(50) > svg > text",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1015.414794921875,
+          "y": 968.0771484375,
+          "width": 112.9791259765625,
+          "height": 24.47576904296875
+        },
+        "time": 30.648,
+        "times": [
+          30.648
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.803,
+      9.014,
+      16.226,
+      23.437,
+      30.648
+    ],
+    "checked": 38,
+    "passed": 27
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 32,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Ovo je Kenan.\" (3 words) is on screen 0.96 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Ovo je Kenan.",
+        "selector": "#sub0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 356.3,
+          "y": 331,
+          "width": 367.39000000000004,
+          "height": 99
+        },
+        "time": 0,
+        "words": 3,
+        "seconds": 0.963,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 99
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 99
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 99
+          },
+          {
+            "time": 0.374,
+            "opacity": 1,
+            "heightPx": 99
+          },
+          {
+            "time": 0.499,
+            "opacity": 1,
+            "heightPx": 99
+          },
+          {
+            "time": 0.624,
+            "opacity": 1,
+            "heightPx": 99
+          },
+          {
+            "time": 0.749,
+            "opacity": 1,
+            "heightPx": 99
+          },
+          {
+            "time": 0.874,
+            "opacity": 1,
+            "heightPx": 99
+          },
+          {
+            "time": 0.998,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.123,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 1.248,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"jel\" (1 word) is on screen 0.16 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "jel",
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 463.93,
+          "y": 427.6,
+          "width": 152.13999999999993,
+          "height": 178.80000000000007
+        },
+        "time": 5.039,
+        "words": 1,
+        "seconds": 0.164,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 4.743,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.992,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.117,
+            "opacity": 1,
+            "heightPx": 179
+          },
+          {
+            "time": 5.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.492,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"imaš\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "imaš",
+        "selector": "#caps > div:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 405.21,
+          "y": 440.06,
+          "width": 269.58,
+          "height": 153.88000000000005
+        },
+        "time": 5.203,
+        "words": 1,
+        "seconds": 0.305,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 4.868,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.992,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.117,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.242,
+            "opacity": 1,
+            "heightPx": 154
+          },
+          {
+            "time": 5.367,
+            "opacity": 1,
+            "heightPx": 166
+          },
+          {
+            "time": 5.492,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 5.617,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.741,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.866,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"danas\" (1 word) is on screen 0.37 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "danas",
+        "selector": "#caps > div:nth-of-type(4) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 337.57,
+          "y": 427.61,
+          "width": 404.8500000000001,
+          "height": 178.77999999999997
+        },
+        "time": 5.508,
+        "words": 1,
+        "seconds": 0.366,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 5.242,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.492,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 5.617,
+            "opacity": 1,
+            "heightPx": 179
+          },
+          {
+            "time": 5.741,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 5.866,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 5.991,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.116,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.241,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"U\" (1 word) is on screen 0.13 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "U",
+        "selector": "#caps > div:nth-of-type(6) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 494.56,
+          "y": 435.67,
+          "width": 90.88000000000005,
+          "height": 162.66000000000003
+        },
+        "time": 6.303,
+        "words": 1,
+        "seconds": 0.132,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 5.991,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.116,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.241,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.365,
+            "opacity": 1,
+            "heightPx": 163
+          },
+          {
+            "time": 6.49,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.615,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 6.74,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Koliko\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Koliko",
+        "selector": "#caps > div:nth-of-type(8) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 350.26,
+          "y": 435.85,
+          "width": 379.46000000000004,
+          "height": 162.30000000000007
+        },
+        "time": 8.807,
+        "words": 1,
+        "seconds": 0.296,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 8.487,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.612,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.737,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.862,
+            "opacity": 1,
+            "heightPx": 162
+          },
+          {
+            "time": 8.986,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 9.111,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.236,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.361,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"je\" (1 word) is on screen 0.10 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "je",
+        "selector": "#caps > div:nth-of-type(9) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 498.75,
+          "y": 454.51,
+          "width": 82.49000000000001,
+          "height": 124.98000000000002
+        },
+        "time": 9.103,
+        "words": 1,
+        "seconds": 0.102,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 8.737,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.862,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 8.986,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.111,
+            "opacity": 1,
+            "heightPx": 125
+          },
+          {
+            "time": 9.236,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.361,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.486,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"OTVORENO\" (1 word) is on screen 0.10 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "OTVORENO",
+        "selector": "#doorLeaf > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1068.38,
+          "y": 951.77,
+          "width": 11.61999999999989,
+          "height": 30.25
+        },
+        "time": 10.703,
+        "words": 1,
+        "seconds": 0.102,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 10.359,
+            "opacity": 1,
+            "heightPx": 27
+          },
+          {
+            "time": 10.484,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 10.609,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 10.734,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 10.859,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.983,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.108,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Može\" (1 word) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Može",
+        "selector": "#caps > div:nth-of-type(12) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 359.86,
+          "y": 429.23,
+          "width": 360.28,
+          "height": 175.53999999999996
+        },
+        "time": 11.506,
+        "words": 1,
+        "seconds": 0.327,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 11.233,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.358,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.483,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.607,
+            "opacity": 1,
+            "heightPx": 176
+          },
+          {
+            "time": 11.732,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 11.857,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.982,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.107,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"za\" (1 word) is on screen 0.14 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "za",
+        "selector": "#caps > div:nth-of-type(13) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 486.44,
+          "y": 451.82,
+          "width": 107.11999999999995,
+          "height": 130.36000000000007
+        },
+        "time": 11.834,
+        "words": 1,
+        "seconds": 0.141,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 11.483,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.607,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.732,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.857,
+            "opacity": 1,
+            "heightPx": 130
+          },
+          {
+            "time": 11.982,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.107,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.232,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"deset\" (1 word) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "deset",
+        "selector": "#caps > div:nth-of-type(14) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 433.87,
+          "y": 468.05,
+          "width": 212.26,
+          "height": 97.90000000000003
+        },
+        "time": 11.974,
+        "words": 1,
+        "seconds": 0.328,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 11.607,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.732,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.857,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 11.982,
+            "opacity": 1,
+            "heightPx": 98
+          },
+          {
+            "time": 12.107,
+            "opacity": 1,
+            "heightPx": 174
+          },
+          {
+            "time": 12.232,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 12.356,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.481,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.606,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Ne\" (1 word) is on screen 0.16 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Ne",
+        "selector": "#caps > div:nth-of-type(16) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 447.1,
+          "y": 427.86,
+          "width": 185.77999999999997,
+          "height": 178.27999999999997
+        },
+        "time": 12.872,
+        "words": 1,
+        "seconds": 0.163,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 12.606,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.731,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.856,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.98,
+            "opacity": 1,
+            "heightPx": 178
+          },
+          {
+            "time": 13.105,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.23,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.355,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Ken—\" (1 word) is on screen 0.36 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Ken—",
+        "selector": "#sub5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 462.97,
+          "y": 332.35,
+          "width": 154.05999999999995,
+          "height": 99
+        },
+        "time": 13.674,
+        "words": 1,
+        "seconds": 0.359,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 13.355,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.48,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.604,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.729,
+            "opacity": 0.83,
+            "heightPx": 99
+          },
+          {
+            "time": 13.854,
+            "opacity": 1,
+            "heightPx": 99
+          },
+          {
+            "time": 13.979,
+            "opacity": 0.96,
+            "heightPx": 99
+          },
+          {
+            "time": 14.104,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.229,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.353,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Ćao\" (1 word) is on screen 0.23 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Ćao",
+        "selector": "#caps > div:nth-of-type(18) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 435.81,
+          "y": 449.19,
+          "width": 208.37000000000006,
+          "height": 135.61999999999995
+        },
+        "time": 14.206,
+        "words": 1,
+        "seconds": 0.233,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 13.854,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.979,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.104,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.229,
+            "opacity": 1,
+            "heightPx": 136
+          },
+          {
+            "time": 14.353,
+            "opacity": 1,
+            "heightPx": 169
+          },
+          {
+            "time": 14.478,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.603,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14.728,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ovako\" (1 word) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ovako",
+        "selector": "#caps > div:nth-of-type(21) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 398.76,
+          "y": 455.92,
+          "width": 282.47,
+          "height": 122.16000000000003
+        },
+        "time": 15.336,
+        "words": 1,
+        "seconds": 0.335,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 14.977,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.102,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.227,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.352,
+            "opacity": 1,
+            "heightPx": 122
+          },
+          {
+            "time": 15.477,
+            "opacity": 1,
+            "heightPx": 171
+          },
+          {
+            "time": 15.601,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 15.726,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.851,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.976,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ti\" (1 word) is on screen 0.10 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ti",
+        "selector": "#caps > div:nth-of-type(22) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 497.74,
+          "y": 434.02,
+          "width": 84.51999999999998,
+          "height": 165.96000000000004
+        },
+        "time": 15.671,
+        "words": 1,
+        "seconds": 0.102,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 15.352,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.477,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.601,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.726,
+            "opacity": 1,
+            "heightPx": 166
+          },
+          {
+            "time": 15.851,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.976,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.101,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"je\" (1 word) is on screen 0.10 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "je",
+        "selector": "#caps > div:nth-of-type(23) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 481.75,
+          "y": 428.74,
+          "width": 116.49000000000001,
+          "height": 176.51999999999998
+        },
+        "time": 15.773,
+        "words": 1,
+        "seconds": 0.102,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 15.477,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.601,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.726,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.851,
+            "opacity": 1,
+            "heightPx": 177
+          },
+          {
+            "time": 15.976,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.101,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.226,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"bilo\" (1 word) is on screen 0.27 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "bilo",
+        "selector": "#caps > div:nth-of-type(24) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 416.75,
+          "y": 429.02,
+          "width": 246.48000000000002,
+          "height": 175.96000000000004
+        },
+        "time": 15.874,
+        "words": 1,
+        "seconds": 0.266,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 15.601,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.726,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.851,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.976,
+            "opacity": 1,
+            "heightPx": 176
+          },
+          {
+            "time": 16.101,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 16.226,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.35,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 16.475,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Ja\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Ja",
+        "selector": "#caps > div:nth-of-type(27) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 488.32,
+          "y": 447.69,
+          "width": 103.35999999999996,
+          "height": 138.61999999999995
+        },
+        "time": 17.474,
+        "words": 1,
+        "seconds": 0.249,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 17.099,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.224,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.349,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.474,
+            "opacity": 1,
+            "heightPx": 139
+          },
+          {
+            "time": 17.598,
+            "opacity": 1,
+            "heightPx": 176
+          },
+          {
+            "time": 17.723,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.848,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.973,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ovo\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ovo",
+        "selector": "#caps > div:nth-of-type(28) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 422.6,
+          "y": 435.02,
+          "width": 234.77999999999997,
+          "height": 163.96000000000004
+        },
+        "time": 17.723,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 17.349,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.474,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.598,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.723,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 17.848,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 17.973,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.098,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.222,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"više\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "više",
+        "selector": "#caps > div:nth-of-type(29) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 406.73,
+          "y": 428.1,
+          "width": 266.53999999999996,
+          "height": 177.80000000000007
+        },
+        "time": 17.973,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 17.598,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.723,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.848,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.973,
+            "opacity": 1,
+            "heightPx": 178
+          },
+          {
+            "time": 18.098,
+            "opacity": 1,
+            "heightPx": 164
+          },
+          {
+            "time": 18.222,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.347,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.472,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ne\" (1 word) is on screen 0.12 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ne",
+        "selector": "#caps > div:nth-of-type(30) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 489.2,
+          "y": 462.31,
+          "width": 101.59999999999997,
+          "height": 109.38000000000005
+        },
+        "time": 18.222,
+        "words": 1,
+        "seconds": 0.125,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 17.848,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.973,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.098,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.222,
+            "opacity": 1,
+            "heightPx": 109
+          },
+          {
+            "time": 18.347,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.472,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.597,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"mogu\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "mogu",
+        "selector": "#caps > div:nth-of-type(31) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 392.66,
+          "y": 449.42,
+          "width": 294.67,
+          "height": 135.16000000000003
+        },
+        "time": 18.347,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 17.973,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.098,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.222,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.347,
+            "opacity": 1,
+            "heightPx": 135
+          },
+          {
+            "time": 18.472,
+            "opacity": 1,
+            "heightPx": 169
+          },
+          {
+            "time": 18.597,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.722,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.847,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Onda\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Onda",
+        "selector": "#caps > div:nth-of-type(33) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 377.5,
+          "y": 439.82,
+          "width": 324.99,
+          "height": 154.36000000000007
+        },
+        "time": 19.346,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 18.971,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.096,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.346,
+            "opacity": 1,
+            "heightPx": 154
+          },
+          {
+            "time": 19.471,
+            "opacity": 1,
+            "heightPx": 166
+          },
+          {
+            "time": 19.595,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.72,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.845,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"je\" (1 word) is on screen 0.12 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "je",
+        "selector": "#caps > div:nth-of-type(34) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 494.04,
+          "y": 447.37,
+          "width": 91.91000000000003,
+          "height": 139.26
+        },
+        "time": 19.595,
+        "words": 1,
+        "seconds": 0.124,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 19.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.471,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.595,
+            "opacity": 1,
+            "heightPx": 139
+          },
+          {
+            "time": 19.72,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.845,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.97,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"u\" (1 word) is on screen 0.13 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "u",
+        "selector": "#caps > div:nth-of-type(38) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 501.08,
+          "y": 432.32,
+          "width": 77.83999999999997,
+          "height": 169.36000000000007
+        },
+        "time": 21.093,
+        "words": 1,
+        "seconds": 0.125,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 20.719,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.844,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.968,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.093,
+            "opacity": 1,
+            "heightPx": 169
+          },
+          {
+            "time": 21.218,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.343,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.468,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"raja\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "raja",
+        "selector": "#caps > div:nth-of-type(41) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 437.87,
+          "y": 442.74,
+          "width": 204.26,
+          "height": 148.51999999999998
+        },
+        "time": 21.967,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 21.592,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.717,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.842,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.967,
+            "opacity": 1,
+            "heightPx": 149
+          },
+          {
+            "time": 22.092,
+            "opacity": 1,
+            "heightPx": 174
+          },
+          {
+            "time": 22.216,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.341,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.466,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"kad\" (1 word) is on screen 0.12 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "kad",
+        "selector": "#caps > div:nth-of-type(44) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 413.66,
+          "y": 427.68,
+          "width": 252.68,
+          "height": 178.63999999999993
+        },
+        "time": 22.965,
+        "words": 1,
+        "seconds": 0.125,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 22.591,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.716,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.841,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.965,
+            "opacity": 1,
+            "heightPx": 179
+          },
+          {
+            "time": 23.09,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.215,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.34,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"je\" (1 word) is on screen 0.13 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "je",
+        "selector": "#caps > div:nth-of-type(45) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 487.69,
+          "y": 437.76,
+          "width": 104.59999999999997,
+          "height": 158.48000000000002
+        },
+        "time": 23.09,
+        "words": 1,
+        "seconds": 0.125,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 22.716,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.841,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.965,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.09,
+            "opacity": 1,
+            "heightPx": 158
+          },
+          {
+            "time": 23.215,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.34,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.465,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"i\" (1 word) is on screen 0.13 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "i",
+        "selector": "#caps > div:nth-of-type(47) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 525.99,
+          "y": 443.64,
+          "width": 28.019999999999982,
+          "height": 146.72000000000003
+        },
+        "time": 23.839,
+        "words": 1,
+        "seconds": 0.125,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 23.465,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.589,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.714,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 23.839,
+            "opacity": 1,
+            "heightPx": 147
+          },
+          {
+            "time": 23.964,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.089,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 24.213,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"CIJENE\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "CIJENE",
+        "selector": "div.bt",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 611.3,
+          "y": 541.07,
+          "width": 116.84000000000003,
+          "height": 41.39999999999998
+        },
+        "time": 25.337,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 24.962,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.087,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.212,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.337,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 25.462,
+            "opacity": 1,
+            "heightPx": 43
+          },
+          {
+            "time": 25.586,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.711,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.836,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 9 text elements stay under it for 0.5 s or more, the smallest \"OTVORENO\" at 6 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "OTVORENO",
+        "selector": "#doorLeaf > svg:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 902.81,
+          "y": 1210.5,
+          "width": 95.07,
+          "height": 20.59
+        },
+        "time": 25.462,
+        "times": [
+          4.244,
+          4.244,
+          8.737,
+          8.737,
+          8.986,
+          14.104,
+          14.104,
+          25.337,
+          25.462
+        ],
+        "fontPx": 6,
+        "floorPx": 28,
+        "seconds": 6.989,
+        "elements": [
+          {
+            "selector": "#doorLeaf > svg:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "OTVORENO",
+            "fontPx": 6,
+            "time": 25.462,
+            "seconds": 6.989
+          },
+          {
+            "selector": "div.board > div:nth-of-type(3) > b:nth-of-type(1)",
+            "text": "15 KM",
+            "fontPx": 17.85,
+            "time": 4.244,
+            "seconds": 2.87
+          },
+          {
+            "selector": "div.board > div:nth-of-type(4) > b:nth-of-type(1)",
+            "text": "12 KM",
+            "fontPx": 17.85,
+            "time": 4.244,
+            "seconds": 2.87
+          },
+          {
+            "selector": "div.board > div:nth-of-type(5) > b:nth-of-type(1)",
+            "text": "20 KM",
+            "fontPx": 17.85,
+            "time": 25.337,
+            "seconds": 3.245
+          },
+          {
+            "selector": "#dmB > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "A",
+            "fontPx": 19.83,
+            "time": 8.737,
+            "seconds": 1.623
+          },
+          {
+            "selector": "#dmB > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "16:41",
+            "fontPx": 20.87,
+            "time": 8.737,
+            "seconds": 1.623
+          },
+          {
+            "selector": "div.msgb.vmb > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "E",
+            "fontPx": 22.8,
+            "time": 14.104,
+            "seconds": 4.618
+          },
+          {
+            "selector": "div.msgb.vmb > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "16:43",
+            "fontPx": 24,
+            "time": 14.104,
+            "seconds": 4.618
+          },
+          {
+            "selector": "#dmB > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Adnan",
+            "fontPx": 25.05,
+            "time": 8.986,
+            "seconds": 1.374
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 260
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

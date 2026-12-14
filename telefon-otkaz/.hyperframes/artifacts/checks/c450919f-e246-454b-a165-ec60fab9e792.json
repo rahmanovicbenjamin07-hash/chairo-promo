@@ -1,0 +1,669 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".wave",
+        "dataAttributes": {},
+        "sourceFile": "/Users/admin/dev/personal/chairo-promo/telefon-otkaz/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 8,
+    "findings": [
+      {
+        "selector": "#hook-b > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 248.64,
+          "y": 1305.16,
+          "width": 252.64,
+          "height": 115
+        },
+        "time": 1.621,
+        "rect": {
+          "left": 248.64,
+          "top": 1305.16,
+          "right": 501.28,
+          "bottom": 1420.16,
+          "width": 252.64,
+          "height": 115
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Usred",
+        "message": "<div> \"Usred\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.621,
+        "lastSeen": 1.621,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.621
+        ]
+      },
+      {
+        "selector": "#cap1 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 152.36,
+          "y": 1347,
+          "width": 775.27,
+          "height": 70
+        },
+        "time": 8.106,
+        "rect": {
+          "left": 152.36,
+          "top": 1347,
+          "right": 927.63,
+          "bottom": 1417,
+          "width": 775.27,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Četrdeset sedmi poziv danas.",
+        "message": "<div> \"Četrdeset sedmi poziv danas.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.106,
+        "lastSeen": 8.106,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.106
+        ]
+      },
+      {
+        "selector": "#cap3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 260.34,
+          "y": 1347,
+          "width": 559.32,
+          "height": 70
+        },
+        "time": 11.348,
+        "rect": {
+          "left": 260.34,
+          "top": 1347,
+          "right": 819.66,
+          "bottom": 1417,
+          "width": 559.32,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "A ko će mi zakazivat’?",
+        "message": "<div> \"A ko će mi zakazivat’?\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.348,
+        "lastSeen": 11.348,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.348
+        ]
+      },
+      {
+        "selector": "#botO-ph-stb > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 261.23,
+          "y": 285.27,
+          "width": 57.11,
+          "height": 25.17
+        },
+        "time": 14.591,
+        "rect": {
+          "left": 261.23,
+          "top": 285.27,
+          "right": 318.34,
+          "bottom": 310.44,
+          "width": 57.11,
+          "height": 25.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "14:33",
+        "message": "<div> \"14:33\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.591,
+        "lastSeen": 14.591,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.591
+        ]
+      },
+      {
+        "selector": "#cap4 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 323.36,
+          "y": 1347,
+          "width": 433.28,
+          "height": 70
+        },
+        "time": 17.833,
+        "rect": {
+          "left": 323.36,
+          "top": 1347,
+          "right": 756.64,
+          "bottom": 1417,
+          "width": 433.28,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ja idem na more.",
+        "message": "<div> \"Ja idem na more.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.833,
+        "lastSeen": 17.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.833
+        ]
+      },
+      {
+        "selector": "#cap6 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 179.75,
+          "y": 1347,
+          "width": 720.5,
+          "height": 70
+        },
+        "time": 21.075,
+        "rect": {
+          "left": 179.75,
+          "top": 1347,
+          "right": 900.25,
+          "bottom": 1417,
+          "width": 720.5,
+          "height": 70
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ne mora. Neka zakažu sami.",
+        "message": "<div> \"Ne mora. Neka zakažu sami.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.075,
+        "lastSeen": 21.075,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.075
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.402,
+        "selector": "#botW-lk > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 186.86,
+          "top": 1011.33,
+          "right": 192.69,
+          "bottom": 1016.91,
+          "width": 5.83,
+          "height": 5.58
+        },
+        "containerSelector": "#botW-lk > div:nth-of-type(3)",
+        "text": "Subota, 12. decembar",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 186.86,
+          "y": 1011.33,
+          "width": 5.83,
+          "height": 5.58
+        },
+        "firstSeen": 4.402,
+        "lastSeen": 4.402,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.402
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 14.591,
+        "selector": "#ots-svg",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -4.81,
+          "top": -8.01,
+          "right": 1084.81,
+          "bottom": 1929.08,
+          "width": 1089.61,
+          "height": 1937.09
+        },
+        "containerSelector": "#ots",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 4.81,
+          "right": 4.81,
+          "top": 8.01,
+          "bottom": 9.08
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -4.81,
+          "y": -8.01,
+          "width": 1089.61,
+          "height": 1937.09
+        },
+        "firstSeen": 14.591,
+        "lastSeen": 17.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.591,
+          17.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 14.591,
+        "selector": "#ots-svg > rect:nth-of-type(14)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 862.85,
+          "top": 113.06,
+          "right": 1286.59,
+          "bottom": 1626.41,
+          "width": 423.74,
+          "height": 1513.35
+        },
+        "containerSelector": "#ots-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -4.81,
+          "top": -8.01,
+          "right": 1084.81,
+          "bottom": 1929.08,
+          "width": 1089.61,
+          "height": 1937.09
+        },
+        "overflow": {
+          "right": 201.78
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 862.85,
+          "y": 113.06,
+          "width": 423.74,
+          "height": 1513.35
+        },
+        "firstSeen": 14.591,
+        "lastSeen": 17.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.591,
+          17.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 14.591,
+        "selector": "#ots-svg > rect:nth-of-type(15)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 883.03,
+          "top": 133.24,
+          "right": 1286.59,
+          "bottom": 1606.23,
+          "width": 403.56,
+          "height": 1472.99
+        },
+        "containerSelector": "#ots-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -4.81,
+          "top": -8.01,
+          "right": 1084.81,
+          "bottom": 1929.08,
+          "width": 1089.61,
+          "height": 1937.09
+        },
+        "overflow": {
+          "right": 201.78
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 883.03,
+          "y": 133.24,
+          "width": 403.56,
+          "height": 1472.99
+        },
+        "firstSeen": 14.591,
+        "lastSeen": 17.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.591,
+          17.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 21.075,
+        "selector": "#beach-svg",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -21.01,
+          "top": -31.9,
+          "right": 1101.01,
+          "bottom": 1962.79,
+          "width": 1122.01,
+          "height": 1994.69
+        },
+        "containerSelector": "#beach",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 21.01,
+          "right": 21.01,
+          "top": 31.9,
+          "bottom": 42.79
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -21.01,
+          "y": -31.9,
+          "width": 1122.01,
+          "height": 1994.69
+        },
+        "firstSeen": 21.075,
+        "lastSeen": 27.56,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          21.075,
+          24.318,
+          27.56
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 21.075,
+        "selector": "#waves",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -193.7,
+          "top": 730.65,
+          "right": 2497.05,
+          "bottom": 944.67,
+          "width": 2690.75,
+          "height": 214.01
+        },
+        "containerSelector": "#beach-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -21.01,
+          "top": -31.9,
+          "right": 1101.01,
+          "bottom": 1962.79,
+          "width": 1122.01,
+          "height": 1994.69
+        },
+        "overflow": {
+          "left": 172.69,
+          "right": 1396.04
+        },
+        "dataAttributes": {
+          "data-svg-origin": "-220 734"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -193.7,
+          "y": 730.65,
+          "width": 2690.75,
+          "height": 214.01
+        },
+        "firstSeen": 21.075,
+        "lastSeen": 27.56,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          21.075,
+          24.318,
+          27.56
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 21.075,
+        "selector": "#foam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -80.44,
+          "top": 985.19,
+          "right": 1249.36,
+          "bottom": 1038.17,
+          "width": 1329.79,
+          "height": 52.98
+        },
+        "containerSelector": "#beach-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -21.01,
+          "top": -31.9,
+          "right": 1101.01,
+          "bottom": 1962.79,
+          "width": 1122.01,
+          "height": 1994.69
+        },
+        "overflow": {
+          "left": 59.43,
+          "right": 148.35
+        },
+        "dataAttributes": {
+          "data-svg-origin": "-40 979"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -80.44,
+          "y": 985.19,
+          "width": 1329.79,
+          "height": 52.98
+        },
+        "firstSeen": 21.075,
+        "lastSeen": 27.56,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          21.075,
+          24.318,
+          27.56
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 21.075,
+        "selector": "#beach-svg > g:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -83.34,
+          "top": 508.33,
+          "right": 353,
+          "bottom": 1374.47,
+          "width": 436.34,
+          "height": 866.14
+        },
+        "containerSelector": "#beach-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -21.01,
+          "top": -31.9,
+          "right": 1101.01,
+          "bottom": 1962.79,
+          "width": 1122.01,
+          "height": 1994.69
+        },
+        "overflow": {
+          "left": 62.33
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -83.34,
+          "y": 508.33,
+          "width": 436.34,
+          "height": 866.14
+        },
+        "firstSeen": 21.075,
+        "lastSeen": 27.56,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          21.075,
+          24.318,
+          27.56
+        ]
+      }
+    ],
+    "duration": 29.181,
+    "samples": [
+      1.621,
+      4.864,
+      8.106,
+      11.348,
+      14.591,
+      17.833,
+      21.075,
+      24.318,
+      27.56
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 14,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.621,
+      8.106,
+      14.591,
+      21.075,
+      27.56
+    ],
+    "checked": 8,
+    "passed": 8
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 234
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
