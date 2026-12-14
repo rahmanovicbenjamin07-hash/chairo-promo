@@ -90,6 +90,8 @@ window.Z = {
     portofino: { name: "Barbershop Portofino", code: "BARBERSHOPPORTOFINO", voice: { kod: "Barbershopportofino" } },
     bakecuts: { name: "Bake Cuts", code: "BAKECUTS", voice: { kod: "Bakekats" } },
     arta: { name: "Art-A", code: "ART-A", voice: { kod: "Arta" } },
+    // 2026-12-11: new shop (Bosnian, Sara, [playful] only); name inferred from the code. Sara says "Eldin Kats" (two words, joined in the say)
+    eldincuts: { name: "Eldin Cuts", code: "ELDINCUTS", voice: { kod: "Eldinkats" } },
     // 2026-12-08: the first ENGLISH version (lang "en" → Z.applyLang at the end of this file: English voice + the app's own English
     // copy on every screen). One Sara take, Downloads "ElevenLabs_2026-12-08T10_14_48_Sara…" → snimak/en/young.mp3 (Parakeet words in
     // young.json). The code is 12345678 and is NOT spoken (the user, 2026-12-08): the take's "Enter our code Youngclippers and you're
@@ -470,6 +472,10 @@ if (window.Z.narrator === "sara") (function (Z) {
   set("portofino", "b4502", t("Barbershop Portofino"), "b4513", u("Barbershopportofino"));
   set("bakecuts", "b4541", t("Bake Kats"), "b4549", u("Bakekats"));
   set("arta", "b4601", t("Art A"), "b4614", u("Arta"));
+  // 2026-12-11 (Downloads ElevenLabs_2026-12-11T13_17_45…13_18_23 → c<mmss>, Parakeet-checked; the .json holds the script's words).
+  // Bake Cuts re-made by the user with the Čeiro/Termiine prompts → the new takes replace b4541 / b4549.
+  set("eldincuts", "c1745", t("Eldin Kats"), "c1758", u("Eldinkats"));
+  set("bakecuts", "c1809", t("Bake Kats"), "c1823", u("Bakekats"));
   set("zile", "t2141", t("Barbershop Zile"), "t2218", u("Zile"));                 // two v02 takes: s3913 and s3932 (the retake, used)
 })(window.Z);
 
