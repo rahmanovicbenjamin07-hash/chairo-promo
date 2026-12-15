@@ -1,9 +1,11 @@
-/* config.js: the source of truth for "Bolestan sam" v1 (2026-12-13). Emir calls in sick from the barber chair; his boss, "in a meeting", sits in the
+/* config.js: the source of truth for "Bolestan sam" v4 (2026-12-14: pauses tightened, see REVIEW.md). Emir calls in sick from the barber chair; his boss, "in a meeting", sits in the
    next barber chair. The split-screen line turns out to be the real partition between them. Brief: BRIEF.md. Engine: bivsa/kod-njenih.
    World: lib/bolestan2d.js (shop · office). Every time is a named cue computed from the voice; nothing is hard-coded in lib/. */
 window.Z = {
   /* ---------- 1. voice ----------  edge-tts STAND-INS (never sr-RS): the owner records / generates the real ones */
-  voice: { provider: "edge", lufs: -19 },
+  /* v5: the owner's ElevenLabs takes (2026-12-14), cut by tools/split-takes.mjs: b1 Ivan = Emir, b2 Davor = the boss, b3 Dominik = Tarik,
+     b4 Sara = the colleague. The edge voices below are only the old stand-ins. */
+  voice: { provider: "files", dir: "assets/vo-takes", ext: "mp3", lufs: -19, tempo: 1.12 },
   voices: {
     emir: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+12%", pitch: "-4Hz" },          // "sick": slower, lower
     emirN: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+24%", pitch: "+12Hz" },        // his real voice
@@ -16,29 +18,30 @@ window.Z = {
 
   /* ---------- 2. the script ----------  gap = silence BEFORE the line (s) */
   vo: [
-    { id: "e1", who: "emir", gap: 0.12, say: "Šefe, bolestan sam, ne mogu danas doći" },
-    { id: "s1", who: "boss", gap: 0.4, say: "Šta ti je" },
-    { id: "e2", who: "emir", gap: 0.35, say: "Temperatura, ne mogu iz kreveta" },
-    { id: "s2", who: "boss", gap: 0.2, say: "Ništa, lezi, ja sam na sastanku" },
-    { id: "s3", who: "boss", gap: 0.6, say: "Šta to zuji" },
-    { id: "e3", who: "emir", gap: 0.2, say: "Inhalator" },
-    { id: "e4", who: "emir", gap: 0.55, say: "A šta to kod vas puše" },
-    { id: "s4", who: "boss", gap: 0.2, say: "Klima" },
-    { id: "t1", who: "tarik", gap: 0.55, say: "Ljudi, što se zovete, sjedite jedan do drugog" },
-    { id: "s5", who: "boss", gap: 1.45, say: "Bolestan si" },
-    { id: "e5", who: "emirN", gap: 0.3, say: "A vi na sastanku" },
-    { id: "e6", who: "emirN", gap: 0.35, say: "Šta ću, jutros na Čeiru samo jedan termin, u deset" },
-    { id: "s6", who: "boss", gap: 1.6, say: "Znam, ja uzeo onaj u pola deset" },
-    { id: "s7", who: "boss", gap: 0.55, say: "Ja tebe nisam vidio" },
-    { id: "e7", who: "emirN", gap: 0.2, say: "Ni ja vas, šefe" },
-    { id: "m1", who: "sara", gap: 1.3, say: "Šefe, kako je prošao sastanak" },
-    { id: "s8", who: "boss", gap: 0.35, say: "Kratko" },
-    { id: "e8", who: "emirN", gap: 0.35, say: "Sa strane" },
+    { id: "e1", who: "emir", gap: 0.12, say: "Šefe, bolestan sam, ne mogu danas doći", tempo: 1.2 },
+    { id: "s1", who: "boss", gap: 0.26, say: "Šta ti je" },
+    { id: "e2", who: "emir", gap: 0.15, say: "Temperatura, ne mogu iz kreveta", tempo: 1.18 },
+    { id: "s2", who: "boss", gap: 0.12, say: "Ništa, lezi, ja sam na sastanku" },
+    { id: "s3", who: "boss", gap: 0.38, say: "Šta to zuji" },
+    { id: "e3", who: "emir", gap: 0.15, say: "Inhalator", tempo: 1.04 },
+    { id: "e4", who: "emir", gap: 0.36, say: "A šta to kod vas puše" },
+    { id: "s4", who: "boss", gap: 0.15, say: "Klima", tempo: 1.0 },
+    { id: "t1", who: "tarik", gap: 0.35, say: "Ljudi, što se zovete, sjedite jedan do drugog" },
+    { id: "s5", who: "boss", gap: 0.88, say: "Bolestan si", tempo: 1.05 },
+    { id: "e5", who: "emirN", gap: 0.18, say: "A vi na sastanku" },
+    { id: "e6", who: "emirN", gap: 0.2, say: "Šta ću, jutros na Čeiru samo jedan termin, u deset" },
+    { id: "s6", who: "boss", gap: 0.97, say: "Znam, ja uzeo onaj u pola deset", to: 2.33 },
+    { id: "s7", who: "boss", gap: 0.3, say: "Ja tebe nisam vidio", tempo: 1.06 },
+    { id: "e7", who: "emirN", gap: 0.16, say: "Ni ja vas, šefe" },
+    { id: "m1", who: "sara", gap: 0.9, say: "Šefe, kako je prošao sastanak" },
+    { id: "s8", who: "boss", gap: 0.24, say: "Kratko", tempo: 1.0 },
+    { id: "e8", who: "emirN", gap: 0.24, say: "Sa strane", tempo: 1.0 },
   ],
   maxLength: 42, endHold: 0.4, fadeOut: 0.35, endSeconds: 0,
 
   /* ---------- 3. music: a REAL recorded track. Dead stop when the partition rolls away, back with "Ni ja vas, šefe" ---------- */
-  music: { file: "assets/audio/music.src.wav", volume: 0.27, floorDb: -36, edit: { stops: [["mstop", "mres"]], endFade: "endCard", endFadeLen: 1.9, endGain: 0.3 } },
+  // 2026-12-15: NO MUSIC (the owner: no music that is not halal) → volume 0; voice + effects only. Was volume 0.27.
+  music: { file: "assets/audio/music.src.wav", volume: 0, floorDb: -36, edit: { stops: [["mstop", "mres"]], endFade: "endCard", endFadeLen: 1.9, endGain: 0.3 } },
   sea: { volume: 0 }, snowSfx: { carve: 0, crunch: 0, brake: 0, land: 0 }, xmas: { jingle: 0, bells: 0 },
 
   /* ---------- 4. cues ---------- */
@@ -46,46 +49,46 @@ window.Z = {
     const c = {};
     /* 1. the call */
     c.cut0 = 0.08;                                     // the clipper passes by his ear
-    c.split = L.s("s1") - 0.3;                         // the boss's half slams in: he is in a barber chair too (PEAK 1)
+    c.split = L.s("s1") - 0.22;                         // the boss's half slams in: he is in a barber chair too (PEAK 1)
     c.lie1 = L.s("e2");
     c.lie2 = L.w("s2", "ja");
-    c.buzz = L.e("s2") + 0.12;                         // the clipper starts next to his ear
+    c.buzz = L.e("s2") + 0.02;                         // the clipper starts next to his ear
     c.inh = L.s("e3");
-    c.blow = L.e("e3") + 0.12;                         // the hair dryer starts on the boss
+    c.blow = L.e("e3") + 0.02;                         // the hair dryer starts on the boss
     c.klima = L.s("s4");
     /* 2. the partition */
     c.hand = L.s("t1") - 0.2;                          // fingers on the split line
     c.zoom = L.w("t1", "zovete") + 0.12;               // the camera pulls back: the line is a partition, the barber stands behind it
     c.pull = L.w("t1", "sjedite") + 0.3;               // ... and he rolls it away: one room (PEAK 2)
     c.mstop = c.pull;
-    c.turn = L.e("t1") + 0.35;                         // two heads turn
+    c.turn = L.e("t1") + 0.1;                          // two heads turn
     c.ask = L.s("s5") - 0.1;
     /* 3. the app */
-    c.bed = L.w("e6", "jutros") - 0.1;                           // this morning, in bed (healthy as a horse)
-    c.phIn = c.bed + 0.6;
+    c.bed = L.w("e6", "jutros") - 0.15;                           // this morning, in bed (healthy as a horse)
+    c.phIn = c.bed + 0.4;
     c.appIn = c.phIn;
     c.tapB = c.phIn - 0.2;                          // v2: the app opens on the service
     c.svc = c.phIn + 0.16;
     c.tapS = c.svc + 0.46;
     c.roll = c.tapS + 0.24;
     c.stripeT = c.roll + 0.06;
-    c.tapZ = Math.max(L.w("e6", "deset") + 0.12, c.roll + 0.62);
+    c.tapZ = Math.max(L.w("e6", "deset"), c.roll + 0.62);
     c.done = c.tapZ + 0.08;
-    c.phOut = c.done + 0.72;
-    c.shelf = c.phOut + 0.1;
-    c.push = c.shelf + 0.18;
-    c.shelfOut = L.s("s6") - 0.14;
+    c.phOut = c.done + 0.48;
+    c.shelf = c.phOut + 0.06;
+    c.push = c.shelf + 0.12;
+    c.shelfOut = L.s("s6") - 0.1;
     /* 4. the deal */
-    c.deal = L.s("s7") - 0.35;
+    c.deal = L.s("s7") - 0.2;
     c.mres = L.s("e7") - 0.02;
-    c.back = L.e("e7") + 0.1;                          // the partition rolls back: split screen again (PEAK 3)
+    c.back = L.e("e7") + 0.04;                         // the partition rolls back: split screen again (PEAK 3)
     c.cough = c.back + 0.62;
     /* 5. the office, next day */
-    c.office = L.s("m1") - 0.24;
+    c.office = L.s("m1") - 0.16;
     c.short = L.s("s8");
     c.side = L.s("e8");
-    c.stare = L.e("e8") + 0.1;                         // Sara looks at two identical haircuts
-    c.logoUp = c.stare + 0.85;
+    c.stare = L.e("e8") + 0.06;                        // Sara looks at two identical haircuts
+    c.logoUp = c.stare + 0.7;
     c.endCard = c.logoUp + 0.18;
     c.filmEnd = c.endCard + 2.3;
     c.brand = c.filmEnd;

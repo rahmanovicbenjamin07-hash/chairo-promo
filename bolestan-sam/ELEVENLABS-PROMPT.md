@@ -8,22 +8,22 @@ The first four lines are his fake sick voice; after that he talks normally.
 ```
 [sick] [tired] Šefe, bolestan sam. Ne mogu danas doći.
 [sick] [tired] Temperatura. Ne mogu iz kreveta.
-[nervous] Inhalator.
-[suspicious] A šta to kod vas puše?
-[sarcastic] A vi na sastanku?
-[sheepish] [fast] Šta ću... jutros na Čeiru samo jedan termin, u deset.
-[relieved] Ni ja vas, šefe.
+[nervous] [fast] Inhalator.
+[suspicious] [fast] A šta to kod vas puše?
+[sarcastic] [fast] A vi na sastanku?
+[sheepish] [fast] Šta ću, jutros na Čeiru samo jedan termin, u deset.
+[relieved] [fast] Ni ja vas, šefe.
 [happy] Sa strane.
 ```
 
 ## 2. The boss: Davor (s1, s2, s3, s4, s5, s6, s7, s8)
 ```
-[annoyed] Šta ti je?
+[annoyed] [fast] Šta ti je?
 [serious] [fast] Ništa, lezi. Ja sam na sastanku.
-[suspicious] Šta to zuji?
-[nervous] Klima.
+[suspicious] [fast] Šta to zuji?
+[nervous] [fast] Klima.
 [serious] Bolestan si?
-[sheepish] Znam. Ja uzeo onaj u pola deset.
+[sheepish] [fast] Znam. Ja uzeo onaj u pola deset.
 [serious] Ja tebe nisam vidio.
 [serious] Kratko.
 ```
@@ -35,5 +35,5 @@ The first four lines are his fake sick voice; after that he talks normally.
 
 ## 4. The colleague at the office: Sara (m1)
 ```
-[curious] Šefe, kako je prošao sastanak?
+[curious] [fast] Šefe, kako je prošao sastanak?
 ```

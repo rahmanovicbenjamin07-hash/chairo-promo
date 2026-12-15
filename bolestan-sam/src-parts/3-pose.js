@@ -8,7 +8,7 @@
     const st = { s: TS, noR: 1, mood: "smile", bob: 1.5 * w(2), head: 1.4 * w(1.4), blink: blink(t, 2.1) };
     if (shelf) { const q = E(c.push + 0.06, c.push + 0.24, t); Object.assign(st, { s: 2.2, y: 300, noR: 0, look: 0, lookY: lerp(-1, 6, q), faceY: lerp(0, 8, q), mood: q > 0.5 ? "cheer" : "smile", head: lerp(3 * w(5), 0, q), blink: 0 }); }
     else if (t < c.turn) { const pop = E(c.zoom, c.zoom + 0.3, t, (x) => backO(x, 1.2)); Object.assign(st, { x: 420 * (1 - pop) - 66 * pop * (1 - E(c.pull + 0.25, c.pull + 0.6, t)), bob: 4 * Math.abs(Math.sin(t * 12)) * (1 - E(c.pull + 0.5, c.pull + 0.7, t)), mood: "cheer", head: 5 * Math.sin((t - c.zoom) * 8) }); }
-    else if (t < c.phIn) Object.assign(st, { x: 760 * E(c.turn + 0.5, c.turn + 1.1, t, (x) => x * x), bob: t > c.turn + 0.5 ? 12 * Math.abs(Math.sin(t * 15)) : 0, mood: t > c.turn + 0.3 ? "fear" : "innocent", look: 6 * Math.sign(Math.sin((t - c.turn) * 3.4)), head: 3 * Math.sin((t - c.turn) * 3.4), blink: 0 });
+    else if (t < c.phIn) Object.assign(st, { x: 760 * E(c.turn + 0.3, c.turn + 0.8, t, (x) => x * x), bob: t > c.turn + 0.3 ? 12 * Math.abs(Math.sin(t * 15)) : 0, mood: t > c.turn + 0.15 ? "fear" : "innocent", look: 6 * Math.sign(Math.sin((t - c.turn) * 3.4)), head: 3 * Math.sin((t - c.turn) * 3.4), blink: 0 });
         else Object.assign(st, { x: 900 });
     P2.pose(byId("tarik"), st);
     /* his free hand rolls the partition away / back */
@@ -17,7 +17,7 @@
     drawArm("tR", SR, L2(rest, [Math.min(hp[0], SR[0] + 190), hp[1]], hold), 1, { need: 190, sleeve: -0.6, off: shelf, palm: inW(t, c.pull + 0.08, c.pull + 0.5) ? 1 : 0 });
     setA("partH", "opacity", inW(t, c.hand, c.pull + 0.1) || t >= c.back + 0.2 ? 1 : 0);
     { const q = t < c.split + 0.3 ? 0 : t < c.back ? E(c.pull + 0.08, c.pull + 0.4, t) : 1 - E(c.back + 0.04, c.back + 0.34, t); setA("panel", "transform", `scale(${Math.max(0.001, q).toFixed(3)} 1)`); setA("panel", "opacity", q > 0.02 ? 1 : 0); }
-    if (t >= c.turn + 0.5) byId("tR").setAttribute("opacity", (st.x || 0) < 700 ? 1 : 0);
+    if (t >= c.turn + 0.3) byId("tR").setAttribute("opacity", (st.x || 0) < 700 ? 1 : 0);
     setA("part", "transform", `translate(${f1(xs)} 0) rotate(${f1(inW(t, c.split, c.split + 0.6) ? 1.2 * spring(t, c.split + 0.2, 34, 9) : inW(t, c.hand, c.pull) ? 0.5 * w(26) * Math.exp(-(t - c.hand) * 4) : 0)} 0 680)`);
     setA("partH", "transform", `translate(${f1(t < c.zoom ? 26 * (1 - E(c.hand, c.hand + 0.16, t, eo)) : 0)} 170)`);
 

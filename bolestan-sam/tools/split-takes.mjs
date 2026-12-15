@@ -12,11 +12,11 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = (...a) => path.join(ROOT, ...a);
 // block → [line ids], [seam windows: [a, b] seconds in the take]
-/* { cut: [end of A, start of B] } = a seam with no silence: after "oca" Ivan breathes, then chuckles into "Kažu" (the chuckle stays) */
-const BLOCKS = {   // Kod njenih v3: the owner's 3 takes (2026-12-13 17:49-17:50)
-  b1: [["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"], [{ cut: [3.0, 3.19] }, [6.7, 6.85], [7.5, 7.7], [9.95, 10.1], [13.3, 13.5], [17.65, 17.85], [20.85, 21.05]]],   // Ivan: Dino
-  b2: [["z1", "z2", "z3", "z4", "z5", "z6"], [[0.7, 1.0], [2.5, 2.8], [4.05, 4.25], [4.8, 5.1], [8.4, 8.5]]],                                                  // Davor: Zlatko
-  b3: [["l1"], []],                                                                                                                                          // Sara: Lana
+const BLOCKS = {   // Bolestan sam v5: the owner's 4 takes (2026-12-14 09:55-09:57)
+  b1: [["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8"], [[3.6, 3.7], [6.4, 6.5], [7.5, 7.55], [8.7, 8.75], [9.8, 9.85], [13.28, 13.3], [14.45, 14.5]]],   // Ivan: Emir
+  b2: [["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"], [[0.85, 0.95], [3.1, 3.2], [4.15, 4.25], [4.95, 5.05], [5.9, 6.0], [8.3, 8.5], [9.8, 9.9]]],      // Davor: the boss
+  b3: [["t1"], []],   // Dominik: Tarik
+  b4: [["m1"], []],   // Sara: the colleague
 };
 const PITCH = {};
 const dur = (f) => +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8" });
