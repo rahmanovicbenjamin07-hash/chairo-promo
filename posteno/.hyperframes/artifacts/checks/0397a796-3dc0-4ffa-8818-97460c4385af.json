@@ -40,17 +40,17 @@
     "warningCount": 0,
     "infoCount": 0,
     "findings": [],
-    "duration": 39.52,
+    "duration": 34.368,
     "samples": [
-      2.196,
-      6.587,
-      10.978,
-      15.369,
-      19.76,
-      24.151,
-      28.542,
-      32.933,
-      37.324
+      1.909,
+      5.728,
+      9.547,
+      13.365,
+      17.184,
+      21.003,
+      24.821,
+      28.64,
+      32.459
     ],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
@@ -80,11 +80,11 @@
     "findings": [],
     "enabled": true,
     "samples": [
-      2.196,
-      10.978,
-      19.76,
-      28.542,
-      37.324
+      1.909,
+      9.547,
+      17.184,
+      24.821,
+      32.459
     ],
     "checked": 0,
     "passed": 0
@@ -98,7 +98,7 @@
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 36.52 s (0.00–36.52 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 31.37 s (0.00–31.37 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -109,14 +109,14 @@
           "height": 0
         },
         "time": 0,
-        "seconds": 36.52,
+        "seconds": 31.368,
         "floorSeconds": 3,
-        "until": 36.52
+        "until": 31.368
       }
     ],
     "enabled": true,
     "step": 0.125,
-    "samples": 317
+    "samples": 275
   },
   "audio": {
     "ok": true,

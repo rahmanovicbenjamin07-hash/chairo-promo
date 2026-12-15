@@ -1,50 +1,51 @@
-/* config.js: the source of truth for "Da izgledam pošteno" v1 (2026-12-14). Dado turned back the kilometres on his Golf and brags about it to
+/* config.js: the source of truth for "Da izgledam pošteno" v6 (2026-12-14). Dado turned back the kilometres on his Golf and brags about it to
    his barber; the buyer sits on the next chair. Brief: BRIEF.md. World: lib/posteno2d.js (shop, street, dashboard, ad, bus, bus stop).
    Every time is a named cue computed from the voice; nothing is hard-coded in lib/. */
 window.Z = {
-  /* ---------- 1. voice ----------  edge-tts STAND-INS (never sr-RS): the owner records / generates the real ones */
-  voice: { provider: "edge", lufs: -19 },
+  /* ---------- 1. voice ----------  the real takes; voices{} below = the old edge-tts stand-ins (only used with provider "edge") */
+  voice: { provider: "files", dir: "assets/vo-takes", ext: "mp3", lufs: -19,   // v5: the owner's ElevenLabs takes (tools/split-takes.mjs)
+    tempo: { dado: 1.18, dadoT: 1.2, dadoH: 1.12, dadoS: 1.08, senad: 1.15, braco: 1.12 } },
   voices: {
     dado: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+22%", pitch: "+10Hz" },
+    dadoT: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+18%", pitch: "+10Hz" },
+    dadoH: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+8%", pitch: "+10Hz" },         // on the phone: slower, or it swallows "gdje"
     dadoS: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+2%", pitch: "+18Hz" },        // caught
     braco: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+16%", pitch: "+14Hz" },
     senad: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+9%", pitch: "-24Hz" },       // the buyer: calm, deep
-    baka: { provider: "edge", id: "hr-HR-GabrijelaNeural", rate: "+3%", pitch: "-22Hz" },
   },
   squeeze: { thr: -40, maxPause: 0.12, keep: 0.1, head: 0.02, tail: 0.05 },
   captions: false,
 
   /* ---------- 2. the script ----------  gap = silence BEFORE the line (s) */
   vo: [
-    { id: "d1", who: "dado", gap: 0.12, say: "Majstore, sredi me da izgledam pošteno" },
-    { id: "b1", who: "braco", gap: 0.12, say: "Šta prodaješ" },
-    { id: "d2", who: "dado", gap: 0.16, say: "Golfa, prešao pola miliona, ja vratio na sto pedeset" },
+    { id: "d1", who: "dadoT", gap: 0.12, say: "Šefe, sredi me da izgledam dobro, danas prodajem auto" },
+    { id: "d2", who: "dado", gap: 0.2, say: "Golfa, prešao pola miliona, ja vratio na sto pedeset" },
     { id: "b2", who: "braco", gap: 0.3, say: "I ko to kupuje" },
-    { id: "d3", who: "dado", gap: 0.14, say: "Neki Senad, dolazi u pet, sve mi vjeruje" },
-    { id: "d4", who: "dado", gap: 0.7, say: "Evo, zovem ga" },
-    { id: "s1", who: "senad", gap: 1.25, say: "Halo" },
-    { id: "d5", who: "dadoS", gap: 0.35, say: "Senade, gdje ste" },
-    { id: "s2", who: "senad", gap: 0.35, say: "Kraj vas" },
-    { id: "s3", who: "senad", gap: 0.9, say: "Došao sam ranije, a na Čeiru jedan termin, u četiri" },
-    { id: "s4", who: "senad", gap: 1.5, say: "Koliko je ono prešao" },
-    { id: "d6", who: "dadoS", gap: 0.5, say: "Sto, dvjesto, pola miliona" },
-    { id: "s5", who: "senad", gap: 0.7, say: "Vi vratili kilometre, ja ću vratiti cijenu" },
-    { id: "d7", who: "dado", gap: 0.6, say: "A kako ću ja kući" },
-    { id: "s6", who: "senad", gap: 0.25, say: "Evo moja karta, autobus u šest, nemojte kasniti" },
-    { id: "n1", who: "baka", gap: 1.15, say: "Sinko, baš pošteno izgledaš" },
+    { id: "d3", who: "dadoT", gap: 0.14, say: "Neki Senad, dolazi u pet, levat, sve vjeruje" },
+    { id: "d4", who: "dadoH", gap: 1.7, say: "Halo, ej, Senade, gdje si" },      // v3: the BUYER calls him
+    { id: "s2", who: "senad", gap: 0.3, say: "Kraj tebe" },
+    { id: "d5", who: "dadoS", gap: 0.45, say: "Otkud ti ovdje?" },
+    { id: "s3", who: "senad", gap: 0.3, say: "Došao sam ranije, a na Čeiru jedan termin, u četiri" },
+    { id: "s4", who: "senad", gap: 1.55, say: "Koliko je ono prešao" },
+    { id: "d6", who: "dadoS", gap: 0.4, say: "Dvjesto hiljada" },
+    { id: "d8", who: "dadoS", gap: 1.0, say: "Pola miliona!" },                             // v3: the clipper buzzes ALONE in this gap
+    { id: "s5", who: "senad", gap: 0.55, say: "Ti vratio kilometre, ja ću vratiti cijenu" },
+    { id: "d7", who: "dado", gap: 0.42, say: "A kako ću ja kući" },
+    { id: "s6", who: "senad", squeeze: false, gap: 0.3, say: "Autobusom, u šest, levate" },
   ],
   maxLength: 42, endHold: 0.4, fadeOut: 0.35, endSeconds: 0,
 
-  /* ---------- 3. music: a REAL recorded track. Dead stop when the phone rings in the next chair, back for the app ---------- */
-  music: { file: "assets/audio/music.src.wav", volume: 0.27, floorDb: -36, edit: { stops: [["ring", "mres"], ["ask", "mres2"]], endFade: "endCard", endFadeLen: 1.9, endGain: 0.3 } },
+  /* ---------- 3. music: a REAL recorded track. Stops for the ring, dead again on "Kraj tebe", back for the app ---------- */
+  // 2026-12-15: NO MUSIC (the owner: no music that is not halal) → volume 0; voice + effects only. Was volume 0.27.
+  music: { file: "assets/audio/music.src.wav", volume: 0, floorDb: -36, edit: { stops: [["ring", "answer"], ["turn", "mres"], ["ask", "mres2"]], endFade: "endCard", endFadeLen: 1.9, endGain: 0.3 } },
   sea: { volume: 0 }, snowSfx: { carve: 0, crunch: 0, brake: 0, land: 0 }, xmas: { jingle: 0, bells: 0 },
 
   /* ---------- 4. cues ---------- */
   cues: (L) => {
     const c = {};
     /* 1. the hook: the sunglasses come off */
-    c.shades = L.w("d1", "pošteno") - 0.04;
-    c.two = L.s("b1") - 0.1;
+    c.shades = L.w("d1", "dobro") - 0.04;
+    c.two = Math.max(L.w("d1", "danas") - 0.02, c.shades + 0.4);              // back to the barber and the window with the car
     /* 2. the Golf, the dashboard */
     c.car = L.s("d2") - 0.04;
     c.dash = L.w("d2", "prešao") - 0.06;
@@ -54,14 +55,20 @@ window.Z = {
     /* 3. who buys it? the man on the next chair */
     c.pan = L.w("d3", "Senad") - 0.1;
     c.ad = L.w("d3", "dolazi") - 0.04;                 // his phone: the same Golf
-    c.adOut = L.w("d3", "sve") + 0.24;
-    c.lookUp = c.adOut + 0.16;                         // he looks up (PEAK 2)
-    c.call = L.s("d4") - 0.14;
-    c.dial = L.w("d4", "zovem") + 0.2;
-    c.ring = L.e("d4") + 0.3;                         // it rings in the next chair; the music dies (PEAK 3)
-    c.ring2 = c.ring + 0.5;
-    c.pick = L.s("s1") - 0.1;
-    c.turn = L.s("s2") - 0.02;
+    c.adOut = L.w("d3", "levat") - 0.12;
+    c.lookUp = L.w("d3", "levat") + 0.16;              // "levat": he looks up (PEAK 2)
+    /* v4: one shot, no phone-to-phone cuts: Senad taps his phone and lifts it; the phone rings under Dado's cape; he pulls it out and answers */
+    c.tapCall = L.e("d3") + 0.2;
+    c.lift = c.tapCall + 0.12;
+    c.earS = c.lift + 0.3;
+    c.wide = c.tapCall + 0.06;                         // the camera pulls back to both of them
+    c.ring = c.tapCall + 0.5;                          // under the cape
+    c.ring2 = c.ring + 0.12;                           // the barber hears it
+    c.pull = c.ring + 0.26;                            // out comes the phone
+    c.pick = L.s("d4") - 0.32;                         // up to the ear
+    c.earD = c.pick + 0.24;
+    c.answer = c.pick + 0.16;
+    c.turn = L.s("s2") - 0.02;                         // "Kraj tebe." the music dies (PEAK 3)
     c.stare = L.e("s2") + 0.1;
     /* 4. how he got here + the app */
     c.bus = L.s("s3") - 0.1;
@@ -81,26 +88,23 @@ window.Z = {
     c.shelfOut = L.s("s4") - 0.14;
     /* 5. the truth */
     c.ask = L.s("s4") - 0.06;
-    c.buzz = L.w("d6", "dvjesto") - 0.3;               // the clipper, by his ear
-    c.truth = L.w("d6", "pola") - 0.05;
+    c.buzz = L.e("d6") + 0.1;                          // after "dvjesto hiljada": the clipper, by his ear, alone
+    c.buzzE = L.s("d8") - 0.1;
+    c.truth = L.s("d8") - 0.05;
     /* 6. the street: the new price, the ticket */
     c.street = L.s("s5") - 0.34;
     c.mres2 = c.street;
     c.cross = L.w("s5", "vratiti") + 0.1;
     c.half = c.cross + 0.34;
     c.home = L.s("d7") - 0.12;
-    c.ticket = L.s("s6") - 0.06;
-    c.late = L.w("s6", "nemojte") - 0.04;
-    /* 7. the bus stop */
-    c.stop = L.e("s6") + 0.2;
-    c.pass = c.stop + 0.2;                             // the Golf drives past, honks
-    c.baka = L.s("n1") - 0.16;
-    c.us = L.e("n1") + 0.14;
-    c.logoUp = c.us + 0.7;
+    c.keys = L.s("s6") - 0.06;                         // he already has the keys
+    c.late = L.w("s6", "levate") - 0.04;
+    c.us = L.e("s6") + 0.06;                           // v4: no bus stop; the film ends on his face
+    c.logoUp = c.us + 0.6;
     c.endCard = c.logoUp + 0.18;
     c.filmEnd = c.endCard + 2.3;
     c.brand = c.filmEnd;
-    c.whooshes = [c.car, c.shop2, c.ad, c.bus, c.shelf, c.street, c.stop];
+    c.whooshes = [c.car, c.shop2, c.ad, c.bus, c.shelf, c.street];
     c.taps = [c.tapS, c.tapZ];
     return c;
   },
@@ -112,16 +116,16 @@ window.Z = {
     ["dash", "thud.wav", 0.02, 0.08, 0.0],
     ["back", "tick.wav", 0.0, 0.14, 0.0], ["back", "tick.wav", 0.14, 0.14, 0.0], ["back", "tick.wav", 0.28, 0.14, 0.0], ["back", "tick.wav", 0.42, 0.14, 0.0], ["back", "tick.wav", 0.56, 0.14, 0.0],
     ["lookUp", "pop.mp3", 0.0, 0.07, 0.0],
-    ["dial", "click-soft.mp3", 0.0, 0.1, 0.0],
-    ["ring", "ring.wav", 0.0, 0.3, 0.0, 1.1],
-    ["pick", "click-soft.mp3", 0.0, 0.1, 0.0],
+    ["tapCall", "click-soft.mp3", 0.0, 0.1, 0.0],
+    ["ring", "ring.wav", 0.0, 0.3, 0.0, "answer"],
+    ["answer", "click-soft.mp3", 0.0, 0.1, 0.0],
     ["stare", "impact-bass-1.mp3", 0.0, 0.07, 0.0, 0.6],
     ["push", "ting.wav", 0.06, 0.09, 0.0],
     ["push", "haptic.wav", 0.04, 0.1, 0.0],
-    ["buzz", "clipper-on.wav", 0.0, 0.3, 0.0, "truth"],
+    ["buzz", "clipper-on.wav", 0.0, 0.85, 0.0, "buzzE"],
     ["cross", "scrape.wav", 0.0, 0.14, 0.0, 0.3],
     ["half", "thud.wav", 0.0, 0.1, 0.0],
-    ["ticket", "flap-short.wav", 0.1, 0.12, 0.0, 0.3],
+    ["keys", "ting.wav", 0.06, 0.07, 0.0],
     ["logoUp", "pop.mp3", 0.0, 0.14, 0.0],
   ],
   ambience: [],

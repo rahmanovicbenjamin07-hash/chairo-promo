@@ -205,8 +205,9 @@
       { Z: 1000, html: svgAt(-400, 100, 800, 600, chairBack()), on: SEATED },
       { Z: 1000, html: P2.el("dado", LOOK.dado, 0, DY), on: SEATED },
       { Z: 1000, html: svgAt(-400, 100, 800, 700, chairFront() + lap(LOOK.dado.pants, 0, 548, 640)), on: SEATED },
+      { Z: 1000, html: svgAt(-400, 100, 800, 700, zArm("dP", LEATHERJ, S.b, 32) + `<g id="dPh">${phoneBack("dPhB")}</g><g id="dPf">${[0, 1, 2].map((i) => rect(-10, -14 + i * 11, 26, 10, S.b, 5)).join("")}</g>` + buzzLines("rgL")), on: SEATED },      // v4: his phone comes out from UNDER the cape (the cape is drawn after it)
       { Z: 1000, html: svgAt(-600, 0, 1200, 900, `<g id="cape">${cape()}${chainG()}</g>`), on: SEATED },
-      { Z: 1000, html: svgAt(-400, -300, 800, 900, zArm("kR", LOOK.braco.shirt, S.c) + combG("comb") + `<g id="combH">${circ(0, 0, 18, S.c)}${[0, 1, 2].map((i) => rect(-26, -15 + i * 11, 26, 10, S.c, 5)).join("")}</g>` + shadesG() + scissG("sciss") + buzzLines("buzL") + clipG("clip") + zArm("kL", LOOK.braco.shirt, S.c) + `<g id="clipH">${[0, 1, 2].map((i) => rect(-20, -16 + i * 12, 32, 11, S.c, 5)).join("")}</g>` + `<g id="towel" opacity="0">${path("M-52 -14 Q-30 -30 0 -24 Q34 -32 54 -12 Q62 14 40 22 Q0 32 -42 20 Q-60 10 -52 -14Z", "#F7F3E8")}${line("M-34 -8 Q0 -16 36 -6 M-30 8 Q0 2 34 10", "#D8D0BE", 4)}</g>`) },
+      { Z: 1000, html: svgAt(-400, -300, 800, 900, zArm("kR", LOOK.braco.shirt, S.c) + combG("comb") + `<g id="combH">${circ(0, 0, 18, S.c)}${[0, 1, 2].map((i) => rect(-26, -15 + i * 11, 26, 10, S.c, 5)).join("")}</g>` + shadesG() + scissG("sciss") + [0, 1, 2, 3].map((i) => `<g id="tuft${i}" opacity="0">${path("M-13 6 Q-16 -10 0 -12 Q16 -12 13 4 Q8 -2 2 4 Q-4 12 -13 6Z", DHAIR)}</g>`).join("") + buzzLines("buzL") + clipG("clip") + zArm("kL", LOOK.braco.shirt, S.c) + `<g id="clipH">${[0, 1, 2].map((i) => rect(-20, -16 + i * 12, 32, 11, S.c, 5)).join("")}</g>` + `<g id="towel" opacity="0">${path("M-52 -14 Q-30 -30 0 -24 Q34 -32 54 -12 Q62 14 40 22 Q0 32 -42 20 Q-60 10 -52 -14Z", "#F7F3E8")}${line("M-34 -8 Q0 -16 36 -6 M-30 8 Q0 2 34 10", "#D8D0BE", 4)}</g>`) },
       { Z: HZl, html: svgAt(0, 200, 700, 700, wchairB()), on: SEATED },
       { Z: HZl, html: P2.el("senW", LOOK.senad, HX, DY), on: SEATED },
       { Z: HZl, html: svgAt(0, 200, 700, 700, wchairF() + lap(LOOK.senad.pants, HX, 566, 706, 38)), on: SEATED },
@@ -230,14 +231,14 @@
       { Z: 1500, html: svgAt(-4000, -1000, 8000, 2400, front()) },
       { Z: 1180, html: svgAt(-6000, 560, 12000, 1900, ground(570)) },
       { Z: 1060, html: svgAt(-600, 100, 1300, 700, `<g transform="translate(${GF.x} ${GF.y}) scale(${GF.s})">${golfG({ sign: "sgS" })}</g>`) },
-      { Z: 1000, html: P2.el("dadS", LOOK.dadoN, DS.x, DS.y) + P2.el("senS", LOOK.senadN, SS.x, SS.y) + svgAt(-700, -200, 1400, 1100, coatChain(DS.x, DS.y, DS.s) + zArm("dsL", LEATHERJ, S.b, 32) + zArm("dsR", LEATHERJ, S.b, 32) + zArm("ssR", MUST, S.a, 32) + `<g id="mark">${rect(-7, -46, 14, 60, "#1F5FA8", 5)}${rect(-5, -58, 10, 14, INK, 4)}</g>` + zArm("ssL", MUST, S.a, 32) + `<g id="tk">${ticketG()}</g>` + fist("tkH", S.a) + fist("tkH2", S.b)), on: (t) => t >= c.street },
+      { Z: 1000, html: P2.el("dadS", LOOK.dadoN, DS.x, DS.y) + P2.el("senS", LOOK.senadN, SS.x, SS.y) + svgAt(-700, -200, 1400, 1100, coatChain(DS.x, DS.y, DS.s) + zArm("dsL", LEATHERJ, S.b, 32) + zArm("dsR", LEATHERJ, S.b, 32) + zArm("ssR", MUST, S.a, 32) + `<g id="mark">${rect(-7, -46, 14, 60, "#1F5FA8", 5)}${rect(-5, -58, 10, 14, INK, 4)}</g>` + zArm("ssL", MUST, S.a, 32) + keyG("key") + fist("keyH", S.a)), on: (t) => t >= c.street },
       { Z: 820, html: svgAt(-900, -900, 1800, 2200, snowG("ss", 34, -800, -800, 1600, 2000, 8, 170) + bank()) },
     ]);
   }
   /* a ploughed snow bank in the foreground: it fills the bottom of the portrait frame */
   const bank = () => `<g transform="translate(0 -112)">` + path("M-900 900 Q-640 770 -420 812 Q-220 748 20 806 Q230 752 430 800 Q640 760 900 880 V1300 H-900Z", "#E6EEF5") + path("M-900 960 Q-600 850 -340 890 Q-60 830 240 884 Q520 840 900 940 V1500 H-900Z", SNOW) + "</g>";
   const fist = (id, sk) => `<g id="${id}">${[0, 1, 2].map((i) => rect(-14, -16 + i * 12, 30, 11, sk, 5)).join("")}</g>`;
-  function ticketG() { return rect(-62, -44, 124, 88, "#FBF8F0", 8, 'stroke="#2F7FA8" stroke-width="5"') + rect(-62, -44, 124, 30, "#2F7FA8", 8) + txt(0, -21, 22, "#FBF8F0", "AUTOBUS") + txt(0, 26, 40, INK, "18:00"); }
+  const keyG = (id) => `<g id="${id}"><circle cx="0" cy="12" r="13" fill="none" stroke="${CHROME}" stroke-width="5"/>${rect(-17, 24, 34, 46, INK, 10)}${circ(0, 44, 7, "#C8443B")}${rect(-6, 68, 12, 48, CHROME, 3)}${rect(4, 92, 12, 7, CHROME, 2)}${rect(4, 104, 9, 7, CHROME, 2)}</g>`;
 
   /* ---------------------------------------------------------------- DASHBOARD: the odometer ---------------------------------------------------------------- */
   function dashBody() {
@@ -248,7 +249,7 @@
     s += `<g id="ndl">${rect(-6, -210, 12, 200, "#E0603F", 5)}</g>` + circ(0, -20, 30, "#3A3A40");
     // the odometer: six drums
     s += rect(-232, 42, 464, 108, "#2B2B30", 14);
-    for (let i = 0; i < 6; i++) s += rect(-220 + i * 63, 52, 57, 88, i === 5 ? "#F2EFE6" : "#0B0B0D", 6) + `<text id="od${i}" x="${-191.5 + i * 63}" y="120" font-family="Plus Jakarta Sans" font-weight="800" font-size="68" fill="${i === 5 ? "#C8443B" : "#F2EFE6"}" text-anchor="middle">0</text>` + rect(-220 + i * 63, 52, 57, 16, "rgba(0,0,0,.3)", 6) + rect(-220 + i * 63, 124, 57, 16, "rgba(0,0,0,.3)", 6);
+    for (let i = 0; i < 6; i++) s += rect(-220 + i * 63, 52, 57, 88, "#0B0B0D", 6) + `<text id="od${i}" x="${-191.5 + i * 63}" y="120" font-family="Plus Jakarta Sans" font-weight="800" font-size="68" fill="#F2EFE6" text-anchor="middle">0</text>` + rect(-220 + i * 63, 52, 57, 16, "rgba(0,0,0,.3)", 6) + rect(-220 + i * 63, 124, 57, 16, "rgba(0,0,0,.3)", 6);
     return s + txt(192, 116, 40, "#F2EFE6", "km");
   }
   function dashSet() {
@@ -259,20 +260,22 @@
     ]);
   }
 
-  /* ---------------------------------------------------------------- SENAD'S PHONE: the ad, then the call ---------------------------------------------------------------- */
+  /* ---------------------------------------------------------------- SENAD'S PHONE: the ad ---------------------------------------------------------------- */
+  const statusBar = (col) => `<text x="-170" y="-386" font-family="Plus Jakarta Sans" font-weight="700" font-size="26" fill="${col}">15:51</text>` + rect(118, -406, 46, 22, col, 6) + rect(166, -400, 5, 10, col, 2);
+  const capsule = () => rect(-62, -412, 124, 34, "#0E0E10", 17);
   function adPhone() {
     let s = rect(-226, -446, 452, 892, "#0E0E10", 74) + rect(-208, -428, 416, 856, "#F7F4EC", 58);
     s += `<g id="adA"><svg x="-208" y="-428" width="416" height="856" viewBox="-208 -428 416 856"><rect x="-208" y="-428" width="416" height="856" rx="58" fill="#F7F4EC"/>` + rect(-208, -428, 416, 124, "#2F7FA8") + txt(0, -326, 40, "#FBF8F0", "OGLASI") +
       `<svg x="-208" y="-304" width="416" height="280" viewBox="0 0 416 280">` + rect(0, 0, 416, 280, SKY) + `<g transform="translate(230 206) scale(.42)">${houseRow(0, HROW)}</g>` + rect(0, 200, 416, 90, SNOW) + `<g transform="translate(208 248) scale(.5)">${golfG({})}</g></svg>` +
-      `<text x="-180" y="34" font-family="Plus Jakarta Sans" font-weight="800" font-size="44" fill="${INK}">Golf, kao nov</text>` + rect(-184, 58, 368, 78, "#FBE3A0", 14) + txt(0, 112, 46, INK, "150.000 km") + `<text x="-180" y="206" font-family="Plus Jakarta Sans" font-weight="800" font-size="62" fill="#C8443B">4.000 €</text><text x="-180" y="256" font-family="Plus Jakarta Sans" font-weight="600" font-size="30" fill="#6B6459">Prodaje: Dado</text>` + rect(-184, 292, 368, 86, "#2F8F5B", 43) + txt(0, 348, 38, "#FBF8F0", "Nazovi") + `</svg></g>`;
-    s += `<g id="adC">${rect(-208, -428, 416, 856, "#1E2A38", 58)}${circ(0, -190, 84, "#D3DDE5")}<g transform="translate(0 -160) scale(.19)">${golfG({ snow: false })}</g>${txt(0, -40, 54, "#FBF8F0", "Dado Golf")}${txt(0, 12, 34, "#B9C6D4", "zove…")}${circ(-108, 262, 58, "#D8473F")}${circ(108, 262, 58, "#34A862")}<path d="M-30 -8 Q0 -30 30 -8 L24 12 L10 8 V-4 Q0 -8 -10 -4 V8 L-24 12Z" fill="#fff" transform="translate(-108 264)"/><path d="M-30 -8 Q0 -30 30 -8 L24 12 L10 8 V-4 Q0 -8 -10 -4 V8 L-24 12Z" fill="#fff" transform="translate(108 264) rotate(-125)"/></g>`;
-    return s + rect(-62, -412, 124, 34, "#0E0E10", 17);
+      `<text x="-180" y="34" font-family="Plus Jakarta Sans" font-weight="800" font-size="44" fill="${INK}">Golf, kao nov</text>` + rect(-184, 58, 368, 78, "#FBE3A0", 14) + txt(0, 112, 46, INK, "150.000 km") + `<text x="-180" y="206" font-family="Plus Jakarta Sans" font-weight="800" font-size="62" fill="#C8443B">4.000 €</text><text x="-180" y="256" font-family="Plus Jakarta Sans" font-weight="600" font-size="30" fill="#6B6459">Prodaje: Dado</text>` + `<g id="adBtn">${rect(-184, 292, 368, 86, "#2F8F5B", 43)}${txt(0, 348, 38, "#FBF8F0", "Nazovi")}</g>` + `</svg></g>`;
+
+    return s + capsule() + statusBar("#FBF8F0");
   }
   function adSet() {
-    const arm = (s) => `<path d="M${s * 560} 1100 Q${s * 420} 520 ${s * 262} 330" stroke="${MUST}" stroke-width="150" stroke-linecap="round" fill="none"/>` + path(`M${s * 300} 430 Q${s * 190} 400 ${s * 196} 250 Q${s * 200} 120 ${s * 250} 110 Q${s * 330} 150 ${s * 330} 320Z`, S.a) + `<path d="M${s * 262} 300 Q${s * 214} 250 ${s * 196} 170" stroke="${S.a}" stroke-width="54" stroke-linecap="round" fill="none"/>`;
+    const arm = (s, MUST, SKN) => `<path d="M${s * 560} 1100 Q${s * 420} 520 ${s * 262} 330" stroke="${MUST}" stroke-width="150" stroke-linecap="round" fill="none"/>` + path(`M${s * 300} 430 Q${s * 190} 400 ${s * 196} 250 Q${s * 200} 120 ${s * 250} 110 Q${s * 330} 150 ${s * 330} 320Z`, SKN) + `<path d="M${s * 262} 300 Q${s * 214} 250 ${s * 196} 170" stroke="${SKN}" stroke-width="54" stroke-linecap="round" fill="none"/>`;
     makeSet("ad", [
       { Z: 1500, html: svgAt(-3000, -3000, 6000, 6000, rect(-3000, -3000, 6000, 6000, "#C48B54") + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => rect(-1800 + i * 380, -3000, 6, 6000, "#A87142")).join("") + path("M-420 1400 L-330 120 Q-320 40 -240 40 H-60 L-30 1400Z M420 1400 L330 120 Q320 40 240 40 H60 L30 1400Z", "#3C4A52")) },
-      { Z: 1000, html: svgAt(-700, -600, 1400, 1800, `<g id="adP">${arm(-1).split('<path d="M-262')[0]}${arm(1).split('<path d="M262')[0]}${adPhone()}</g>`) },
+      { Z: 1000, html: svgAt(-700, -600, 1400, 1800, `<g id="adP">${arm(-1, MUST, S.a).split('<path d="M-262')[0]}${arm(1, MUST, S.a).split('<path d="M262')[0]}${adPhone()}</g>`) },
     ]);
   }
 
@@ -299,26 +302,6 @@
     ]);
   }
 
-  /* ---------------------------------------------------------------- THE BUS STOP, 17:50 ---------------------------------------------------------------- */
-  const DB = { x: -120, y: 680, s: 1.1 }, BB = { x: 168, y: 680, s: 0.98 };
-  function shelter() {
-    let s = rect(-360, -60, 720, 560, "rgba(176,208,232,.28)", 8) + path("M-330 500 L-120 -60 H-30 L-240 500Z M60 500 L270 -60 H320 L110 500Z", "rgba(255,255,255,.12)");
-    s += rect(-372, -90, 24, 770, "#2B3A55", 6) + rect(348, -90, 24, 770, "#2B3A55", 6) + rect(-10, -60, 12, 560, "#2B3A55") + rect(-372, 490, 744, 16, "#2B3A55");
-    s += rect(-420, -134, 840, 54, "#C8443B", 12) + path("M-430 -126 Q-420 -164 -300 -160 Q-100 -178 60 -164 Q280 -178 410 -158 Q440 -150 430 -126Z", "#E4EDF8") + rect(-300, 520, 600, 30, WOOD, 10) + rect(-260, 548, 22, 120, "#2B3A55") + rect(238, 548, 22, 120, "#2B3A55");
-    return s;
-  }
-  const timeBoard = () => rect(206, -10, 124, 150, "#2F7FA8", 12) + txt(268, 44, 40, CREAM, "BUS") + rect(218, 62, 100, 62, "#FBF8F0", 8) + txt(268, 105, 33, INK, "18:00");
-  function stopSet() {
-    makeSet("stop", [
-      { Z: 2400, html: svgAt(-6000, -4000, 12000, 6000, rect(-6000, -4000, 12000, 6000, "#2C4170") + [[-700, -900], [-300, -1250], [240, -1000], [620, -1300], [900, -800], [-1000, -1300], [60, -700]].map(([x, y]) => circ(x, y, 9, "#E9EFFA")).join("") + circ(430, -760, 90, "#F6E7B8") + `<g transform="scale(1.5)">${houseRow(480, HROW.map((h) => [h[0], h[1], h[2] * 0.8, { "#D98C7A": "#7C5568", "#F1D38A": "#8A7C74", "#8DB7A8": "#4F7384", "#F0B27A": "#86686B", "#9CB9D6": "#566F9C", "#E7A46B": "#80636C", "#F3E0B2": "#8B8283" }[h[3]] || h[3], "#3B4A70"]), 1)}</g>`) },
-      { Z: 1300, html: svgAt(-6000, 560, 12000, 1900, ground(556, "#B9CAE4", "#A3B6D6")) },
-      { Z: 1200, html: svgAt(-1400, 0, 2800, 800, `<g id="golfP">${golfG({ night: 1, driver: "drv" })}${path("M404 -140 L760 -60 L760 20 L404 -110Z", "rgba(251,231,184,.28)")}</g>`) },
-      { Z: 1080, html: svgAt(-600, -300, 1200, 1100, shelter() + timeBoard()) },
-      { Z: 1060, html: svgAt(-6000, 660, 12000, 1900, ground(664, "#D5E1F2", "#BFCEE6")) },
-      { Z: 1000, html: P2.el("bakaF", LOOK.baka, BB.x, BB.y) + P2.el("dadB", LOOK.dadoN, DB.x, DB.y) + svgAt(-600, -200, 1200, 1100, coatChain(DB.x, DB.y, DB.s) + zArm("dbL", LEATHERJ, S.b, 32) + zArm("dbR", LEATHERJ, S.b, 32) + `<g id="tkB">${ticketG()}</g>` + fist("tkBH", S.b) + zArm("bkR", LOOK.baka.shirt, S.a, 30) + zArm("bkL", LOOK.baka.shirt, S.a, 30) + `<g id="bag">${rect(-44, 8, 88, 76, "#8C5A34", 16)}${line("M-24 10 Q0 -34 24 10", "#8C5A34", 8)}${rect(-10, 36, 20, 14, GOLD, 4)}</g>`) },
-      { Z: 820, html: svgAt(-900, -900, 1800, 2200, snowG("sp", 34, -800, -800, 1600, 2000, 8, 120)) },
-    ]);
-  }
 
   /* seated people: the standing legs + their shadow of the P2 figure stay hidden (the lap is drawn separately) */
   const hideLegs = (...ids) => ids.forEach((id) => { const b = byId(id); b.querySelector(".legs").style.display = "none"; b.querySelectorAll("svg > ellipse").forEach((e) => (e.style.display = "none")); });
@@ -329,35 +312,40 @@
     poseSnow("sw", t); poseClock("sc", CLK.x, CLK.y, shelf ? 931 : 951 + t / 20);
 
     /* ---- Dado in the chair ---- */
-    const d = { sit: SIT, noL: 1, noR: 1, ear: inW(t, c.call + 0.1, c.bus) ? 1 : 0, mood: "smile", bob: 1.3 * w(2.1), head: 2 * w(1.6), look: 0, lookY: 0, blink: blink(t, 0.7) };
+    const d = { sit: SIT, noL: 1, noR: 1, ear: inW(t, c.earD, c.bus) ? 1 : 0, mood: "smile", bob: 1.3 * w(2.1), head: 2 * w(1.6), look: 0, lookY: 0, blink: blink(t, 0.7) };
     if (hook) { const k = E(c.shades, c.shades + 0.16, t); Object.assign(d, { mood: "smirk", head: 0, bob: 0, wide: 1 + 0.1 * k, look: 0, blink: inW(t, c.shades + 0.3, c.shades + 0.38) ? 1 : 0 }); }
-    else if (t < c.car) Object.assign(d, { mood: "innocent", look: -5, lookY: -4, head: 3, blink: 0 });
+    else if (t < c.car) Object.assign(d, { mood: "smirk", look: -5, lookY: -4, head: 3, blink: 0 });
     else if (t < c.pan) Object.assign(d, { mood: "smirk", look: t < LE("b2") ? -5 : 2, lookY: t < LE("b2") ? -4 : 0, head: 4 * w(5), bob: 3 * Math.abs(w(7)) });
-    else if (t < c.call) Object.assign(d, { mood: "cheer", head: 5 * w(5.4) });
-    else if (t < c.ring) Object.assign(d, { mood: "smirk", head: -5 + 2 * w(6), look: 0 });
-    else if (t < c.pick) Object.assign(d, { mood: "smile", head: -6, look: 3 * w(3), lookY: -3 });
-    else if (t < c.turn) Object.assign(d, { mood: t < LS("d5") ? "innocent" : "smile", head: -5 + 3 * E(LS("d5"), LS("d5") + 0.3, t), look: 2 * w(4) });
+    else if (t < c.ring) Object.assign(d, { mood: "cheer", head: 5 * w(5.4) });
+    else if (t < c.pick) { const q = E(c.ring + 0.06, c.ring + 0.2, t); Object.assign(d, { mood: t < c.pull + 0.3 ? "innocent" : "smirk", look: -7 * q, lookY: lerp(0, t < c.pull + 0.1 ? 6 : 3, q), head: -6 * q, wide: 1 + 0.12 * q, blink: 0 }); }
+    else if (t < c.turn) Object.assign(d, { mood: t < wT("d4", "gdje") ? "cheer" : "smile", head: -5 + 3 * w(5.5), look: -4 + 2 * w(2.6), lookY: -3, bob: 2 * Math.abs(w(6)) });   // all charm, and he looks the wrong way
     else if (t < c.bus) { const q = E(c.turn + 0.3, c.stare + 0.3, t); Object.assign(d, { mood: "fear", wide: 1.1 + 0.16 * q, pupS: 1 - 0.4 * q, look: 7 * q, turn: 0.5 * q, head: 4 * q + 0.5 * w(24), bob: 0, blink: 0, sweat: clamp((t - c.stare) / 0.8) }); }
     else if (truth) {
       const bz = t >= c.buzz, tr = t >= c.truth;
-      Object.assign(d, { mood: tr ? "dead" : "fear", wide: tr ? 1 : 1.2, look: tr ? 0 : bz ? -6 : 7, lookY: bz && !tr ? -1 : 0, turn: 0, head: (bz ? 5 : 2) + 0.7 * w(40), headY: tr ? 5 * E(c.truth, c.truth + 0.2, t) : 0, bob: 0, blink: inW(t, c.truth + 0.02, c.truth + 0.5) ? 1 : 0, sweat: tr ? 0.6 : clamp((t - c.ask) / 0.9) });
+      Object.assign(d, { mood: tr ? "dead" : "fear", wide: tr ? 1 : bz ? 1.34 : 1.2, look: tr ? 0 : bz ? -7 : 7, lookY: bz && !tr ? -1 : 0, turn: 0, head: (bz && !tr ? 9 : 2) + (bz && !tr ? 1.3 : 0.5) * w(bz ? 70 : 40), headY: tr ? 5 * E(c.truth, c.truth + 0.2, t) : 0, x: bz ? 7 * E(c.buzz - 0.05, c.buzz + 0.14, t) * (1 - E(c.truth, c.truth + 0.2, t)) : 0, bob: 0, blink: inW(t, c.truth + 0.02, c.truth + 0.5) ? 1 : 0, sweat: tr ? 0.6 : clamp((t - c.ask) / 0.9) });
     }
     P2.pose(byId("dado"), d);
-    setA("cape", "transform", `translate(0 ${f1(0.8 * w(2))})`);
+    /* v4: it buzzes under the cape, he pulls it out, looks at it, up to the ear (from there the P2 figure holds it) */
+    const rgOn = inW(t, c.ring, c.answer) && ((t - c.ring) % 0.46) < 0.34, cj = rgOn && t < c.pull + 0.12 ? 2.6 * Math.sin(t * 150) : 0;
+    setA("cape", "transform", `translate(${f1(cj)} ${f1(0.8 * w(2))})`);
+    { const on = inW(t, c.pull, c.earD), o = E(c.pull, c.pull + 0.26, t, backO), u = E(c.pick, c.earD, t), H = L2(L2([-104, 590], [-126, 436], o), [-77, 400], u), jp = rgOn ? 2.4 * Math.sin(t * 170) : 0, k = lerp(0.86, 0.56, u);
+      ["dPh", "dPf"].forEach((id) => setA(id, "opacity", on ? 1 : 0)); drawArm("dP", [-53, 486], [H[0], H[1] + 16 * (1 - u)], 0, { need: 130, off: !on });
+      setA("dPh", "transform", `translate(${f1(H[0] + jp + 6 * u)} ${f1(H[1] - 22 * (1 - u) - 9 * u)}) rotate(${f1(lerp(-12, 8, u))}) scale(${f1(100 * k * lerp(1, 0.52, u)) / 100} ${f1(100 * k) / 100})`); setA("dPf", "transform", `translate(${f1(H[0] + jp - 4)} ${f1(H[1] + 10 * (1 - u))}) scale(${f1(10 * lerp(1.15, 0.8, u)) / 10})`);
+      setA("rgL", "opacity", rgOn && o > 0.8 && u < 0.3 ? 1 : 0); setA("rgL", "transform", `translate(${f1(H[0])} ${f1(H[1] - 18)})`); }
 
     /* ---- Senad on the waiting chair: first only the phone, then the eyes ---- */
-    const onEar = inW(t, c.pick, c.bus), up = t >= c.lookUp && t < c.call + 0.3, sees = t >= c.ring2;
+    const onEar = inW(t, c.earS, c.bus), up = t >= c.lookUp && t < c.earS, dn = E(c.tapCall - 0.2, c.tapCall - 0.08, t) * (1 - E(c.lift, c.lift + 0.14, t));
     const s = { flip: 1, sit: SIT, noL: 1, noR: 1, ear: onEar ? 1 : 0, mood: "smile", bob: 1.2 * w(1.9), head: 1.4 * w(1.3), look: 1, lookY: 6, faceY: 4, blink: blink(t, 1.5) };
-    if (up) { const q = E(c.lookUp, c.lookUp + 0.16, t); Object.assign(s, { mood: t > c.lookUp + 0.3 ? "dead" : "innocent", look: 7 * E(c.lookUp + 0.16, c.lookUp + 0.3, t), lookY: lerp(6, 0, q), faceY: lerp(4, -2, q), wide: 1 + 0.12 * q, head: 3 * q, blink: 0 }); }
-    else if (t >= c.call + 0.3 && t < c.ring) Object.assign(s, { mood: "dead", look: 7, lookY: 0, faceY: 0, blink: 0 });
-    else if (ring && !onEar) Object.assign(s, { mood: "dead", look: sees && t > c.ring2 + 0.15 ? 7 : 0, lookY: sees && t > c.ring2 + 0.15 ? 0 : 6, faceY: 2, blink: 0, head: 0.8 * w(60) });
-    else if (onEar) { const q = E(c.turn - 0.2, c.turn + 0.1, t); Object.assign(s, { mood: t < c.turn ? "smile" : "smirk", look: 5 + 2 * q, lookY: 0, faceY: 0, turn: 0.5 * q, head: 3 * q, blink: inW(t, c.stare + 0.3, c.stare + 0.38) ? 1 : 0 }); }
+    if (up) { const q = E(c.lookUp, c.lookUp + 0.16, t); Object.assign(s, { mood: t > c.lookUp + 0.3 ? "dead" : "innocent", look: 7 * E(c.lookUp + 0.16, c.lookUp + 0.3, t), lookY: lerp(6, 0, q), faceY: lerp(4, -2, q), wide: 1 + 0.12 * q, head: 3 * q, blink: 0 }); if (dn > 0) Object.assign(s, { look: lerp(7, 0, dn), lookY: lerp(s.lookY, 7, dn), faceY: lerp(s.faceY, 4, dn) }); }
+    else if (onEar) { const q = E(c.turn - 0.2, c.turn + 0.1, t); Object.assign(s, { mood: t < c.pick ? "dead" : "smirk", look: 7, lookY: 0, faceY: 0, turn: 0.5 * q, head: 3 * q, blink: inW(t, c.stare + 0.3, c.stare + 0.38) ? 1 : 0 }); }
     else if (truth) Object.assign(s, { mood: t < LS("d6") ? "smile" : "smirk", look: 7, lookY: 0, faceY: 0, turn: 0.4, head: 3 + 2 * w(2.4), blink: inW(t, LE("s4") + 0.1, LE("s4") + 0.2) ? 1 : 0 });
     P2.pose(byId("senW"), s);
-    { const A = shoulder(HX, DY, 1, s, 0), B = shoulder(HX, DY, 1, s, 1), hold = !onEar && !truth, jit = ring && !onEar ? 2.4 * Math.sin(t * 160) : 0, P = [HX + jit, 560 + 2 * w(2.2)], lapL = [HX - 34, 566], lapR = [HX + 34, 566];
-      ["sPh", "sF"].forEach((q) => setA(q, "opacity", hold ? 1 : 0)); setA("sPh", "transform", `translate(${f1(P[0])} ${f1(P[1])})`); setA("sF", "transform", `translate(${f1(P[0])} ${f1(P[1] + 18)})`);
-      drawArm("sL", A, hold ? [P[0] - 40, P[1] + 22] : lapL, 0, { need: 136 });
-      drawArm("sR", B, hold ? [P[0] + 40, P[1] + 22] : lapR, 1, { need: 136, off: onEar }); }
+    { const A = shoulder(HX, DY, 1, s, 0), B = shoulder(HX, DY, 1, s, 1), hold = t < c.lift, lft = inW(t, c.lift, c.earS), u = E(c.lift, c.earS, t), tp = inW(t, c.tapCall - 0.05, c.tapCall + 0.07) ? 1 : 0, lapL = [HX - 34, 566], lapR = [HX + 34, 566];
+      const P0 = [HX, 560 + 2 * w(2.2) + 3 * tp], P = lft ? [lerp(HX, HX + 71, u) + 34 * Math.sin(Math.PI * u), lerp(P0[1], 391, u)] : P0;
+      setA("sPh", "opacity", hold || lft ? 1 : 0); setA("sF", "opacity", hold ? 1 : 0);
+      setA("sPh", "transform", `translate(${f1(P[0])} ${f1(P[1])}) rotate(${f1(lft ? -8 * u : 0)}) scale(${f1(100 * lerp(1, 0.3, lft ? u : 0)) / 100} ${f1(100 * lerp(1, 0.56, lft ? u : 0)) / 100})`); setA("sF", "transform", `translate(${f1(P[0])} ${f1(P[1] + 18 - 9 * tp)})`);
+      drawArm("sL", A, hold ? [P[0] - 40, P[1] + 22] : lft ? L2([HX - 40, 582], lapL, u) : lapL, 0, { need: 136 });
+      drawArm("sR", B, hold ? [P[0] + 40, P[1] + 22 - 9 * tp] : lft ? [P[0] + lerp(30, 6, u), P[1] + lerp(22, 9, u)] : lapR, 1, { need: 136, off: onEar }); }
 
     /* ---- Braco ---- */
     const st = { s: ZS, noL: 1, noR: 1, mood: "smile", look: 2, lookY: 5, faceY: 4, bob: 1.6 * w(1.9), head: 1.2 * w(1.2), blink: blink(t, 2.1) };
@@ -381,15 +369,16 @@
     }
     if (shelf) { const q = t < c.push + 0.08 ? t : c.push + 0.08; work = 0; CL = [-96, 300]; CB = [30 + 34 * Math.sin(q * 9), ZY + 60 - 388 * ZS + 24 + 8 * Math.cos(q * 9)]; nR = 330; }
     if (ring) { const q = E(c.ring2, c.ring2 + 0.2, t); CL = L2(CL, [-150, 250], q); CB = L2(CB, [128, 236], q); }
-    if (truth) { const q = E(c.buzz - 0.22, c.buzz, t); work = 0; clip = 1; CL = L2([-176, 250 + 5 * w(2.6)], [-104, 366], q); CB = [114, 420]; nR = 250; }
-    const gl = SG ? 1 : 0, combOn = work && t >= c.two + 0.2 ? 1 : 0, j = clip ? 1.4 * Math.sin(t * 190) * (inW(t, c.buzz, c.truth) ? 1 : 0.2) : 0;
+    if (truth) { const q = E(c.buzz - 0.22, c.buzz, t); work = 0; clip = 1; CL = L2(L2([-176, 250 + 5 * w(2.6)], [-90, 386], q), [-74, 338], E(c.buzz + 0.08, c.buzzE, t)); CB = [114, 420]; nR = 250; }
+    const gl = SG ? 1 : 0, combOn = work && t >= c.two + 0.2 ? 1 : 0, j = clip ? 1.4 * Math.sin(t * 190) * (inW(t, c.buzz, c.buzzE) ? 1 : 0.2) : 0;
     setA("shd", "opacity", gl && t < c.two + 0.1 ? 1 : 0); if (SG) setA("shd", "transform", `translate(${f1(SG[0])} ${f1(SG[1])}) rotate(${f1(SG[2])}) scale(1.06)`);
     setA("comb", "opacity", combOn); setA("combH", "opacity", shelf || (truth) ? 0 : 1); setA("sciss", "opacity", work ? 1 : 0); setA("clip", "opacity", clip); setA("clipH", "opacity", shelf ? 0 : 1);
     setA("comb", "transform", `translate(${f1(CB[0])} ${f1(CB[1])}) rotate(${f1(-24 + 4 * w(3))}) translate(0 -34)`); setA("combH", "transform", `translate(${f1(CB[0])} ${f1(CB[1])}) rotate(-24)`);
     setA("sciss", "transform", `translate(${f1(CL[0])} ${f1(CL[1])}) rotate(38) translate(0 -20)`);
     { const e = byId("sciss"), a = ring ? 12 : 9 + 9 * sn; e.querySelector(".b1").setAttribute("transform", `rotate(${f1(-a)})`); e.querySelector(".b2").setAttribute("transform", `rotate(${f1(a)})`); }
     setA("clip", "transform", `translate(${f1(CL[0] + j)} ${f1(CL[1])}) rotate(40) scale(1.02) translate(0 -26)`); setA("clipH", "transform", `translate(${f1(CL[0] + j)} ${f1(CL[1])}) rotate(${clip ? 40 : 38})`);
-    setA("buzL", "opacity", inW(t, c.buzz, c.truth) && Math.floor(t / 0.06) % 2 === 0 ? 1 : 0); setA("buzL", "transform", `translate(${f1(CL[0])} ${f1(CL[1])}) rotate(40) translate(0 -16) scale(.9)`);
+    setA("buzL", "opacity", inW(t, c.buzz, c.buzzE) && Math.floor(t / 0.06) % 2 === 0 ? 1 : 0); setA("buzL", "transform", `translate(${f1(CL[0])} ${f1(CL[1])}) rotate(40) translate(0 -16) scale(.9)`);
+    [0, 1, 2, 3].forEach((i) => { const t0 = c.buzz + 0.14 + i * 0.15, u = t - t0, on = u > 0 && u < 0.75, x = -84 - 10 * i - 46 * u * (i % 2 ? 1 : 0.5), y = 356 - i * 9 - 60 * u + 620 * u * u; setA(`tuft${i}`, "opacity", on && y < 620 ? 1 : 0); if (on) setA(`tuft${i}`, "transform", `translate(${f1(x)} ${f1(y)}) rotate(${f1((i % 2 ? 1 : -1) * 300 * u)}) scale(${(0.95 + 0.12 * i).toFixed(2)})`); });   // v3: curls fly off
     setA("towel", "opacity", shelf ? 1 : 0); setA("towel", "transform", `translate(${f1(CB[0])} ${f1(CB[1] + 4)}) rotate(${f1(8 * w(9))})`);
     drawArm("kL", SL, [CL[0], CL[1] + 6], 0, { need: nL, sleeve: -0.62 });
     drawArm("kR", SR, CB, 1, { need: nR, sleeve: -0.62 });
@@ -400,47 +389,42 @@
     poseSnow("ss", t); const w = (x) => Math.sin(t * x), two = t >= c.street;
     setA("sgSX", "stroke-dashoffset", f1(210 * (1 - E(c.cross, c.cross + 0.22, t, lin)))); const h = t >= c.half; setA("sgSN", "opacity", h ? 1 : 0);
     if (!two) return;
-    const q = t - c.home, tk = E(c.ticket, c.ticket + 0.34, t), tk2 = E(c.ticket + 0.34, c.ticket + 0.8, t), late = t >= c.late;
-    const d = { s: DS.s, noL: 1, noR: 1, mood: t < c.cross ? "innocent" : t < c.home ? "fear" : t < c.ticket ? "sad" : "innocent", look: t < c.cross ? 6 : t < c.home ? 6 : 7, lookY: t > c.cross && t < c.home ? 1 : 0, wide: t > c.cross && t < c.home ? 1.2 : 1, faceX: 6, head: t < c.home ? 2 : 5 * E(c.home, c.home + 0.2, t), bob: 1.2 * w(2.2) + (inW(t, c.half, c.half + 0.3) ? -6 * Math.sin(Math.PI * (t - c.half) / 0.3) : 0), blink: blink(t, 0.4), sweat: t > c.half && t < c.home ? clamp((t - c.half) / 0.6) : 0 };
-    if (late) Object.assign(d, { look: 5, lookY: 6, mood: "sad", head: 6 });
+    const q = t - c.home, tk = E(c.keys, c.keys + 0.26, t, backO), late = t >= c.late;
+    const d = { s: DS.s, noL: 1, noR: 1, mood: t < c.cross ? "innocent" : t < c.home ? "fear" : t < c.late ? "sad" : "dead", look: t < c.cross ? 6 : t < c.home ? 6 : 7, lookY: t > c.cross && t < c.home ? 1 : 0, wide: t > c.cross && t < c.home ? 1.2 : 1, faceX: 6, head: t < c.home ? 2 : 5 * E(c.home, c.home + 0.2, t), bob: 1.2 * w(2.2) + (inW(t, c.half, c.half + 0.3) ? -6 * Math.sin(Math.PI * (t - c.half) / 0.3) : 0), blink: blink(t, 0.4), sweat: t > c.half && t < c.home ? clamp((t - c.half) / 0.6) : 0 };
+    if (late) Object.assign(d, { look: 7 * (1 - E(c.late + 0.3, c.late + 0.42, t)), lookY: 0, faceX: 6 * (1 - E(c.late + 0.3, c.late + 0.42, t)), head: 3, blink: inW(t, c.late + 0.5, c.late + 0.6) ? 1 : 0 });   // "levate": he looks at us
     P2.pose(byId("dadS"), d);
     const s = { s: SS.s, noL: 1, noR: 1, mood: t < c.half ? "smile" : t < c.home ? "cheer" : late ? "smirk" : "smile", look: -7, faceX: -6, head: -2 + 2 * w(1.8) - (late ? 3 : 0), bob: 1.2 * w(1.9) + (late ? 2 * Math.abs(w(8)) : 0), blink: blink(t, 1.1) };
     if (inW(t, c.cross - 0.2, c.half + 0.2)) Object.assign(s, { lookY: 2, head: -5 });
     { const go = E(c.street + 0.12, c.cross - 0.06, t) * (1 - E(c.home - 0.1, c.home + 0.3, t)); s.x = -56 * go; s.bob += 5 * Math.abs(Math.sin(go * Math.PI * 2)); }   // he steps up to the sign (a normal arm reaches it)
     P2.pose(byId("senS"), s);
     const A = shoulder(DS.x, DS.y, DS.s, d, 0), B = shoulder(DS.x, DS.y, DS.s, d, 1), C = shoulder(SS.x, SS.y, SS.s, s, 0), D = shoulder(SS.x, SS.y, SS.s, s, 1);
-    const ask = E(c.home - 0.05, c.home + 0.18, t) * (1 - E(c.ticket - 0.1, c.ticket + 0.1, t));
+    const ask = E(c.home - 0.05, c.home + 0.18, t) * (1 - E(c.late + 0.1, c.late + 0.34, t));
     drawArm("dsL", A, L2([DS.x - 74, DS.y - 150], [DS.x - 128, DS.y - 262], ask), 0, { need: 150, palm: ask > 0.5 ? 1 : 0, rot: ask > 0.5 ? -30 : 0 });
-    /* the marker crosses out 4.000, then the hand goes down; then the ticket goes over to Dado */
+    /* the marker crosses out 4.000, then the hand goes down; then up it comes again with the car keys */
     const up = E(c.street + 0.15, c.cross - 0.06, t), dn = E(c.half + 0.1, c.half + 0.4, t), u = E(c.cross, c.cross + 0.22, t, lin), px = (x, y) => [GF.x + GF.s * x, GF.y + GF.s * y];
     const tip = L2(px(6, -206), px(-178, -192), 1 - u), restS = [SS.x + s.x - 70, SS.y - 150];
     let H = L2(L2(restS, [tip[0] + 18, tip[1] + 40], up), restS, dn);
-    const mid = [12, SS.y - 236], give = [DS.x + 92, DS.y - 196 + 3 * w(2)];
-    if (tk > 0) H = L2(restS, mid, tk); if (tk2 > 0) H = L2(mid, restS, E(c.ticket + 0.8, c.ticket + 1.1, t));
-    const T = tk2 > 0 ? L2([mid[0] - 10, mid[1] - 52], [give[0] + 4, give[1] - 52], E(c.ticket + 0.62, c.ticket + 0.95, t)) : [H[0] - 10, H[1] - 52];
+    if (tk > 0) H = L2(restS, [SS.x - 92, SS.y - 246 + 3 * w(3)], tk);
     setA("mark", "opacity", t < c.half + 0.36 ? 1 : 0); setA("mark", "transform", `translate(${f1(H[0])} ${f1(H[1])}) rotate(-24)`);
-    setA("tk", "opacity", t >= c.ticket + 0.06 ? 1 : 0); setA("tk", "transform", `translate(${f1(T[0])} ${f1(T[1])}) rotate(${f1(-5 + 3 * w(2.6))}) scale(1.06)`);
-    drawArm("ssL", C, H, 0, { need: 160, point: late && tk2 >= 1 ? 0 : 0 }); setA("tkH", "opacity", inW(t, c.ticket + 0.06, c.ticket + 0.8) ? 1 : 0); setA("tkH", "transform", `translate(${f1(H[0])} ${f1(H[1])})`);
-    { const on = t >= c.ticket + 0.62; setA("tkH2", "opacity", on ? 1 : 0); setA("tkH2", "transform", `translate(${f1(T[0] - 26)} ${f1(T[1] + 46)})`); }
-    const fin = late ? E(c.late, c.late + 0.2, t) : 0; drawArm("ssR", D, L2([SS.x + s.x + 72, SS.y - 150], [SS.x + 96, SS.y - 330 + 6 * w(13)], fin), 1, { need: 160, point: fin > 0.5 ? 1 : 0 });
-    const reach = E(c.ticket + 0.4, c.ticket + 0.66, t), gr = E(c.ticket + 0.66, c.ticket + 0.95, t), R0 = [DS.x + 74, DS.y - 150];
-    drawArm("dsR", B, reach > 0 ? L2(L2(R0, [mid[0] - 54, mid[1] - 6], reach), [give[0] - 24, give[1] - 4], gr) : L2(R0, [DS.x + 136, DS.y - 266], ask), 1, { need: 150, palm: ask > 0.5 ? 1 : 0, rot: ask > 0.5 ? 30 : 0 });
+    { const on = t >= c.keys + 0.04 ? 1 : 0; setA("key", "opacity", on); setA("keyH", "opacity", on); setA("key", "transform", `translate(${f1(H[0] - 6)} ${f1(H[1] + 8)}) rotate(${f1(16 * Math.sin((t - c.keys) * 13) * Math.exp(-(t - c.keys) * 1.1) + 4 * w(5))}) scale(.92)`); setA("keyH", "transform", `translate(${f1(H[0])} ${f1(H[1])})`); }
+    drawArm("ssL", C, H, 0, { need: 160 });
+    drawArm("ssR", D, [SS.x + s.x + 72, SS.y - 150], 1, { need: 160 });
+    drawArm("dsR", B, L2([DS.x + 74, DS.y - 150], [DS.x + 136, DS.y - 266], ask), 1, { need: 150, palm: ask > 0.5 ? 1 : 0, rot: ask > 0.5 ? 30 : 0 });
   }
 
   /* ================= DASHBOARD: half a million rolls back ================= */
   function poseDash(t) {
     const u = E(c.back, c.backE, t, (x) => x * x * (3 - 2 * x)), v = t < c.back ? 512304 : Math.round(lerp(512304, 150000, u)), s = String(v).padStart(6, "0");
     for (let i = 0; i < 6; i++) { const e = byId(`od${i}`); if (e.textContent !== s[i]) e.textContent = s[i]; e.setAttribute("y", f1(120 + (u > 0 && u < 1 && i > 0 ? 9 * Math.sin(t * 70 + i * 2) : 0))); }
-    setA("ndl", "transform", `translate(0 -20) rotate(${f1(-88 + 2 * Math.sin(t * 30))})`);
-    const inn = E(c.back - 0.34, c.back - 0.04, t, eo), H = [lerp(420, 150, inn), lerp(560, 318, inn)], r = -24 + (u > 0 && u < 1 ? 26 * Math.sin(t * 22) : 0);
+    setA("ndl", "transform", `translate(0 -20) rotate(-90)`);
+    const inn = E(c.back - 0.34, c.back - 0.04, t, eo), H = [lerp(420, 150, inn), lerp(560, 266, inn)], r = -24 + (u > 0 && u < 1 ? 26 * Math.sin(t * 22) : 0);
     setA("scr", "transform", `translate(${f1(H[0])} ${f1(H[1])}) rotate(${f1(r)})`); setA("daF", "transform", `translate(${f1(H[0])} ${f1(H[1] + 34)}) rotate(-18)`);
     drawArm("daR", [470, 1000], [H[0] + 14, H[1] + 46], 1, { need: 300 });
   }
 
   /* ================= SENAD'S PHONE ================= */
   function poseAd(t) {
-    const call = t >= c.ring; setA("adA", "opacity", call ? 0 : 1); setA("adC", "opacity", call ? 1 : 0);
-    const j = call ? 5 * Math.sin(t * 170) : 0; setA("adP", "transform", `translate(${f1(j + 3 * Math.sin(t * 1.7))} ${f1(4 * Math.sin(t * 2.1))}) rotate(${f1(1.4 * Math.sin(t * 1.3) + 0.1 * j)})`);
+    setA("adP", "transform", `translate(${f1(3 * Math.sin(t * 1.7))} ${f1(4 * Math.sin(t * 2.1))}) rotate(${f1(1.4 * Math.sin(t * 1.3))})`);
   }
 
   /* ================= THE BUS: 15:30, he came early ================= */
@@ -452,21 +436,6 @@
     drawArm("sbL", A, L2([BX - 64, 560 + a.y], [P[0] - 40, P[1] + 22], u), 0, { need: 136 }); drawArm("sbR", B, L2([BX + 64, 560 + a.y], [P[0] + 40, P[1] + 22], u), 1, { need: 136 });
   }
 
-  /* ================= THE BUS STOP, 17:50 ================= */
-  function poseStop(t) {
-    poseSnow("sp", t); const w = (x) => Math.sin(t * x), gt = t - c.pass, gx = gt < 0.4 ? lerp(-1150, -170, E(0, 0.4, gt, eo)) : gt < 1.7 ? lerp(-170, 70, (gt - 0.4) / 1.3) : lerp(70, 1500, E(1.7, 2.3, gt, ei));   // Senad slows down to look, then drives off
-    setA("golfP", "transform", `translate(${f1(gx)} ${f1(604 + 2 * w(40))}) scale(.95)`);
-    const us = t >= c.us, nod = inW(t, LS("n1"), LE("n1")), d = { s: DB.s, noL: 1, noR: 1, mood: us ? "dead" : "sad", bob: 1.2 * w(2), head: us ? -3 : 3, look: t < c.pass + 0.9 ? lerp(-6, 7, E(c.pass, c.pass + 0.9, t)) : us ? 0 : 7, lookY: t < c.baka ? -1 : us ? 0 : 2, faceX: us ? 0 : 5, blink: us && inW(t, c.us + 0.3, c.us + 0.42) ? 1 : 0 };
-    P2.pose(byId("dadB"), d);
-    const b = { s: BB.s, noL: 1, noR: 1, mood: t < c.baka ? "innocent" : "smile", look: t < c.baka ? 5 : -7, faceX: t < c.baka ? 2 : -7, head: t < c.baka ? 2 : -5 + (nod ? 3 * w(9) : 0), bob: 1.1 * w(1.7), blink: blink(t, 0.9) };
-    if (us) Object.assign(b, { mood: "cheer" });
-    P2.pose(byId("bakaF"), b);
-    const A = shoulder(DB.x, DB.y, DB.s, d, 0), B = shoulder(DB.x, DB.y, DB.s, d, 1), P = [DB.x - 2, DB.y - 222 + 2 * w(2)];
-    setA("tkB", "transform", `translate(${f1(P[0])} ${f1(P[1])}) rotate(${f1(-4 + 2 * w(1.6))})`); setA("tkBH", "transform", `translate(${f1(P[0] - 34)} ${f1(P[1] + 50)})`);
-    drawArm("dbL", A, [P[0] - 40, P[1] + 52], 0, { need: 150 }); drawArm("dbR", B, [DB.x + 72, DB.y - 148], 1, { need: 150 });
-    const C = shoulder(BB.x, BB.y, BB.s, b, 0), D = shoulder(BB.x, BB.y, BB.s, b, 1), bg = [BB.x, BB.y - 150];
-    setA("bag", "transform", `translate(${bg[0]} ${bg[1]})`); drawArm("bkL", C, [bg[0] - 20, bg[1] - 4], 0, { need: 136 }); drawArm("bkR", D, [bg[0] + 20, bg[1] - 4], 1, { need: 136 });
-  }
 
   const cam = (x, y, k, r = 0, Zr = 1000) => ({ x, y, z: Zr - 1000 / k, r });
   const mixC = (A, B, q) => { const kA = 1000 / (1000 - A.z), kB = 1000 / (1000 - B.z); void kA; void kB; return { x: lerp(A.x, B.x, q), y: lerp(A.y, B.y, q), z: lerp(A.z, B.z, q), r: lerp(A.r, B.r, q) }; };
@@ -478,11 +447,11 @@
     winB: cam(250, 60, 2.6), car: cam(76, 352, 1.36, 0, 1060), car2: cam(40, 356, 1.56, 0, 1060), glass: cam(gz(30, -226)[0], gz(30, -226)[1], 4.6, 0, 1060),
     dash: cam(0, -10, 1.42), dash2: cam(0, 60, 1.74),
     sen: cam(HX - 20, 404, 2.4, 0, HZl), senF: cam(HX - 10, 372, 3.3, 0, HZl), ad: cam(0, -10, 1.72), ad2: cam(0, 0, 1.84), adIn: cam(0, 60, 1.5),
-    dad: cam(-6, 402, 2.5), dad2: cam(-4, 396, 2.66), ring: cam(0, -40, 1.8), both: cam(160, 336, 1.7), both2: cam(160, 350, 1.82), near: cam(158, 384, 2.02),
+    dad: cam(-6, 402, 2.5), dad2: cam(-4, 396, 2.66), rg: cam(112, 356, 1.64), rg2: cam(108, 366, 1.72), both: cam(150, 336, 1.7), both2: cam(160, 350, 1.82), near: cam(158, 384, 2.02),
     bus: cam(0, 300, 1.66), bus2: cam(-4, 320, 1.8), shelf: cam(0, 250, 1.95), shelf2: cam(0, 240, 2.05),
-    ask: cam(HX - 26, 384, 2.7, 0, HZl), tru: cam(-34, 330, 2.1), tru2: cam(-16, 372, 2.9),
+    ask: cam(HX - 26, 384, 2.7, 0, HZl), tru: cam(-34, 330, 2.1), bz: cam(-40, 346, 2.62), bz2: cam(-36, 352, 2.86), tru2: cam(-10, 376, 3.0),
     st: cam(0, 356, 1.5), st2: cam(0, 350, 1.54), cr: cam(-12, 344, 1.62), cr2: cam(-10, 340, 1.68), hm: cam(0, 356, 1.52), hm2: cam(0, 352, 1.56),
-    sp: cam(10, 300, 1.5), sp2: cam(14, 320, 1.66), bk: cam(22, 348, 1.98), bk2: cam(20, 344, 2.06), us: cam(DB.x + 6, 330, 2.7),
+    us: cam(DS.x + 18, 352, 2.5),
   };
   const WH = 0.16;
   function shot(t) {
@@ -496,29 +465,25 @@
     if (t < c.pan) return dr("shop", whip(mixC(SH.two, SH.two2, sm(c.shop2, c.pan, t)), c.shop2, -1));
     if (t < c.ad) return dr("shop", W(SH.two2, mixC(SH.sen, SH.sen, 0), c.pan, 0.34));
     if (t < c.adOut) return dr("ad", W(SH.adIn, mixC(SH.ad, SH.ad2, sm(c.ad, c.adOut, t)), c.ad, 0.16, eo), 0.2);
-    if (t < c.call) return dr("shop", mixC(SH.sen, SH.senF, E(c.adOut, c.call, t, eo)), 0.15);
-    if (t < c.ring) return dr("shop", W(SH.senF, mixC(SH.dad, SH.dad2, sm(c.call, c.ring, t)), c.call, 0.3));
-    if (t < c.ring2) return dr("ad", mixC(SH.ring, SH.ad2, sm(c.ring, c.ring2, t)), 0.1);
-    if (t < c.bus) return dr("shop", jolt(mixC(mixC(SH.both, SH.both2, sm(c.ring2, c.turn, t)), SH.near, E(c.turn + 0.1, c.stare + 0.5, t)), t, c.ring2, 0.5), 0.1);
+    if (t < c.wide) return dr("shop", mixC(SH.sen, SH.senF, E(c.adOut, c.lookUp + 0.4, t, eo)), 0.15);
+    if (t < c.bus) return dr("shop", jolt(mixC(W(SH.senF, mixC(mixC(SH.rg, SH.rg2, sm(c.wide, c.earD, t)), SH.both2, E(c.earD, c.earD + 1.2, t)), c.wide, 0.5), SH.near, E(c.turn + 0.05, c.stare + 0.3, t)), t, c.turn, 0.6), 0.1);
     if (t < c.shelf) return dr("bus", whip(mixC(SH.bus, SH.bus2, sm(c.bus, c.phIn + 0.6, t)), c.bus));
     if (t < c.shelfOut) return dr("shop", whip(mixC(SH.shelf, SH.shelf2, sm(c.shelf, c.shelfOut, t)), c.shelf));
     if (t < LS("d6") - 0.16) return dr("shop", whip(SH.ask, c.shelfOut, -1), 0.2);
-    if (t < c.street) return dr("shop", W(SH.ask, mixC(SH.tru, SH.tru2, E(c.buzz - 0.1, c.truth + 0.5, t)), LS("d6") - 0.16, 0.28), 0.1);
+    if (t < c.street) return dr("shop", jolt(W(SH.ask, mixC(mixC(SH.tru, mixC(SH.bz, SH.bz2, sm(c.buzz, c.buzzE, t)), E(c.buzz - 0.12, c.buzz + 0.12, t)), SH.tru2, E(c.buzzE, c.truth + 0.2, t)), LS("d6") - 0.16, 0.28), t, c.buzz, 0.8, 0.5), 0.1);
     if (t < c.home) return dr("street", jolt(whip(mixC(mixC(SH.st, SH.st2, sm(c.street, c.cross, t)), mixC(SH.cr, SH.cr2, sm(c.cross, c.home, t)), E(c.cross - 0.4, c.cross, t)), c.street), t, c.half, 0.5), 0.2);
-    if (t < c.stop) return dr("street", W(SH.cr2, mixC(SH.hm, SH.hm2, sm(c.home, c.stop, t)), c.home, 0.36), 0.25);
-    const C0 = mixC(mixC(SH.sp, SH.sp2, sm(c.stop, c.baka, t)), mixC(SH.bk, SH.bk2, sm(c.baka, c.us, t)), E(c.baka - 0.2, c.baka + 0.3, t));
-    return dr("stop", whip(mixC(C0, SH.us, E(c.us, c.us + 0.34, t)), c.stop), 0.25);
+    return dr("street", mixC(W(SH.cr2, mixC(SH.hm, SH.hm2, sm(c.home, c.us, t)), c.home, 0.36), SH.us, E(c.us, c.us + 0.3, t)), 0.25);
   }
 
   /* ================= build + one frame ================= */
   function build() {
     host().innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><filter id="mblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="mblurG" stdDeviation="0 0"/></filter></defs></svg>`;
-    shopSet(); streetSet(); dashSet(); adSet(); busSet(); stopSet(); hideLegs('dado', 'senW');
+    shopSet(); streetSet(); dashSet(); adSet(); busSet(); hideLegs('dado', 'senW');
   }
   let lastBlur = "", lastCam = null;
   /* no motion blur on the hits */
-  const SHARP = [[c.lookUp, c.call], [c.truth - 0.05, c.street], [c.cross, c.home], [c.us, c.us + 0.6]];
-  const POSE = { shop: poseShop, street: poseStreet, dash: poseDash, ad: poseAd, bus: poseBus, stop: poseStop };
+  const SHARP = [[c.lookUp, c.wide], [c.buzz - 0.05, c.buzzE], [c.truth - 0.05, c.street], [c.cross, c.home], [c.us, c.us + 0.6]];
+  const POSE = { shop: poseShop, street: poseStreet, dash: poseDash, ad: poseAd, bus: poseBus };
   function renderAt(tIn) {
     const t = clamp(tIn, 0, DUR - 1 / 60), sh = shot(t), C0 = sh.C; camNow = C0;
     for (const n in SETS) { const v = n === sh.s, q = SETS[n]; if (q.vis !== v) { q.el.style.display = v ? "block" : "none"; q.vis = v; } }
@@ -538,7 +503,7 @@
     const ok = p.s === sh.s && !SHARP.some(([a, b]) => t >= a && t < b), k = 1000 / Math.max(300, 1000 - C0.z);
     const vx = Math.abs(C0.x - p.C.x) * k, vy = Math.abs(C0.y - p.C.y) * k;
     let bx = ok && vx > 30 ? Math.min(26, (vx - 30) * 0.2) : 0, by = ok && vy > 30 ? Math.min(20, (vy - 30) * 0.17) : 0;
-    if (p.s !== sh.s && [c.shop2, c.bus, c.shelf, c.street, c.stop].some((q) => Math.abs(t - q) < 0.04)) bx = 24;
+    if (p.s !== sh.s && [c.shop2, c.bus, c.shelf, c.street].some((q) => Math.abs(t - q) < 0.04)) bx = 24;
     const bl = `${bx.toFixed(1)} ${by.toFixed(1)}`;
     if (bl !== lastBlur) { byId("mblurG").setAttribute("stdDeviation", bl); host().style.filter = bx + by > 0.4 ? "url(#mblur)" : "none"; host().style.transform = bx + by > 0.4 ? `scale(${(1 + 0.0022 * (bx + by)).toFixed(4)})` : "none"; lastBlur = bl; }
     lastCam = { t: tIn, sh };
@@ -548,33 +513,30 @@
   const HEAD = {
     dad: () => ({ Zl: 1000, x: 0, y: 262 }), brc: () => ({ Zl: 1000, x: ZX, y: ZY - 384 * ZS }), sen: () => ({ Zl: HZl, x: HX, y: 306 }),
     dS: () => ({ Zl: 1000, x: DS.x + 10, y: DS.y - 396 * DS.s }), sS: () => ({ Zl: 1000, x: SS.x - 10, y: SS.y - 396 * SS.s }),
-    sB: () => ({ Zl: 1000, x: BX, y: 690 - 400 }), bk: () => ({ Zl: 1000, x: BB.x, y: BB.y - 434 * BB.s }),
+    sB: () => ({ Zl: 1000, x: BX, y: 690 - 400 }),
   };
   const g = 0.07;
   const BUBS = [
-    { who: "dad", a: LS("d1") - 0.12, b: wT("d1", "da") - 0.04, lines: ["Majstore,", "sredi me…"], at: 0.7 },
-    { who: "dad", a: wT("d1", "da") - 0.04, b: c.two + 0.02, lines: ["da izgledam", "pošteno."], at: c.shades },
-    { who: "brc", a: LS("b1") - 0.03, b: c.car - 0.12, lines: ["Šta prodaješ?"], at: LE("b1") - 0.2 },
+    { who: "dad", a: LS("d1") - 0.12, b: wT("d1", "danas") - 0.04, lines: ["Šefe, sredi me", "da izgledam dobro."], at: c.shades - 0.2 },
+    { who: "dad", a: c.two + 0.14, b: c.car - 0.12, lines: ["Danas prodajem", "auto."], at: LE("d1") },
     { who: "offL", a: c.dash + 0.08, b: c.back - 0.04, lines: ["Prešao", "pola miliona."], bot: 1500 },
     { who: "offL", a: c.back - 0.04, b: c.shop2, lines: ["Ja vratio na", "sto pedeset."], bot: 1500 },
     { who: "brc", a: LS("b2") - 0.04, b: LS("d3") - g, lines: ["I ko to kupuje?"], at: LE("b2") },
     { who: "dad", a: LS("d3") - 0.05, b: c.pan + 0.04, lines: ["Neki Senad."], at: LS("d3") + 0.1 },
-    { who: "dad", a: LS("d4") - 0.04, b: c.ring, lines: ["Evo, zovem ga."], at: LE("d4") },
-    { who: "sen", a: LS("s1") - 0.04, b: LS("d5") - g, lines: ["Halo?"], at: LE("s1") },
-    { who: "dad", a: LS("d5") - 0.05, b: LS("s2") - g, lines: ["Senade,", "gdje ste?"], at: LE("d5") },
-    { who: "sen", a: LS("s2") - 0.05, b: c.bus - 0.1, lines: ["Kraj vas."], at: LE("s2") + 0.4 },
+    { who: "dad", a: wT("d3", "levat") - 0.02, b: LE("d3") + 0.08, lines: ["Levat,", "sve vjeruje."], at: c.lookUp + 0.4 },
+    { who: "dad", a: LS("d4") - 0.04, b: wT("d4", "ej") - 0.04, lines: ["Halo?"], at: LS("d4") + 0.3 },
+    { who: "dad", a: wT("d4", "ej") - 0.04, b: LS("s2") - g, lines: ["Ej, Senade,", "gdje si?"], at: wT("d4", "gdje") },
+    { who: "sen", a: LS("s2") - 0.05, b: LS("d5") - g, lines: ["Kraj tebe."], at: LE("s2") + 0.3 },
+    { who: "dad", a: LS("d5") - 0.05, b: c.bus - 0.06, lines: ["Otkud ti ovdje?"], at: LE("d5") },
     { who: "sB", a: LS("s3") - 0.04, b: c.phIn + 0.02, lines: ["Došao sam ranije."], at: LS("s3") + 0.5 },
     { who: "sen", a: LS("s4") - 0.05, b: LS("d6") - 0.16, lines: ["Koliko je", "ono prešao?"], at: LE("s4") },
-    { who: "dad", a: LS("d6") - 0.05, b: c.buzz + 0.2, lines: ["Sto…"], at: LS("d6") + 0.2 },
-    { who: "dad", a: c.buzz + 0.2, b: c.truth, lines: ["dvjesto…"], at: c.truth - 0.1 },
-    { who: "dad", a: c.truth, b: c.street + 0.02, lines: ["Pola miliona."], at: c.truth + 0.5 },
-    { who: "sS", a: LS("s5") - 0.05, b: wT("s5", "ja") - 0.04, lines: ["Vi vratili", "kilometre."], at: LS("s5") + 0.5 },
+    { who: "dad", a: LS("d6") - 0.05, b: c.buzz - 0.02, lines: ["Dvjesto", "hiljada."], at: LE("d6") - 0.2 },
+    { who: "dad", a: c.truth, b: c.street + 0.02, lines: ["Pola miliona!"], at: c.truth + 0.5 },
+    { who: "sS", a: LS("s5") - 0.05, b: wT("s5", "ja") - 0.04, lines: ["Ti vratio", "kilometre."], at: LS("s5") + 0.5 },
     { who: "sS", a: wT("s5", "ja") - 0.04, b: LE("s5") + 0.4, lines: ["Ja ću vratiti", "cijenu."], at: c.cross + 0.1 },
     { who: "dS", a: LS("d7") - 0.05, b: LS("s6") - g, lines: ["A kako ću", "ja kući?"], at: LE("d7") },
-    { who: "sS", a: LS("s6") - 0.05, b: wT("s6", "autobus") - 0.04, lines: ["Evo moja karta."], at: LS("s6") + 0.5 },
-    { who: "sS", a: wT("s6", "autobus") - 0.04, b: wT("s6", "nemojte") - 0.04, lines: ["Autobus u šest."], at: wT("s6", "nemojte") - 0.2 },
-    { who: "sS", a: wT("s6", "nemojte") - 0.04, b: c.stop + 0.02, lines: ["Nemojte kasniti."], at: LE("s6") },
-    { who: "bk", a: LS("n1") - 0.05, b: c.us + 0.16, lines: ["Sinko, baš", "pošteno izgledaš."], at: LE("n1") - 0.2 },
+    { who: "sS", a: LS("s6") - 0.05, b: wT("s6", "levate") - 0.04, lines: ["Autobusom.", "U šest."], at: LS("s6") + 0.5 },
+    { who: "sS", a: wT("s6", "levate") - 0.04, b: c.us + 0.02, lines: ["Levate."], at: LE("s6") - 0.1 },
   ];
 
   const BF = 60, BLH = 70, BPX = 40, BPY = 22, TMIN = 206, GAP = 46, H_OF = (n) => n * BLH + 2 * BPY - 6;

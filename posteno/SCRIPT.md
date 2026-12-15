@@ -1,37 +1,34 @@
-# Da izgledam pošteno: script (v2, 2026-12-14)
+# Da izgledam pošteno: script (v6, 2026-12-14)
 
 Dado turned back the kilometres on his Golf and brags about it to his barber. The buyer sits on the next chair.
-1080×1920, 30 fps, 39.5 s, drawn 2.5D, speech bubbles, no captions. All times come from the voice (`config.js` cues).
+1080×1920, 30 fps, 34.4 s, drawn 2.5D, speech bubbles, no captions. All times come from the voice (`config.js` cues).
 
-## Cast (free edge-tts stand-ins; the real voices: `ELEVENLABS-PROMPT.md`)
+## Cast (real ElevenLabs takes, v6)
 
 | Who | Role | Voice |
 |---|---|---|
-| Dado | the seller | bs-BA-GoranNeural |
-| Senad | the buyer | hr-HR-SreckoNeural |
-| Braco | the barber | hr-HR-SreckoNeural |
-| the old lady | at the bus stop | hr-HR-GabrijelaNeural |
+| Dado | the seller | Ivan |
+| Senad | the buyer | Davor |
+| Braco | the barber | Dominik |
 
 ## Lines as built
 
 | id | t (s) | Who | Line |
 |---|---|---|---|
-| d1 | 0.12–2.24 | Dado | Majstore, sredi me da izgledam pošteno. |
-| b1 | 2.36–3.15 | Braco | Šta prodaješ. |
-| d2 | 3.31–6.20 | Dado | Golfa, prešao pola miliona, ja vratio na sto pedeset. |
-| b2 | 6.50–7.51 | Braco | I ko to kupuje. |
-| d3 | 7.65–10.01 | Dado | Neki Senad, dolazi u pet, sve mi vjeruje. |
-| d4 | 10.71–11.83 | Dado | Evo, zovem ga. |
-| s1 | 13.08–13.45 | Senad | Halo. |
-| d5 | 13.80–15.16 | Dado | Senade, gdje ste. |
-| s2 | 15.51–16.08 | Senad | Kraj vas. |
-| s3 | 16.98–19.95 | Senad | Došao sam ranije, a na Čeiru jedan termin, u četiri. |
-| s4 | 21.45–22.50 | Senad | Koliko je ono prešao. |
-| d6 | 23.00–25.07 | Dado | Sto, dvjesto, pola miliona. |
-| s5 | 25.77–28.26 | Senad | Vi vratili kilometre, ja ću vratiti cijenu. |
-| d7 | 28.86–29.95 | Dado | A kako ću ja kući. |
-| s6 | 30.20–33.05 | Senad | Evo moja karta, autobus u šest, nemojte kasniti. |
-| n1 | 34.20–36.20 | the old lady | Sinko, baš pošteno izgledaš. |
-| – | 37.22–39.52 | silent | Napiši u komentare · FRIZER · besplatno |
+| d1 | 0.12–2.69 | Dado | Šefe, sredi me da izgledam dobro. Danas prodajem auto. |
+| d2 | 2.89–5.64 | Dado | Golfa, prešao pola miliona, ja vratio na sto pedeset. |
+| b2 | 5.94–7.04 | Braco | I ko to kupuje. |
+| d3 | 7.18–10.17 | Dado | Neki Senad, dolazi u pet. Levat, sve vjeruje. |
+| d4 | 11.87–13.30 | Dado | Halo? Ej, Senade, gdje si? |
+| s2 | 13.60–14.49 | Senad | Kraj tebe. |
+| d5 | 14.94–15.75 | Dado | Otkud ti ovdje? |
+| s3 | 16.05–18.58 | Senad | Došao sam ranije, a na Čeiru jedan termin, u četiri. |
+| s4 | 20.13–21.14 | Senad | Koliko je ono prešao. |
+| d6 | 21.54–22.51 | Dado | Dvjesto hiljada. |
+| d8 | 23.51–24.51 | Dado | Pola miliona! |
+| s5 | 25.06–27.32 | Senad | Ti vratio kilometre, ja ću vratiti cijenu. |
+| d7 | 27.74–28.76 | Dado | A kako ću ja kući. |
+| s6 | 29.06–31.23 | Senad | Autobusom. U šest. Levate. |
+| – | 32.07–34.37 | silent | Napiši u komentare · FRIZER · besplatno |
 
-Sound: music-funk (a real recording). Dead stop when the phone rings in the next chair, back on the bus; silent again for "Koliko je ono prešao?" until the street.
+Sound: music-funk (a real recording). It stops for the ring, comes back for "Halo?", dies on "Kraj tebe", is back on the bus; silent again from "Koliko je ono prešao?" until the street. The clipper buzzes alone between "Dvjesto hiljada" and "Pola miliona".

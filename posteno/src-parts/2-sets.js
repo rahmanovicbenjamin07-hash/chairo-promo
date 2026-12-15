@@ -78,8 +78,9 @@
       { Z: 1000, html: svgAt(-400, 100, 800, 600, chairBack()), on: SEATED },
       { Z: 1000, html: P2.el("dado", LOOK.dado, 0, DY), on: SEATED },
       { Z: 1000, html: svgAt(-400, 100, 800, 700, chairFront() + lap(LOOK.dado.pants, 0, 548, 640)), on: SEATED },
+      { Z: 1000, html: svgAt(-400, 100, 800, 700, zArm("dP", LEATHERJ, S.b, 32) + `<g id="dPh">${phoneBack("dPhB")}</g><g id="dPf">${[0, 1, 2].map((i) => rect(-10, -14 + i * 11, 26, 10, S.b, 5)).join("")}</g>` + buzzLines("rgL")), on: SEATED },      // v4: his phone comes out from UNDER the cape (the cape is drawn after it)
       { Z: 1000, html: svgAt(-600, 0, 1200, 900, `<g id="cape">${cape()}${chainG()}</g>`), on: SEATED },
-      { Z: 1000, html: svgAt(-400, -300, 800, 900, zArm("kR", LOOK.braco.shirt, S.c) + combG("comb") + `<g id="combH">${circ(0, 0, 18, S.c)}${[0, 1, 2].map((i) => rect(-26, -15 + i * 11, 26, 10, S.c, 5)).join("")}</g>` + shadesG() + scissG("sciss") + buzzLines("buzL") + clipG("clip") + zArm("kL", LOOK.braco.shirt, S.c) + `<g id="clipH">${[0, 1, 2].map((i) => rect(-20, -16 + i * 12, 32, 11, S.c, 5)).join("")}</g>` + `<g id="towel" opacity="0">${path("M-52 -14 Q-30 -30 0 -24 Q34 -32 54 -12 Q62 14 40 22 Q0 32 -42 20 Q-60 10 -52 -14Z", "#F7F3E8")}${line("M-34 -8 Q0 -16 36 -6 M-30 8 Q0 2 34 10", "#D8D0BE", 4)}</g>`) },
+      { Z: 1000, html: svgAt(-400, -300, 800, 900, zArm("kR", LOOK.braco.shirt, S.c) + combG("comb") + `<g id="combH">${circ(0, 0, 18, S.c)}${[0, 1, 2].map((i) => rect(-26, -15 + i * 11, 26, 10, S.c, 5)).join("")}</g>` + shadesG() + scissG("sciss") + [0, 1, 2, 3].map((i) => `<g id="tuft${i}" opacity="0">${path("M-13 6 Q-16 -10 0 -12 Q16 -12 13 4 Q8 -2 2 4 Q-4 12 -13 6Z", DHAIR)}</g>`).join("") + buzzLines("buzL") + clipG("clip") + zArm("kL", LOOK.braco.shirt, S.c) + `<g id="clipH">${[0, 1, 2].map((i) => rect(-20, -16 + i * 12, 32, 11, S.c, 5)).join("")}</g>` + `<g id="towel" opacity="0">${path("M-52 -14 Q-30 -30 0 -24 Q34 -32 54 -12 Q62 14 40 22 Q0 32 -42 20 Q-60 10 -52 -14Z", "#F7F3E8")}${line("M-34 -8 Q0 -16 36 -6 M-30 8 Q0 2 34 10", "#D8D0BE", 4)}</g>`) },
       { Z: HZl, html: svgAt(0, 200, 700, 700, wchairB()), on: SEATED },
       { Z: HZl, html: P2.el("senW", LOOK.senad, HX, DY), on: SEATED },
       { Z: HZl, html: svgAt(0, 200, 700, 700, wchairF() + lap(LOOK.senad.pants, HX, 566, 706, 38)), on: SEATED },
@@ -103,14 +104,14 @@
       { Z: 1500, html: svgAt(-4000, -1000, 8000, 2400, front()) },
       { Z: 1180, html: svgAt(-6000, 560, 12000, 1900, ground(570)) },
       { Z: 1060, html: svgAt(-600, 100, 1300, 700, `<g transform="translate(${GF.x} ${GF.y}) scale(${GF.s})">${golfG({ sign: "sgS" })}</g>`) },
-      { Z: 1000, html: P2.el("dadS", LOOK.dadoN, DS.x, DS.y) + P2.el("senS", LOOK.senadN, SS.x, SS.y) + svgAt(-700, -200, 1400, 1100, coatChain(DS.x, DS.y, DS.s) + zArm("dsL", LEATHERJ, S.b, 32) + zArm("dsR", LEATHERJ, S.b, 32) + zArm("ssR", MUST, S.a, 32) + `<g id="mark">${rect(-7, -46, 14, 60, "#1F5FA8", 5)}${rect(-5, -58, 10, 14, INK, 4)}</g>` + zArm("ssL", MUST, S.a, 32) + `<g id="tk">${ticketG()}</g>` + fist("tkH", S.a) + fist("tkH2", S.b)), on: (t) => t >= c.street },
+      { Z: 1000, html: P2.el("dadS", LOOK.dadoN, DS.x, DS.y) + P2.el("senS", LOOK.senadN, SS.x, SS.y) + svgAt(-700, -200, 1400, 1100, coatChain(DS.x, DS.y, DS.s) + zArm("dsL", LEATHERJ, S.b, 32) + zArm("dsR", LEATHERJ, S.b, 32) + zArm("ssR", MUST, S.a, 32) + `<g id="mark">${rect(-7, -46, 14, 60, "#1F5FA8", 5)}${rect(-5, -58, 10, 14, INK, 4)}</g>` + zArm("ssL", MUST, S.a, 32) + keyG("key") + fist("keyH", S.a)), on: (t) => t >= c.street },
       { Z: 820, html: svgAt(-900, -900, 1800, 2200, snowG("ss", 34, -800, -800, 1600, 2000, 8, 170) + bank()) },
     ]);
   }
   /* a ploughed snow bank in the foreground: it fills the bottom of the portrait frame */
   const bank = () => `<g transform="translate(0 -112)">` + path("M-900 900 Q-640 770 -420 812 Q-220 748 20 806 Q230 752 430 800 Q640 760 900 880 V1300 H-900Z", "#E6EEF5") + path("M-900 960 Q-600 850 -340 890 Q-60 830 240 884 Q520 840 900 940 V1500 H-900Z", SNOW) + "</g>";
   const fist = (id, sk) => `<g id="${id}">${[0, 1, 2].map((i) => rect(-14, -16 + i * 12, 30, 11, sk, 5)).join("")}</g>`;
-  function ticketG() { return rect(-62, -44, 124, 88, "#FBF8F0", 8, 'stroke="#2F7FA8" stroke-width="5"') + rect(-62, -44, 124, 30, "#2F7FA8", 8) + txt(0, -21, 22, "#FBF8F0", "AUTOBUS") + txt(0, 26, 40, INK, "18:00"); }
+  const keyG = (id) => `<g id="${id}"><circle cx="0" cy="12" r="13" fill="none" stroke="${CHROME}" stroke-width="5"/>${rect(-17, 24, 34, 46, INK, 10)}${circ(0, 44, 7, "#C8443B")}${rect(-6, 68, 12, 48, CHROME, 3)}${rect(4, 92, 12, 7, CHROME, 2)}${rect(4, 104, 9, 7, CHROME, 2)}</g>`;
 
   /* ---------------------------------------------------------------- DASHBOARD: the odometer ---------------------------------------------------------------- */
   function dashBody() {
@@ -121,7 +122,7 @@
     s += `<g id="ndl">${rect(-6, -210, 12, 200, "#E0603F", 5)}</g>` + circ(0, -20, 30, "#3A3A40");
     // the odometer: six drums
     s += rect(-232, 42, 464, 108, "#2B2B30", 14);
-    for (let i = 0; i < 6; i++) s += rect(-220 + i * 63, 52, 57, 88, i === 5 ? "#F2EFE6" : "#0B0B0D", 6) + `<text id="od${i}" x="${-191.5 + i * 63}" y="120" font-family="Plus Jakarta Sans" font-weight="800" font-size="68" fill="${i === 5 ? "#C8443B" : "#F2EFE6"}" text-anchor="middle">0</text>` + rect(-220 + i * 63, 52, 57, 16, "rgba(0,0,0,.3)", 6) + rect(-220 + i * 63, 124, 57, 16, "rgba(0,0,0,.3)", 6);
+    for (let i = 0; i < 6; i++) s += rect(-220 + i * 63, 52, 57, 88, "#0B0B0D", 6) + `<text id="od${i}" x="${-191.5 + i * 63}" y="120" font-family="Plus Jakarta Sans" font-weight="800" font-size="68" fill="#F2EFE6" text-anchor="middle">0</text>` + rect(-220 + i * 63, 52, 57, 16, "rgba(0,0,0,.3)", 6) + rect(-220 + i * 63, 124, 57, 16, "rgba(0,0,0,.3)", 6);
     return s + txt(192, 116, 40, "#F2EFE6", "km");
   }
   function dashSet() {
@@ -132,20 +133,22 @@
     ]);
   }
 
-  /* ---------------------------------------------------------------- SENAD'S PHONE: the ad, then the call ---------------------------------------------------------------- */
+  /* ---------------------------------------------------------------- SENAD'S PHONE: the ad ---------------------------------------------------------------- */
+  const statusBar = (col) => `<text x="-170" y="-386" font-family="Plus Jakarta Sans" font-weight="700" font-size="26" fill="${col}">15:51</text>` + rect(118, -406, 46, 22, col, 6) + rect(166, -400, 5, 10, col, 2);
+  const capsule = () => rect(-62, -412, 124, 34, "#0E0E10", 17);
   function adPhone() {
     let s = rect(-226, -446, 452, 892, "#0E0E10", 74) + rect(-208, -428, 416, 856, "#F7F4EC", 58);
     s += `<g id="adA"><svg x="-208" y="-428" width="416" height="856" viewBox="-208 -428 416 856"><rect x="-208" y="-428" width="416" height="856" rx="58" fill="#F7F4EC"/>` + rect(-208, -428, 416, 124, "#2F7FA8") + txt(0, -326, 40, "#FBF8F0", "OGLASI") +
       `<svg x="-208" y="-304" width="416" height="280" viewBox="0 0 416 280">` + rect(0, 0, 416, 280, SKY) + `<g transform="translate(230 206) scale(.42)">${houseRow(0, HROW)}</g>` + rect(0, 200, 416, 90, SNOW) + `<g transform="translate(208 248) scale(.5)">${golfG({})}</g></svg>` +
-      `<text x="-180" y="34" font-family="Plus Jakarta Sans" font-weight="800" font-size="44" fill="${INK}">Golf, kao nov</text>` + rect(-184, 58, 368, 78, "#FBE3A0", 14) + txt(0, 112, 46, INK, "150.000 km") + `<text x="-180" y="206" font-family="Plus Jakarta Sans" font-weight="800" font-size="62" fill="#C8443B">4.000 €</text><text x="-180" y="256" font-family="Plus Jakarta Sans" font-weight="600" font-size="30" fill="#6B6459">Prodaje: Dado</text>` + rect(-184, 292, 368, 86, "#2F8F5B", 43) + txt(0, 348, 38, "#FBF8F0", "Nazovi") + `</svg></g>`;
-    s += `<g id="adC">${rect(-208, -428, 416, 856, "#1E2A38", 58)}${circ(0, -190, 84, "#D3DDE5")}<g transform="translate(0 -160) scale(.19)">${golfG({ snow: false })}</g>${txt(0, -40, 54, "#FBF8F0", "Dado Golf")}${txt(0, 12, 34, "#B9C6D4", "zove…")}${circ(-108, 262, 58, "#D8473F")}${circ(108, 262, 58, "#34A862")}<path d="M-30 -8 Q0 -30 30 -8 L24 12 L10 8 V-4 Q0 -8 -10 -4 V8 L-24 12Z" fill="#fff" transform="translate(-108 264)"/><path d="M-30 -8 Q0 -30 30 -8 L24 12 L10 8 V-4 Q0 -8 -10 -4 V8 L-24 12Z" fill="#fff" transform="translate(108 264) rotate(-125)"/></g>`;
-    return s + rect(-62, -412, 124, 34, "#0E0E10", 17);
+      `<text x="-180" y="34" font-family="Plus Jakarta Sans" font-weight="800" font-size="44" fill="${INK}">Golf, kao nov</text>` + rect(-184, 58, 368, 78, "#FBE3A0", 14) + txt(0, 112, 46, INK, "150.000 km") + `<text x="-180" y="206" font-family="Plus Jakarta Sans" font-weight="800" font-size="62" fill="#C8443B">4.000 €</text><text x="-180" y="256" font-family="Plus Jakarta Sans" font-weight="600" font-size="30" fill="#6B6459">Prodaje: Dado</text>` + `<g id="adBtn">${rect(-184, 292, 368, 86, "#2F8F5B", 43)}${txt(0, 348, 38, "#FBF8F0", "Nazovi")}</g>` + `</svg></g>`;
+
+    return s + capsule() + statusBar("#FBF8F0");
   }
   function adSet() {
-    const arm = (s) => `<path d="M${s * 560} 1100 Q${s * 420} 520 ${s * 262} 330" stroke="${MUST}" stroke-width="150" stroke-linecap="round" fill="none"/>` + path(`M${s * 300} 430 Q${s * 190} 400 ${s * 196} 250 Q${s * 200} 120 ${s * 250} 110 Q${s * 330} 150 ${s * 330} 320Z`, S.a) + `<path d="M${s * 262} 300 Q${s * 214} 250 ${s * 196} 170" stroke="${S.a}" stroke-width="54" stroke-linecap="round" fill="none"/>`;
+    const arm = (s, MUST, SKN) => `<path d="M${s * 560} 1100 Q${s * 420} 520 ${s * 262} 330" stroke="${MUST}" stroke-width="150" stroke-linecap="round" fill="none"/>` + path(`M${s * 300} 430 Q${s * 190} 400 ${s * 196} 250 Q${s * 200} 120 ${s * 250} 110 Q${s * 330} 150 ${s * 330} 320Z`, SKN) + `<path d="M${s * 262} 300 Q${s * 214} 250 ${s * 196} 170" stroke="${SKN}" stroke-width="54" stroke-linecap="round" fill="none"/>`;
     makeSet("ad", [
       { Z: 1500, html: svgAt(-3000, -3000, 6000, 6000, rect(-3000, -3000, 6000, 6000, "#C48B54") + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => rect(-1800 + i * 380, -3000, 6, 6000, "#A87142")).join("") + path("M-420 1400 L-330 120 Q-320 40 -240 40 H-60 L-30 1400Z M420 1400 L330 120 Q320 40 240 40 H60 L30 1400Z", "#3C4A52")) },
-      { Z: 1000, html: svgAt(-700, -600, 1400, 1800, `<g id="adP">${arm(-1).split('<path d="M-262')[0]}${arm(1).split('<path d="M262')[0]}${adPhone()}</g>`) },
+      { Z: 1000, html: svgAt(-700, -600, 1400, 1800, `<g id="adP">${arm(-1, MUST, S.a).split('<path d="M-262')[0]}${arm(1, MUST, S.a).split('<path d="M262')[0]}${adPhone()}</g>`) },
     ]);
   }
 
@@ -172,23 +175,3 @@
     ]);
   }
 
-  /* ---------------------------------------------------------------- THE BUS STOP, 17:50 ---------------------------------------------------------------- */
-  const DB = { x: -120, y: 680, s: 1.1 }, BB = { x: 168, y: 680, s: 0.98 };
-  function shelter() {
-    let s = rect(-360, -60, 720, 560, "rgba(176,208,232,.28)", 8) + path("M-330 500 L-120 -60 H-30 L-240 500Z M60 500 L270 -60 H320 L110 500Z", "rgba(255,255,255,.12)");
-    s += rect(-372, -90, 24, 770, "#2B3A55", 6) + rect(348, -90, 24, 770, "#2B3A55", 6) + rect(-10, -60, 12, 560, "#2B3A55") + rect(-372, 490, 744, 16, "#2B3A55");
-    s += rect(-420, -134, 840, 54, "#C8443B", 12) + path("M-430 -126 Q-420 -164 -300 -160 Q-100 -178 60 -164 Q280 -178 410 -158 Q440 -150 430 -126Z", "#E4EDF8") + rect(-300, 520, 600, 30, WOOD, 10) + rect(-260, 548, 22, 120, "#2B3A55") + rect(238, 548, 22, 120, "#2B3A55");
-    return s;
-  }
-  const timeBoard = () => rect(206, -10, 124, 150, "#2F7FA8", 12) + txt(268, 44, 40, CREAM, "BUS") + rect(218, 62, 100, 62, "#FBF8F0", 8) + txt(268, 105, 33, INK, "18:00");
-  function stopSet() {
-    makeSet("stop", [
-      { Z: 2400, html: svgAt(-6000, -4000, 12000, 6000, rect(-6000, -4000, 12000, 6000, "#2C4170") + [[-700, -900], [-300, -1250], [240, -1000], [620, -1300], [900, -800], [-1000, -1300], [60, -700]].map(([x, y]) => circ(x, y, 9, "#E9EFFA")).join("") + circ(430, -760, 90, "#F6E7B8") + `<g transform="scale(1.5)">${houseRow(480, HROW.map((h) => [h[0], h[1], h[2] * 0.8, { "#D98C7A": "#7C5568", "#F1D38A": "#8A7C74", "#8DB7A8": "#4F7384", "#F0B27A": "#86686B", "#9CB9D6": "#566F9C", "#E7A46B": "#80636C", "#F3E0B2": "#8B8283" }[h[3]] || h[3], "#3B4A70"]), 1)}</g>`) },
-      { Z: 1300, html: svgAt(-6000, 560, 12000, 1900, ground(556, "#B9CAE4", "#A3B6D6")) },
-      { Z: 1200, html: svgAt(-1400, 0, 2800, 800, `<g id="golfP">${golfG({ night: 1, driver: "drv" })}${path("M404 -140 L760 -60 L760 20 L404 -110Z", "rgba(251,231,184,.28)")}</g>`) },
-      { Z: 1080, html: svgAt(-600, -300, 1200, 1100, shelter() + timeBoard()) },
-      { Z: 1060, html: svgAt(-6000, 660, 12000, 1900, ground(664, "#D5E1F2", "#BFCEE6")) },
-      { Z: 1000, html: P2.el("bakaF", LOOK.baka, BB.x, BB.y) + P2.el("dadB", LOOK.dadoN, DB.x, DB.y) + svgAt(-600, -200, 1200, 1100, coatChain(DB.x, DB.y, DB.s) + zArm("dbL", LEATHERJ, S.b, 32) + zArm("dbR", LEATHERJ, S.b, 32) + `<g id="tkB">${ticketG()}</g>` + fist("tkBH", S.b) + zArm("bkR", LOOK.baka.shirt, S.a, 30) + zArm("bkL", LOOK.baka.shirt, S.a, 30) + `<g id="bag">${rect(-44, 8, 88, 76, "#8C5A34", 16)}${line("M-24 10 Q0 -34 24 10", "#8C5A34", 8)}${rect(-10, 36, 20, 14, GOLD, 4)}</g>`) },
-      { Z: 820, html: svgAt(-900, -900, 1800, 2200, snowG("sp", 34, -800, -800, 1600, 2000, 8, 120)) },
-    ]);
-  }
