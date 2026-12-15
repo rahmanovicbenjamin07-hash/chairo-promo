@@ -539,7 +539,9 @@ if (M.synth) { reverb(rvL, muL, 0); reverb(rvR, muR, 23); }
 }
 
 // ---- master ----
-const MUSIC = Z.music ? (M.volume ?? 0.5) : 0, FX = 0.9, VO = 1.0;
+// 2026-12-15: a shop with noMusic: true gets voice + effects only (the user asked to remove the music for the four 12-15 shops)
+const MUSIC = Z.music && !Z.shop.noMusic ? (M.volume ?? 0.5) : 0, FX = 0.9, VO = 1.0;
+if (Z.shop.noMusic) console.log(`${SHOP_ID}: no music (voice + effects only)`);
 const outL = new Float32Array(N), outR = new Float32Array(N);
 for (let i = 0; i < N; i++) {
   outL[i] = Math.tanh((muL[i] * MUSIC + fxL[i] * FX + voL[i] * VO) * 1.1) / 1.1;

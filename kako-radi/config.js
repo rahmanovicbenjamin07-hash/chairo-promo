@@ -82,7 +82,7 @@ window.Z = {
     // 2026-12-09 (evening): Bosnian, Sara; the name is also the code (HRCA). Waiting for the user's two Sara lines.
     hrca: { name: "Hrca", code: "HRCA", voice: { kod: "Hrca" } },
     // 2026-12-10: two new shops (Bosnian, Sara); the name is also the code. Sara says "Fejd King" (two words, joined in the say)
-    fadeking: { name: "Fade King", code: "FADEKING", voice: { kod: "Fejdking" } },
+    fadeking: { name: "Fade King", code: "FADEKING", voice: { kod: "Fejdking" }, test: true },   // 2026-12-15: the shop is now House Cutz (same code) → housecutz below
     dino: { name: "Dino", code: "DINO", voice: { kod: "Dino" } },
     veldin: { name: "Veldin", code: "VELDIN", voice: { kod: "Veldin" } },
     // 2026-12-10 (afternoon): three new shops (Bosnian, Sara, [playful] only). Sara says the codes as two words ("Barbershop Portofino",
@@ -92,6 +92,13 @@ window.Z = {
     arta: { name: "Art-A", code: "ART-A", voice: { kod: "Arta" } },
     // 2026-12-11: new shop (Bosnian, Sara, [playful] only); name inferred from the code. Sara says "Eldin Kats" (two words, joined in the say)
     eldincuts: { name: "Eldin Cuts", code: "ELDINCUTS", voice: { kod: "Eldinkats" } },
+    // 2026-12-15: four shops (Bosnian, Sara, [playful] only). Sara says the English names as spelled for her ("Ajdins", "Freš Fejd",
+    // "Golden Sizors", "Haus Kats"); two-word codes are joined in the say. House Cutz = the old Fade King shop (code FADEKING):
+    // a new name line, the Fade King code take a2506 reused.
+    ajdin: { name: "Ajdin's Barbershop", code: "FRESHFADE", voice: { kod: "Frešfejd" }, noMusic: true },
+    rega: { name: "Barbershop Rega", code: "REGA", voice: { kod: "Rega" }, noMusic: true },
+    goldenscissors: { name: "Golden Scissors", code: "GOLDEN-SCISSORS", voice: { kod: "Goldensizors" }, noMusic: true },
+    housecutz: { name: "House Cutz", code: "FADEKING", voice: { kod: "Fejdking" }, noMusic: true },
     // 2026-12-08: the first ENGLISH version (lang "en" → Z.applyLang at the end of this file: English voice + the app's own English
     // copy on every screen). One Sara take, Downloads "ElevenLabs_2026-12-08T10_14_48_Sara…" → snimak/en/young.mp3 (Parakeet words in
     // young.json). The code is 12345678 and is NOT spoken (the user, 2026-12-08): the take's "Enter our code Youngclippers and you're
@@ -476,6 +483,11 @@ if (window.Z.narrator === "sara") (function (Z) {
   // Bake Cuts re-made by the user with the Čeiro/Termiine prompts → the new takes replace b4541 / b4549.
   set("eldincuts", "c1745", t("Eldin Kats"), "c1758", u("Eldinkats"));
   set("bakecuts", "c1809", t("Bake Kats"), "c1823", u("Bakekats"));
+  // 2026-12-15 (Downloads ElevenLabs_2026-12-15T09_59_30…10_03_10 → d<mmss>, Parakeet-checked; the .json holds the script's words)
+  set("ajdin", "d5930", t("Ajdins Barbershop"), "d5942", u("Frešfejd"));
+  set("rega", "d5959", t("Barbershop Rega"), "d0016", u("Rega"));
+  set("goldenscissors", "d0213", t("Golden Sizors"), "d0252", u("Goldensizors"));
+  set("housecutz", "d0310", t("Haus Kats"), "a2506", u("Fejdking"));
   set("zile", "t2141", t("Barbershop Zile"), "t2218", u("Zile"));                 // two v02 takes: s3913 and s3932 (the retake, used)
 })(window.Z);
 
