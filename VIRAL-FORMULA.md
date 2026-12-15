@@ -139,6 +139,6 @@ and a barber film for the people who arrive. Judge each by its own number (reach
 ## 12. Results log (add every post)
 | film | posted | views | likes | comments | shares | saves | kept at 3 s | average watch | notes |
 |---|---|---|---|---|---|---|---|---|---|
-| Kod njenih v3 | 2026-12 | on track for 50k (2026-12-13) | 1k+ | ? | ? | ? | ? | ? | Instagram, Sunday |
+| Kod njenih v3 | 2026-12 | over 100k (owner, 2026-12-14) | ~3k | ? | ? | ? | ? | ? | Instagram, Sunday |
 | poziv | 2026-12 | fewer than preko-puta style | ? | ~50 FRIZER | ? | ? | ? | ? | the most leads of all |
 | Dijaspora v9 | 2026-12 | ~25k | ? | 0 | ~20 | ? | ~75 % at 2 s | ? | dropped at the app and in the silent outro |
