@@ -22,7 +22,7 @@
     s += rect(x - 64, y + 120, 56, 150, "#1A1D24", 6) + rect(x + 8, y + 120, 56, 150, "#1A1D24", 6);
     s += path(`M${x - 40} ${y - 196} L${x - 128} ${y - 158} Q${x - 152} ${y - 144} ${x - 154} ${y - 112} L${x - 164} ${y + 118} L${x - 116} ${y + 122} L${x - 108} ${y - 40} L${x - 104} ${y + 158} H${x + 104} L${x + 108} ${y - 40} L${x + 116} ${y + 122} L${x + 164} ${y + 118} L${x + 154} ${y - 112} Q${x + 152} ${y - 144} ${x + 128} ${y - 158} L${x + 40} ${y - 196}Z`, "#23272F");
     s += path(`M${x - 40} ${y - 196} Q${x} ${y - 176} ${x + 40} ${y - 196} L${x} ${y + 10}Z`, "#FBF8F0") + path(`M${x - 40} ${y - 196} L${x - 74} ${y - 130} L${x - 46} ${y - 106} L${x} ${y + 14} L${x - 18} ${y - 80}Z M${x + 40} ${y - 196} L${x + 74} ${y - 130} L${x + 46} ${y - 106} L${x} ${y + 14} L${x + 18} ${y - 80}Z`, "#363C47");
-    s += path(`M${x - 34} ${y - 182} L${x} ${y - 164} L${x - 34} ${y - 142}Z M${x + 34} ${y - 182} L${x} ${y - 164} L${x + 34} ${y - 142}Z`, INK) + circ(x, y - 163, 9, INK) + circ(x, y + 50, 7, "#0E1014") + circ(x, y + 92, 7, "#0E1014") + line(`M${x - 104} ${y - 70} V${y + 110} M${x + 104} ${y - 70} V${y + 110}`, "#15181E", 5);
+    s += `<g id="sbow">`+path(`M${x - 34} ${y - 182} L${x} ${y - 164} L${x - 34} ${y - 142}Z M${x + 34} ${y - 182} L${x} ${y - 164} L${x + 34} ${y - 142}Z`, INK) + circ(x, y - 163, 9, INK)+"</g>" + circ(x, y + 50, 7, "#0E1014") + circ(x, y + 92, 7, "#0E1014") + line(`M${x - 104} ${y - 70} V${y + 110} M${x + 104} ${y - 70} V${y + 110}`, "#15181E", 5);
     s += flowerG(x + 72, y - 74, 25) + path(`M${x + 62} ${y - 48} q10 20 4 34 M${x + 80} ${y - 50} q2 18 12 28`, "none", 'stroke="#3F8A58" stroke-width="6" stroke-linecap="round"');
     return s;
   }
@@ -33,7 +33,7 @@
     s += rect(-4200, 180, 8400, 1400, WC.wain) + rect(-4200, 164, 8400, 24, WC.trim);
     for (let x = -4180; x < 4200; x += 300) s += rect(x + 24, 226, 252, 420, WC.wainL, 10);
     // the shop window (left): houses across the street
-    s += rect(-1130, -420, 470, 520, "#FBF3DF", 14) + rect(-1106, -396, 422, 472, "#A9D4E6", 6) + `<svg x="-1106" y="-396" width="422" height="472" viewBox="0 0 422 472">` + circ(330, 84, 34, "#F6D36B") + rect(0, 214, 140, 260, "#E0785A") + path("M-10 216 L70 140 L150 216Z", "#B65440") + rect(150, 170, 130, 310, "#F1D38A") + path("M140 172 L215 100 L290 172Z", "#C99A44") + rect(292, 236, 150, 240, "#D98C7A") + path("M282 238 L360 170 L440 238Z", "#A85A4C") + [[24, 250], [80, 250], [174, 210], [226, 210], [174, 290], [226, 290], [318, 276], [370, 276], [24, 330], [80, 330]].map(([a, b]) => rect(a, b, 34, 46, "#FBF3DF", 3) + rect(a + 4, b + 4, 26, 38, "#6E93AC", 2)).join("") + rect(0, 420, 422, 60, "#8E979D") + `</svg>` + rect(-902, -396, 12, 472, "#FBF3DF") + rect(-1106, -170, 422, 12, "#FBF3DF") + rect(-1150, 96, 510, 24, WOODD, 6);
+    s += `<g transform="translate(140 0)">`; s += rect(-1130, -420, 470, 520, "#FBF3DF", 14) + rect(-1106, -396, 422, 472, "#F3A98C", 6) + `<svg x="-1106" y="-396" width="422" height="472" viewBox="0 0 422 472">` + rect(0, 0, 422, 90, "#8FA6CC") + rect(0, 90, 422, 70, "#D9A7B0") + rect(0, 230, 422, 200, "#F8CF8E") + circ(316, 178, 62, "#F6B24A") + circ(316, 178, 44, "#FBD777") + rect(0, 214, 140, 260, "#E0785A") + path("M-10 216 L70 140 L150 216Z", "#B65440") + rect(150, 170, 130, 310, "#F1D38A") + path("M140 172 L215 100 L290 172Z", "#C99A44") + rect(292, 236, 150, 240, "#D98C7A") + path("M282 238 L360 170 L440 238Z", "#A85A4C") + [[24, 250], [80, 250], [174, 210], [226, 210], [174, 290], [226, 290], [318, 276], [370, 276], [24, 330], [80, 330]].map(([a, b]) => rect(a, b, 34, 46, "#FBF3DF", 3) + rect(a + 4, b + 4, 26, 38, "#6E93AC", 2)).join("") + rect(0, 420, 422, 60, "#8E979D") + `</svg>` + rect(-902, -396, 12, 472, "#FBF3DF") + rect(-1106, -170, 422, 12, "#FBF3DF") + rect(-1150, 96, 510, 24, WOODD, 6) + "</g>";
     // the price list between the chair and the suit
     s += rect(190, -330, 212, 280, INK, 14) + rect(204, -316, 184, 252, "#FBF8F0", 8) + txt(296, -274, 30, INK, "CIJENE");
     [["Šišanje", "10 €"], ["Brada", "5 €"], ["Dječije", "7 €"]].forEach(([a, b], i) => { s += `<text x="218" y="${-220 + i * 54}" font-family="Plus Jakarta Sans" font-weight="700" font-size="24" fill="${INK}">${a}</text><text x="374" y="${-220 + i * 54}" font-family="Plus Jakarta Sans" font-weight="800" font-size="24" fill="${INK}" text-anchor="end">${b}</text>`; });
@@ -84,8 +84,8 @@
   const CAPE_ON = (t) => !SHELF(t) && (t < c.off + 0.6 || t >= c.chair), CHAIR_ON = (t) => !SHELF(t);
 
   function bedWall() {
-    let s = rect(-3000, -2400, 6000, 4800, "#B9C4DE"); for (let x = -3000; x < 3000; x += 150) s += rect(x, -2400, 60, 4800, "rgba(255,255,255,.2)");
-    s += rect(-620, -420, 420, 460, "#FBF3DF", 14) + rect(-596, -396, 372, 412, "#F6D9A8", 6) + circ(-410, -90, 70, "#F2B45C") + rect(-596, -40, 372, 56, "#D98C7A") + rect(-418, -396, 12, 412, "#FBF3DF") + path("M-660 -450 H-560 Q-570 -200 -640 70 H-680Z M-160 -450 H-260 Q-250 -200 -180 70 H-140Z", "#E0785A");
+    let s = rect(-3000, -2400, 6000, 4800, "#8593BD"); for (let x = -3000; x < 3000; x += 150) s += rect(x, -2400, 60, 4800, "rgba(255,255,255,.2)");
+    s += rect(-620, -420, 420, 460, "#FBF3DF", 14) + rect(-596, -396, 372, 412, "#26335E", 6) + circ(-330, -290, 44, "#F6E7B8") + circ(-312, -302, 38, "#26335E") + [[-540, -330], [-470, -250], [-540, -170], [-380, -180], [-290, -130]].map(([a, b]) => circ(a, b, 6, "#F6E7B8")).join("") + rect(-596, -40, 372, 56, "#3D4A78") + rect(-418, -396, 12, 412, "#FBF3DF") + path("M-660 -450 H-560 Q-570 -200 -640 70 H-680Z M-160 -450 H-260 Q-250 -200 -180 70 H-140Z", "#E0785A");
     return s + clockG("bc", 330, -230, 110);
   }
   function shopSet() {
@@ -97,6 +97,7 @@
     ]);
     makeSet("shop", [
       { Z: 1500, html: svgAt(-4200, -3000, 8400, 4400, shopWall()) },
+      { Z: 1400, html: svgAt(-3000, -2000, 6000, 4000, rect(-3000, -2000, 6000, 4000, "rgba(28,36,78,.42)")), on: SHELF },
       { Z: 1120, html: svgAt(-5000, 500, 10000, 1300, planks(500, 1800, 640)) },
       { Z: 1000, html: P2.el("kenan", LOOK.kenan, ZX, ZY) },
       { Z: 1000, html: svgAt(-400, 100, 800, 600, chairBack()), on: CHAIR_ON },
@@ -106,7 +107,7 @@
       { Z: 1000, html: svgAt(-400, 100, 800, 700, lap(LOOK.damB.pants, 0, 548, 640) + zArm("gL", LOOK.damB.shirt, S.b, 30) + zArm("gR", LOOK.damB.shirt, S.b, 30)), on: DAM_ON },
       { Z: 1000, html: svgAt(-400, 100, 800, 700, lap(LOOK.adnan.pants, 0, 548, 640)), on: ADN_C },
       { Z: 1000, html: svgAt(-600, -800, 1500, 1500, `<g id="cape">${cape()}</g>`), on: CAPE_ON },
-      { Z: 1000, html: svgAt(-400, -300, 800, 900, zArm("kR", LOOK.kenan.shirt) + combG("comb") + `<g id="combH">${circ(0, 0, 18, S.b)}${[0, 1, 2].map((i) => rect(-26, -15 + i * 11, 26, 10, S.b, 5)).join("")}</g>` + scissG("sciss") + buzzLines("buzL") + clipG("clip") + zArm("kL", LOOK.kenan.shirt) + `<g id="clipH">${[0, 1, 2].map((i) => rect(-20, -16 + i * 12, 32, 11, S.b, 5)).join("")}</g>` + `<g id="fpalm" opacity="0">${ell(4, 4, 34, 36, S.b)}${[0, 1, 2, 3].map((i) => rect(8, -38 + i * 20, i === 3 ? 92 : 112 - 6 * Math.abs(i - 1), 21, S.b, 10.5, 'stroke="rgba(90,45,20,.35)" stroke-width="3"')).join("")}${rect(-2, -62, 24, 46, S.b, 12, 'transform="rotate(24)" stroke="rgba(90,45,20,.35)" stroke-width="3"')}</g>` + `<g id="towel" opacity="0">${path("M-52 -14 Q-30 -30 0 -24 Q34 -32 54 -12 Q62 14 40 22 Q0 32 -42 20 Q-60 10 -52 -14Z", "#F7F3E8")}${line("M-34 -8 Q0 -16 36 -6 M-30 8 Q0 2 34 10", "#D8D0BE", 4)}</g>` + hairs) },
+      { Z: 1000, html: svgAt(-400, -300, 800, 900, zArm("kR", LOOK.kenan.shirt) + combG("comb") + `<g id="towel" opacity="0">${path("M-52 -14 Q-30 -30 0 -24 Q34 -32 54 -12 Q62 14 40 22 Q0 32 -42 20 Q-60 10 -52 -14Z", "#F7F3E8")}${line("M-34 -8 Q0 -16 36 -6 M-30 8 Q0 2 34 10", "#D8D0BE", 4)}</g>` + kHand("hR") + buzzLines("buzL") + clipG("clip") + scissG("sciss") + zArm("kL", LOOK.kenan.shirt) + kHand("hL") + hairs) },
       { Z: HZl, html: svgAt(-600, 200, 600, 700, wchairB()), on: (t) => !SHELF(t) },
       { Z: HZl, html: P2.el("adnW", LOOK.adnan, HX, DY), on: ADN_W },
       { Z: HZl, html: svgAt(-600, 200, 600, 700, wchairF()), on: (t) => !SHELF(t) },
@@ -145,6 +146,6 @@
       { Z: BR.Z, html: P2.el("hDam", LOOK.damS, BR.g, BR.y) + P2.el("hBri", LOOK.bride, BR.x, BR.y) + svgAt(-900, -300, 1000, 1000, zArm("brL", S.a, S.a, 24) + `<g id="bqB">${bouquet().replace(/<g class="rib">.*?<\/g>/, "")}</g>` + zArm("brR", S.a, S.a, 24) + zArm("hdL", LOOK.damS.shirt, S.b, 27) + zArm("hdR", LOOK.damS.shirt, S.b, 27)) },
       { Z: 1040, html: svgAt(-400, 0, 500, 900, `<g transform="translate(-96 520) scale(.8)">${cake()}</g>`) },
       { Z: 1000, html: P2.el("mia", LOOK.mia, MX, HY) + P2.el("adnH", LOOK.adnH, AX, HY) },
-      { Z: 1000, html: svgAt(-600, -900, 1400, 1700, zArm("miL", S.b, S.b, 24) + zArm("miR", S.b, S.b, 24) + zArm("haR", LOOK.adnH.shirt, S.a, 27) + zArm("haL", LOOK.adnH.shirt, S.a, 27) + `<g id="bqH">${bouquet()}</g><g id="haF">${[0, 1, 2].map((i) => rect(-26, -14 + i * 11, 24, 10, S.a, 5) + rect(4, -18 + i * 11, 24, 10, S.a, 5)).join("")}</g>`) },
+      { Z: 1000, html: svgAt(-600, -900, 1400, 1700, zArm("miL", S.b, S.b, 24) + zArm("miR", S.b, S.b, 24) + zArm("haR", LOOK.adnH.shirt, S.a, 27) + zArm("haL", LOOK.adnH.shirt, S.a, 27) + `<g id="bqH">${bouquet()}</g><g id="haF">${[0, 1, 2].map((i) => rect(-26, -14 + i * 11, 24, 10, S.a, 5) + rect(4, -18 + i * 11, 24, 10, S.a, 5)).join("")}</g>` + `<g id="spark" opacity="0"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30Z" fill="#E7C266"/><path d="M34 -40 Q36 -28 48 -26 Q36 -24 34 -12 Q32 -24 20 -26 Q32 -28 34 -40Z" fill="#FBF8F0"/></g>`) },
     ]);
   }

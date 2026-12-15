@@ -12,11 +12,11 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = (...a) => path.join(ROOT, ...a);
 // block → [line ids], [seam windows: [a, b] seconds in the take]
-/* { cut: [end of A, start of B] } = a seam with no silence: after "oca" Ivan breathes, then chuckles into "Kažu" (the chuckle stays) */
-const BLOCKS = {   // Kod njenih v3: the owner's 3 takes (2026-12-13 17:49-17:50)
-  b1: [["d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8"], [{ cut: [3.0, 3.19] }, [6.7, 6.85], [7.5, 7.7], [9.95, 10.1], [13.3, 13.5], [17.65, 17.85], [20.85, 21.05]]],   // Ivan: Dino
-  b2: [["z1", "z2", "z3", "z4", "z5", "z6"], [[0.7, 1.0], [2.5, 2.8], [4.05, 4.25], [4.8, 5.1], [8.4, 8.5]]],                                                  // Davor: Zlatko
-  b3: [["l1"], []],                                                                                                                                          // Sara: Lana
+const BLOCKS = {   // Bivša v8: the owner's 4 takes (2026-12-14 10:00-10:02)
+  b1: [["h1", "h2", "h3", "h4", "h5", "h6", "h8"], [[2.3, 2.5], [6.2, 6.4], [8.4, 8.6], [10.05, 10.3], [14.2, 14.5], [15.3, 15.6]]],   // Ivan: Adnan
+  b2: [["g1", "g2", "g3"], [[1.2, 1.5], [2.7, 3.0]]],   // Davor: Damir, the groom
+  b3: [["b1", "b2"], [[0.85, 1.05]]],                   // Dominik: Kenan
+  b4: [["c1"], []],                                     // Sara: the girl
 };
 const PITCH = {};
 const dur = (f) => +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8" });

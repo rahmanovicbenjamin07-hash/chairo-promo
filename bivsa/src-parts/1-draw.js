@@ -6,7 +6,7 @@
     kenan: { shirt: "#7A5A96", top: "tee", acc2: "#5E4378", hair: "side", hairC: "#4A4F55", stache: "#4A4F55", apronL: "#2B3036", skin: S.b, pants: "#2B2B33", browC: "#3A3F44", browW: 7, belt: false },
     damB: { shirt: "#FBF8F0", top: "bow", hair: "quiff", hairC: GROOMH, beard: true, beardC: GROOMH, skin: S.b, pants: "#1E222A", browC: GROOMH, browW: 7, belt: false },
     damS: { shirt: "#23272F", top: "suit", acc2: "#FBF8F0", hair: "quiff", hairC: GROOMH, beard: true, beardC: GROOMH, skin: S.b, pants: "#1E222A", browC: GROOMH, browW: 7, belt: false },
-    adnH: { shirt: "#2F6FA8", top: "suit", acc2: "#FBF8F0", hair: "quiff", hairC: HAIRC, skin: S.a, pants: "#234F78", browC: "#6B3818", browW: 6, belt: false },
+    adnH: { shirt: "#2F6FA8", top: "suit", acc2: "#FBF8F0", hair: "quiff", hairC: HAIRC, beard: true, beardC: HAIRC, skin: S.a, pants: "#234F78", browC: "#6B3818", browW: 6, belt: false },
     bride: { shirt: "#FBF8F0", top: "dress", acc2: "#E7C266", hair: "lady", hairC: "#4A2C1A", skin: S.a, pants: "#FBF8F0", browC: "#4A2C1A", browW: 4.5, lashes: 1, lipC: "#C4475A", belt: false },
     mia: { shirt: "#2F8F7A", top: "dress", acc2: "#E7C266", hair: "shoulder", hairC: "#1F1715", skin: S.b, pants: "#2F8F7A", browC: "#1F1715", browW: 4.5, lashes: 1, lipC: "#B5483F", earrings: "#E7C266", belt: false },
   };

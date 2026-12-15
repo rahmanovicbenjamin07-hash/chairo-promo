@@ -53,7 +53,7 @@
     kenan: { shirt: "#7A5A96", top: "tee", acc2: "#5E4378", hair: "side", hairC: "#4A4F55", stache: "#4A4F55", apronL: "#2B3036", skin: S.b, pants: "#2B2B33", browC: "#3A3F44", browW: 7, belt: false },
     damB: { shirt: "#FBF8F0", top: "bow", hair: "quiff", hairC: GROOMH, beard: true, beardC: GROOMH, skin: S.b, pants: "#1E222A", browC: GROOMH, browW: 7, belt: false },
     damS: { shirt: "#23272F", top: "suit", acc2: "#FBF8F0", hair: "quiff", hairC: GROOMH, beard: true, beardC: GROOMH, skin: S.b, pants: "#1E222A", browC: GROOMH, browW: 7, belt: false },
-    adnH: { shirt: "#2F6FA8", top: "suit", acc2: "#FBF8F0", hair: "quiff", hairC: HAIRC, skin: S.a, pants: "#234F78", browC: "#6B3818", browW: 6, belt: false },
+    adnH: { shirt: "#2F6FA8", top: "suit", acc2: "#FBF8F0", hair: "quiff", hairC: HAIRC, beard: true, beardC: HAIRC, skin: S.a, pants: "#234F78", browC: "#6B3818", browW: 6, belt: false },
     bride: { shirt: "#FBF8F0", top: "dress", acc2: "#E7C266", hair: "lady", hairC: "#4A2C1A", skin: S.a, pants: "#FBF8F0", browC: "#4A2C1A", browW: 4.5, lashes: 1, lipC: "#C4475A", belt: false },
     mia: { shirt: "#2F8F7A", top: "dress", acc2: "#E7C266", hair: "shoulder", hairC: "#1F1715", skin: S.b, pants: "#2F8F7A", browC: "#1F1715", browW: 4.5, lashes: 1, lipC: "#B5483F", earrings: "#E7C266", belt: false },
   };
@@ -105,6 +105,83 @@
   /* a shoulder of a P2 figure (box feet at X, Y; scale s; state st) in layer px */
   const shoulder = (X, Y, s, st, side) => { const dx = (side ? 130 : 30) - 80 + (side ? -2 : 2), dy = 206 - 300, a = (st.lean || 0) * Math.PI / 180;
     return [X + (st.x || 0) + s * (dx * Math.cos(a) - dy * Math.sin(a)), Y + (st.y || 0) + s * (300 + dx * Math.sin(a) + dy * Math.cos(a) - 432 - (st.bob || 0) + (st.sit || 0))]; };
+  /* ================= v5: KENAN'S HANDS =================
+     Real drawn hands (wrist = 0,0; fingers towards -y; the thumb on +x, mirrored for his other hand) + one continuous gesture track.
+     Coordinates are Kenan's own (the shop at rest); his step (st.x, st.y) is added. a = the hand's absolute angle, r = relative to the forearm. */
+  const HO = "#B27B4C";
+  const hStroke = (d, col, w) => `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const hShape = (L, over = "") => L.map(([d, w]) => hStroke(d, HO, w + 4.5)).join("") + L.map(([d, w]) => hStroke(d, S.b, w)).join("") + (over ? hStroke(over, HO, 2.6) : "") + hStroke("M0 10 V-6", S.b, 26);
+  const PALM = ["M0 -16 V-27", 36];
+  const HPOSE = {
+    open: hShape([PALM, ["M-13 -30 L-25 -62", 11.5], ["M-5 -36 L-9 -76", 12.5], ["M6 -36 L9 -78", 12.5], ["M14 -30 L26 -68", 12.5], ["M12 -10 Q28 -14 40 -32", 13]]),
+    flat: hShape([PALM, ["M12 -10 Q25 -20 25 -40", 12], ["M-13 -30 V-60", 11.5], ["M-4.5 -36 V-73", 12], ["M4.5 -36 V-75", 12], ["M13 -30 V-66", 12]], "M-9 -40 V-60 M0 -40 V-68 M9 -40 V-63"),
+    grip: hShape([["M0 -12 V-26", 34], ["M-13 -8 H11", 11], ["M-15 -18 H13", 11.5], ["M-15 -28 H13", 11.5], ["M-13 -38 H12", 11]], "M-16 -13 H10 M-17 -23 H12 M-16 -33 H11"),
+    point: hShape([PALM, ["M13 -30 L15 -82", 13], ["M3 -34 V-42", 12.5], ["M-7 -33 V-40", 12], ["M-15 -28 V-33", 10.5], ["M18 -8 Q14 -22 -6 -23", 12]], "M-2 -36 V-44 M-11 -34 V-40"),
+    thumb: hShape([["M-5 -14 H9", 36], ["M-9 -26 L-13 -62", 14]], "M6 -23 H24 M6 -14 H25 M6 -5 H23"),
+  };
+  const kHand = (id) => `<g id="${id}">${Object.entries(HPOSE).map(([k, h]) => `<g class="h-${k}" opacity="0">${h}</g>`).join("")}</g>`;
+  const setHand = (id, pose, W, a, side) => { const g = byId(id); for (const e of g.children) { const v = e.getAttribute("class") === `h-${pose}` ? 1 : 0; if (e.getAttribute("opacity") !== String(v)) e.setAttribute("opacity", v); }
+    setA(id, "transform", `translate(${f1(W[0])} ${f1(W[1])}) rotate(${f1(a)}) scale(${side ? -1.06 : 1.06} 1.06)`); };
+  /* two equal halves; the elbow falls down + outwards, never up */
+  const ARM_LEN = 264;
+  function elbowOf(A, W, side) { const dx = W[0] - A[0], dy = W[1] - A[1], len = Math.hypot(dx, dy) || 1, s = side ? 1 : -1, b = len < ARM_LEN ? Math.sqrt((ARM_LEN / 2) ** 2 - (len / 2) ** 2) : 5;
+    let nx = dy / len, ny = -dx / len; if (nx * s * 0.6 + ny < 0) { nx = -nx; ny = -ny; } const ex = (A[0] + W[0]) / 2 + nx * b; return [side ? Math.max(ex, A[0] + 4) : Math.min(ex, A[0] - 4), (A[1] + W[1]) / 2 + ny * b]; }   // never across his own chest
+  const KARM = () => {
+    const K = [], at = (t, d, Lh, Rh, o = {}) => K.push(Object.assign({ t, d, h: [Lh, Rh] }, o)), H = (p, h, o) => Object.assign({ p, h }, o);
+    const sn = (w, a, ph = 0) => (t) => a * Math.sin(t * w + ph);
+    /* he is cutting: the comb lifts, the scissors snip */
+    at(0, 0, H((t) => [-52 + 4 * Math.sin(t * 2.2), 222 + 7 * Math.sin(t * 4.4)], "grip", { a: 134, e: [-50, 160] }), H((t) => [150, 236 + 7 * Math.sin(t * 4.4 + 0.8)], "grip", { a: -118 }));
+    /* "A za koga?": both tools away from the head, a small shrug */
+    at(c.two + 0.02, 0.26, H((t) => [-112, 196 + 3 * Math.sin(t * 5)], "grip", { a: -24 }), H((t) => [112, 214 + 3 * Math.sin(t * 5 + 1)], "grip", { a: 14, e: [176, 196] }));
+    /* Damir? he looks down at the man in the chair, the tools stop in the air */
+    at(c.shrug + 0.3, 0.3, H((t) => [-96, 226 + sn(21, 1.3)(t)], "grip", { a: 146, e: [-96, 146] }), H((t) => [146, 222 + sn(23, 1.3)(t)], "grip", { a: -140 }));
+    /* "Samo me sredi": both palms up, stop */
+    at(c.dig - 0.02, 0.24, H((t) => [-70, 122 + sn(19, 2)(t)], "open", { a: -14 }), H((t) => [160, 122 + sn(19, 2, 1)(t)], "open", { a: 12 }), { cut: 1 });
+    /* NO, NO: the palms cross in front of him */
+    const W = (t) => Math.sin((t - c.no) * 15);
+    at(c.no, 0.14, H((t) => [10 + 46 * W(t), 132 + 6 * Math.abs(W(t))], "open", { a: (t) => -6 + 16 * W(t), e: [-46, 212] }), H((t) => [106 - 46 * W(t), 138 + 6 * Math.abs(W(t))], "open", { a: (t) => 6 - 16 * W(t), e: [162, 212] }));
+    /* IT IS HIM: a hand at the mouth, the finger down at the groom */
+    at(c.him, 0.18, H([-58, 74], "flat", { a: 24 }), H((t) => [118, 182 + 13 * Math.sin((t - c.him) * 17)], "point", { a: -146 }));
+    /* the groom speaks: both hands on his own cheeks */
+    at(c.gFace + 0.02, 0.2, H((t) => [-34, 70 + sn(24, 1.2)(t)], "flat", { a: 13 }), H((t) => [150, 70 + sn(24, 1.2, 2)(t)], "flat", { a: -13 }));
+    /* "kasnio": he cannot look */
+    at(c.palm - 0.1, 0.16, H((t) => [24, 46 + sn(8, 1.5)(t)], "flat", { a: 8, e: [-58, 152] }), H((t) => [94, 46 + sn(8, 1.5)(t)], "flat", { a: -8, e: [174, 152] }));
+    /* "A danas uranio?": one eye comes out */
+    at(c.clock - 0.1, 0.22, H([24, 47], "flat", { a: 8, e: [-58, 152] }), H((t) => [118, 96 + sn(7, 1.5)(t)], "flat", { a: -12, e: [182, 176] }));
+    /* last night, closing time: the towel over the forehead, then the push = thumb up */
+    at(c.shelf - 0.02, 0, H([6, 276], "grip", { r: 0 }), H((t) => [118 + 30 * Math.sin(t * 9), -84 + 7 * Math.cos(t * 9)], "grip", { a: -62 }), { cut: 1 });
+    at(c.push + 0.1, 0.24, H((t) => [-92, 52 - 5 * Math.abs(Math.sin((t - c.push) * 9))], "thumb", { a: -4 }), H([186, 40], "grip", { a: 10 }));
+    /* the cape: a firm grip on both shoulders, a small lift, OFF, ta-da */
+    at(c.shelfOut - 0.02, 0, H([-92, 352], "grip", { a: 176 }), H([100, 352], "grip", { a: -176 }), { cut: 1 });
+    at(c.off - 0.16, 0.14, H([-92, 336], "grip", { a: 172 }), H([100, 336], "grip", { a: -172 }));
+    at(c.off, 0.2, H([-30, 176], "grip", { a: 60 }), H([206, 8], "grip", { a: 34 }));
+    at(c.off + 0.24, 0.22, H((t) => [-112, 232 + sn(6, 2)(t)], "open", { a: -62 }), H((t) => [188, 214 + sn(6, 2, 1)(t)], "open", { a: 56 }));
+    /* the close-up on Adnan: his hands go down, out of that frame */
+    at(c.look + 0.09, 0.1, H([-18, 300], "flat", { a: 176, e: [-34, 206] }), H([134, 300], "flat", { a: -176, e: [150, 206] }));
+    /* "Majstore, sredi ga": thumb up, two nods with it */
+    at(c.stand + 0.06, 0.26, H([-16, 232], "flat", { r: 0 }), H([132, 232], "flat", { r: 0 }));
+    at(c.toBarber + 0.3, 0.24, H((t) => [20, 172 - 8 * Math.abs(Math.sin((t - c.toBarber) * 6))], "thumb", { a: -6 }), H([116, 226], "grip", { a: -92, e: [196, 176] }));
+    return K;
+  };
+  let KTRK = null;
+  const val = (v, t) => (typeof v === "function" ? v(t) : v);
+  function kenHand(side, t, A, off) {
+    KTRK = KTRK || KARM(); let i = KTRK.length - 1; while (i > 0 && t < KTRK[i].t) i--;
+    const k = KTRK[i], q = k.h[side], P = (h) => { const p = val(h.p, t); return [p[0] + off[0], p[1] + off[1]]; };
+    const elb = (h, W) => (h.e ? [h.e[0] + off[0], h.e[1] + off[1]] : elbowOf(A, W, side));
+    const ang = (h, W) => { if (h.a !== undefined) return val(h.a, t); const e = elb(h, W); return Math.atan2(W[1] - e[1], W[0] - e[0]) * 180 / Math.PI + 90 + (h.r || 0); };
+    if (!i || k.cut || !k.d) { const W = P(q); return { W, a: ang(q, W), h: q.h, e: elb(q, W) }; }
+    const o = KTRK[i - 1].h[side], p = E(k.t, k.t + k.d, t, (x) => backO(x, 0.9)), W0 = P(o), W1 = P(q), W = L2(W0, W1, p), a0 = ang(o, W0); let da = ang(q, W1) - a0; da = ((da + 540) % 360 + 360) % 360 - 180;
+    return { W, a: a0 + da * p, h: p < 0.45 ? o.h : q.h, e: L2(elb(o, W0), elb(q, W1), clamp(p)) };
+  }
+  function drawKenArm(id, hid, A, side, t, off) {
+    const R = kenHand(side, t, A, off), e = R.e, g = byId(id);
+    g.querySelector(".hd").setAttribute("opacity", 0);
+    g.querySelector(".sk").setAttribute("d", `M${f1(A[0])} ${f1(A[1])} L${f1(e[0])} ${f1(e[1])} L${f1(R.W[0])} ${f1(R.W[1])}`);
+    g.querySelector(".sl").setAttribute("d", `M${f1(A[0])} ${f1(A[1])} L${f1(lerp(A[0], e[0], 0.66))} ${f1(lerp(A[1], e[1], 0.66))}`);
+    setHand(hid, R.h, R.W, R.a, side); return R;
+  }
+
   /* ---------------------------------------------------------------- SHOP ---------------------------------------------------------------- */
   const DY = 640, SIT = 70, TOP = DY - 432;
   const HX = -312, HZl = 985;                              // Adnan on the waiting chair
@@ -129,7 +206,7 @@
     s += rect(x - 64, y + 120, 56, 150, "#1A1D24", 6) + rect(x + 8, y + 120, 56, 150, "#1A1D24", 6);
     s += path(`M${x - 40} ${y - 196} L${x - 128} ${y - 158} Q${x - 152} ${y - 144} ${x - 154} ${y - 112} L${x - 164} ${y + 118} L${x - 116} ${y + 122} L${x - 108} ${y - 40} L${x - 104} ${y + 158} H${x + 104} L${x + 108} ${y - 40} L${x + 116} ${y + 122} L${x + 164} ${y + 118} L${x + 154} ${y - 112} Q${x + 152} ${y - 144} ${x + 128} ${y - 158} L${x + 40} ${y - 196}Z`, "#23272F");
     s += path(`M${x - 40} ${y - 196} Q${x} ${y - 176} ${x + 40} ${y - 196} L${x} ${y + 10}Z`, "#FBF8F0") + path(`M${x - 40} ${y - 196} L${x - 74} ${y - 130} L${x - 46} ${y - 106} L${x} ${y + 14} L${x - 18} ${y - 80}Z M${x + 40} ${y - 196} L${x + 74} ${y - 130} L${x + 46} ${y - 106} L${x} ${y + 14} L${x + 18} ${y - 80}Z`, "#363C47");
-    s += path(`M${x - 34} ${y - 182} L${x} ${y - 164} L${x - 34} ${y - 142}Z M${x + 34} ${y - 182} L${x} ${y - 164} L${x + 34} ${y - 142}Z`, INK) + circ(x, y - 163, 9, INK) + circ(x, y + 50, 7, "#0E1014") + circ(x, y + 92, 7, "#0E1014") + line(`M${x - 104} ${y - 70} V${y + 110} M${x + 104} ${y - 70} V${y + 110}`, "#15181E", 5);
+    s += `<g id="sbow">`+path(`M${x - 34} ${y - 182} L${x} ${y - 164} L${x - 34} ${y - 142}Z M${x + 34} ${y - 182} L${x} ${y - 164} L${x + 34} ${y - 142}Z`, INK) + circ(x, y - 163, 9, INK)+"</g>" + circ(x, y + 50, 7, "#0E1014") + circ(x, y + 92, 7, "#0E1014") + line(`M${x - 104} ${y - 70} V${y + 110} M${x + 104} ${y - 70} V${y + 110}`, "#15181E", 5);
     s += flowerG(x + 72, y - 74, 25) + path(`M${x + 62} ${y - 48} q10 20 4 34 M${x + 80} ${y - 50} q2 18 12 28`, "none", 'stroke="#3F8A58" stroke-width="6" stroke-linecap="round"');
     return s;
   }
@@ -140,7 +217,7 @@
     s += rect(-4200, 180, 8400, 1400, WC.wain) + rect(-4200, 164, 8400, 24, WC.trim);
     for (let x = -4180; x < 4200; x += 300) s += rect(x + 24, 226, 252, 420, WC.wainL, 10);
     // the shop window (left): houses across the street
-    s += rect(-1130, -420, 470, 520, "#FBF3DF", 14) + rect(-1106, -396, 422, 472, "#A9D4E6", 6) + `<svg x="-1106" y="-396" width="422" height="472" viewBox="0 0 422 472">` + circ(330, 84, 34, "#F6D36B") + rect(0, 214, 140, 260, "#E0785A") + path("M-10 216 L70 140 L150 216Z", "#B65440") + rect(150, 170, 130, 310, "#F1D38A") + path("M140 172 L215 100 L290 172Z", "#C99A44") + rect(292, 236, 150, 240, "#D98C7A") + path("M282 238 L360 170 L440 238Z", "#A85A4C") + [[24, 250], [80, 250], [174, 210], [226, 210], [174, 290], [226, 290], [318, 276], [370, 276], [24, 330], [80, 330]].map(([a, b]) => rect(a, b, 34, 46, "#FBF3DF", 3) + rect(a + 4, b + 4, 26, 38, "#6E93AC", 2)).join("") + rect(0, 420, 422, 60, "#8E979D") + `</svg>` + rect(-902, -396, 12, 472, "#FBF3DF") + rect(-1106, -170, 422, 12, "#FBF3DF") + rect(-1150, 96, 510, 24, WOODD, 6);
+    s += `<g transform="translate(140 0)">`; s += rect(-1130, -420, 470, 520, "#FBF3DF", 14) + rect(-1106, -396, 422, 472, "#F3A98C", 6) + `<svg x="-1106" y="-396" width="422" height="472" viewBox="0 0 422 472">` + rect(0, 0, 422, 90, "#8FA6CC") + rect(0, 90, 422, 70, "#D9A7B0") + rect(0, 230, 422, 200, "#F8CF8E") + circ(316, 178, 62, "#F6B24A") + circ(316, 178, 44, "#FBD777") + rect(0, 214, 140, 260, "#E0785A") + path("M-10 216 L70 140 L150 216Z", "#B65440") + rect(150, 170, 130, 310, "#F1D38A") + path("M140 172 L215 100 L290 172Z", "#C99A44") + rect(292, 236, 150, 240, "#D98C7A") + path("M282 238 L360 170 L440 238Z", "#A85A4C") + [[24, 250], [80, 250], [174, 210], [226, 210], [174, 290], [226, 290], [318, 276], [370, 276], [24, 330], [80, 330]].map(([a, b]) => rect(a, b, 34, 46, "#FBF3DF", 3) + rect(a + 4, b + 4, 26, 38, "#6E93AC", 2)).join("") + rect(0, 420, 422, 60, "#8E979D") + `</svg>` + rect(-902, -396, 12, 472, "#FBF3DF") + rect(-1106, -170, 422, 12, "#FBF3DF") + rect(-1150, 96, 510, 24, WOODD, 6) + "</g>";
     // the price list between the chair and the suit
     s += rect(190, -330, 212, 280, INK, 14) + rect(204, -316, 184, 252, "#FBF8F0", 8) + txt(296, -274, 30, INK, "CIJENE");
     [["Šišanje", "10 €"], ["Brada", "5 €"], ["Dječije", "7 €"]].forEach(([a, b], i) => { s += `<text x="218" y="${-220 + i * 54}" font-family="Plus Jakarta Sans" font-weight="700" font-size="24" fill="${INK}">${a}</text><text x="374" y="${-220 + i * 54}" font-family="Plus Jakarta Sans" font-weight="800" font-size="24" fill="${INK}" text-anchor="end">${b}</text>`; });
@@ -191,8 +268,8 @@
   const CAPE_ON = (t) => !SHELF(t) && (t < c.off + 0.6 || t >= c.chair), CHAIR_ON = (t) => !SHELF(t);
 
   function bedWall() {
-    let s = rect(-3000, -2400, 6000, 4800, "#B9C4DE"); for (let x = -3000; x < 3000; x += 150) s += rect(x, -2400, 60, 4800, "rgba(255,255,255,.2)");
-    s += rect(-620, -420, 420, 460, "#FBF3DF", 14) + rect(-596, -396, 372, 412, "#F6D9A8", 6) + circ(-410, -90, 70, "#F2B45C") + rect(-596, -40, 372, 56, "#D98C7A") + rect(-418, -396, 12, 412, "#FBF3DF") + path("M-660 -450 H-560 Q-570 -200 -640 70 H-680Z M-160 -450 H-260 Q-250 -200 -180 70 H-140Z", "#E0785A");
+    let s = rect(-3000, -2400, 6000, 4800, "#8593BD"); for (let x = -3000; x < 3000; x += 150) s += rect(x, -2400, 60, 4800, "rgba(255,255,255,.2)");
+    s += rect(-620, -420, 420, 460, "#FBF3DF", 14) + rect(-596, -396, 372, 412, "#26335E", 6) + circ(-330, -290, 44, "#F6E7B8") + circ(-312, -302, 38, "#26335E") + [[-540, -330], [-470, -250], [-540, -170], [-380, -180], [-290, -130]].map(([a, b]) => circ(a, b, 6, "#F6E7B8")).join("") + rect(-596, -40, 372, 56, "#3D4A78") + rect(-418, -396, 12, 412, "#FBF3DF") + path("M-660 -450 H-560 Q-570 -200 -640 70 H-680Z M-160 -450 H-260 Q-250 -200 -180 70 H-140Z", "#E0785A");
     return s + clockG("bc", 330, -230, 110);
   }
   function shopSet() {
@@ -204,6 +281,7 @@
     ]);
     makeSet("shop", [
       { Z: 1500, html: svgAt(-4200, -3000, 8400, 4400, shopWall()) },
+      { Z: 1400, html: svgAt(-3000, -2000, 6000, 4000, rect(-3000, -2000, 6000, 4000, "rgba(28,36,78,.42)")), on: SHELF },
       { Z: 1120, html: svgAt(-5000, 500, 10000, 1300, planks(500, 1800, 640)) },
       { Z: 1000, html: P2.el("kenan", LOOK.kenan, ZX, ZY) },
       { Z: 1000, html: svgAt(-400, 100, 800, 600, chairBack()), on: CHAIR_ON },
@@ -213,7 +291,7 @@
       { Z: 1000, html: svgAt(-400, 100, 800, 700, lap(LOOK.damB.pants, 0, 548, 640) + zArm("gL", LOOK.damB.shirt, S.b, 30) + zArm("gR", LOOK.damB.shirt, S.b, 30)), on: DAM_ON },
       { Z: 1000, html: svgAt(-400, 100, 800, 700, lap(LOOK.adnan.pants, 0, 548, 640)), on: ADN_C },
       { Z: 1000, html: svgAt(-600, -800, 1500, 1500, `<g id="cape">${cape()}</g>`), on: CAPE_ON },
-      { Z: 1000, html: svgAt(-400, -300, 800, 900, zArm("kR", LOOK.kenan.shirt) + combG("comb") + `<g id="combH">${circ(0, 0, 18, S.b)}${[0, 1, 2].map((i) => rect(-26, -15 + i * 11, 26, 10, S.b, 5)).join("")}</g>` + scissG("sciss") + buzzLines("buzL") + clipG("clip") + zArm("kL", LOOK.kenan.shirt) + `<g id="clipH">${[0, 1, 2].map((i) => rect(-20, -16 + i * 12, 32, 11, S.b, 5)).join("")}</g>` + `<g id="fpalm" opacity="0">${ell(4, 4, 34, 36, S.b)}${[0, 1, 2, 3].map((i) => rect(8, -38 + i * 20, i === 3 ? 92 : 112 - 6 * Math.abs(i - 1), 21, S.b, 10.5, 'stroke="rgba(90,45,20,.35)" stroke-width="3"')).join("")}${rect(-2, -62, 24, 46, S.b, 12, 'transform="rotate(24)" stroke="rgba(90,45,20,.35)" stroke-width="3"')}</g>` + `<g id="towel" opacity="0">${path("M-52 -14 Q-30 -30 0 -24 Q34 -32 54 -12 Q62 14 40 22 Q0 32 -42 20 Q-60 10 -52 -14Z", "#F7F3E8")}${line("M-34 -8 Q0 -16 36 -6 M-30 8 Q0 2 34 10", "#D8D0BE", 4)}</g>` + hairs) },
+      { Z: 1000, html: svgAt(-400, -300, 800, 900, zArm("kR", LOOK.kenan.shirt) + combG("comb") + `<g id="towel" opacity="0">${path("M-52 -14 Q-30 -30 0 -24 Q34 -32 54 -12 Q62 14 40 22 Q0 32 -42 20 Q-60 10 -52 -14Z", "#F7F3E8")}${line("M-34 -8 Q0 -16 36 -6 M-30 8 Q0 2 34 10", "#D8D0BE", 4)}</g>` + kHand("hR") + buzzLines("buzL") + clipG("clip") + scissG("sciss") + zArm("kL", LOOK.kenan.shirt) + kHand("hL") + hairs) },
       { Z: HZl, html: svgAt(-600, 200, 600, 700, wchairB()), on: (t) => !SHELF(t) },
       { Z: HZl, html: P2.el("adnW", LOOK.adnan, HX, DY), on: ADN_W },
       { Z: HZl, html: svgAt(-600, 200, 600, 700, wchairF()), on: (t) => !SHELF(t) },
@@ -252,7 +330,7 @@
       { Z: BR.Z, html: P2.el("hDam", LOOK.damS, BR.g, BR.y) + P2.el("hBri", LOOK.bride, BR.x, BR.y) + svgAt(-900, -300, 1000, 1000, zArm("brL", S.a, S.a, 24) + `<g id="bqB">${bouquet().replace(/<g class="rib">.*?<\/g>/, "")}</g>` + zArm("brR", S.a, S.a, 24) + zArm("hdL", LOOK.damS.shirt, S.b, 27) + zArm("hdR", LOOK.damS.shirt, S.b, 27)) },
       { Z: 1040, html: svgAt(-400, 0, 500, 900, `<g transform="translate(-96 520) scale(.8)">${cake()}</g>`) },
       { Z: 1000, html: P2.el("mia", LOOK.mia, MX, HY) + P2.el("adnH", LOOK.adnH, AX, HY) },
-      { Z: 1000, html: svgAt(-600, -900, 1400, 1700, zArm("miL", S.b, S.b, 24) + zArm("miR", S.b, S.b, 24) + zArm("haR", LOOK.adnH.shirt, S.a, 27) + zArm("haL", LOOK.adnH.shirt, S.a, 27) + `<g id="bqH">${bouquet()}</g><g id="haF">${[0, 1, 2].map((i) => rect(-26, -14 + i * 11, 24, 10, S.a, 5) + rect(4, -18 + i * 11, 24, 10, S.a, 5)).join("")}</g>`) },
+      { Z: 1000, html: svgAt(-600, -900, 1400, 1700, zArm("miL", S.b, S.b, 24) + zArm("miR", S.b, S.b, 24) + zArm("haR", LOOK.adnH.shirt, S.a, 27) + zArm("haL", LOOK.adnH.shirt, S.a, 27) + `<g id="bqH">${bouquet()}</g><g id="haF">${[0, 1, 2].map((i) => rect(-26, -14 + i * 11, 24, 10, S.a, 5) + rect(4, -18 + i * 11, 24, 10, S.a, 5)).join("")}</g>` + `<g id="spark" opacity="0"><path d="M0 -30 Q4 -4 30 0 Q4 4 0 30 Q-4 4 -30 0 Q-4 -4 0 -30Z" fill="#E7C266"/><path d="M34 -40 Q36 -28 48 -26 Q36 -24 34 -12 Q32 -24 20 -26 Q32 -28 34 -40Z" fill="#FBF8F0"/></g>`) },
     ]);
   }
 
@@ -267,12 +345,12 @@
     else if (t < c.shrug + 0.1) Object.assign(st, { mood: "innocent", look: -6, lookY: 3, faceX: -6, head: -4, blink: 0 });
     else if (t < c.dig) { const k = E(c.shrug + 0.2, c.shrug + 0.36, t); Object.assign(st, { mood: "innocent", look: lerp(-6, 7, k), lookY: lerp(3, -1, k), faceX: lerp(-6, 8, k), head: lerp(-4, 5, k), wide: 1 + 0.12 * k, blink: 0 }); }
     else if (t < c.no) Object.assign(st, { mood: "fear", wide: 1.16, look: t < c.dig + 0.5 ? 0 : -6, lookY: 6, faceY: 6, head: 2 * Math.sin(t * 9), blink: 0 });
-    else if (noW) { const s = Math.sin((t - c.no) * 17); Object.assign(st, { mood: "fearD", wide: 1.2, look: -6, lookY: 2, faceX: 9 * s, head: 5 * s, blink: 0, sweat: clamp((t - c.no) / 1.2) }); }
+    else if (noW) { const s = Math.sin((t - c.no) * 15) * (t < c.him ? 1 : 0.15), hm = E(c.him, c.him + 0.15, t); Object.assign(st, { mood: "fearD", wide: 1.2, look: -6, lookY: lerp(2, 4, hm), faceX: 9 * s - 4 * hm, head: 5 * s - 5 * hm, blink: 0, sweat: clamp((t - c.no) / 1.2) }); }
     else if (t < c.palm - 0.12) Object.assign(st, { mood: "fear", wide: 1.14, look: t > c.late ? -6 : 0, lookY: t > c.late ? 2 : 6, faceY: 5, head: 0.5 * Math.sin(t * 22), blink: 0, sweat: clamp((t - c.gFace - 0.2) / 1.1) });
-    else if (palm) Object.assign(st, { mood: "dead", head: -5 * E(c.palm - 0.1, c.palm + 0.1, t) + 3 * Math.sin(t * 8), headY: 6 * E(c.palm - 0.1, c.palm + 0.06, t), blink: 1 });
+    else if (palm) { const pk = t > c.clock - 0.02; Object.assign(st, pk ? { mood: "fear", wide: 1.16, look: -5, lookY: 5, head: 3, headY: 3, blink: 0 } : { mood: "dead", head: 2.5 * Math.sin(t * 9), headY: 5 * E(c.palm - 0.1, c.palm + 0.06, t), blink: 1 }); }
     else if (grip) Object.assign(st, { mood: "cheer", head: 2, look: 0, lookY: 6, y: 64 });
     else if (flung) Object.assign(st, { y: 64 * (1 - E(c.off, c.off + 0.2, t)), mood: t < c.look ? "cheer" : "innocent", head: 5 * E(c.off, c.off + 0.2, t), look: -6, lookY: 3, bob: 8 * Math.sin(Math.PI * clamp((t - c.off) / 0.4)) });
-    else if (up) Object.assign(st, { y: 156, x: 78 + 330 * E(c.lean - 0.3, c.lean + 0.5, t), mood: t < c.toBarber ? "innocent" : t < c.flower ? "smile" : "cheer", look: -6, lookY: -1, faceX: -5, head: t > c.toBarber + 0.5 && t < c.lean ? 4 * Math.sin((t - c.toBarber) * 8) : -2, blink: blink(t, 1.1) });
+    else if (up) Object.assign(st, { y: 156 * E(c.stand, c.stand + 0.34, t), x: 78 * E(c.stand, c.stand + 0.34, t) + 330 * E(c.lean - 0.3, c.lean + 0.5, t), mood: t < c.toBarber ? "innocent" : t < c.flower ? "smile" : "cheer", look: -6, lookY: -1, faceX: -5, head: t > c.toBarber + 0.5 && t < c.lean ? 4 * Math.sin((t - c.toBarber) * 8) : -2, blink: blink(t, 1.1) });
     else if (ch) { const k = E(c.buzz - 0.1, c.hall, t); Object.assign(st, { mood: t < LS("h7") + 0.3 ? "smile" : "cheer", look: -2, lookY: 6, faceY: 6, head: -2 - 3 * k, y: 12 * k }); }
     P2.pose(byId("kenan"), st);
     const SL = shoulder(ZX, ZY, ZS, st, 0), SR = shoulder(ZX, ZY, ZS, st, 1), hc = [ZX + (st.x || 0), ZY + (st.y || 0) - 326 * ZS];
@@ -303,12 +381,13 @@
       /* the flower: out of the bouquet, into his hair */
       const FH = toZ([HX + 40, 304 + (t >= c.flower ? 5 * Math.exp(-(t - c.flower) * 8) : 0)], HZl, DZ), F0 = [by[0] - 50, by[1] - 92], rest = [DX - 104, 590 + (g.y || 0)];
       const p1 = E(c.lean - 0.42, c.lean - 0.12, t), p2 = E(c.lean + 0.05, c.flower, t), p3 = E(c.flower + 0.14, c.flower + 0.5, t);
-      const g1 = E(c.toBarber + 0.25, c.toBarber + 0.5, t) * (1 - E(wT("g3", "nek") + 0.5, wT("g3", "nek") + 0.75, t)), g2 = E(wT("g3", "nek") + 0.5, wT("g3", "nek") + 0.75, t) * (1 - p1);
-      const base = L2(L2(rest, [DX - 150, 474 + 8 * Math.sin(t * 13)], g1), [DX - 12, 478 + 5 * Math.sin(t * 12)], g2);
+      const bt = E(c.stand + 0.2, c.stand + 0.42, t) * (1 - E(c.toBarber + 0.42, c.toBarber + 0.6, t)), g1 = E(c.toBarber + 0.42, c.toBarber + 0.64, t) * (1 - E(c.nek + 0.5, c.nek + 0.75, t)), g2 = E(c.nek + 0.5, c.nek + 0.75, t) * (1 - p1);
+      const base0 = L2(L2(rest, [DX - 150, 474 + 8 * Math.sin(t * 13)], g1), [DX - 12, 478 + 5 * Math.sin(t * 12)], g2);
+      const base = L2(base0, [DX - 36 + 5 * Math.sin(t * 22), 372 + (g.y || 0)], bt);   /* v7: he straightens his bow tie */
       let H = L2(base, F0, p1); if (p2 > 0) { const Kc = [DX - 130, 330]; H = L2(L2(F0, Kc, p2), L2(Kc, FH, p2), p2); }
       const Fl = t < c.flower ? H : FH; if (p3 > 0) H = L2(FH, [DX - 120, 560], p3);
       setA("flS", "opacity", t >= c.lean - 0.12 ? 1 : 0); setA("flS", "transform", `translate(${f1(Fl[0] - (t < c.flower ? 10 : 0))} ${f1(Fl[1] - (t < c.flower ? 20 : 0))}) scale(${t >= c.flower ? (1 + 0.5 * Math.exp(-(t - c.flower) * 9)).toFixed(3) : 1})`);
-      drawArm("dL", A, t < c.flower ? H : [H[0] + 12 * (1 - p3), H[1] + 22 * (1 - p3)], 0, { need: 200, point: g1 > 0.6 && p1 < 0.1 && g2 < 0.4 ? 1 : 0, elbow: g1 > 0.6 && p1 < 0.1 && g2 < 0.4 ? [A[0] - 22, 512] : null, palm: g2 > 0.6 && p1 < 0.1 ? 1 : 0, rot: g2 > 0.6 ? -40 : 0 });
+      drawArm("dL", A, t < c.flower ? H : [H[0] + 12 * (1 - p3), H[1] + 22 * (1 - p3)], 0, { need: 200, point: g1 > 0.6 && p1 < 0.1 && g2 < 0.4 ? 1 : 0, elbow: bt > 0.02 && g1 < 0.5 ? [A[0] - 34 * bt, lerp(490, 506, bt)] : g1 > 0.5 && p1 < 0.1 && g2 < 0.4 ? [A[0] - 22, 512] : null, palm: g2 > 0.6 && p1 < 0.1 ? 1 : 0, rot: g2 > 0.6 ? -40 : 0 });
     }
     /* ---- Adnan in the barber chair ---- */
     if (ch) {
@@ -317,35 +396,21 @@
       setA("flC", "opacity", rs ? 0 : 1); setA("flC", "transform", `translate(${f1(fx * Math.cos(an) - fy * Math.sin(an))} ${f1(378 + fx * Math.sin(an) + fy * Math.cos(an) - a.bob)})`);
     }
 
-    /* ---- Kenan's hands ---- */
-    const sn = Math.sin(t * 16); let face = 0, CL = [-112 + 5 * Math.sin(t * 2.2), 318 + 8 * Math.sin(t * 2.9)], CB = [116, 300 + 8 * Math.sin(t * 2.6)], work = 1, pL = 0, pR = 0, nL = 240, nR = 240, clipOn = 0, cr = 20, ptL = 0, ptR = 0, rotL = 0, rotR = 0;
-    if (t >= c.two && t < c.dig) CL = [-120, 300 + 3 * sn * (t < c.two + 0.3 ? 1 : 0)];
-    if (t >= c.dig) work = 0;
-    if (inW(t, c.dig, c.no)) { CL = L2([-120, 300], [-70, 190], E(c.dig, c.no, t)); CB = L2([116, 300], [170, 190], E(c.dig, c.no, t)); }
-    if (noW) { const s = Math.sin((t - c.no) * 17); CL = [ZX - 158 + 16 * s, -34]; CB = [30, 182 + 14 * Math.abs(s)]; ptL = ptR = 1; rotL = 26 * s; rotR = -90; nL = 210; nR = 250; }
-    else if (inW(t, c.gFace, c.palm - 0.12)) { CL = [-30, 250]; CB = [146, 250]; nL = nR = 230; }
-    if (palm) { const k = E(c.palm - 0.12, c.palm + 0.06, t, ei); CL = L2([-30, 250], [hc[0] - 58, hc[1] + 30], k); CB = [146, 262]; nL = nR = 240; face = k; }
-    if (shelf) { const q = t < c.push + 0.08 ? t : c.push + 0.08; CL = [-96, 300]; CB = [36 + 34 * Math.sin(q * 9), ZY + 60 - 388 * ZS + 24 + 8 * Math.cos(q * 9)]; nR = 330; }
-    if (grip) { const k = E(c.off - 0.14, c.off, t); CL = [-104, lerp(474, 456, k)]; CB = [112, lerp(474, 456, k)]; nL = nR = 300; }
-    if (flung) { const k = E(c.off, c.off + 0.2, t, eo), b = E(c.off + 0.6, c.off + 0.95, t); CL = L2(L2([-104, 456], [-60, 190], k), [-70, 340], b); CB = L2(L2([112, 456], [250, 10], k), [190, 330], b); nL = nR = 230; }
-    if (up) { const n = t > c.toBarber + 0.4 && t < c.lean; const kx = st.x - 104; CL = [ZX + 40 + kx, 330]; CB = n ? [ZX + 200 + kx, 180 + 4 * Math.sin(t * 8)] : [ZX + 180 + kx, 330]; pR = n ? 1 : 0; nL = nR = 220; }
-    if (ch && t >= c.res) { const k = E(c.res, c.res + 0.2, t, eo); clipOn = 0; CL = [-108, lerp(330, 384, k)]; CB = [116, lerp(352, 384, k)]; nL = nR = 290; }
-    else if (ch) { const k = E(c.buzz - 0.16, c.buzz + 0.06, t); clipOn = 1; CL = L2([-160, 236 + 5 * Math.sin(t * 2.6)], [-168, 330], k); cr = lerp(18, 74, k); CB = [120, 352]; }
-    const j = ch ? 1.4 * Math.sin(t * 190) * (t >= c.buzz ? 1 : 0.4) : 0;
-    ["comb", "combH"].forEach((q) => setA(q, "opacity", work ? 1 : 0)); setA("sciss", "opacity", work ? 1 : 0); setA("clip", "opacity", clipOn); setA("clipH", "opacity", clipOn || work ? 1 : 0);
-    setA("comb", "transform", `translate(${f1(CB[0])} ${f1(CB[1])}) rotate(${f1(-24 + 4 * Math.sin(t * 3))}) translate(0 -34)`); setA("combH", "transform", `translate(${f1(CB[0])} ${f1(CB[1])}) rotate(-24)`);
-    setA("sciss", "transform", `translate(${f1(CL[0])} ${f1(CL[1])}) rotate(38) translate(0 -20)`);
-    { const s = byId("sciss"), a = t < c.two + 0.3 ? 9 + 9 * sn : 10; s.querySelector(".b1").setAttribute("transform", `rotate(${f1(-a)})`); s.querySelector(".b2").setAttribute("transform", `rotate(${f1(a)})`); }
-    setA("clip", "transform", `translate(${f1(CL[0] + j)} ${f1(CL[1])}) rotate(${f1(cr)}) scale(1.08) translate(0 -26)`); setA("clipH", "transform", `translate(${f1(CL[0] + j)} ${f1(CL[1])}) rotate(${f1(clipOn ? cr : 38)})`);
-    setA("buzL", "opacity", ch && t >= c.buzz && t < c.res && Math.floor(t / 0.06) % 2 === 0 ? 1 : 0); setA("buzL", "transform", `translate(${f1(CL[0])} ${f1(CL[1])}) rotate(${f1(cr)}) translate(0 -16)`);
-    setA("towel", "opacity", shelf ? 1 : 0); setA("towel", "transform", `translate(${f1(CB[0])} ${f1(CB[1] + 4)}) rotate(${f1(8 * Math.sin(t * 9))})`);
-    drawArm("kL", SL, [CL[0], CL[1] + 6], 0, { need: nL, sleeve: -0.62, palm: pL, point: ptL, rot: rotL, elbow: face > 0.5 ? [SL[0] - 70, SL[1] + 96] : noW ? [SL[0] - 96, SL[1] - 34] : null }); setA("fpalm", "opacity", face > 0.5 ? 1 : 0); setA("fpalm", "transform", `translate(${f1(CL[0])} ${f1(CL[1] + 4)}) rotate(-12)`);
-    drawArm("kR", SR, CB, 1, { elbow: noW ? [SR[0] + 34, CB[1] + 2] : null, need: nR, sleeve: -0.62, palm: pR, point: ptR, rot: rotR });
+    /* ---- Kenan's hands (v5: the gesture track in 2a-hands.js) ---- */
+    const off = [st.x || 0, st.y || 0], work = t < c.dig - 0.02, clipOn = ch && t < c.res, buzz = ch && t >= c.buzz && t < c.res;
+    const RR = drawKenArm("kR", "hR", SR, 1, t, off), RL = drawKenArm("kL", "hL", SL, 0, t, off), T = (R, ex = "") => `translate(${f1(R.W[0])} ${f1(R.W[1])}) rotate(${f1(R.a)}) ${ex}`;
+    setA("comb", "opacity", work ? 1 : 0); setA("comb", "transform", T(RR, "scale(.84) translate(3 -78)"));
+    setA("sciss", "opacity", work ? 1 : 0); setA("sciss", "transform", T(RL, "scale(.92) translate(0 -50)"));
+    { const s = byId("sciss"), a = t < c.two ? 9 + 9 * Math.sin(t * 16) : 7; s.querySelector(".b1").setAttribute("transform", `rotate(${f1(-a)})`); s.querySelector(".b2").setAttribute("transform", `rotate(${f1(a)})`); }
+    setA("clip", "opacity", clipOn ? 1 : 0); setA("clip", "transform", T(RL, `translate(${f1(buzz ? 1.4 * Math.sin(t * 190) : 0)} -42) scale(1.1)`));
+    setA("buzL", "opacity", buzz && Math.floor(t / 0.06) % 2 === 0 ? 1 : 0); setA("buzL", "transform", T(RL, "translate(0 -40)"));
+    setA("towel", "opacity", shelf ? 1 : 0); setA("towel", "transform", T(RR, `translate(0 -34) rotate(${t < c.push + 0.2 ? 62 : 80})`));
     for (let i = 0; i < 12; i++) { const u = t - c.buzz - i * 0.03, on = ch && u >= 0 && u < 0.5 && t < c.res; setA(`fh${i}`, "opacity", on ? 1 : 0); if (on) { const a = -2.6 + i * 0.2, v = 260 + (i * 67) % 160; setA(`fh${i}`, "transform", `translate(${f1(-80 + Math.cos(a) * v * u)} ${f1(320 + Math.sin(a) * v * u + 900 * u * u)}) rotate(${f1(i * 50 + 400 * u)})`); } }
 
     /* ---- the wall ---- */
-    poseClock("sc", CLK.x, CLK.y, shelf ? 553 : 830 + t / 20); { const q = t >= c.clock && t < c.bed ? 1 + 0.22 * Math.exp(-(t - c.clock) * 4) * Math.abs(Math.cos((t - c.clock) * 14)) : 1; setA("scAll", "transform", `translate(${CLK.x} ${CLK.y}) scale(${q.toFixed(3)}) translate(${-CLK.x} ${-CLK.y})`); }
+    poseClock("sc", CLK.x, CLK.y, shelf ? 1253 : ch ? 420 : 410 + t / 20); { const q = t >= c.clock && t < c.bed ? 1 + 0.22 * Math.exp(-(t - c.clock) * 4) * Math.abs(Math.cos((t - c.clock) * 14)) : 1; setA("scAll", "transform", `translate(${CLK.x} ${CLK.y}) scale(${q.toFixed(3)}) translate(${-CLK.x} ${-CLK.y})`); }
     const sw = spring(t, c.suit + 0.2, 9, 1.6); setA("tag", "transform", `rotate(${f1(-4 + 12 * sw)})`);
+    { const u = t - c.bow, k = u > 0 && u < 0.9 ? 1 + 0.55 * Math.exp(-u * 4) * Math.abs(Math.cos(u * 11)) : 1, bx = SU.x, by = SU.y - 163; setA("sbow", "transform", `translate(${bx} ${by}) scale(${k.toFixed(3)}) translate(${-bx} ${-by})`); }
     ["suitW", "tag", "bqW"].forEach((q) => setA(q, "opacity", t >= c.bed ? 0 : 1));
   }
   function poseAdnan(t) {
@@ -354,7 +419,7 @@
     let RH = [HX + 62, 586], pal = 0, pt = 0;
     if (t < c.lower) { const e0 = t < LS("h1") + 0.55; a.look = e0 ? 6 : 0; a.lookY = e0 ? -3 : 1; a.head = -3 + 4 * Math.sin(t * 3); a.mood = "sad"; a.blink = inW(t, 0.72, 0.8) ? 1 : 0; }
     else if (t < c.shrug) { a.mood = "bored"; a.look = 6; a.lookY = -4; a.head = 4; }
-    else if (t < c.dig) { const k = E(c.shrug, c.shrug + 0.16, t, (x) => backO(x, 1.6)) * (1 - E(c.eye + 0.3, c.eye + 0.5, t)); a.mood = "innocent"; a.look = 3 * Math.sin(t * 6); a.head = 6 * k; a.headY = 6 * k; a.bob += 5 * k; RH = L2(RH, [HX + 132, 492], k); pal = k > 0.4 ? 1 : 0; a.blink = 0; }
+    else if (t < c.dig) { const k = E(c.shrug, c.shrug + 0.16, t, (x) => backO(x, 1.6)) * (1 - E(c.eye + 0.3, c.eye + 0.5, t)); a.mood = t > c.goofy ? "smirk" : "innocent"; a.look = 3 * Math.sin(t * 6); a.head = 6 * k; a.headY = 6 * k; a.bob += 5 * k; RH = L2(RH, [HX + 132, 492], k); pal = k > 0.4 ? 1 : 0; a.blink = 0; }
     else if (t < c.late) { const k = E(c.dig, c.dig + 0.22, t), u = E(c.gFace + 0.2, c.gFace + 0.42, t); a.mood = t < c.gFace + 0.25 ? "cheer" : "smile"; a.head = 5 * Math.sin((t - c.dig) * 5.4) * (1 - u); RH = L2(L2(RH, [HX + 108 + 4 * Math.sin(t * 12), 356 + 5 * Math.sin(t * 14)], k), [HX + 62, 586], u); pt = k > 0.5 && u < 0.5 ? 1 : 0; a.look = 7 * u; a.faceX = 6 * u; }
     else if (t < c.shelfOut) { const k = E(c.late, c.late + 0.2, t, (x) => backO(x, 1.4)) * (1 - E(LE("h4"), LE("h4") + 0.2, t)); a.mood = t < LE("h4") ? "innocent" : "smile"; a.look = 6; a.faceX = 5; a.head = 6 * k; a.headY = 5 * k; RH = L2(RH, [HX + 130, 486], k); pal = k > 0.4 ? 1 : 0; }
     else if (t < c.off) { a.mood = "smile"; a.look = 6; a.lookY = -1; a.faceX = 5; }
@@ -373,16 +438,16 @@
     const at = (x, y) => { const q = r * Math.PI / 180; return [I[0] + sc * (x * Math.cos(q) - y * Math.sin(q)), I[1] + sc * (x * Math.sin(q) + y * Math.cos(q))]; };
     const LH = at(-100, 2), R0 = at(100, 2), Rr = L2(R0, RH, E(c.lower - 0.02, c.lower + 0.2, t));
     drawArm("aL", A, LH, 0, { need: 130 }); setA("invH", "transform", `translate(${f1(LH[0])} ${f1(LH[1])}) rotate(${f1(r)})`);
-    drawArm("aR", B, Rr, 1, { need: 130, palm: pal, point: pt, rot: pal ? -30 : 0, down: pal }); drawArm("aRb", B, Rr, 1, { need: 130 }); { const fr = t >= c.lower + 0.02; setA("aRfr", "opacity", fr ? 1 : 0); setA("aRbk", "opacity", fr ? 0 : 1); } setA("invH2", "transform", `translate(${f1(R0[0])} ${f1(R0[1])}) rotate(${f1(r)})`); setA("invH2", "opacity", t < c.lower ? 1 : 0);
+    drawArm("aR", B, Rr, 1, { need: 130, palm: pal, point: pt, rot: pal ? -30 : 0, down: pal }); drawArm("aRb", B, Rr, 1, { need: 130 }); { const fr = t >= c.lower + 0.15; setA("aRfr", "opacity", fr ? 1 : 0); setA("aRbk", "opacity", fr ? 0 : 1); } setA("invH2", "transform", `translate(${f1(R0[0])} ${f1(R0[1])}) rotate(${f1(r)})`); setA("invH2", "opacity", t < c.lower ? 1 : 0);
   }
 
-  /* ================= THIS MORNING, in bed: he books ================= */
+  /* ================= LAST NIGHT, in bed: he books ================= */
   function poseBed(t) {
     const a = { sit: 0, noL: 1, noR: 1, mood: t < c.tapZ ? "innocent" : "cheer", look: 0, lookY: 6, faceY: 4, wide: 1.08, bob: 1.2 * Math.sin(t * 2), head: 3 * Math.sin(t * 1.6) };
     P2.pose(byId("adnB"), a); const A = shoulder(0, 700, 1, a, 0), B = shoulder(0, 700, 1, a, 1), P = [0, 574 + 2 * Math.sin(t * 3)];
     setA("bPh", "transform", `translate(${P[0]} ${f1(P[1])})`); setA("bF", "transform", `translate(${P[0]} ${f1(P[1] + 18)})`);
     drawArm("bL", A, [P[0] - 40, P[1] + 22], 0, { need: 140 }); drawArm("bR", B, [P[0] + 40, P[1] + 22], 1, { need: 140 });
-    poseClock("bc", 330, -230, 552); ["bPh", "bF"].forEach((q) => setA(q, "opacity", t < c.phIn + 0.3 ? 1 : 0));
+    poseClock("bc", 330, -230, 1252); ["bPh", "bF"].forEach((q) => setA(q, "opacity", t < c.phIn + 0.3 ? 1 : 0));
   }
 
   /* ================= THE HALL: one frame ================= */
@@ -404,8 +469,9 @@
     if (!ln) { const s = t > c.toss + 0.42; Object.assign(a, s ? { mood: "surprised", lookY: -6, look: -2, wide: 1.2, blink: 0, head: -5 } : { mood: "smile", look: -6, head: -3 }); }
     else if (t < c.girl) Object.assign(a, { mood: "surprised", wide: 1.18, look: 0, lookY: 6, faceY: 4, blink: inW(t, c.land + 0.26, c.land + 0.33) ? 1 : 0 });
     else if (!h8) Object.assign(a, { mood: t > LS("c1") + 0.5 ? "innocent" : "surprised", wide: 1.08, look: 7 * gl, faceX: 7 * gl, head: 4 * gl, lookY: 0 });
-    else if (!wk) Object.assign(a, { mood: t > c.four - 0.06 ? "cheer" : "smile", look: 7, faceX: 7, head: 4 - 8 * E(c.four - 0.1, c.four + 0.1, t) });
-    else Object.assign(a, { mood: "smirk", look: 0, faceX: 0, head: -5, blink: inW(t, c.wink + 0.3, c.wink + 0.4) ? 1 : 0 });
+    else if (!wk) Object.assign(a, { mood: inW(t, c.four - 0.06, c.four + 0.32) ? "cheer" : "smile", look: 7, faceX: 7, head: 4 - 8 * E(c.four - 0.1, c.four + 0.1, t) });
+    else { const w = inW(t, c.wink + 0.12, c.wink + 0.74), k = E(c.wink, c.wink + 0.16, t, (x) => backO(x, 1.6)); Object.assign(a, { mood: w ? "wink" : "smile", look: 7, faceX: 8, head: -4 + 13 * k, headX: 5 * k, blink: 0 }); }   // v5: he winks at HER, one eye
+    { const u = clamp((t - c.wink - 0.14) / 0.5), on = t >= c.wink + 0.14 && u < 1; setA("spark", "opacity", on ? 1 : 0); if (on) setA("spark", "transform", `translate(${AX + 88 + 12 * u} ${f1(HY - 388 - 26 * u)}) rotate(${f1(30 * u)}) scale(${(Math.sin(Math.PI * Math.min(1, u * 1.1 + 0.12)) * 0.8 + 0.01).toFixed(3)})`); }
     P2.pose(byId("adnH"), a);
     const HA = shoulder(AX, HY, 1, a, 0), HB = shoulder(AX, HY, 1, a, 1);
     const u = clamp((t - c.toss) / (c.land - c.toss)); let Q = [CATCH[0], CATCH[1] - a.bob + 10 * hit], rot = 4 + 3 * Math.sin(t * 2.3);
@@ -419,6 +485,8 @@
     if (!ln) Object.assign(m, { mood: "cheer", look: -6, lookY: -4, bob: 6 * Math.abs(Math.sin(t * 8)) });
     else if (t < c.girl) Object.assign(m, { mood: "surprised", wide: 1.16, blink: 0 });
     else if (t < LE("c1")) Object.assign(m, { mood: t > LS("c1") + 0.5 ? "smirk" : "smile", head: -5 });
+    else if (t > c.wink + 0.3) { const u = t - c.wink - 0.3; Object.assign(m, { mood: "cheer", look: -6, head: 7 * E(0, 0.2, u) + 2 * Math.sin(u * 14), headY: 3, bob: 4 * Math.abs(Math.sin(u * 11)) }); }
+    else if (t > c.wink - 0.06) Object.assign(m, { mood: "smile", wide: 1.08, look: -7, blink: 0, head: 1 });
     else if (t > c.four + 0.1) Object.assign(m, { mood: "cheer", head: 5 * Math.sin((t - c.four) * 9) * Math.exp(-(t - c.four) * 1.2), bob: 5 * Math.abs(Math.sin((t - c.four) * 9)) });
     P2.pose(byId("mia"), m); const MA = shoulder(MX, HY, 1, m, 0), MB = shoulder(MX, HY, 1, m, 1), gg = E(c.four + 0.1, c.four + 0.3, t);
     drawArm("miL", MA, L2([MX - 30, 478], [MX - 26, 462], gg), 0, { need: 124 }); drawArm("miR", MB, [MX + 30, 480], 1, { need: 124 });
@@ -430,12 +498,12 @@
   const jolt = (C0, t, t0, a = 1, d = 0.3) => { if (t < t0 || t > t0 + d) return C0; const j = 1 - (t - t0) / d; return Object.assign({}, C0, { y: C0.y + 7 * a * j * Math.sin((t - t0) * 60), r: C0.r + 0.4 * a * j * Math.sin((t - t0) * 50) }); };
   const SH = {
     hook: cam(HX, 432, 2.34, 0, HZl), hook2: cam(HX + 4, 424, 2.5, 0, HZl),
-    three: cam(-146, 290, 1.7), three2: cam(-140, 284, 1.78), suit: cam(SU.x + 101, SU.y + 34, 1.5, 0, 1500), suit2: cam(SU.x + 101, SU.y + 30, 1.6, 0, 1500),
-    eye: cam(0, 372, 3.5), eye2: cam(-4, 370, 3.8), dig: cam(-152, 280, 1.72), dig2: cam(-150, 258, 1.76), gf: cam(-56, 236, 2.16), gf2: cam(-50, 240, 2.28), late: cam(-168, 270, 1.8), late2: cam(-168, 258, 1.86),
-    clk: cam(-152, 190, 1.74), clk2: cam(-150, 196, 1.8), bed: cam(0, 330, 2.0), bed2: cam(0, 320, 1.6), shelf: cam(0, 250, 1.95), shelf2: cam(0, 240, 2.05),
+    three: cam(-130, 290, 1.68), three2: cam(-124, 284, 1.74), suit: cam(SU.x + 101, SU.y + 34, 1.5, 0, 1500), suit2: cam(SU.x + 101, SU.y + 30, 1.6, 0, 1500),
+    eye: cam(0, 372, 3.5), eye2: cam(-4, 370, 3.8), dig: cam(-130, 262, 1.72), dig2: cam(-126, 236, 1.78), gf: cam(-56, 236, 2.16), gf2: cam(-50, 240, 2.28), late: cam(-116, 248, 1.68), late2: cam(-112, 236, 1.74),
+    clk: cam(-114, 230, 1.7), clk2: cam(-118, 214, 1.78), bed: cam(0, 330, 2.0), bed2: cam(0, 320, 1.6), shelf: cam(0, 250, 1.95), shelf2: cam(0, 240, 2.05),
     cape: cam(6, 184, 1.88), cape2: cam(10, 188, 1.96), off: cam(-66, 222, 1.74), off2: cam(-80, 290, 1.86), look: cam(HX + 4, 376, 4.1, 0, HZl), look2: cam(HX + 2, 380, 4.4, 0, HZl), tiny: cam(HX + 10, 396, 3.0, 0, HZl),
     up: cam(-134, 326, 1.6), up2: cam(-136, 316, 1.66), fl: cam(-196, 300, 1.98), fl2: cam(-200, 302, 2.08), ch: cam(20, 176, 1.94), ch2: cam(14, 206, 2.1), ch3: cam(-20, 280, 2.6), res: cam(4, 210, 2.2), res2: cam(2, 260, 2.5),
-    hB: cam(-400, 262, 1.8, 0, 1150), hB2: cam(-392, 250, 1.92, 0, 1150), air: cam(-130, 60, 1.35), land: cam(190, 400, 1.86), two: cam(226, 350, 2.34), two2: cam(226, 346, 2.46), end: cam(200, 366, 2.8),
+    hB: cam(-400, 262, 1.8, 0, 1150), hB2: cam(-392, 250, 1.92, 0, 1150), air: cam(-130, 60, 1.35), land: cam(190, 400, 1.86), two: cam(226, 350, 2.34), two2: cam(226, 346, 2.46), end: cam(224, 356, 2.78),
   };
   let camNow = cam(0, 300, 2);
   const WH = 0.16;
@@ -456,7 +524,7 @@
       else if (t < c.off) C0 = W(Object.assign({}, SH.cape, { x: SH.cape.x - 120 }), mixC(SH.cape, SH.cape2, sm(c.shelfOut, c.off, t)), c.shelfOut, 0.18, eo);
       else if (t < c.look) C0 = W(SH.cape2, mixC(SH.off, SH.off2, sm(c.off, c.look, t)), c.off, 0.2, eo);
       else if (t < c.stand) C0 = mixC(W(SH.off2, mixC(SH.look, SH.look2, sm(c.look, LS("h6"), t)), c.look, 0.16), SH.tiny, E(LS("h6") - 0.26, LS("h6") + 0.02, t));
-      else if (t < c.chair) C0 = mixC(W(SH.tiny, mixC(SH.up, SH.up2, sm(c.stand, c.lean, t)), c.stand, 0.46), mixC(SH.fl, SH.fl2, sm(c.lean, c.chair, t)), E(c.lean, c.lean + 0.6, t));
+      else if (t < c.chair) C0 = mixC(W(SH.tiny, mixC(SH.up, SH.up2, sm(c.stand, c.hall, t)), c.stand, 0.46), mixC(SH.fl, SH.fl2, sm(c.lean, c.chair, t)), E(c.lean, c.lean + 0.6, t));
       else if (t >= c.res) C0 = mixC(SH.res, SH.res2, E(c.res, c.hall, t, eo));
       else C0 = mixC(W(Object.assign({}, SH.ch, { x: SH.ch.x - 420 }), mixC(SH.ch, SH.ch2, sm(c.chair, c.buzz, t)), c.chair, 0.2, eo), SH.ch3, E(c.buzz - 0.1, c.hall, t));
       C0 = jolt(C0, t, c.palm + 0.04, 0.5); C0 = jolt(C0, t, c.off, 1.2); C0 = jolt(C0, t, c.stand + 0.2, 0.8); C0 = jolt(C0, t, c.flower, 0.8);
@@ -514,8 +582,8 @@
   const BUBS = [
     { who: "adn", a: LS("h1") - 0.12, b: c.two + 0.02, lines: ["Majstore, danas mi", "se udaje bivša."], at: 0.9 },
     { who: "ken", a: LS("b1") - 0.03, b: LS("h2") - g, lines: ["A za koga?"], at: LE("b1") },
-    { who: "adn", a: LS("h2") - 0.05, b: c.suit + 0.05, lines: ["Za nekog Damira", "iz Beča."], at: LS("h2") + 0.3 },
-    { who: "offL", a: c.suit + 0.05, b: LE("h2") + 0.28, lines: ["Nikad ga", "nisam vidio."], bot: 1580 },
+    { who: "adn", a: LS("h2") - 0.05, b: c.suit + 0.05, lines: ["Za nekog smotanog", "Damira iz Beča."], at: LS("h2") + 0.3 },
+    { who: "offL", a: c.suit + 0.05, b: LE("h2") + 0.28, lines: ["Sigurno nosi", "leptir-mašnu."], bot: 1580 },
     { who: "adn", a: LS("h3") - 0.05, b: wT("h3", "da") - 0.03, lines: ["Samo me sredi,"], at: LS("h3") + 0.3 },
     { who: "adn", a: wT("h3", "da") - 0.03, b: LE("h3") + 0.34, lines: ["da budem ljepši", "od njega."], at: LE("h3") },
     { who: "dam", a: LS("g1") - 0.05, b: c.late, lines: ["A što te", "ostavila?"], at: LS("g1") + 0.4 },
@@ -524,12 +592,8 @@
     { who: "adn", a: LS("h5") - 0.05, b: c.bed + 0.02, lines: ["Morao sam."], at: LS("h5") + 0.2 },
     { who: "ken", a: LS("b2") - 0.05, b: c.off + 0.1, lines: ["Gotovo, mladoženja."], at: LS("b2") + 0.4 },
     { who: "adn", a: LS("h6") - 0.03, b: c.stand + 0.02, lines: ["Čestitam."], at: LS("h6") + 0.3 },
-    { who: "damS", a: LS("g3") - 0.05, b: wT("g3", "nek") - 0.04, lines: ["Majstore,", "sredi ga."], at: LS("g3") + 0.5 },
-    { who: "damS", a: wT("g3", "nek") - 0.04, b: LE("g3") + 0.14, lines: ["Nek bude ljepši", "od mene."], at: LE("g3") - 0.5 },
-    { who: "damS", a: LS("g4") - 0.05, b: c.chair + 0.02, lines: ["Ja sam došao", "na vrijeme."], at: LE("g4") },
-    { who: "ken", a: LS("b3") - 0.05, b: wT("b3", "kako") - 0.03, lines: ["Svadba je u šest."], at: LS("b3") + 0.4 },
-    { who: "ken", a: wT("b3", "kako") - 0.03, b: LS("h7") - g, lines: ["Kako ćemo?"], at: LE("b3") },
-    { who: "adnC", a: LS("h7") - 0.05, b: c.buzz + 0.12, lines: ["Isto kao njega."], at: LS("h7") + 0.4 },
+    { who: "damS", a: LS("g3") - 0.05, b: c.nek - 0.04, lines: ["Majstore,", "sredi ga."], at: LS("g3") + 0.5 },
+    { who: "damS", a: c.nek - 0.04, b: c.hall, lines: ["Nek bude ljepši", "od mene."], at: LE("g3") - 0.5 },
     { who: "mia", a: LS("c1") - 0.05, b: LS("h8") - g, lines: ["Kafa, sutra u pet?"], at: LS("c1") + 0.5 },
     { who: "adnH", a: LS("h8") - 0.05, b: c.logoUp - 0.1, lines: ["Dolazim u četiri."], at: LS("h8") + 0.5 },
   ];

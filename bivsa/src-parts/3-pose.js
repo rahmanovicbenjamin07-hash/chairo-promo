@@ -9,12 +9,12 @@
     else if (t < c.shrug + 0.1) Object.assign(st, { mood: "innocent", look: -6, lookY: 3, faceX: -6, head: -4, blink: 0 });
     else if (t < c.dig) { const k = E(c.shrug + 0.2, c.shrug + 0.36, t); Object.assign(st, { mood: "innocent", look: lerp(-6, 7, k), lookY: lerp(3, -1, k), faceX: lerp(-6, 8, k), head: lerp(-4, 5, k), wide: 1 + 0.12 * k, blink: 0 }); }
     else if (t < c.no) Object.assign(st, { mood: "fear", wide: 1.16, look: t < c.dig + 0.5 ? 0 : -6, lookY: 6, faceY: 6, head: 2 * Math.sin(t * 9), blink: 0 });
-    else if (noW) { const s = Math.sin((t - c.no) * 17); Object.assign(st, { mood: "fearD", wide: 1.2, look: -6, lookY: 2, faceX: 9 * s, head: 5 * s, blink: 0, sweat: clamp((t - c.no) / 1.2) }); }
+    else if (noW) { const s = Math.sin((t - c.no) * 15) * (t < c.him ? 1 : 0.15), hm = E(c.him, c.him + 0.15, t); Object.assign(st, { mood: "fearD", wide: 1.2, look: -6, lookY: lerp(2, 4, hm), faceX: 9 * s - 4 * hm, head: 5 * s - 5 * hm, blink: 0, sweat: clamp((t - c.no) / 1.2) }); }
     else if (t < c.palm - 0.12) Object.assign(st, { mood: "fear", wide: 1.14, look: t > c.late ? -6 : 0, lookY: t > c.late ? 2 : 6, faceY: 5, head: 0.5 * Math.sin(t * 22), blink: 0, sweat: clamp((t - c.gFace - 0.2) / 1.1) });
-    else if (palm) Object.assign(st, { mood: "dead", head: -5 * E(c.palm - 0.1, c.palm + 0.1, t) + 3 * Math.sin(t * 8), headY: 6 * E(c.palm - 0.1, c.palm + 0.06, t), blink: 1 });
+    else if (palm) { const pk = t > c.clock - 0.02; Object.assign(st, pk ? { mood: "fear", wide: 1.16, look: -5, lookY: 5, head: 3, headY: 3, blink: 0 } : { mood: "dead", head: 2.5 * Math.sin(t * 9), headY: 5 * E(c.palm - 0.1, c.palm + 0.06, t), blink: 1 }); }
     else if (grip) Object.assign(st, { mood: "cheer", head: 2, look: 0, lookY: 6, y: 64 });
     else if (flung) Object.assign(st, { y: 64 * (1 - E(c.off, c.off + 0.2, t)), mood: t < c.look ? "cheer" : "innocent", head: 5 * E(c.off, c.off + 0.2, t), look: -6, lookY: 3, bob: 8 * Math.sin(Math.PI * clamp((t - c.off) / 0.4)) });
-    else if (up) Object.assign(st, { y: 156, x: 78 + 330 * E(c.lean - 0.3, c.lean + 0.5, t), mood: t < c.toBarber ? "innocent" : t < c.flower ? "smile" : "cheer", look: -6, lookY: -1, faceX: -5, head: t > c.toBarber + 0.5 && t < c.lean ? 4 * Math.sin((t - c.toBarber) * 8) : -2, blink: blink(t, 1.1) });
+    else if (up) Object.assign(st, { y: 156 * E(c.stand, c.stand + 0.34, t), x: 78 * E(c.stand, c.stand + 0.34, t) + 330 * E(c.lean - 0.3, c.lean + 0.5, t), mood: t < c.toBarber ? "innocent" : t < c.flower ? "smile" : "cheer", look: -6, lookY: -1, faceX: -5, head: t > c.toBarber + 0.5 && t < c.lean ? 4 * Math.sin((t - c.toBarber) * 8) : -2, blink: blink(t, 1.1) });
     else if (ch) { const k = E(c.buzz - 0.1, c.hall, t); Object.assign(st, { mood: t < LS("h7") + 0.3 ? "smile" : "cheer", look: -2, lookY: 6, faceY: 6, head: -2 - 3 * k, y: 12 * k }); }
     P2.pose(byId("kenan"), st);
     const SL = shoulder(ZX, ZY, ZS, st, 0), SR = shoulder(ZX, ZY, ZS, st, 1), hc = [ZX + (st.x || 0), ZY + (st.y || 0) - 326 * ZS];
@@ -45,12 +45,13 @@
       /* the flower: out of the bouquet, into his hair */
       const FH = toZ([HX + 40, 304 + (t >= c.flower ? 5 * Math.exp(-(t - c.flower) * 8) : 0)], HZl, DZ), F0 = [by[0] - 50, by[1] - 92], rest = [DX - 104, 590 + (g.y || 0)];
       const p1 = E(c.lean - 0.42, c.lean - 0.12, t), p2 = E(c.lean + 0.05, c.flower, t), p3 = E(c.flower + 0.14, c.flower + 0.5, t);
-      const g1 = E(c.toBarber + 0.25, c.toBarber + 0.5, t) * (1 - E(wT("g3", "nek") + 0.5, wT("g3", "nek") + 0.75, t)), g2 = E(wT("g3", "nek") + 0.5, wT("g3", "nek") + 0.75, t) * (1 - p1);
-      const base = L2(L2(rest, [DX - 150, 474 + 8 * Math.sin(t * 13)], g1), [DX - 12, 478 + 5 * Math.sin(t * 12)], g2);
+      const bt = E(c.stand + 0.2, c.stand + 0.42, t) * (1 - E(c.toBarber + 0.42, c.toBarber + 0.6, t)), g1 = E(c.toBarber + 0.42, c.toBarber + 0.64, t) * (1 - E(c.nek + 0.5, c.nek + 0.75, t)), g2 = E(c.nek + 0.5, c.nek + 0.75, t) * (1 - p1);
+      const base0 = L2(L2(rest, [DX - 150, 474 + 8 * Math.sin(t * 13)], g1), [DX - 12, 478 + 5 * Math.sin(t * 12)], g2);
+      const base = L2(base0, [DX - 36 + 5 * Math.sin(t * 22), 372 + (g.y || 0)], bt);   /* v7: he straightens his bow tie */
       let H = L2(base, F0, p1); if (p2 > 0) { const Kc = [DX - 130, 330]; H = L2(L2(F0, Kc, p2), L2(Kc, FH, p2), p2); }
       const Fl = t < c.flower ? H : FH; if (p3 > 0) H = L2(FH, [DX - 120, 560], p3);
       setA("flS", "opacity", t >= c.lean - 0.12 ? 1 : 0); setA("flS", "transform", `translate(${f1(Fl[0] - (t < c.flower ? 10 : 0))} ${f1(Fl[1] - (t < c.flower ? 20 : 0))}) scale(${t >= c.flower ? (1 + 0.5 * Math.exp(-(t - c.flower) * 9)).toFixed(3) : 1})`);
-      drawArm("dL", A, t < c.flower ? H : [H[0] + 12 * (1 - p3), H[1] + 22 * (1 - p3)], 0, { need: 200, point: g1 > 0.6 && p1 < 0.1 && g2 < 0.4 ? 1 : 0, elbow: g1 > 0.6 && p1 < 0.1 && g2 < 0.4 ? [A[0] - 22, 512] : null, palm: g2 > 0.6 && p1 < 0.1 ? 1 : 0, rot: g2 > 0.6 ? -40 : 0 });
+      drawArm("dL", A, t < c.flower ? H : [H[0] + 12 * (1 - p3), H[1] + 22 * (1 - p3)], 0, { need: 200, point: g1 > 0.6 && p1 < 0.1 && g2 < 0.4 ? 1 : 0, elbow: bt > 0.02 && g1 < 0.5 ? [A[0] - 34 * bt, lerp(490, 506, bt)] : g1 > 0.5 && p1 < 0.1 && g2 < 0.4 ? [A[0] - 22, 512] : null, palm: g2 > 0.6 && p1 < 0.1 ? 1 : 0, rot: g2 > 0.6 ? -40 : 0 });
     }
     /* ---- Adnan in the barber chair ---- */
     if (ch) {
@@ -59,35 +60,21 @@
       setA("flC", "opacity", rs ? 0 : 1); setA("flC", "transform", `translate(${f1(fx * Math.cos(an) - fy * Math.sin(an))} ${f1(378 + fx * Math.sin(an) + fy * Math.cos(an) - a.bob)})`);
     }
 
-    /* ---- Kenan's hands ---- */
-    const sn = Math.sin(t * 16); let face = 0, CL = [-112 + 5 * Math.sin(t * 2.2), 318 + 8 * Math.sin(t * 2.9)], CB = [116, 300 + 8 * Math.sin(t * 2.6)], work = 1, pL = 0, pR = 0, nL = 240, nR = 240, clipOn = 0, cr = 20, ptL = 0, ptR = 0, rotL = 0, rotR = 0;
-    if (t >= c.two && t < c.dig) CL = [-120, 300 + 3 * sn * (t < c.two + 0.3 ? 1 : 0)];
-    if (t >= c.dig) work = 0;
-    if (inW(t, c.dig, c.no)) { CL = L2([-120, 300], [-70, 190], E(c.dig, c.no, t)); CB = L2([116, 300], [170, 190], E(c.dig, c.no, t)); }
-    if (noW) { const s = Math.sin((t - c.no) * 17); CL = [ZX - 158 + 16 * s, -34]; CB = [30, 182 + 14 * Math.abs(s)]; ptL = ptR = 1; rotL = 26 * s; rotR = -90; nL = 210; nR = 250; }
-    else if (inW(t, c.gFace, c.palm - 0.12)) { CL = [-30, 250]; CB = [146, 250]; nL = nR = 230; }
-    if (palm) { const k = E(c.palm - 0.12, c.palm + 0.06, t, ei); CL = L2([-30, 250], [hc[0] - 58, hc[1] + 30], k); CB = [146, 262]; nL = nR = 240; face = k; }
-    if (shelf) { const q = t < c.push + 0.08 ? t : c.push + 0.08; CL = [-96, 300]; CB = [36 + 34 * Math.sin(q * 9), ZY + 60 - 388 * ZS + 24 + 8 * Math.cos(q * 9)]; nR = 330; }
-    if (grip) { const k = E(c.off - 0.14, c.off, t); CL = [-104, lerp(474, 456, k)]; CB = [112, lerp(474, 456, k)]; nL = nR = 300; }
-    if (flung) { const k = E(c.off, c.off + 0.2, t, eo), b = E(c.off + 0.6, c.off + 0.95, t); CL = L2(L2([-104, 456], [-60, 190], k), [-70, 340], b); CB = L2(L2([112, 456], [250, 10], k), [190, 330], b); nL = nR = 230; }
-    if (up) { const n = t > c.toBarber + 0.4 && t < c.lean; const kx = st.x - 104; CL = [ZX + 40 + kx, 330]; CB = n ? [ZX + 200 + kx, 180 + 4 * Math.sin(t * 8)] : [ZX + 180 + kx, 330]; pR = n ? 1 : 0; nL = nR = 220; }
-    if (ch && t >= c.res) { const k = E(c.res, c.res + 0.2, t, eo); clipOn = 0; CL = [-108, lerp(330, 384, k)]; CB = [116, lerp(352, 384, k)]; nL = nR = 290; }
-    else if (ch) { const k = E(c.buzz - 0.16, c.buzz + 0.06, t); clipOn = 1; CL = L2([-160, 236 + 5 * Math.sin(t * 2.6)], [-168, 330], k); cr = lerp(18, 74, k); CB = [120, 352]; }
-    const j = ch ? 1.4 * Math.sin(t * 190) * (t >= c.buzz ? 1 : 0.4) : 0;
-    ["comb", "combH"].forEach((q) => setA(q, "opacity", work ? 1 : 0)); setA("sciss", "opacity", work ? 1 : 0); setA("clip", "opacity", clipOn); setA("clipH", "opacity", clipOn || work ? 1 : 0);
-    setA("comb", "transform", `translate(${f1(CB[0])} ${f1(CB[1])}) rotate(${f1(-24 + 4 * Math.sin(t * 3))}) translate(0 -34)`); setA("combH", "transform", `translate(${f1(CB[0])} ${f1(CB[1])}) rotate(-24)`);
-    setA("sciss", "transform", `translate(${f1(CL[0])} ${f1(CL[1])}) rotate(38) translate(0 -20)`);
-    { const s = byId("sciss"), a = t < c.two + 0.3 ? 9 + 9 * sn : 10; s.querySelector(".b1").setAttribute("transform", `rotate(${f1(-a)})`); s.querySelector(".b2").setAttribute("transform", `rotate(${f1(a)})`); }
-    setA("clip", "transform", `translate(${f1(CL[0] + j)} ${f1(CL[1])}) rotate(${f1(cr)}) scale(1.08) translate(0 -26)`); setA("clipH", "transform", `translate(${f1(CL[0] + j)} ${f1(CL[1])}) rotate(${f1(clipOn ? cr : 38)})`);
-    setA("buzL", "opacity", ch && t >= c.buzz && t < c.res && Math.floor(t / 0.06) % 2 === 0 ? 1 : 0); setA("buzL", "transform", `translate(${f1(CL[0])} ${f1(CL[1])}) rotate(${f1(cr)}) translate(0 -16)`);
-    setA("towel", "opacity", shelf ? 1 : 0); setA("towel", "transform", `translate(${f1(CB[0])} ${f1(CB[1] + 4)}) rotate(${f1(8 * Math.sin(t * 9))})`);
-    drawArm("kL", SL, [CL[0], CL[1] + 6], 0, { need: nL, sleeve: -0.62, palm: pL, point: ptL, rot: rotL, elbow: face > 0.5 ? [SL[0] - 70, SL[1] + 96] : noW ? [SL[0] - 96, SL[1] - 34] : null }); setA("fpalm", "opacity", face > 0.5 ? 1 : 0); setA("fpalm", "transform", `translate(${f1(CL[0])} ${f1(CL[1] + 4)}) rotate(-12)`);
-    drawArm("kR", SR, CB, 1, { elbow: noW ? [SR[0] + 34, CB[1] + 2] : null, need: nR, sleeve: -0.62, palm: pR, point: ptR, rot: rotR });
+    /* ---- Kenan's hands (v5: the gesture track in 2a-hands.js) ---- */
+    const off = [st.x || 0, st.y || 0], work = t < c.dig - 0.02, clipOn = ch && t < c.res, buzz = ch && t >= c.buzz && t < c.res;
+    const RR = drawKenArm("kR", "hR", SR, 1, t, off), RL = drawKenArm("kL", "hL", SL, 0, t, off), T = (R, ex = "") => `translate(${f1(R.W[0])} ${f1(R.W[1])}) rotate(${f1(R.a)}) ${ex}`;
+    setA("comb", "opacity", work ? 1 : 0); setA("comb", "transform", T(RR, "scale(.84) translate(3 -78)"));
+    setA("sciss", "opacity", work ? 1 : 0); setA("sciss", "transform", T(RL, "scale(.92) translate(0 -50)"));
+    { const s = byId("sciss"), a = t < c.two ? 9 + 9 * Math.sin(t * 16) : 7; s.querySelector(".b1").setAttribute("transform", `rotate(${f1(-a)})`); s.querySelector(".b2").setAttribute("transform", `rotate(${f1(a)})`); }
+    setA("clip", "opacity", clipOn ? 1 : 0); setA("clip", "transform", T(RL, `translate(${f1(buzz ? 1.4 * Math.sin(t * 190) : 0)} -42) scale(1.1)`));
+    setA("buzL", "opacity", buzz && Math.floor(t / 0.06) % 2 === 0 ? 1 : 0); setA("buzL", "transform", T(RL, "translate(0 -40)"));
+    setA("towel", "opacity", shelf ? 1 : 0); setA("towel", "transform", T(RR, `translate(0 -34) rotate(${t < c.push + 0.2 ? 62 : 80})`));
     for (let i = 0; i < 12; i++) { const u = t - c.buzz - i * 0.03, on = ch && u >= 0 && u < 0.5 && t < c.res; setA(`fh${i}`, "opacity", on ? 1 : 0); if (on) { const a = -2.6 + i * 0.2, v = 260 + (i * 67) % 160; setA(`fh${i}`, "transform", `translate(${f1(-80 + Math.cos(a) * v * u)} ${f1(320 + Math.sin(a) * v * u + 900 * u * u)}) rotate(${f1(i * 50 + 400 * u)})`); } }
 
     /* ---- the wall ---- */
-    poseClock("sc", CLK.x, CLK.y, shelf ? 553 : 830 + t / 20); { const q = t >= c.clock && t < c.bed ? 1 + 0.22 * Math.exp(-(t - c.clock) * 4) * Math.abs(Math.cos((t - c.clock) * 14)) : 1; setA("scAll", "transform", `translate(${CLK.x} ${CLK.y}) scale(${q.toFixed(3)}) translate(${-CLK.x} ${-CLK.y})`); }
+    poseClock("sc", CLK.x, CLK.y, shelf ? 1253 : ch ? 420 : 410 + t / 20); { const q = t >= c.clock && t < c.bed ? 1 + 0.22 * Math.exp(-(t - c.clock) * 4) * Math.abs(Math.cos((t - c.clock) * 14)) : 1; setA("scAll", "transform", `translate(${CLK.x} ${CLK.y}) scale(${q.toFixed(3)}) translate(${-CLK.x} ${-CLK.y})`); }
     const sw = spring(t, c.suit + 0.2, 9, 1.6); setA("tag", "transform", `rotate(${f1(-4 + 12 * sw)})`);
+    { const u = t - c.bow, k = u > 0 && u < 0.9 ? 1 + 0.55 * Math.exp(-u * 4) * Math.abs(Math.cos(u * 11)) : 1, bx = SU.x, by = SU.y - 163; setA("sbow", "transform", `translate(${bx} ${by}) scale(${k.toFixed(3)}) translate(${-bx} ${-by})`); }
     ["suitW", "tag", "bqW"].forEach((q) => setA(q, "opacity", t >= c.bed ? 0 : 1));
   }
   function poseAdnan(t) {
@@ -96,7 +83,7 @@
     let RH = [HX + 62, 586], pal = 0, pt = 0;
     if (t < c.lower) { const e0 = t < LS("h1") + 0.55; a.look = e0 ? 6 : 0; a.lookY = e0 ? -3 : 1; a.head = -3 + 4 * Math.sin(t * 3); a.mood = "sad"; a.blink = inW(t, 0.72, 0.8) ? 1 : 0; }
     else if (t < c.shrug) { a.mood = "bored"; a.look = 6; a.lookY = -4; a.head = 4; }
-    else if (t < c.dig) { const k = E(c.shrug, c.shrug + 0.16, t, (x) => backO(x, 1.6)) * (1 - E(c.eye + 0.3, c.eye + 0.5, t)); a.mood = "innocent"; a.look = 3 * Math.sin(t * 6); a.head = 6 * k; a.headY = 6 * k; a.bob += 5 * k; RH = L2(RH, [HX + 132, 492], k); pal = k > 0.4 ? 1 : 0; a.blink = 0; }
+    else if (t < c.dig) { const k = E(c.shrug, c.shrug + 0.16, t, (x) => backO(x, 1.6)) * (1 - E(c.eye + 0.3, c.eye + 0.5, t)); a.mood = t > c.goofy ? "smirk" : "innocent"; a.look = 3 * Math.sin(t * 6); a.head = 6 * k; a.headY = 6 * k; a.bob += 5 * k; RH = L2(RH, [HX + 132, 492], k); pal = k > 0.4 ? 1 : 0; a.blink = 0; }
     else if (t < c.late) { const k = E(c.dig, c.dig + 0.22, t), u = E(c.gFace + 0.2, c.gFace + 0.42, t); a.mood = t < c.gFace + 0.25 ? "cheer" : "smile"; a.head = 5 * Math.sin((t - c.dig) * 5.4) * (1 - u); RH = L2(L2(RH, [HX + 108 + 4 * Math.sin(t * 12), 356 + 5 * Math.sin(t * 14)], k), [HX + 62, 586], u); pt = k > 0.5 && u < 0.5 ? 1 : 0; a.look = 7 * u; a.faceX = 6 * u; }
     else if (t < c.shelfOut) { const k = E(c.late, c.late + 0.2, t, (x) => backO(x, 1.4)) * (1 - E(LE("h4"), LE("h4") + 0.2, t)); a.mood = t < LE("h4") ? "innocent" : "smile"; a.look = 6; a.faceX = 5; a.head = 6 * k; a.headY = 5 * k; RH = L2(RH, [HX + 130, 486], k); pal = k > 0.4 ? 1 : 0; }
     else if (t < c.off) { a.mood = "smile"; a.look = 6; a.lookY = -1; a.faceX = 5; }
@@ -115,16 +102,16 @@
     const at = (x, y) => { const q = r * Math.PI / 180; return [I[0] + sc * (x * Math.cos(q) - y * Math.sin(q)), I[1] + sc * (x * Math.sin(q) + y * Math.cos(q))]; };
     const LH = at(-100, 2), R0 = at(100, 2), Rr = L2(R0, RH, E(c.lower - 0.02, c.lower + 0.2, t));
     drawArm("aL", A, LH, 0, { need: 130 }); setA("invH", "transform", `translate(${f1(LH[0])} ${f1(LH[1])}) rotate(${f1(r)})`);
-    drawArm("aR", B, Rr, 1, { need: 130, palm: pal, point: pt, rot: pal ? -30 : 0, down: pal }); drawArm("aRb", B, Rr, 1, { need: 130 }); { const fr = t >= c.lower + 0.02; setA("aRfr", "opacity", fr ? 1 : 0); setA("aRbk", "opacity", fr ? 0 : 1); } setA("invH2", "transform", `translate(${f1(R0[0])} ${f1(R0[1])}) rotate(${f1(r)})`); setA("invH2", "opacity", t < c.lower ? 1 : 0);
+    drawArm("aR", B, Rr, 1, { need: 130, palm: pal, point: pt, rot: pal ? -30 : 0, down: pal }); drawArm("aRb", B, Rr, 1, { need: 130 }); { const fr = t >= c.lower + 0.15; setA("aRfr", "opacity", fr ? 1 : 0); setA("aRbk", "opacity", fr ? 0 : 1); } setA("invH2", "transform", `translate(${f1(R0[0])} ${f1(R0[1])}) rotate(${f1(r)})`); setA("invH2", "opacity", t < c.lower ? 1 : 0);
   }
 
-  /* ================= THIS MORNING, in bed: he books ================= */
+  /* ================= LAST NIGHT, in bed: he books ================= */
   function poseBed(t) {
     const a = { sit: 0, noL: 1, noR: 1, mood: t < c.tapZ ? "innocent" : "cheer", look: 0, lookY: 6, faceY: 4, wide: 1.08, bob: 1.2 * Math.sin(t * 2), head: 3 * Math.sin(t * 1.6) };
     P2.pose(byId("adnB"), a); const A = shoulder(0, 700, 1, a, 0), B = shoulder(0, 700, 1, a, 1), P = [0, 574 + 2 * Math.sin(t * 3)];
     setA("bPh", "transform", `translate(${P[0]} ${f1(P[1])})`); setA("bF", "transform", `translate(${P[0]} ${f1(P[1] + 18)})`);
     drawArm("bL", A, [P[0] - 40, P[1] + 22], 0, { need: 140 }); drawArm("bR", B, [P[0] + 40, P[1] + 22], 1, { need: 140 });
-    poseClock("bc", 330, -230, 552); ["bPh", "bF"].forEach((q) => setA(q, "opacity", t < c.phIn + 0.3 ? 1 : 0));
+    poseClock("bc", 330, -230, 1252); ["bPh", "bF"].forEach((q) => setA(q, "opacity", t < c.phIn + 0.3 ? 1 : 0));
   }
 
   /* ================= THE HALL: one frame ================= */
@@ -146,8 +133,9 @@
     if (!ln) { const s = t > c.toss + 0.42; Object.assign(a, s ? { mood: "surprised", lookY: -6, look: -2, wide: 1.2, blink: 0, head: -5 } : { mood: "smile", look: -6, head: -3 }); }
     else if (t < c.girl) Object.assign(a, { mood: "surprised", wide: 1.18, look: 0, lookY: 6, faceY: 4, blink: inW(t, c.land + 0.26, c.land + 0.33) ? 1 : 0 });
     else if (!h8) Object.assign(a, { mood: t > LS("c1") + 0.5 ? "innocent" : "surprised", wide: 1.08, look: 7 * gl, faceX: 7 * gl, head: 4 * gl, lookY: 0 });
-    else if (!wk) Object.assign(a, { mood: t > c.four - 0.06 ? "cheer" : "smile", look: 7, faceX: 7, head: 4 - 8 * E(c.four - 0.1, c.four + 0.1, t) });
-    else Object.assign(a, { mood: "smirk", look: 0, faceX: 0, head: -5, blink: inW(t, c.wink + 0.3, c.wink + 0.4) ? 1 : 0 });
+    else if (!wk) Object.assign(a, { mood: inW(t, c.four - 0.06, c.four + 0.32) ? "cheer" : "smile", look: 7, faceX: 7, head: 4 - 8 * E(c.four - 0.1, c.four + 0.1, t) });
+    else { const w = inW(t, c.wink + 0.12, c.wink + 0.74), k = E(c.wink, c.wink + 0.16, t, (x) => backO(x, 1.6)); Object.assign(a, { mood: w ? "wink" : "smile", look: 7, faceX: 8, head: -4 + 13 * k, headX: 5 * k, blink: 0 }); }   // v5: he winks at HER, one eye
+    { const u = clamp((t - c.wink - 0.14) / 0.5), on = t >= c.wink + 0.14 && u < 1; setA("spark", "opacity", on ? 1 : 0); if (on) setA("spark", "transform", `translate(${AX + 88 + 12 * u} ${f1(HY - 388 - 26 * u)}) rotate(${f1(30 * u)}) scale(${(Math.sin(Math.PI * Math.min(1, u * 1.1 + 0.12)) * 0.8 + 0.01).toFixed(3)})`); }
     P2.pose(byId("adnH"), a);
     const HA = shoulder(AX, HY, 1, a, 0), HB = shoulder(AX, HY, 1, a, 1);
     const u = clamp((t - c.toss) / (c.land - c.toss)); let Q = [CATCH[0], CATCH[1] - a.bob + 10 * hit], rot = 4 + 3 * Math.sin(t * 2.3);
@@ -161,6 +149,8 @@
     if (!ln) Object.assign(m, { mood: "cheer", look: -6, lookY: -4, bob: 6 * Math.abs(Math.sin(t * 8)) });
     else if (t < c.girl) Object.assign(m, { mood: "surprised", wide: 1.16, blink: 0 });
     else if (t < LE("c1")) Object.assign(m, { mood: t > LS("c1") + 0.5 ? "smirk" : "smile", head: -5 });
+    else if (t > c.wink + 0.3) { const u = t - c.wink - 0.3; Object.assign(m, { mood: "cheer", look: -6, head: 7 * E(0, 0.2, u) + 2 * Math.sin(u * 14), headY: 3, bob: 4 * Math.abs(Math.sin(u * 11)) }); }
+    else if (t > c.wink - 0.06) Object.assign(m, { mood: "smile", wide: 1.08, look: -7, blink: 0, head: 1 });
     else if (t > c.four + 0.1) Object.assign(m, { mood: "cheer", head: 5 * Math.sin((t - c.four) * 9) * Math.exp(-(t - c.four) * 1.2), bob: 5 * Math.abs(Math.sin((t - c.four) * 9)) });
     P2.pose(byId("mia"), m); const MA = shoulder(MX, HY, 1, m, 0), MB = shoulder(MX, HY, 1, m, 1), gg = E(c.four + 0.1, c.four + 0.3, t);
     drawArm("miL", MA, L2([MX - 30, 478], [MX - 26, 462], gg), 0, { need: 124 }); drawArm("miR", MB, [MX + 30, 480], 1, { need: 124 });

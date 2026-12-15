@@ -17,6 +17,6 @@ R = R.replace("[c.b1, c.shelf]", "[c.bed, c.shelf, c.hall]")
 B = P["BUB"].replace('if (B.who === "up") { tx = 640; ty = B.Tp - 78; }', 'if (B.who === "offL") { tx = 540; ty = B.Bm; } else if (B.who === "offD") { tx = 560; ty = B.Bm + 70; }')
 assert "offL" in B
 F = P["FIN"].replace('LOOK.zlatko, "#F4E2BE"', 'LOOK.kenan, "#BFDCD2"').replace("(Zlatko)", "(Kenan)")
-out = head + "\n".join([P["H"], r("1-draw.js"), P["SETS"], P["CLK"], P["ZARM"], P["ARM"], r("2-sets.js"), r("3-pose.js"), P["CAM"], r("4-cam.js"), R, r("5-bub.js"), B, F])
+out = head + "\n".join([P["H"], r("1-draw.js"), P["SETS"], P["CLK"], P["ZARM"], P["ARM"], r("2a-hands.js"), r("2-sets.js"), r("3-pose.js"), P["CAM"], r("4-cam.js"), R, r("5-bub.js"), B, F])
 open("lib/bivsa2d.js", "w", encoding="utf8").write(out)
 print(len(out))

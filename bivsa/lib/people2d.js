@@ -34,7 +34,7 @@
     bun: (c) => `<circle cx="80" cy="30" r="24" fill="${c}"/><path d="M22 100 Q22 44 80 43 Q138 44 138 100 Q130 66 80 62 Q30 66 22 100Z" fill="${c}"/>`,
     none: () => "",
     /* bivsa: THE wedding cut (the groom, later Adnan): tight faded sides, a tall swept-up quiff with two light strokes, so "the same cut" reads */
-    quiff: (c) => `<path d="M22 108 Q18 78 30 60 L38 92Z M138 108 Q142 78 130 60 L122 92Z" fill="${c}" opacity=".5"/><path d="M28 86 Q22 56 36 40 Q30 12 66 6 Q112 -8 138 18 Q152 34 137 62 Q138 76 132 86 Q126 72 112 68 Q84 62 52 70 Q36 72 28 86Z" fill="${c}"/><path d="M50 56 Q58 26 104 18 M74 58 Q86 36 126 34" stroke="rgba(255,255,255,.26)" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+    quiff: (c) => `<path d="M22 112 Q17 78 31 56 L52 70 Q37 78 33 114Z M138 112 Q143 78 129 56 L110 68 Q123 78 127 114Z" fill="${c}"/><path d="M28 86 Q22 56 36 40 Q30 12 66 6 Q112 -8 138 18 Q152 34 137 62 Q138 76 132 86 Q126 72 112 68 Q84 62 52 70 Q36 72 28 86Z" fill="${c}"/><path d="M50 56 Q58 26 104 18 M74 58 Q86 36 126 34" stroke="rgba(255,255,255,.26)" stroke-width="6" fill="none" stroke-linecap="round"/>`,
     /* kod-njenih: Dino after ten hours on a coach. Screen LEFT = slept flat: a dead-straight wall with pillow creases; screen RIGHT =
        a fan of big locks standing up. Three parts the pose moves on their own: .hflat, .hwild (pivot 96,66), so the head can "turn". */
     slept: (c) => {
@@ -210,6 +210,8 @@
             <g class="eyesO">${lash}<circle cx="60" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="100" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><g class="pup"><g class="pupL"><circle cx="61" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="63" cy="105" r="2" fill="#fff"/></g><g class="pupR"><circle cx="101" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="103" cy="105" r="2" fill="#fff"/></g></g></g>
             <g class="eyesH" opacity="0" fill="none" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round">${lash}<path d="M49 110 Q60 98 71 110"/><path d="M89 110 Q100 98 111 110"/></g>
             <g class="eyesC" opacity="0" fill="none" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"><path d="M49 108 H71"/><path d="M89 108 H111"/></g>
+            <g class="eyesW" opacity="0"><circle cx="60" cy="106" r="12.5" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="66.5" cy="106" r="6.5" fill="#1b1b1b"/><circle cx="68.5" cy="103" r="2" fill="#fff"/><g fill="none" stroke="#1b1b1b" stroke-linecap="round"><path d="M87 104 Q100 116 113 103" stroke-width="5"/><path d="M116 99 l6 -4 M117 106 l7 0" stroke-width="3"/></g></g>
+            <g class="browW" opacity="0" fill="none" stroke="${L.browC || "#2a1d15"}" stroke-width="${bw}" stroke-linecap="round"><path d="M47 82 Q60 70 73 78"/><path d="M88 91 Q100 88 112 92"/></g>
             <g class="browN" fill="none" stroke="${L.browC || "#2a1d15"}" stroke-width="${bw}" stroke-linecap="round"><path d="M48 86 Q60 80 72 85"/><path d="M88 85 Q100 80 112 86"/></g>
             <g class="browA" opacity="0" fill="none" stroke="${L.browC || "#2a1d15"}" stroke-width="${bw + 0.5}" stroke-linecap="round"><path d="M48 84 L72 93"/><path d="M88 93 L112 84"/></g>
             <g class="browS" opacity="0" fill="none" stroke="${L.browC || "#2a1d15"}" stroke-width="${bw}" stroke-linecap="round"><path d="M48 90 L72 82"/><path d="M88 82 L112 90"/></g>
@@ -259,8 +261,9 @@
   const el = (id, L, x, y, back) => `<div class="pp" id="${id}" style="left:${x - 80}px;top:${y - 432}px">${wrap(back ? svgBack(id, L) : svg(id, L))}</div>`;
 
   /* ---------- per-frame pose ---------- */
-  const FACE = ["eyesO", "eyesH", "eyesC", "browN", "browA", "browS", "browU", "mS", "mG", "mF", "mD", "mT", "lidK", "browK", "mK"];
+  const FACE = ["eyesW", "browW", "eyesO", "eyesH", "eyesC", "browN", "browA", "browS", "browU", "mS", "mG", "mF", "mD", "mT", "lidK", "browK", "mK"];
   const MOOD = {
+    wink: ["eyesW", "browW", "mK"],
     smile: ["eyesO", "browN", "mS"], happy: ["eyesH", "browN", "mG"], grin: ["eyesO", "browN", "mG"], bored: ["eyesO", "browS", "mF"],
     angry: ["eyesO", "browA", "mD"], sad: ["eyesO", "browS", "mD"], shock: ["eyesO", "browU", "mT"], flat: ["eyesO", "browN", "mF"],
     surprised: ["eyesO", "browU", "mS"], closed: ["eyesC", "browN", "mS"], smirk: ["eyesO", "lidK", "browK", "mK"],
