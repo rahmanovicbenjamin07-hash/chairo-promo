@@ -1,45 +1,49 @@
-/* config.js: the source of truth for "Sin ili kći" v2 (2026-12-13). ONE situation told in time order, two places: the road and the barber shop.
+/* config.js: the source of truth for "Sin ili kći" v5 (2026-12-14). ONE situation told in time order, two places: the road and the barber shop.
    Filip is stopped for speeding and lies that his wife is giving birth; he was only hurrying to the barber, and the policeman is the next client.
-   Brief: BRIEF-v2.md (v1 = src-v1/). The world is lib/policajac2d.js (road, go, front, shop). Every time is a named cue computed from the
-   voice; nothing is hard-coded in lib/. */
+   v3 (owner notes): no police van, a bare wall (only BORIS + the clock), the policeman knows the curls and lifts the towel HIMSELF, his question ends
+   the film (no "Sin, ili kći?", no ticket, no "Meni isto"); questions are written with "?" so the voices ask them. v2 = src-v2/, v1 = src-v1/.
+   v4 (owner notes): Filip imitates the policeman in the moving car, real car sounds; after the question the ticket is slapped on his forehead.
+   The world is lib/policajac2d.js (road, go, drv, front, shop). Every time is a named cue computed from the voice; nothing is hard-coded in lib/. */
 window.Z = {
   /* ---------- 1. voice ----------  edge-tts STAND-INS (never sr-RS) */
-  voice: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+16%", pitch: "+8Hz", lufs: -19 },
+  /* v5: the owner's ElevenLabs takes (2026-12-14), cut by tools/split-takes.mjs: b1 Ivan = Filip, b2 Davor = the policeman, b3 Dominik = Boris.
+     The edge voices below are only the old stand-ins. */
+  voice: { provider: "files", dir: "assets/vo-takes", ext: "mp3", lufs: -19, tempo: 1.1 },
   voices: {
-    filip: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+24%", pitch: "+14Hz" },      // in the chair: bright, pleased
-    filipP: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+26%", pitch: "+30Hz" },     // panic on the road
-    filipW: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+14%", pitch: "+26Hz" },     // the two tiny lines
-    pol: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+14%", pitch: "-22Hz" },        // stern, low
-    polW: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+22%", pitch: "-12Hz" },      // warm, happy to help
-    polD: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+0%", pitch: "-24Hz" },       // slow, deadpan
-    boris: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+26%", pitch: "+26Hz" },     // lighter, higher
+    /* v3: slower and closer to the natural pitch than v2 (+22…26 %, ±22…30 Hz sounded rushed and squeezed) */
+    filip: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+16%", pitch: "+10Hz" },      // in the chair: bright, pleased
+    filipP: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+20%", pitch: "+22Hz" },     // panic on the road
+    filipW: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+12%", pitch: "+18Hz" },     // "Pokrij me!"
+    filipM: { provider: "edge", id: "bs-BA-GoranNeural", rate: "+8%", pitch: "-22Hz" },      // v4: he imitates the policeman, deep and silly
+    pol: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+10%", pitch: "-16Hz" },        // stern, low
+    polW: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+14%", pitch: "-12Hz" },      // warm, happy to help
+    polD: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+2%", pitch: "-14Hz" },       // slow, deadpan
+    boris: { provider: "edge", id: "hr-HR-SreckoNeural", rate: "+18%", pitch: "+18Hz" },     // lighter, higher
   },
   squeeze: { thr: -40, maxPause: 0.16, keep: 0.13, head: 0.02, tail: 0.05 },
   captions: false,
 
   /* ---------- 2. the script ----------  gap = silence BEFORE the line (s) */
   vo: [
-    { id: "p1", who: "pol", gap: 0.12, say: "Devedeset kroz grad, gdje žurite" },
-    { id: "f1", who: "filipP", gap: 0.22, say: "Žena mi se porađa" },
-    { id: "p2", who: "polW", gap: 0.5, say: "Pa što ne kažete, vozite" },
-    { id: "f2", who: "filip", gap: 3.05, say: "Rekao sam policajcu da mi se žena porađa" },
-    { id: "b1", who: "boris", gap: 0.16, say: "Kakva žena, ti nemaš ni curu" },
-    { id: "f3", who: "filip", gap: 0.18, say: "Zato sam i došao, večeras mi je prvi dejt" },
-    { id: "b2", who: "boris", gap: 0.28, say: "A što si toliko jurio" },
-    { id: "f4", who: "filip", gap: 0.16, say: "Na Čeiru je bio još samo jedan termin, u pet" },
-    { id: "p3", who: "pol", gap: 2.12, say: "Dobar dan, imam termin u pola šest" },
-    { id: "f5", who: "filipW", gap: 0.5, say: "Pokrij me" },
-    { id: "p4", who: "polW", gap: 0.95, say: "Danas sam jednog pustio, žena mu se porađa" },
-    { id: "b3", who: "boris", gap: 0.35, say: "A je l' sin, ili kći" },
-    { id: "p5", who: "polD", gap: 1.15, say: "Sin, ili kći" },
-    { id: "f6", who: "filipW", gap: 0.3, say: "Frizura" },
-    { id: "p6", who: "pol", gap: 0.6, say: "Drugi put zakaži ranije, pa ne moraš juriti" },
-    { id: "p7", who: "polW", gap: 0.88, say: "Meni isto" },
+    { id: "p1", who: "pol", gap: 0.12, say: "Devedeset kroz grad. Gdje žurite?" },
+    { id: "f1", who: "filipP", gap: 0.22, say: "Žena mi se porađa!" },
+    { id: "p2", who: "polW", gap: 0.5, say: "Pa što ne kažete, vozite!" },
+    { id: "f7", who: "filipM", gap: 0.72, say: "Pa što ne kažete, vozite!", tempo: 1.0 },
+    { id: "f8", who: "filip", gap: 0.12, say: "Nasjeo je ko dijete!" },
+    { id: "f2", who: "filip", gap: 1.75, say: "Rekao sam policajcu da mi se žena porađa." },
+    { id: "b1", who: "boris", gap: 0.16, say: "Kakva žena, ti nemaš ni curu!" },
+    { id: "f3", who: "filip", gap: 0.18, say: "Zato sam i došao, večeras mi je prvi dejt." },
+    { id: "b2", who: "boris", gap: 0.28, say: "A što si toliko jurio?" },
+    { id: "f4", who: "filip", gap: 0.16, say: "Na Čeiru je bio još samo jedan termin, u pet." },
+    { id: "p3", who: "pol", gap: 2.12, say: "Dobar dan, imam termin u pola šest." },
+    { id: "f5", who: "filipW", gap: 0.5, say: "Pokrij me!" },
+    { id: "p4", who: "polW", gap: 0.9, say: "Danas sam jednog pustio, žena mu se porađa.", tempo: 1.08 },
+    { id: "p5", who: "polD", gap: 2.2, say: "Žena ti se porađa, je li?", tempo: 1.0 },
   ],
   maxLength: 48, endHold: 0.4, fadeOut: 0.35, endSeconds: 0,
 
   /* ---------- 3. music: a REAL recorded track (the funk track). Dead stop when the policeman walks in; back when he sits down; a second dead
-     stop when the towel comes off, back with the ticket ---------- */
+     stop when he notices the curls, back with the end card ---------- */
   music: { file: "assets/audio/music-funk.wav", volume: 0.27, floorDb: -36, edit: { stops: [["mstop", "mres"], ["mstop2", "mres2"]], endFade: "endCard", endFadeLen: 1.9, endGain: 0.3 } },
   sea: { volume: 0 }, snowSfx: { carve: 0, crunch: 0, brake: 0, land: 0 }, xmas: { jingle: 0, bells: 0 },
 
@@ -47,13 +51,15 @@ window.Z = {
   cues: (L) => {
     const c = {};
     /* 1. THE ROAD: stopped */
-    c.ask = L.w("p1", "gdje") - 0.05;                  // the second half of his line
+    c.ask = L.w("p1", "Gdje") - 0.05;                  // the second half of his line
     c.lie = L.s("f1") - 0.06;                          // to Filip
     c.melt = L.e("f1") - 0.1;                          // to the policeman's face: it melts
     c.go = L.w("p2", "vozite") - 0.14;                 // he stops the traffic and waves him through
     c.drive = c.go + 0.75;                             // the red car pulls away
     /* 2. THE FRONT: we expect a hospital */
-    c.front = c.go + 1.6;
+    c.drv = c.drive + 0.5;                             // v4: in the car: he imitates the policeman, who still waves behind him
+    c.laugh = L.s("f8") - 0.06;                        // the push to his face: "Nasjeo je ko dijete!"
+    c.front = L.w("f8", "dijete") - 0.04;              // he is still laughing when he arrives
     c.brake = c.front + 0.5;
     c.tilt = c.front + 0.72;                           // the camera tilts up …
     c.sign = c.tilt + 0.36;                            // … BORIS, FRIZERSKI SALON
@@ -84,34 +90,30 @@ window.Z = {
     c.eyes = L.e("p3") + 0.04;                         // Filip has seen him
     /* 7. the towel */
     c.twl = L.e("f5") + 0.36;                          // it lands on his face
-    c.seat = c.twl + 0.34;                             // to the two chairs: he hangs up his cap
-    c.capOn = c.seat + 0.3;
-    c.sit = c.capOn + 0.16;
+    c.seat = c.twl + 0.34;                             // to the two chairs: he sits down, the cap stays on
+    c.sit = c.seat + 0.16;
     c.mres = c.sit + 0.1;                              // the music comes back
     c.grip = L.w("p4", "žena") - 0.1;                  // to the fingers on the armrest
-    c.ask2 = L.s("b3") - 0.1;
-    c.look = L.e("b3") - 0.06;                         // Boris looks at the towel
-    c.mstop2 = L.e("b3") + 0.06;
-    c.whip = L.e("b3") + 0.14;                         // the towel comes off
-    c.facing = c.whip + 0.2;
-    c.brow = L.s("p5") - 0.1;                          // one eyebrow
-    c.tiny = L.s("f6") - 0.06;
-    /* 8. the ticket */
-    c.write = L.s("p6") - 0.3;
-    c.mres2 = c.write + 0.05;
-    c.cut = L.w("p6", "pa");                           // Boris finishes the other half behind him
-    c.cutEnd = L.e("p6") - 0.1;
-    c.tear = L.e("p6") + 0.04;
-    c.stick = c.tear + 0.32;                           // on the cape
-    /* 9. the same haircut, please */
-    c.same = L.s("p7") - 0.16;                         // he points at the hair
-    c.snap = L.e("p7") + 0.4;                          // side by side
-    c.us = c.snap + 0.6;                               // Filip looks at us
-    c.logoUp = c.snap + 1.5;
+    /* 8. he knows those curls */
+    c.spot = L.e("p4") + 0.08;                         // the smile freezes, one eyebrow, the eyes slide to the towel
+    c.mstop2 = c.spot;                                 // MUSIC DEAD STOP
+    c.curl = c.spot + 0.52;                            // what he sees: the wild curls sticking out of the towel
+    c.reach = c.curl + 0.56;                           // his hand comes
+    c.whip = c.reach + 0.36;                           // he lifts the towel
+    c.facing = c.whip + 0.16;
+    c.ask2 = L.s("p5") - 0.06;                         // "Žena se porađa, a?"
+    /* 9. the end: no answer. Filip looks at us */
+    c.drop = L.s("p5") + 0.2;                          // v4: the towel falls, his hand goes to his chest pocket
+    c.draw = L.e("p5") - 0.2;                          // the ticket comes out
+    c.slap = L.e("p5") + 0.36;                         // … and lands on Filip's forehead
+    c.us = c.slap + 0.5;
+    c.logoUp = c.slap + 1.35;
+    c.mres2 = c.logoUp;                                // the track comes back with the card
     c.endCard = c.logoUp + 0.18;
     c.filmEnd = c.endCard + 2.3;
     c.brand = c.filmEnd;
-    c.whooshes = [c.go, c.front, c.shelf, c.seat];
+    c.slam = c.chair - 0.3;
+    c.whooshes = [c.go, c.drv, c.front, c.shelf, c.seat];
     c.taps = [c.tapB, c.tapS, c.tapZ];
     return c;
   },
@@ -119,19 +121,19 @@ window.Z = {
   /* ---------- 5. sound effects ---------- [cue, file, offset (s), volume, peak (s into the file), maxDur]  QUIET (the house rule) */
   sfx: [
     ["go", "whistle.wav", 0.1, 0.05, 0.0, 0.4],
-    ["brake", "scrape.wav", -0.1, 0.07, 0.0, 0.4],
+    ["drive", "car-drive.wav", -0.12, 0.31, 0.0, "brake"],
+    ["brake", "car-brake.wav", -0.16, 0.13, 0.0],
+    ["slam", "car-door.wav", 0.0, 0.2, 0.0],
     ["sign", "ting.wav", 0.0, 0.08, 0.0],
     ["letgo", "pop.mp3", 0.0, 0.05, 0.0],
     ["door", "door-bell.mp3", 0.0, 0.13, 0.0, 1.0],
     ["eyes", "impact-bass-1.mp3", 0.0, 0.05, 0.0, 0.6],
     ["twl", "flap-light.wav", 0.0, 0.15, 0.0, 0.5],
-    ["capOn", "pop.mp3", 0.0, 0.05, 0.0],
     ["sit", "thud.wav", 0.24, 0.07, 0.0],
     ["whip", "flap-light.wav", 0.0, 0.2, 0.0, 0.5],
-    ["cut", "clipper-on.wav", 0.0, 0.12, 0.0, 0.9],
-    ["tear", "tear-short.mp3", 0.0, 0.12, 0.0],
-    ["stick", "thud.wav", 0.0, 0.14, 0.0],
-    ["snap", "impact-bass-1.mp3", 0.0, 0.06, 0.0, 0.6],
+    ["curl", "pop.mp3", 0.06, 0.05, 0.0],
+    ["draw", "flip-a.mp3", 0.0, 0.12, 0.0, 0.4],
+    ["slap", "slap.wav", 0.0, 0.45, 0.07],
     ["logoUp", "pop.mp3", 0.0, 0.14, 0.0],
   ],
   ambience: [],

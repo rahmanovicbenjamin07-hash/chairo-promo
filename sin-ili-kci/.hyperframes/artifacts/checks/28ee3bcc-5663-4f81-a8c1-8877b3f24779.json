@@ -14,7 +14,7 @@
         "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
         "selector": ".sweep",
         "dataAttributes": {},
-        "sourceFile": "C:\\Users\\Korisnik\\Downloads\\chairo-promo-20261104T123530Z-1-001\\chairo-promo\\sin-ili-kci\\index.html",
+        "sourceFile": "c:\\Users\\Korisnik\\Downloads\\chairo-promo-20261104T123530Z-1-001\\chairo-promo\\sin-ili-kci\\index.html",
         "bbox": {
           "x": 0,
           "y": 0,
@@ -40,17 +40,17 @@
     "warningCount": 0,
     "infoCount": 0,
     "findings": [],
-    "duration": 40.98,
+    "duration": 38.05,
     "samples": [
-      2.277,
-      6.83,
-      11.383,
-      15.937,
-      20.49,
-      25.043,
-      29.597,
-      34.15,
-      38.703
+      2.114,
+      6.342,
+      10.569,
+      14.797,
+      19.025,
+      23.253,
+      27.481,
+      31.708,
+      35.936
     ],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
@@ -80,11 +80,11 @@
     "findings": [],
     "enabled": true,
     "samples": [
-      2.277,
-      11.383,
-      20.49,
-      29.597,
-      38.703
+      2.114,
+      10.569,
+      19.025,
+      27.481,
+      35.936
     ],
     "checked": 0,
     "passed": 0
@@ -98,7 +98,7 @@
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 37.98 s (0.00–37.98 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 35.05 s (0.00–35.05 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -109,14 +109,14 @@
           "height": 0
         },
         "time": 0,
-        "seconds": 37.98,
+        "seconds": 35.05,
         "floorSeconds": 3,
-        "until": 37.98
+        "until": 35.05
       }
     ],
     "enabled": true,
     "step": 0.125,
-    "samples": 328
+    "samples": 305
   },
   "audio": {
     "ok": true,

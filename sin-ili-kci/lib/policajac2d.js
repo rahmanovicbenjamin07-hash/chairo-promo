@@ -111,10 +111,6 @@
     if (!p.tree) s += path("M-4000 452 H-440 L-620 520 Q-900 500 -4000 560Z M4000 452 H460 L650 520 Q900 500 4000 560Z", "#FBFBFB");
     return s + treeS(-560, 500, 1.1, p, 0) + treeS(620, 520, 1.25, p, 1);
   }
-  /* the police VAN from the front: tall, so its roof lights stand over Filip's little car; POLICIJA across the header */
-  const VC = { body: "#F4F1EA", st: "#3F6FB0", a: "#3E8FE0", b: "#1E3F70", off: "#6C8FB8" };
-  const vanFront = (id) => `<g id="${id}V">${ell(0, 530, 300, 20, "rgba(0,0,0,.2)")}${rect(-250, 440, 70, 96, "#1E2226", 16)}${rect(180, 440, 70, 96, "#1E2226", 16)}${path("M-232 -150 Q-228 -196 -180 -200 H180 Q228 -196 232 -150 L270 120 V470 Q268 490 246 490 H-246 Q-268 490 -270 470 V120Z", VC.body)}${rect(-196, -182, 392, 84, VC.st, 14)}${txt(0, -117, 64, "#fff", "POLICIJA", 'textLength="344" lengthAdjust="spacingAndGlyphs"')}${path("M-214 -84 H214 L240 96 H-240Z", "#34495E")}${path("M-150 -84 h70 L-160 96 h-70z", "rgba(255,255,255,.12)")}${rect(-270, 210, 540, 60, VC.st)}${rect(-150, 300, 300, 80, "#3A444E", 14)}${circ(-206, 336, 36, "#FBF3DF")}${circ(206, 336, 36, "#FBF3DF")}${rect(-282, 410, 564, 50, "#5E676D", 16)}${rect(-160, -226, 320, 30, "#2A2D30", 10)}<rect id="${id}A" x="-152" y="-256" width="146" height="48" rx="16" fill="${VC.a}"/><rect id="${id}B" x="6" y="-256" width="146" height="48" rx="16" fill="${VC.b}"/></g>`;
-  const poseLights = (id, on, t) => { const k = Math.floor(t / 0.5) % 2; setA(`${id}A`, "fill", !on ? VC.off : k ? VC.a : VC.b); setA(`${id}B`, "fill", !on ? VC.off : k ? VC.b : VC.a); };
   /* Filip's little car from the front: [back: cabin, seats] · people · [front: wheel, dash, roof frame, bonnet] */
   const CAR = { c: "#E2503F", d: "#B93B2D", l: "#EE7061" }, FXC = 96, PXC = -96;
   const carBack = (up = 0) => ell(0, 532, 290, 18, "rgba(0,0,0,.25)") + rect(-236, 430, 74, 104, "#1E2226", 18) + rect(162, 430, 74, 104, "#1E2226", 18) + path(`M-196 ${-14 - up} H196 L226 250 H-226Z`, "#3B3A4A") + rect(-150, 14, 300, 92, "#59586B", 20) + [PXC, FXC].map((x) => rect(x - 44, 44, 88, 70, "#7A4F3A", 24) + rect(x - 74, 96, 148, 170, "#8E5E45", 30)).join("");
@@ -134,7 +130,6 @@
       { Z: 4000, html: svgAt(-4000, -3000, 8000, 6000, roadBack(p)) },
       { Z: 1900, html: svgAt(-3000, -900, 6000, 2000, roadMid(p)) },
       { Z: 1260, html: svgAt(-4000, -300, 8000, 3000, roadFront(p) + sign50(424, -168, 92, 520)) },
-      { Z: 1160, html: svgAt(-700, -400, 1400, 1100, `<g transform="translate(-56 0)">${vanFront("rv")}</g>`) },
       { Z: 1000, html: svgAt(-500, -200, 1000, 900, `<g id="rcb">${carBack()}</g>`) },
       { Z: 1000, html: P2.el("rF", LOOK.filipK, FXC, 0) },
       { Z: 1000, html: svgAt(-500, -200, 1000, 900, wheelG("rW") + zArm("rfL", MUST, S.a, 28) + zArm("rfR", MUST, S.a, 28)) },
@@ -159,6 +154,45 @@
       { Z: 1000, html: svgAt(-900, -200, 1800, 900, `<g class="gb">${carSideIn()}</g>`) + P2.el("gD", LOOK.driver, 0, 0) + svgAt(-900, -200, 1800, 900, `<g class="gb">${carSide("gb", BLUE)}</g>`) },
       { Z: 1000, html: P2.el("gP", LOOK.pol, GPX, GPY) + svgAt(-600, -300, 1200, 1100, zArm("gpL", SLV, S.b, 46) + zArm("gpR", SLV, S.b, 46)) },
     ]);
+  }
+
+  /* ---------------------------------------------------------------- DRV (v4): in the moving car, from the front ----------------------------------------------------------------
+     a point at depth d (1 = the car's wheels) is at x = X / d, y = 60 + 470 / d; the car drives towards us, so everything runs away to the horizon */
+  const DVY = 60, DVH = 470, NT = 8, ND = 6, dvTree = (i) => `<g id="dvT${i}"><g id="dvTa${i}">${treeS(0, 0, 1.3, PAL.road, i)}</g><g id="dvTb${i}">${rect(-9, -92, 18, 100, "#FBFBFB", 4)}${rect(-9, -76, 18, 26, "#D8352C")}</g></g>`;
+  function drvSet() {
+    const p = PAL.road, rw = (y) => (330 * (y - DVY)) / DVH, B = 1500;
+    const gr = rect(-4000, DVY, 8000, 2400, "#F3EFF4") + path(`M-8 ${DVY} H8 L${rw(B)} ${B} H${-rw(B)}Z`, p.road) + [-1, 1].map((s) => path(`M${s * 7} ${DVY} L${s * rw(B) * 0.94} ${B} H${s * rw(B) * 0.985} Z`, p.roadL)).join("");
+    makeSet("drv", [
+      { Z: 4000, html: svgAt(-4000, -3000, 8000, 6000, roadBack(p)) },
+      { Z: 1500, html: svgAt(-3000, -900, 6000, 2000, `<g transform="translate(0 -330)">${roadMid(p)}</g>`) },
+      { Z: 1000, html: svgAt(-2000, -400, 4000, 2000, gr + Array.from({ length: ND }, (_, i) => `<path id="dvD${i}" fill="${p.roadL}"/>`).join("")) },
+      { Z: 1000, html: P2.el("dP", LOOK.pol, 0, 0) + svgAt(-1000, -400, 2000, 1400, `<g id="dPa">${zArm("dpL", SLV, S.b, 46)}${zArm("dpR", SLV, S.b, 46)}</g>`) },
+      { Z: 1000, html: svgAt(-1000, -400, 2000, 1400, Array.from({ length: NT }, (_, i) => dvTree(i)).join("")) },
+      { Z: 1000, html: svgAt(-500, -200, 1000, 900, `<g id="dcb">${carBack()}</g>`) },
+      { Z: 1000, html: P2.el("dF", LOOK.filipK, FXC, 0) },
+      { Z: 1000, html: svgAt(-500, -200, 1000, 900, wheelG("dW") + zArm("dfL", MUST, S.a, 28) + zArm("dfR", MUST, S.a, 28)) },
+      { Z: 1000, html: svgAt(-500, -200, 1000, 900, `<g id="dcf">${carFront()}</g>`) },
+    ]);
+  }
+  function poseDrv(t) {
+    const u = t - c.drv, v = 2.6, at = (X, d) => [X / d, DVY + DVH / d];
+    for (let i = 0; i < ND; i++) { const d = 0.36 + ((i * 0.42 + u * v) % (ND * 0.42)), [, y0] = at(0, d), [, y1] = at(0, d + 0.16), w = 15; setA(`dvD${i}`, "d", `M${f1(-w / d)} ${f1(y0)} H${f1(w / d)} L${f1(w / (d + 0.16))} ${f1(y1)} H${f1(-w / (d + 0.16))}Z`); }
+    const span = NT * 0.95, ds = Array.from({ length: NT }, (_, i) => [0.9 + ((i * 0.95 + u * v) % span), i]).sort((a, b) => b[0] - a[0]);   // the farthest first
+    ds.forEach(([d, i], n) => { const [x, y] = at(i % 2 ? 640 : -392, d); setA(`dvTa${n}`, "opacity", i % 2); setA(`dvTb${n}`, "opacity", 1 - (i % 2));   // trees on the right, roadside posts on the left (he stands there)
+      setA(`dvT${n}`, "transform", `translate(${f1(x)} ${f1(y)}) scale(${(1 / d).toFixed(3)})`); setA(`dvT${n}`, "opacity", f1(clamp((span + 0.9 - d) / 0.8))); });
+    { const d = 2.5 + u * 1.15, [x, y] = at(-980, d), k = 1.34 / d * 1.15, wv = Math.sin(t * 13), p = { s: k, x, y, cap: 1, noL: 1, noR: 1, mood: "happy", look: 4, bob: 4 * Math.abs(Math.sin(t * 8)), head: 4 * Math.sin(t * 8) };   // the policeman still waves
+      P2.pose(byId("dP"), p); setA("dPa", "transform", `translate(${f1(x)} ${f1(y)}) scale(${k.toFixed(4)})`);
+      const A = shoulder(0, 0, 1, { bob: p.bob }, 0), B = shoulder(0, 0, 1, { bob: p.bob }, 1);
+      drawArm("dpL", A, [A[0] - 16, A[1] + 118], 0, { need: 130 }); drawArm("dpR", B, [B[0] + 62 + 26 * wv, B[1] - 104], 1, { elbow: [B[0] + 62, B[1] - 8], palm: 1, abs: 14 + 26 * wv }); }
+    const by = 3 * Math.sin(t * 23) + 2 * Math.sin(t * 37), rr = 0.7 * Math.sin(t * 9); ["dcb", "dcf"].forEach((id) => setA(id, "transform", `translate(0 ${f1(by)}) rotate(${f1(rr)} 0 500)`));
+    const mim = t < c.laugh, go = t >= wT("f7", "vozite") - 0.05, ha = Math.abs(Math.sin((t - c.laugh) * 15));
+    const f = { s: 0.92, x: 0, y: CY0 + by, cutN: 0, noL: 1, noR: 1 };
+    if (mim) Object.assign(f, { mood: t < LS("f7") - 0.1 ? "grin" : "menace", look: go ? -7 : 0, faceX: go ? -6 : 0, faceY: -5, headY: -5, head: go ? -7 + 2 * Math.sin(t * 12) : 5 * Math.sin(t * 10), bob: 5 });
+    else Object.assign(f, { mood: "happy", head: 8 * Math.sin((t - c.laugh) * 7.5), bob: 7 * ha, faceY: -4 });
+    P2.pose(byId("dF"), f); setA("dW", "transform", `translate(0 ${f1(by)}) rotate(${f1(4 * Math.sin(t * 5))} ${FXC} 246)`);
+    const A = shoulder(FXC, 0, 0.92, f, 0), B = shoulder(FXC, 0, 0.92, f, 1), k = E(LS("f7") - 0.14, LS("f7") + 0.04, t, eo) * (1 - E(c.laugh, c.laugh + 0.16, t)), q = E(wT("f7", "vozite") - 0.12, wT("f7", "vozite") + 0.04, t), w = Math.sin(t * 15);
+    const salute = [FXC + 50, 62 + by], wave = [FXC + 84 + 12 * w, 84 + by], wheel = [FXC + 52, 214 + by - (mim ? 0 : 26 * ha)], U = L2(salute, wave, q);
+    drawArm("dfL", A, [FXC - 52, 214 + by], 0, { need: 84 }); drawArm("dfR", B, L2(wheel, U, k), 1, { need: 100, palm: k > 0.5, abs: lerp(-58, 8 + 24 * w, q) });
   }
 
   /* ---------------------------------------------------------------- FRONT: the head fake ---------------------------------------------------------------- */
@@ -189,22 +223,12 @@
   const SEAT = "#2F4A6B", SEAT2 = "#263D59", FILB = FIL, DPX = -452, DPS = 1.36;
   function shopWall() {
     let s = rect(-4200, -3000, 8400, 4400, WC.wall);
-    for (let x = -4200; x < 4200; x += 120) s += rect(x, -3000, 44, 3300, WC.st);
     s += rect(-4200, 200, 8400, 1400, WC.wain) + rect(-4200, 184, 8400, 24, WC.trim);
     for (let x = -4180; x < 4200; x += 300) s += rect(x + 24, 246, 252, 420, WC.wainL, 10);
-    // the mirror + its shelf of bottles, behind Filip's chair
-    s += rect(-190, -400, 360, 470, "#F4E3C0", 30) + rect(-168, -378, 316, 426, "#D6ECEA", 20) + path("M-80 -378 L0 -378 L-168 -60 L-168 -220Z M60 -378 L96 -378 L-96 48 L-134 48Z", "rgba(255,255,255,.45)");
-    s += rect(-230, 88, 440, 24, WOODD, 8) + [[-206, "#2E7A78", 76], [-154, "#C8343B", 58], [60, "#5B7BC0", 84], [112, GOLD, 62], [160, "#2E7A78", 78]].map(([x, col, h]) => rect(x, 88 - h, 36, h, col, 9) + rect(x + 9, 78 - h, 18, 12, INK, 4)).join("");
-    // the price list
-    s += rect(-560, -320, 236, 300, INK, 14) + rect(-546, -306, 208, 272, "#FBF8F0", 8) + txt(-442, -258, 34, INK, "CIJENE");
-    [["Šišanje", "10 €"], ["Brada", "5 €"], ["Dječije", "7 €"]].forEach(([a, b], i) => { s += `<text x="-530" y="${-198 + i * 58}" font-family="Plus Jakarta Sans" font-weight="700" font-size="27" fill="${INK}">${a}</text><text x="-354" y="${-198 + i * 58}" font-family="Plus Jakarta Sans" font-weight="800" font-size="27" fill="${INK}" text-anchor="end">${b}</text>`; });
-    // the sign + the second mirror over the recliner
+    // v3 (owner): nothing else on the wall, only his name and the clock
     s += rect(-230, -640, 440, 130, INK, 22) + txt(-10, -547, 86, GOLD, "BORIS", 'letter-spacing="6"');
-    s += rect(430, -400, 360, 470, "#F4E3C0", 30) + rect(452, -378, 316, 426, "#D6ECEA", 20) + path("M540 -378 L620 -378 L452 -60 L452 -220Z", "rgba(255,255,255,.45)") + rect(400, 88, 440, 24, WOODD, 8) + [[430, "#C8343B", 70], [700, GOLD, 84], [752, "#2E7A78", 60]].map(([x, col, h]) => rect(x, 88 - h, 36, h, col, 9) + rect(x + 9, 78 - h, 18, 12, INK, 4)).join("");
     return s;
   }
-  /* the turning barber pole (something alive on the wall) */
-  const poleG = () => `<clipPath id="plC"><rect x="-322" y="-70" width="60" height="230" rx="10"/></clipPath>${rect(-334, -98, 84, 34, CHROME2, 12)}${rect(-334, 154, 84, 34, CHROME2, 12)}${rect(-322, -70, 60, 230, "#FBF8F0", 10)}<g clip-path="url(#plC)"><g id="plS">${Array.from({ length: 8 }, (_, i) => path(`M-330 ${-160 + i * 60} l80 -44 v20 l-80 44Z`, i % 2 ? "#3F6FB0" : "#D8433A")).join("")}</g></g>`;
   /* the glass door, left: the leaf swings; the street behind it */
   const DOOR = { x: -616, w: 316, y: -150, b: 520 };
   function doorFrame() { const { x, w, y, b } = DOOR; const s = rect(x - 28, y - 28, w + 56, b - y + 28, "#7A3E2A", 8) + rect(x, y, w, b - y, "#F2B98A") + rect(x, 300, w, b - 300, "#8E97A6");
@@ -240,35 +264,30 @@
   }
   const SHELF = (t) => inW(t, c.shelf, c.shelfOut);
   const ctTop = (t) => (SHELF(t) ? 1600 : 2100);
-  const HOOK = [474, -64];
-  const hookS = () => rect(HOOK[0] - 60, HOOK[1] - 70, 120, 30, WOOD, 8) + line(`M${HOOK[0]} ${HOOK[1] - 52} V${HOOK[1] - 30} Q${HOOK[0]} ${HOOK[1] - 16} ${HOOK[0] + 18} ${HOOK[1] - 22}`, WOODD, 11);
   const inDoor = (t) => inW(t, c.shelfOut, c.eyes + 0.12), inSeat = (t) => t >= c.seat - 0.02;
   /* the towel: origin = the middle of the face; it hangs from the hairline to the chest */
   const twG = () => `<g id="twl" opacity="0"><path d="M-70 -50 Q-36 -66 0 -58 Q38 -66 70 -50 Q84 -10 82 40 L88 108 Q66 120 44 110 Q20 122 -4 111 Q-30 122 -50 110 Q-70 120 -88 108 L-82 40 Q-84 -10 -70 -50Z" fill="#FBF8F0"/><path d="M-12 -8 Q-16 20 0 24 Q16 20 12 -8" fill="#EFE8D8"/><path d="M-50 -40 Q-62 20 -56 84 M48 -42 Q62 16 56 84 M-26 34 Q0 46 26 34" stroke="#DDD5C4" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-87 88 Q-68 100 -50 90 Q-28 102 -4 91 Q20 102 44 90 Q66 100 87 88" stroke="#E2654A" stroke-width="10" fill="none"/></g>`;
   /* Filip's hands on the armrests: a sleeve from under the cape, the fingers round the front of the rest */
   const gripA = (m) => `<g class="gpA" opacity="0"${m ? ' transform="scale(-1 1)"' : ""}>${line("M128 516 L160 484", "#C9962A", 40)}${line("M128 516 L160 484", MUST, 34)}${ell(174, 478, 21, 17, S.a, 'stroke="#C9895F" stroke-width="3"')}${[-12, -2, 8].map((x, i) => `<rect x="${174 + x}" y="${480 - i}" width="10" height="28" rx="5" fill="${S.a}" stroke="#C9895F" stroke-width="2.5"/>`).join("")}</g>`;
-  const capeP = () => `<g id="capeP" opacity="0" transform="translate(${HIP0[0]} ${HIP0[1]}) scale(${PS}) translate(0 -578)">${cape()}</g>`;
   const swG = () => [0, 1, 2, 3].map((i) => `<path id="sw${i}" d="M0 -14 Q11 2 0 9 Q-11 2 0 -14Z" fill="#7FC4E0" stroke="#4E9CBD" stroke-width="2" opacity="0"/>`).join("");
-  const tufG = () => Array.from({ length: 12 }, (_, i) => `<path id="tf${i}" d="M-9 0 q4 -13 14 -5 q8 8 -2 11 q-9 2 -12 -6Z" fill="${HAIRC}" opacity="0"/>`).join("");
 
   function shopSet() {
     const L = LOOK;
     makeSet("shop", [
       { Z: 1500, html: svgAt(-4200, -3000, 8400, 4400, shopWall()) },
-      { Z: 1200, html: svgAt(-600, -600, 1400, 900, poleG() + flipG("ck", FCK.x, FCK.y, 0.86)), on: (t) => !SHELF(t) && !inDoor(t) && t < c.snap },
+      { Z: 1200, html: svgAt(-600, -600, 1400, 900, flipG("ck", FCK.x, FCK.y, 0.86)), on: (t) => !SHELF(t) && !inDoor(t) },
       { Z: 1120, html: svgAt(-5000, 520, 10000, 1300, planks(520, 1800, 640)) + svgAt(-1000, -300, 900, 900, doorFrame()) },
       { Z: 1110, html: P2.el("polD", L.pol, DPX, 548) + svgAt(-1000, -300, 1000, 1000, zArm("pdL", SLV, S.b, 46) + zArm("pdR", SLV, S.b, 46)), on: inDoor },
       { Z: 1109, html: svgAt(-1000, -300, 900, 900, doorLeaf() + bellS()) },
-      { Z: 1000, html: svgAt(100, -300, 700, 500, hookS() + `<g id="capH">${capS()}</g>`), on: (t) => !SHELF(t) },
       { Z: 1000, html: P2.el("boris", L.boris, BXX, BYY) + svgAt(-700, -300, 1400, 1000, zArm("bbR", L.boris.shirt, S.c)), on: (t) => !inDoor(t) },
       { Z: 1000, html: svgAt(100, 100, 900, 700, RB() + RF() + legG("plA") + legG("plB")), on: (t) => !SHELF(t) },
-      { Z: 1000, html: P2.el("polS", L.polS, 0, 0) + svgAt(100, 100, 900, 700, capeP()), on: inSeat },
+      { Z: 1000, html: P2.el("polS", L.polS, 0, 0), on: inSeat },
       { Z: 1000, html: svgAt(-400, 100, 800, 600, chairBack()), on: (t) => !SHELF(t) },
       { Z: 1000, html: P2.el("fil", L.filip, 0, DY), on: (t) => !SHELF(t) },
       { Z: 1000, html: svgAt(-400, 100, 800, 700, chairFront()), on: (t) => !SHELF(t) },
-      { Z: 1000, html: svgAt(-400, 100, 800, 700, lapS() + zArm("fpR", MUST, S.a, 32) + gripA(0) + gripA(1) + `<g id="cape">${cape()}</g>` + tickG("tkC") + twG() + steamG() + swG() + tufG()), on: (t) => !SHELF(t) },
+      { Z: 1000, html: svgAt(-400, 100, 800, 700, lapS() + zArm("fpR", MUST, S.a, 32) + gripA(0) + gripA(1) + `<g id="cape">${cape()}</g>` + twG() + tickG("tkF") + steamG() + swG()), on: (t) => !SHELF(t) },
       { Z: 1000, html: svgAt(-500, -300, 1200, 1000, zArm("baR", L.boris.shirt, S.c) + combG("comb") + gripG("combH", S.c) + clipG("clip") + zArm("baL", L.boris.shirt, S.c) + gripG("clipH", S.c)), on: (t) => !inDoor(t) },
-      { Z: 1000, html: svgAt(-200, -300, 1200, 1200, zArm("psR", SLV, S.b, 48) + zArm("psL", SLV, S.b, 48) + padG("spad") + gripG("spG", S.b) + penG("spen") + `<g id="spR" opacity="0">${circ(0, 0, 25, S.b, `stroke="#B97F57" stroke-width="2.5"`)}${line("M-17 -9 Q-25 -3 -19 6 M-9 2 Q-20 7 -12 15", "#B97F57", 3)}</g>` + tickG("tkH")), on: inSeat },
+      { Z: 1000, html: svgAt(-200, -300, 1200, 1200, zArm("psR", SLV, S.b, 48) + zArm("psL", SLV, S.b, 48) + tickG("tkH") + gripG("spG", S.b)), on: inSeat },
       { scr: 1, html: svgAt(-900, -300, 2900, 1300, counter()), on: (t) => ctTop(t) < 1950 },
     ]);
   }
@@ -311,7 +330,7 @@
   }
   function poseRoad(t) {
     const idle = 1.1 * Math.sin(t * 34), yell = inW(t, LS("f1") - 0.04, LE("f1")), sh = yell ? 2 * Math.sin(t * 61) : 0, cy = idle * 0.6;
-    ["rcb", "rcf"].forEach((id) => setA(id, "transform", `translate(${f1(sh * 0.5)} ${f1(cy)})`)); setA("rvV", "transform", `translate(0 ${f1(0.8 * Math.sin(t * 31))})`); poseLights("rv", true, t);
+    ["rcb", "rcf"].forEach((id) => setA(id, "transform", `translate(${f1(sh * 0.5)} ${f1(cy)})`));
     const f = { s: 0.92, x: sh, y: CY0 + cy, cutN: 0, noL: 1, noR: 1, mood: "fear", wide: 1.18, pupS: 0.75, look: 6, lookY: -2, faceX: 5, head: 1.5 * Math.sin(t * 3), blink: inW(t, 0.5, 0.58) ? 1 : 0, sweat: (t / 0.9) % 1 };
     if (yell) Object.assign(f, { mood: "shock", wide: 1.3, pupS: 0.6, head: 5 * Math.sin(t * 17), bob: 4 * Math.abs(Math.sin(t * 13)), blink: 0 });
     P2.pose(byId("rF"), f);
@@ -347,26 +366,25 @@
   function poseFront(t) {
     const x = frX(t), mv = t < c.brake, dip = spring(t, c.brake - 0.08, 18, 6), by = mv ? 5 * Math.sin(t * 42) : 0;
     all("front", "fr", `translate(${f1(x)} ${f1(34 + by)}) rotate(${f1(2.8 * dip)} 122 438)`); ["fra", "frb"].forEach((id) => setA(id, "transform", `rotate(${f1(x * 1.1)})`));
-    P2.pose(byId("fF"), { x: x - 2, y: 540 + by, s: 0.84, cutN: 0, mood: t < c.sign + 0.12 ? "fear" : "cheer", wide: 1.15, look: mv ? 6 : 1, lookY: mv ? 0 : -7, sweat: mv ? (t / 0.6) % 1 : undefined, faceX: mv ? 5 : 2, faceY: mv ? 0 : -3, head: mv ? 4 * Math.sin(t * 24) : -4, headY: 4 * dip, noL: 1, noR: 1 });
+    P2.pose(byId("fF"), { x: x - 2, y: 540 + by, s: 0.84, cutN: 0, mood: t < LE("f8") + 0.2 ? "happy" : "cheer", bob: 5 * Math.abs(Math.sin(t * 15)) * (t < LE("f8") + 0.2 ? 1 : 0), look: mv ? 6 : 1, lookY: mv ? 0 : -7, faceX: mv ? 5 : 2, faceY: mv ? 0 : -3, head: mv ? 4 * Math.sin(t * 24) : -4, headY: 4 * dip, noL: 1, noR: 1 });
     for (let i = 0; i < 4; i++) { const q = ((t - c.front) * 2.6 + i / 4) % 1, on = t < c.brake + 0.3 && q < 0.85; setA(`fd${i}`, "opacity", on ? 1 : 0); if (on) setA(`fd${i}`, "transform", `translate(${f1(x - 190 - 120 * q)} ${f1(500 - 30 * q * (i % 2 ? 1 : 0.4))}) scale(${(0.4 + 0.8 * q).toFixed(2)})`); }
   }
 
   /* ================= SHOP ================= */
-  const bOff = (t) => (t >= c.snap ? 352 : -130 * E(c.facing, c.facing + 0.4, t) * (1 - E(c.cut - 0.5, c.cut - 0.2, t)));   // Boris backs out of the face-to-face; in the last picture he stands between the two
-  const cutN = (t) => (t < c.phIn + 0.3 ? 0 : t < c.cut - 0.1 ? 1 : 2);                    // Filip's hair: wild → half → done
+  const bOff = (t) => -150 * E(c.spot, c.curl, t);   // Boris backs out of the face-to-face
+  const cutN = (t) => (t < c.phIn + 0.3 ? 0 : 1);                    // Filip's hair: wild → half (and it stays half)
   /* the policeman in the next chair */
   function polSeat(t) {
-    const fin = t >= c.snap, stand = fin ? 0 : 1 - E(c.sit, c.sit + 0.3, t, (x) => x * x * (3 - 2 * x)), hip = L2(HIP0, [404, 452], stand);
-    const st = { s: PS, noL: 1, noR: 1, cap: 0, cutN: fin ? 1 : 0, mood: "cheer", look: -2, lookY: 0, bob: 1.2 * Math.sin(t * 1.9), head: 1.5 * Math.sin(t * 1.4), lean: lerp(-3, 2, stand), blink: blink(t, 0.7) };
-    if (t < c.sit) Object.assign(st, { mood: "smile", look: 4, lookY: -6, blink: 0 });
-    else if (t < c.ask2) Object.assign(st, { mood: "happy", look: -5, faceX: -5, bob: 2.2 * Math.abs(Math.sin(t * 5)), head: -2 + 2 * Math.sin(t * 3) });
-    else if (t < c.whip + 0.1) Object.assign(st, { mood: "cheer", look: -5, faceX: -5, blink: 0 });
-    else if (t < c.write) { const k = E(c.facing, c.facing + 0.3, t), b = t >= c.brow; Object.assign(st, { mood: b ? "raise" : "shock", wide: b ? 1 : 1.2, look: -8, lookY: 2, faceX: -9, faceY: 3, lean: lerp(-3, -19, k), head: lerp(0, 8, k) - (b ? 5 * E(c.brow, c.brow + 0.16, t) : 0), bob: 0, blink: inW(t, c.facing + 0.62, c.facing + 0.7) ? 1 : 0 }); if (t < c.facing) Object.assign(st, { mood: "cheer", wide: 1 }); }
-    else if (!fin) { const a = E(c.write, c.write + 0.24, t), dn = E(c.tear, c.stick, t), ln = t < c.tear ? lerp(-19, -5, a) : t < c.same ? lerp(-5, -20, dn) : lerp(-20, 4, E(c.same - 0.12, c.same + 0.2, t)), rd = t < c.tear && Math.floor((t - c.write) / 0.75) % 2 === 0;
-      Object.assign(st, { mood: t < c.same - 0.1 ? "stern" : "happy", look: rd ? -3 : -7, lookY: rd ? 8 : 3, faceX: -6, faceY: 3, lean: ln, head: t < c.same ? 5 : -2, blink: 0 }); }
-    else Object.assign(st, { mood: "grin", look: 0, lookY: -1, faceX: 0, lean: 0, head: 1.2 * Math.sin(t * 2), bob: 1.5 * Math.sin(t * 2.4) });
+    const stand = 1 - E(c.sit, c.sit + 0.3, t, (x) => x * x * (3 - 2 * x)), hip = L2(HIP0, [404, 452], stand);
+    const st = { s: PS, noL: 1, noR: 1, cap: 1, cutN: 0, mood: "smile", look: -4, lookY: 0, bob: 1.2 * Math.sin(t * 1.9), head: 1.5 * Math.sin(t * 1.4), lean: lerp(-3, 2, stand), blink: 0 };
+    if (t >= c.sit && t < c.spot) Object.assign(st, { mood: "happy", look: -5, faceX: -5, bob: 2.2 * Math.abs(Math.sin(t * 5)), head: -2 + 2 * Math.sin(t * 3) });
+    else if (t >= c.spot) {                                // the smile freezes → the eyes slide to the curls → he bends over → the question
+      const s = E(c.spot + 0.16, c.spot + 0.34, t), k = E(c.reach, c.whip + 0.1, t), q = E(c.ask2, c.ask2 + 0.16, t);
+      Object.assign(st, { mood: t < c.whip ? "raise" : t < c.ask2 ? "stern" : t < c.slap - 0.1 ? "raise" : t < c.slap + 0.4 ? "stern" : "smirk", look: lerp(-2, -9, s), lookY: lerp(0, 2, s), faceX: lerp(-4, -9, s), faceY: 2 * s, bob: 0, capR: -3 * q,
+        lean: lerp(lerp(-3, -6, s), -19, k) + 5 * E(c.draw, c.draw + 0.3, t) - 12 * E(c.slap - 0.1, c.slap, t) + 9 * E(c.slap + 0.26, c.slap + 0.6, t), head: lerp(-1, 7, k) - 6 * q, blink: inW(t, c.spot + 0.05, c.spot + 0.12) || inW(t, c.facing + 0.34, c.facing + 0.42) ? 1 : 0 });
+    }
     Object.assign(st, { x: hip[0], y: hip[1] + 132 * PS });
-    return { st, hip, stand, fin };
+    return { st, hip, stand };
   }
   const polDoor = (t) => { const wk = E(c.step, c.step + 0.6, t, lin), s = wk > 0 && wk < 1 ? Math.sin((t - c.step) * 15) : 0, big = E(c.step, c.step + 0.6, t);
     return { s: DPS, x: lerp(14, 0, big), y: lerp(-22, 0, big), cap: 1, noL: 1, noR: 1, mood: "smile", look: t < c.face ? 4 : 0, faceX: t < c.face ? 3 : 0, bob: 5 * Math.abs(s) + 1.1 * Math.sin(t * 2), legL: 16 * s, legR: -16 * s, head: 1.2 * Math.sin(t * 1.6), blink: inW(t, c.step + 0.8, c.step + 0.88) ? 1 : 0 }; };
@@ -378,22 +396,31 @@
     else if (t >= c.why && t < c.shelf) Object.assign(d, { mood: "smile", look: -5, lookY: -5, bob: 0.8 * Math.sin(t * 2), head: -2 });
     else if (t >= c.shelf && t < c.twl + 0.02) { const k = E(c.eyes + 0.06, c.eyes + 0.2, t, eo); Object.assign(d, { mood: "fear", look: -7, lookY: 0, faceX: -5, wide: 1 + 0.3 * k, pupS: lerp(1, 0.5, k), bob: 0, head: 0.7 * Math.sin(t * 24), sit: SIT + 12 * k, sweat: ((t - c.eyes) / 0.8) % 1, blink: inW(t, c.eyes + 0.02, c.eyes + 0.09) ? 1 : 0 }); if (t > LS("f5")) Object.assign(d, { look: -6, lookY: -7, mood: "shock" }); }
     else if (t >= c.twl + 0.02 && t < c.whip) Object.assign(d, { mood: "fear", bob: 0, sit: SIT + 12, head: t > c.grip ? 0.8 * Math.sin(t * 30) : 0 });
-    else if (t >= c.whip && t < c.write) Object.assign(d, { mood: t > c.tiny && t < LE("f6") + 0.1 ? "innocent" : "fear", wide: 1.3, pupS: 0.5, look: 8, lookY: -3, faceX: 7, bob: 0, sit: SIT + 12, lean: -5, head: -4 + 0.6 * Math.sin(t * 24), sweat: ((t - c.whip) / 0.9) % 1, blink: inW(t, c.facing + 0.9, c.facing + 0.97) ? 1 : 0 });
-    else if (t >= c.write && t < c.snap) { const st = t > c.stick && t < c.same; Object.assign(d, { mood: st && t < c.stick + 0.3 ? "shock" : t > c.same ? "surprised" : "innocent", wide: 1.12, look: st ? 2 : 7, lookY: st ? 8 : -3, faceX: st ? 0 : 6, bob: 0, sit: SIT + 4 + 6 * (t > c.stick ? Math.exp(-(t - c.stick) * 8) : 0), head: 0 }); }
-    else if (t >= c.snap) Object.assign(d, { mood: t < c.us ? "innocent" : "flat", look: t < c.us ? 7 : 0, lookY: t < c.us ? -2 : 0, faceX: t < c.us ? 6 : 0, bob: 0, head: 0, sit: SIT, blink: inW(t, c.us - 0.06, c.us + 0.04) || inW(t, c.us + 0.62, c.us + 0.7) ? 1 : 0 });
+    else if (t >= c.whip) { const us = t >= c.us;           // caught; after the question he looks at us
+      Object.assign(d, { mood: us ? "innocent" : "fear", wide: us ? 1.18 : 1.3, pupS: us ? 0.8 : 0.5, look: us ? 0 : 8, lookY: us ? 0 : -3, faceX: us ? 0 : 7, bob: 0, sit: SIT + 12, lean: -5, head: -4 + (us ? 0 : 0.6 * Math.sin(t * 24)), sweat: ((t - c.whip) / 0.9) % 1, blink: inW(t, c.facing + 0.5, c.facing + 0.57) || inW(t, c.us - 0.05, c.us + 0.04) || inW(t, c.us + 0.5, c.us + 0.58) ? 1 : 0 }); }
+    if (t >= c.slap) { const j = Math.exp(-(t - c.slap) * 7), us = t >= c.us; Object.assign(d, { mood: t < c.slap + 0.24 ? "shock" : "flat", look: us ? 0 : 0, lookY: us ? 1 : -8, faceX: 0, wide: 1.15, pupS: 0.8, cross: us ? 0 : 6, sweat: undefined, head: -4 - 13 * j * Math.cos((t - c.slap) * 20), lean: -5 - 5 * j, blink: t < c.slap + 0.24 || inW(t, c.us - 0.06, c.us + 0.04) || inW(t, c.us + 0.45, c.us + 0.53) ? 1 : 0 }); }
+    if (inW(t, c.curl, c.whip)) d.head = 1.6 * Math.sin(t * 32);   // the curls tremble
     return d;
   }
+  /* the policeman's left hand when he lifts the towel: to its upper corner, then down beside his knee with the towel in it */
+  const TWG = [62, -44];
+  function liftHand(t, H) { const G = [H[0] + TWG[0], H[1] + TWG[1]], e = E(c.whip, c.whip + 0.38, t, eo), p = L2(G, [246, 424], e); p[1] -= 96 * Math.sin(Math.PI * e); return p; }
   /* the towel: [x, y, sx, sy, rot, on] */
   function towelAt(t, H) {
-    if (t < c.twl - 0.34 || t >= c.write) return [0, 0, 1, 1, 0, 0];
+    if (t < c.twl - 0.34 || t < 0) return [0, 0, 1, 1, 0, 0];
     if (t < c.twl) { const e = E(c.twl - 0.3, c.twl, t, ei); return [lerp(H[0] + 72, H[0], e), lerp(H[1] - 226, H[1], e), 1, lerp(0.8, 1, e), lerp(-5, 0, e), 1]; }
     if (t < c.whip) return [H[0], H[1], 1, 1 - 0.12 * Math.exp(-(t - c.twl) * 14), 0, 1];
-    const e = E(c.whip, c.whip + 0.3, t, eo); return [lerp(H[0], -262 + bOff(t), e), lerp(H[1], 420, e) - 120 * Math.sin(Math.PI * e), lerp(1, 0.62, e), lerp(1, 0.8, e), -50 * Math.sin(Math.PI * e), 1];
+    if (t >= c.drop) { const q = E(c.drop, c.drop + 0.34, t, (x) => x * x), T = towelHeld(c.drop, H); return [lerp(T[0], 236, q), lerp(T[1], 640, q), lerp(T[2], 0.86, q), lerp(T[3], 0.3, q), lerp(T[4], 6, q), 1]; }   // v4: dropped on the floor
+    return towelHeld(t, H);
+  }
+  function towelHeld(t, H) {
+    // it hangs from his fingers by that corner and swings out
+    const e = E(c.whip, c.whip + 0.38, t, eo), p = liftHand(t, H), sx = lerp(1, 0.72, e), sy = lerp(1, 0.86, e), r = -34 * e + 12 * spring(t, c.whip + 0.3, 13, 3.4), a = r * Math.PI / 180, gx = TWG[0] * sx, gy = TWG[1] * sy;
+    return [p[0] - gx * Math.cos(a) + gy * Math.sin(a), p[1] - gx * Math.sin(a) - gy * Math.cos(a), sx, sy, r, 1];
   }
   function poseShop(t) {
-    const shelf = SHELF(t), door = inDoor(t), snap = t >= c.snap;
+    const shelf = SHELF(t), door = inDoor(t);
     poseFlip("ck", 17, t < c.phIn + 0.35 ? 5 : 25, 0);
-    setA("plS", "transform", `translate(0 ${f1((t * 70) % 120)})`);
 
     /* ---- the door: the same policeman ---- */
     { const o = t < c.door ? 0 : E(c.door, c.door + 0.26, t, eo) * (1 - E(c.eyes + 0.3, c.eyes + 0.6, t)), { x, w, y } = DOOR; setA("leaf", "transform", `translate(${x} 0) scale(${lerp(1, 0.16, o).toFixed(3)} 1) skewY(${f1(-5 * o)}) translate(${-x} 0)`);
@@ -406,9 +433,9 @@
     if (shelf) { const k = E(c.push + 0.06, c.push + 0.2, t), n = t > c.nod ? Math.sin(Math.PI * clamp((t - c.nod) / 0.42)) : 0; Object.assign(st, { look: 0, lookY: t < c.nod + 0.4 ? 7 : 0, faceX: 0, faceY: lerp(2, 8, k) + 5 * n, headY: 10 * n, mood: t > c.nod ? "cheer" : k > 0.5 ? "surprised" : "smile", head: 0, blink: 0 }); }
     else if (t < c.phIn + 0.3) { if (t >= c.stop) Object.assign(st, { mood: t < LE("b1") + 0.1 ? "surprised" : t < c.why ? "smile" : "innocent", wide: t < LE("b1") ? 1.12 : 1, head: 4, lean: 5, faceX: 6 }); if (t >= c.letgo && t < c.why) Object.assign(st, { mood: "surprised", lookY: 5 }); }
     else if (t < c.seat) { Object.assign(st, { mood: "innocent", look: 6 }); if (t > LS("f5")) Object.assign(st, { mood: "surprised", lookY: 7 }); }
-    else if (t < c.whip + 0.02) { Object.assign(st, { look: 6, lookY: 3, mood: "smile", faceX: 5 }); if (t > c.ask2) Object.assign(st, { mood: "grin", head: 3 }); if (t > c.look) Object.assign(st, { mood: "smirk", look: 4, lookY: 7, faceX: 3, head: 5, blink: 0 }); }
-    else if (!snap) Object.assign(st, { mood: t < c.write ? "innocent" : "cheer", look: t < c.brow ? -5 : 5, lookY: 5, faceX: 0, faceY: 4 });
-    else Object.assign(st, { mood: "happy", look: 0, lookY: 0, faceX: 0, faceY: 0, bob: 2.4 * Math.abs(Math.sin(t * 6)) });
+    else if (t < c.spot + 0.2) Object.assign(st, { look: 6, lookY: 3, mood: "smile", faceX: 5 });
+    else if (t < c.whip) Object.assign(st, { mood: "surprised", look: 6, lookY: 4, faceX: 5, wide: 1.12, blink: 0 });
+    else Object.assign(st, { mood: "innocent", look: t < c.ask2 ? 6 : -5, lookY: t < c.ask2 ? 4 : -6, faceX: t < c.ask2 ? 4 : -3, faceY: 0, blink: 0 });   // he looks away
     P2.pose(byId("boris"), st);
     const SL = shoulder(BXX, BYY, BSS, st, 0), SR = shoulder(BXX, BYY, BSS, st, 1), hcy = TOP + SIT + 106;
     const fs = filSt(t), HB = [0, hcy + fs.sit - SIT];      // the middle of Filip's face
@@ -420,42 +447,38 @@
       else if (t < c.phIn + 0.3) { const k = E(c.letgo, c.letgo + 0.3, t); CR = L2([stuck[0] + 12, stuck[1] - 34], [64, 166], k); oR = { elbow: L2([-10, 168], [2, 232], k), palm: k > 0.5, abs: 14 }; }
       else if (t < c.twl - 0.34) { clip = 1; back = 1; CL = [SL[0] - 30, SL[1] + 120]; cr = -14; }
       else if (t < c.twl + 0.14) { const T = towelAt(t, HB), k = E(c.twl, c.twl + 0.13, t), e = E(c.twl - 0.3, c.twl, t, ei); CL = L2([T[0] - 66, T[1] - 40], restL, k); CR = L2([T[0] + 66, T[1] - 40], [-38, 196], k); oL = { elbow: L2([-96, 214], [-188, 322], e) }; oR = { elbow: L2(L2([64, 172], [14, 168], e), [-30, 250], k) }; if (k >= 1) { back = 1; CR = restR; } }
-      else if (t >= c.look && t < c.write) { const T = towelAt(t, HB), k = E(c.look, c.look + 0.14, t); CL = L2(restL, [T[0] - 40 * T[2], T[1] - 50 * T[3]], k); oL = { need: 200 }; back = 1; }
-      else if (t >= c.write && !snap) { clip = 1; back = 1; const k = E(c.cut + 0.1, c.cut + 0.5, t); CL = L2([-78, 246], [SL[0] - 40, SL[1] + 90], k); cr = lerp(60, -12, k); buz = t < c.cut + 0.1; oL = { need: 210, }; }
-      else if (!snap) back = 1;
-      if (snap) { CL = [SL[0] - 66, SL[1] - 40 + 5 * Math.sin(t * 9)]; CR = [SR[0] + 66, SR[1] - 40 - 5 * Math.sin(t * 9)]; oL = { palm: 1, abs: -30, elbow: [SL[0] - 70, SL[1] + 60] }; oR = { palm: 1, abs: 30, elbow: [SR[0] + 70, SR[1] + 60] }; }
+      else back = 1;
       clipAt("clip", "clipH", CL, cr, 1, clip, buz ? 1.5 * Math.sin(t * 190) : 0);
       drawArm("baL", SL, CL, 0, Object.assign({ sleeve: -0.62 }, oL)); drawArm("baR", SR, CR, 1, Object.assign({ sleeve: -0.62, off: back }, oR)); drawArm("bbR", SR, restR, 1, { sleeve: -0.62, off: !back, need: 176 });
       const gr = comb || t < c.letgo; setA("comb", "opacity", comb ? 1 : 0); setA("combH", "opacity", gr ? 1 : 0); if (comb) setA("comb", "transform", `translate(${f1(CR[0])} ${f1(CR[1])}) rotate(${cbr}) translate(0 34)`); setA("combH", "transform", `translate(${f1(CR[0])} ${f1(CR[1])}) rotate(${cbr})`);
     }
 
     /* ---- Filip in the chair ---- */
-    P2.pose(byId("fil"), fs); const cdy = fs.sit - SIT; setA("cape", "transform", `translate(0 ${f1(0.8 * Math.sin(t * 2) + cdy)})`);
+    P2.pose(byId("fil"), fs);
+    { const on = t >= c.slap, rot = (v, a) => { a *= Math.PI / 180; return [v[0] * Math.cos(a) - v[1] * Math.sin(a), v[0] * Math.sin(a) + v[1] * Math.cos(a)]; }; let V = rot([0, -128], fs.head || 0); V = rot([V[0], V[1] - 130], fs.lean || 0);   // stuck on his forehead, it moves with the head
+      put("tkF", on, V[0], TOP + 300 + (fs.sit || 0) + V[1], (fs.head || 0) + (fs.lean || 0) - 5, 1.2 + 0.2 * Math.exp(-Math.max(0, t - c.slap) * 22)); }
+    const cdy = fs.sit - SIT; setA("cape", "transform", `translate(0 ${f1(0.8 * Math.sin(t * 2) + cdy)})`);
     { const on = inW(t, c.point - 0.14, c.phIn + 0.3), k = E(c.point - 0.14, c.point + 0.12, t, eo) * (1 - E(c.why + 0.1, c.why + 0.4, t)), j = 5 * Math.sin(t * 13) * (t < c.why ? 1 : 0); drawArm("fpR", [132, 548], L2([170, 560], [140 + j, 278 - j * 0.4], k), 1, { off: !on || k < 0.03, elbow: L2([176, 560], [206, 436], k), point: k > 0.5, abs: -78 }); }
-    { const on = t > c.twl + 0.04 && t < c.write, tr = t < c.whip ? 1.6 * Math.sin(t * 40) : 0; (CLS.gpA = CLS.gpA || [...SETS.shop.el.getElementsByClassName("gpA")]).forEach((e, i) => { e.setAttribute("opacity", on ? 1 : 0); e.setAttribute("transform", `translate(${f1(tr)} 0)${i ? " scale(-1 1)" : ""}`); }); }
+    { const on = t > c.twl + 0.04, tr = t < c.whip ? 1.6 * Math.sin(t * 40) : 0; (CLS.gpA = CLS.gpA || [...SETS.shop.el.getElementsByClassName("gpA")]).forEach((e, i) => { e.setAttribute("opacity", on ? 1 : 0); e.setAttribute("transform", `translate(${f1(tr)} 0)${i ? " scale(-1 1)" : ""}`); }); }
     /* the towel */
     { const T = towelAt(t, HB); setA("twl", "opacity", T[5]); if (T[5]) setA("twl", "transform", `translate(${f1(T[0])} ${f1(T[1])}) rotate(${f1(T[4])}) scale(${T[2].toFixed(3)} ${T[3].toFixed(3)})`);
       const hot = inW(t, c.twl, c.whip) && t < c.twl + 2.2; for (let i = 0; i < 3; i++) { const u = (t * 0.7 + i / 3) % 1; setA(`stm${i}`, "opacity", hot && u > 0.08 && u < 0.86 ? 1 : 0); setA(`stm${i}`, "transform", `translate(${f1(-44 + 44 * i + 8 * Math.sin(u * 7 + i))} ${f1(HB[1] - 128 - 66 * u)}) scale(${f1(10 * (0.7 + 0.3 * Math.sin(Math.PI * u))) / 10})`); }
       for (let i = 0; i < 4; i++) { const u = ((Math.max(0, t - c.grip)) * 1.1 + i / 4) % 1, s = i % 2 ? 1 : -1; setA(`sw${i}`, "opacity", inW(t, c.grip, c.whip) && u < 0.8 ? 1 : 0); setA(`sw${i}`, "transform", `translate(${f1(s * (92 + 46 * u))} ${f1(HB[1] - 26 - 50 * u + 150 * u * u)}) rotate(${-s * 34}) scale(1.2)`); } }
-    /* the last hair falls */
-    for (let i = 0; i < 12; i++) { const u = t - (c.cut - 0.1) - i * 0.03, on = u > 0 && u < 0.7; setA(`tf${i}`, "opacity", on ? 1 : 0); if (on) setA(`tf${i}`, "transform", `translate(${f1(-96 + (i * 37) % 80 - 60 * u)} ${f1(300 - 60 * u + 700 * u * u)}) rotate(${f1(i * 40 + 400 * u)})`); }
-
     /* ---- the next chair ---- */
     setA("rcB", "transform", `translate(${HIP0[0]} 548) rotate(0)`);
-    if (!inSeat(t)) { polLegs(HIP0, 1, 0, t); ["plA", "plB"].forEach((id) => setA(id, "opacity", 0)); setA("capH", "opacity", 0); put("tkC", 0); return; }
-    const q = polSeat(t), s = q.st; P2.pose(byId("polS"), s); ["plA", "plB"].forEach((id) => setA(id, "opacity", 1)); polLegs(q.hip, 1 - q.stand, q.stand, t); setA("capeP", "opacity", snap ? 1 : 0);
+    if (!inSeat(t)) { polLegs(HIP0, 1, 0, t); ["plA", "plB"].forEach((id) => setA(id, "opacity", 0)); return; }
+    const q = polSeat(t), s = q.st; P2.pose(byId("polS"), s); ["plA", "plB"].forEach((id) => setA(id, "opacity", 1)); polLegs(q.hip, 1 - q.stand, q.stand, t);
     const A = shoulder(0, 0, PS, s, 0), B = shoulder(0, 0, PS, s, 1);
-    /* the cap → the hook */
-    { const k = E(c.seat - 0.05, c.capOn, t, eo), P = L2([470, 150], HOOK, k); setA("capH", "opacity", 1); setA("capH", "transform", t < c.capOn ? `translate(${f1(P[0])} ${f1(P[1])}) rotate(${f1(-14 * (1 - k))})` : `translate(${HOOK[0]} ${HOOK[1]}) rotate(${f1(7 * spring(t, c.capOn, 24, 6))})`); }
-    const kneeL = [q.hip[0] - 58, 560], kneeR = [q.hip[0] + 60, 560], on = [HOOK[0] + 34, HOOK[1] + 24]; let HL = kneeL, HR = kneeR, oL = { need: 190 }, oR = { need: 190 }, pad = 0, pen = 0, tk = 0;
-    if (t < c.sit + 0.3) { const k = E(c.seat - 0.05, c.capOn, t, eo), dn = E(c.capOn + 0.06, c.sit + 0.26, t); HR = L2(L2([504, 174], on, k), kneeR, dn); HR[0] += 78 * Math.sin(Math.PI * dn); oR = { need: lerp(230, 190, dn) }; HL = L2(kneeL, [A[0] - 22, A[1] + 180], q.stand); }
-    else if (t < c.ask2 && t > LS("p4") + 0.2) { const k = E(LS("p4") + 0.2, LS("p4") + 0.5, t) * (1 - E(c.ask2 - 0.4, c.ask2 - 0.1, t)); HR = L2(kneeR, [q.hip[0] + 26, 440 + 3 * Math.sin(t * 9)], k); oR = { need: 190, palm: k > 0.6, abs: -70 }; }   // a proud hand on his chest
-    if (t >= c.write && t < c.tear + 0.06) { const k = E(c.write, c.write + 0.22, t), w = t > c.write + 0.2 && t < c.tear - 0.1 ? 1 : 0; HL = L2(kneeL, [326, 470], k); HR = L2(kneeR, [424 + 6 * w * Math.sin(t * 17), 452 + 4 * w * Math.sin(t * 26)], k); pad = pen = k > 0.35; oL = { need: 176, down: 1 }; oR = { need: 200 }; }
-    if (t >= c.tear + 0.06 && t < c.same) { const k = E(c.tear + 0.04, c.stick, t), bk = E(c.stick + 0.12, c.stick + 0.36, t); HL = L2(L2([372, 440], [66, 548 + cdy], k), kneeL, bk); tk = t < c.stick ? 1 : 0; HR = L2([424, 452], kneeR, E(c.tear + 0.1, c.tear + 0.4, t)); }
-    if (t >= c.same && !snap) { const k = E(c.same, c.same + 0.18, t, eo); HL = L2(kneeL, [176, 318 + 4 * Math.sin(t * 12)], k); oL = { need: 190, point: k > 0.5, abs: -84 }; }
-    drawArm("psL", A, HL, 0, Object.assign({ off: snap }, oL)); drawArm("psR", B, HR, 1, Object.assign({ off: snap }, oR));
-    put("spad", pad, HL[0] + 36, HL[1] - 26, -6); put("spG", pad, HL[0] + 4, HL[1] - 6, -6); put("spen", pen, HR[0] - 42, HR[1] + 20, 0, 1.5); put("spR", pen, HR[0] - 4, HR[1] - 4);
-    put("tkH", tk, HL[0] - 44, HL[1] - 8, lerp(0, -6, E(c.tear, c.stick, t))); put("tkC", t >= c.stick, 22, 540 + cdy, -6, 1 + 0.12 * Math.exp(-Math.max(0, t - c.stick) * 12));
+    const kneeL = [q.hip[0] - 58, 560], kneeR = [q.hip[0] + 60, 560]; let HL = kneeL, HR = kneeR, oL = { need: 190 }, oR = { need: 190 };
+    if (t < c.sit + 0.34) { const dn = E(c.sit + 0.02, c.sit + 0.32, t); HR = L2([B[0] + 24, B[1] + 180], kneeR, dn); HL = L2([A[0] - 22, A[1] + 180], kneeL, dn); }
+    else if (t < c.reach) { const k = E(LS("p4") + 0.2, LS("p4") + 0.5, t) * (1 - E(c.spot + 0.1, c.spot + 0.4, t)); HR = L2(kneeR, [q.hip[0] + 26, 440 + 3 * Math.sin(t * 9)], k); oR = { need: 190, palm: k > 0.6, abs: -70 }; }   // a proud hand on his chest
+    if (t >= c.reach) HL = t < c.whip ? L2(kneeL, liftHand(t, HB), E(c.reach, c.whip - 0.02, t)) : liftHand(t, HB);
+    if (t >= c.whip) oL = { need: 190, down: 1 };
+    let tk = 0, tr = 0;                                    // v4: pocket → the ticket → wind up → the forehead → back to the knee
+    if (t >= c.drop) { const pk = [(A[0] + B[0]) / 2 + 22, (A[1] + B[1]) / 2 + 74], up = [214, 196], fh = [8, HB[1] - 52];
+      HL = L2(L2([246, 424], pk, E(c.drop + 0.04, c.draw - 0.06, t)), up, E(c.draw, c.draw + 0.3, t, eo)); HL = L2(HL, fh, E(c.slap - 0.1, c.slap, t, (x) => x * x)); HL = L2(HL, kneeL, E(c.slap + 0.26, c.slap + 0.6, t)); tk = t >= c.draw && t < c.slap; tr = lerp(6, 18, E(c.draw, c.draw + 0.3, t)) - 26 * E(c.slap - 0.1, c.slap, t); oL = { need: 190, down: t < c.draw ? 1 : 0, palm: inW(t, c.slap - 0.04, c.slap + 0.4), abs: -70 }; }
+    put("tkH", tk, HL[0] - 34, HL[1] - 16, tr, 1.2);
+    drawArm("psL", A, HL, 0, oL); drawArm("psR", B, HR, 1, oR); put("spG", inW(t, c.whip - 0.06, c.drop + 0.04) || tk, HL[0] + 2, HL[1] - 2, -20);
   }
 
   /* ================= the camera ================= */
@@ -468,13 +491,14 @@
   const SH = {
     r1: cam(120, 62, 1.5), r1b: cam(124, 68, 1.6), rf: cam(92, 62, 2.26), rf2: cam(92, 64, 2.36),
     g1: cam(-6, 232, 1.22), g2: cam(8, 228, 1.26),
+    d1: cam(-56, 150, 1.4), d2: cam(-30, 140, 1.52), d3: cam(84, 110, 2.1), d4: cam(88, 106, 2.2),
     f0: cam(0, 424, 2.0), f1: cam(0, 62, 1.18), f2: cam(0, 52, 1.22),
-    ch: cam(-36, 300, 2.02), ch2: cam(-34, 296, 2.14), bo: cam(-84, 128, 2.36), bo2: cam(-82, 128, 2.46), pt: cam(54, 290, 2.24), pt2: cam(56, 286, 2.34),
+    ch: cam(-36, 300, 2.02), ch2: cam(-34, 296, 2.14), bo: cam(-72, 128, 2.36), bo2: cam(-68, 128, 2.44), pt: cam(54, 280, 2.24), pt2: cam(56, 274, 2.34),
     shelf: cam(0, 306, 1.95), shelf2: cam(0, 300, 2.05),
     dr: cam(-440, 210, 1.62, 0, 1110), dr2: cam(-440, 206, 1.7, 0, 1110),
     ey: cam(-44, 300, 2.2), ey2: cam(-40, 306, 2.34),
-    two: cam(148, 256, 1.33), two2: cam(150, 260, 1.37), gr: cam(152, 290, 1.4), gr2: cam(154, 292, 1.46), ask: cam(140, 250, 1.4),
-    fc: cam(166, 320, 1.84), fc2: cam(163, 316, 1.94), wr: cam(350, 300, 2.0), wr2: cam(346, 300, 2.24), out: cam(160, 270, 1.36), st: cam(154, 370, 1.56), sm: cam(166, 286, 1.4), sn: cam(222, 300, 1.48), sn2: cam(222, 296, 1.56),
+    two: cam(148, 256, 1.33), two2: cam(150, 260, 1.37), gr: cam(164, 290, 1.4), gr2: cam(168, 292, 1.46), sp: cam(372, 262, 2.1), sp2: cam(368, 264, 2.2), cu: cam(14, 352, 3.0), cu2: cam(10, 342, 3.25),
+    fc: cam(154, 320, 1.84), fc2: cam(150, 316, 1.92), fc3: cam(112, 318, 1.9), fc4: cam(106, 316, 2.0),
   };
   function shot(t) {
     /* → { s: set, C: camera } */
@@ -485,7 +509,8 @@
       if (t >= c.melt) { const H = headC(PXR, PYR, PSR, { lean: -14 }); C0 = W(SH.rf2, mixC(faceCam(H, FK * 0.94), faceCam(H, FK), sm(c.melt, c.go, t)), c.melt, 0.26); }
       const o = clamp((t - (c.go - 0.1)) / 0.1); return { s: "road", C: Object.assign(drift(C0, t, 0.3), { x: C0.x - 380 * o * o * o }) };
     }
-    if (t < c.front) { const i = 1 - clamp((t - c.go) / WH), o = clamp((t - (c.front - 0.12)) / 0.12), C0 = mixC(SH.g1, SH.g2, sm(c.go, c.front, t)); return { s: "go", C: Object.assign(drift(C0, t, 0.3), { x: C0.x + 420 * i * i * i + 460 * o * o * o }) }; }
+    if (t >= c.drv && t < c.front) { const i = 1 - clamp((t - c.drv) / WH), o = clamp((t - (c.front - 0.12)) / 0.12); let C0 = mixC(SH.d1, SH.d2, sm(c.drv, c.laugh, t)); if (t >= c.laugh) C0 = W(SH.d2, mixC(SH.d3, SH.d4, sm(c.laugh, c.front, t)), c.laugh, 0.24); return { s: "drv", C: Object.assign(drift(C0, t, 0.6), { x: C0.x - 420 * i * i * i + 460 * o * o * o }) }; }
+    if (t < c.front) { const i = 1 - clamp((t - c.go) / WH), o = clamp((t - (c.drv - 0.12)) / 0.12), C0 = mixC(SH.g1, SH.g2, sm(c.go, c.drv, t)); return { s: "go", C: Object.assign(drift(C0, t, 0.3), { x: C0.x + 420 * i * i * i + 460 * o * o * o }) }; }
     if (t < c.chair) {
       let C0 = Object.assign({}, SH.f0, { x: frX(t) * 0.94 }); if (t >= c.tilt) C0 = W(SH.f0, mixC(SH.f1, SH.f2, sm(c.sign, c.chair, t)), c.tilt, 0.42);
       C0 = jolt(C0, t, c.brake, 0.7); const o = clamp((t - (c.chair - 0.12)) / 0.12); return { s: "front", C: Object.assign({}, C0, { y: C0.y + 420 * o * o * o }) };
@@ -502,29 +527,26 @@
     if (t < c.eyes) { const i = 1 - clamp((t - c.shelfOut) / WH); C0 = mixC(SH.dr, SH.dr2, sm(c.shelfOut, c.face, t)); C0.x += 420 * i * i * i; if (t >= c.face) C0 = W(SH.dr2, mixC(faceCam(H, kf * 0.94, 1110), faceCam(H, kf, 1110), sm(c.face, c.eyes, t)), c.face, 0.34); }
     else if (t < c.seat) { C0 = W(faceCam(H, kf, 1110), mixC(SH.ey, SH.ey2, sm(c.eyes, c.seat, t)), c.eyes, 0.24); C0 = jolt(C0, t, c.twl, 0.7); }
     else if (t < c.grip) C0 = W(SH.ey2, mixC(SH.two, SH.two2, sm(c.seat, c.grip, t)), c.seat, 0.3);
-    else if (t < c.ask2) C0 = W(SH.two2, mixC(SH.gr, SH.gr2, sm(c.grip, c.ask2, t)), c.grip, 0.4);
-    else if (t < c.whip + 0.06) C0 = W(SH.gr2, SH.ask, c.ask2, 0.3);
-    else if (t < c.write) C0 = W(SH.ask, mixC(SH.fc, SH.fc2, sm(c.facing, c.write, t)), c.whip + 0.06, 0.28);
-    else if (t < c.cut - 0.06) C0 = W(SH.fc2, mixC(SH.wr, SH.wr2, sm(c.write, c.cut, t)), c.write, 0.3);
-    else if (t < c.tear) C0 = W(SH.wr2, SH.out, c.cut - 0.06, 0.28);
-    else if (t < c.same) C0 = W(SH.out, SH.st, c.tear + 0.02, 0.3);
-    else if (t < c.snap) C0 = W(SH.st, SH.sm, c.same, 0.26);
-    else C0 = mixC(SH.sn, SH.sn2, E(c.snap, c.logoUp, t, eo));
-    C0 = jolt(C0, t, c.whip + 0.1, 0.8); C0 = jolt(C0, t, c.stick, 0.9); C0 = jolt(C0, t, c.snap, 0.7);
+    else if (t < c.spot) C0 = W(SH.two2, mixC(SH.gr, SH.gr2, sm(c.grip, c.spot, t)), c.grip, 0.4);
+    else if (t < c.curl) C0 = W(SH.gr2, mixC(SH.sp, SH.sp2, sm(c.spot, c.curl, t)), c.spot, 0.24);
+    else if (t < c.reach) C0 = W(SH.sp2, mixC(SH.cu, SH.cu2, sm(c.curl, c.reach, t)), c.curl, 0.24);
+    else C0 = W(SH.cu2, mixC(mixC(SH.fc, SH.fc2, sm(c.reach, c.us, t)), mixC(SH.fc3, SH.fc4, sm(c.slap + 0.1, c.endCard, t)), E(c.slap - 0.2, c.slap + 0.1, t)), c.reach, 0.32);
+    C0 = jolt(C0, t, c.whip + 0.06, 0.6); C0 = jolt(C0, t, c.slap, 1.3);
     return { s: "shop", C: drift(C0, t, 0.3) };
   }
 
   /* ================= build + one frame ================= */
   function build() {
     host().innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><filter id="mblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="mblurG" stdDeviation="0 0"/></filter></defs></svg>`;
-    roadSet(); goSet(); frontSet(); shopSet();
+    roadSet(); goSet(); drvSet(); frontSet(); shopSet();
     const edge = (ids, col, w) => ids.forEach((id) => byId(id).querySelectorAll(".hd, .fg").forEach((e) => { e.setAttribute("stroke", col); e.setAttribute("stroke-width", w); }));
-    edge(["rfL", "rfR", "fpR"], "#C9895F", "3"); edge(["rpL", "rpR", "gpL", "gpR", "psL", "psR", "pdL", "pdR"], "#B97F57", "2.5");
+    byId("spG").querySelectorAll("rect").forEach((e) => { e.setAttribute("stroke", "#B97F57"); e.setAttribute("stroke-width", "2.5"); });
+    edge(["rfL", "rfR", "dfL", "dfR", "fpR"], "#C9895F", "3"); edge(["rpL", "rpR", "gpL", "gpR", "dpL", "dpR", "psL", "psR", "pdL", "pdR"], "#B97F57", "2.5");
   }
   let lastBlur = "", lastCam = null;
   /* no motion blur on the hits and reveals */
-  const SHARP = [[c.brake - 0.1, c.chair - 0.1], [c.twl - 0.06, c.seat], [c.whip, c.whip + 0.5], [c.snap - 0.04, DUR]];
-  const POSE = { shop: poseShop, road: poseRoad, go: poseGo, front: poseFront };
+  const SHARP = [[c.brake - 0.1, c.chair - 0.1], [c.twl - 0.06, c.seat], [c.whip, DUR]];
+  const POSE = { shop: poseShop, road: poseRoad, go: poseGo, drv: poseDrv, front: poseFront };
   function renderAt(tIn) {
     const t = clamp(tIn, 0, DUR - 1 / 60), sh = shot(t), C0 = sh.C;
     for (const n in SETS) { const v = n === sh.s, q = SETS[n]; if (q.vis !== v) { q.el.style.display = v ? "block" : "none"; q.vis = v; } }
@@ -544,7 +566,7 @@
     const ok = p.s === sh.s && !SHARP.some(([a, b]) => t >= a && t < b), k = 1000 / Math.max(300, 1000 - C0.z);
     const vx = Math.abs(C0.x - p.C.x) * k, vy = Math.abs(C0.y - p.C.y) * k;
     let bx = ok && vx > 30 ? Math.min(26, (vx - 30) * 0.2) : 0; const by = ok && vy > 30 ? Math.min(20, (vy - 30) * 0.17) : 0;
-    if ([c.go, c.front, c.shelf, c.shelfOut].some((q) => t >= q && t - q < 0.034)) bx = 24;
+    if ([c.go, c.drv, c.front, c.shelf, c.shelfOut].some((q) => t >= q && t - q < 0.034)) bx = 24;
     const bl = `${bx.toFixed(1)} ${by.toFixed(1)}`;
     if (bl !== lastBlur) { byId("mblurG").setAttribute("stdDeviation", bl); host().style.filter = bx + by > 0.4 ? "url(#mblur)" : "none"; host().style.transform = bx + by > 0.4 ? `scale(${(1 + 0.0022 * (bx + by)).toFixed(4)})` : "none"; lastBlur = bl; }
     lastCam = { t: tIn, sh };
@@ -552,9 +574,9 @@
 
   /* ================= the SPEECH BUBBLES: centred at x 540, the tail turns to the speaker ================= */
   const HEAD = {                                            // the top of each head (hair / cap), layer px
-    polR: () => ({ Zl: 1000, x: 262, y: -22 }), filCar: () => ({ Zl: 1000, x: FXC, y: -30 }), polGo: () => ({ Zl: 1000, x: GPX, y: GPY - 456 * GPS }),
-    filip: (t) => ({ Zl: 1000, x: 0, y: TOP + SIT - (cutN(t) < 2 ? 34 : 0) }), boris: (t) => ({ Zl: 1000, x: BXX + bOff(t), y: BYY - 432 * BSS }),
-    polD: () => ({ Zl: 1110, x: DPX, y: 548 - 456 * DPS }), polS: (t) => { const s = polSeat(t).st, H = headC(0, 0, PS, s); return { Zl: 1000, x: H[0], y: H[1] - 74 * PS }; },
+    polR: () => ({ Zl: 1000, x: 262, y: -22 }), filCar: () => ({ Zl: 1000, x: FXC, y: -30 }), filFront: (t) => ({ Zl: 1000, x: frX(t), y: 150 }), polGo: () => ({ Zl: 1000, x: GPX, y: GPY - 456 * GPS }),
+    filip: (t) => ({ Zl: 1000, x: 0, y: TOP + SIT - 34 }), boris: (t) => ({ Zl: 1000, x: BXX + bOff(t), y: BYY - 432 * BSS }),
+    polD: () => ({ Zl: 1110, x: DPX, y: 548 - 456 * DPS }), polS: (t) => { const s = polSeat(t).st, H = headC(0, 0, PS, s); return { Zl: 1000, x: H[0], y: H[1] - 106 * PS }; },
   };
   const g = 0.07;
   const BUBS = [
@@ -562,23 +584,21 @@
     { who: "polR", a: c.ask, b: LS("f1") - g, lines: ["Gdje žurite?"], bot: 480, len: 150 },
     { who: "filCar", a: LS("f1") - 0.05, b: LS("p2") - g, lines: ["Žena mi se porađa!"], bot: 372 },
     { who: "polR", a: LS("p2") - 0.05, b: c.go, lines: ["Pa što ne kažete,"], bot: 372 },
-    { who: "polGo", a: c.go + 0.06, b: c.front - 0.1, lines: ["vozite!"], bot: 430 },
+    { who: "polGo", a: c.go + 0.06, b: c.drv - 0.08, lines: ["vozite!"], bot: 430 },
+    { who: "filCar", a: LS("f7") - 0.05, b: LS("f8") - g, lines: ["„Pa što ne kažete,", "vozite!“"], bot: 480 },
+    { who: "filCar", a: wT("f8", "Nasjeo") - 0.08, b: c.front, lines: ["Nasjeo je ko dijete!"], bot: 400 },
+    { who: "filFront", a: c.front, b: c.tilt + 0.06, lines: ["Nasjeo je ko dijete!"], bot: 330, np: 1 },
     { who: "filip", a: LS("f2") - 0.05, b: wT("f2", "da") - 0.02, lines: ["Rekao sam policajcu"], bot: 766 },
     { who: "filip", a: wT("f2", "da") - 0.02, b: LS("b1") - g, lines: ["da mi se žena porađa."], bot: 766 },
     { who: "boris", a: LS("b1") - 0.04, b: LS("f3") - g, lines: ["Kakva žena, ti", "nemaš ni curu!"], bot: 470, len: 58 },
-    { who: "filip", a: LS("f3") - 0.04, b: c.point, lines: ["Zato sam", "i došao,"], bot: 420 },
-    { who: "filip", a: c.point, b: LS("b2") - g, lines: ["večeras mi je", "prvi dejt."], bot: 420 },
+    { who: "filip", a: LS("f3") - 0.04, b: c.point, lines: ["Zato sam", "i došao,"], bot: 388 },
+    { who: "filip", a: c.point, b: LS("b2") - g, lines: ["večeras mi je", "prvi dejt."], bot: 388 },
     { who: "boris", a: LS("b2") - 0.04, b: c.phIn, lines: ["A što si toliko", "jurio?"], bot: 470, len: 58 },
     { who: "polD", a: LS("p3") - 0.04, b: c.eyes, lines: ["Dobar dan, imam termin", "u pola šest."], bot: 400 },
     { who: "filip", a: LS("f5") - 0.04, b: c.twl - 0.1, lines: ["Pokrij me!"], bot: 766 },
-    { who: "polS", a: LS("p4") - 0.04, b: c.grip, lines: ["Danas sam jednog", "pustio,"], bot: 530 },
-    { who: "polS", a: c.grip, b: LS("b3") - g, lines: ["žena mu se porađa."], bot: 530 },
-    { who: "boris", a: LS("b3") - 0.04, b: c.whip, lines: ["A je l' sin, ili kći?"], bot: 465 },
-    { who: "polS", a: LS("p5") - 0.04, b: LS("f6") - g, lines: ["Sin, ili kći?"], bot: 400, len: 200 },
-    { who: "filip", a: LS("f6") - 0.04, b: c.write, lines: ["Frizura."], bot: 392, len: 84 },
-    { who: "polS", a: LS("p6") - 0.04, b: c.cut - 0.06, lines: ["Drugi put", "zakaži ranije,"], bot: 440 },
-    { who: "polS", a: c.cut - 0.06, b: c.tear + 0.1, lines: ["pa ne moraš", "juriti."], bot: 515 },
-    { who: "polS", a: LS("p7") - 0.04, b: c.snap, lines: ["Meni isto."], bot: 500 },
+    { who: "polS", a: LS("p4") - 0.04, b: c.grip, lines: ["Danas sam jednog pustio,"], bot: 530 },
+    { who: "polS", a: c.grip, b: c.spot + 0.1, lines: ["žena mu se porađa."], bot: 530 },
+    { who: "polS", a: LS("p5") - 0.04, b: c.slap - 0.06, lines: ["Žena ti se porađa, je li?"], bot: 400, len: 200 },
   ];
   const BF = 60, BLH = 70, BPX = 40, BPY = 22, TMIN = 206, H_OF = (n) => n * BLH + 2 * BPY - 6;
   const proj = (Zl, wx, wy, C0) => { const k = 1000 / (Zl - C0.z), dx = k * (wx - C0.x), dy = k * (wy - C0.y), r = C0.r * Math.PI / 180; return [540 + dx * Math.cos(r) - dy * Math.sin(r), 960 + dx * Math.sin(r) + dy * Math.cos(r)]; };
@@ -598,7 +618,7 @@
     const G = byId("bubG"); if (!G) return; const B = BUBS.find((q) => t >= q.a && t < q.b);
     if (!B) { if (bubLast !== "off") { G.setAttribute("opacity", 0); bubLast = "off"; } return; }
     const W = B.w + 2 * BPX, L = 540 - W / 2, R = 540 + W / 2, h = HEAD[B.who](t), [hx, hy] = proj(h.Zl, h.x, h.y, C0), X = clamp(hx, 60, 1020), bx = clamp(X, L + 62, R - 62), dy = Math.max(60, hy - 8 - B.Bm), dx = clamp(X - bx, -1.5 * dy, 1.5 * dy), len = Math.hypot(dx, dy), m = Math.min(1, (B.len || 96) / len), tx = bx + dx * m, ty = B.Bm + dy * m;
-    const d = bubPath(L, B.Tp, R, B.Bm, tx, ty), sc = backOut(clamp((t - B.a) / 0.12 + 0.2)), key = d + sc.toFixed(3) + B.lines.join("|");
+    const d = bubPath(L, B.Tp, R, B.Bm, tx, ty), sc = B.np ? 1 : backOut(clamp((t - B.a) / 0.12 + 0.2)), key = d + sc.toFixed(3) + B.lines.join("|");
     if (key === bubLast) return; bubLast = key;
     byId("bubP").setAttribute("d", d);
     [0, 1].forEach((i) => { const e = byId(`bubT${i}`), s = B.lines[i] || ""; if (e.textContent !== s) e.textContent = s; e.setAttribute("x", 540); e.setAttribute("y", f1(B.Tp + BPY + BF * 0.88 + i * BLH)); });

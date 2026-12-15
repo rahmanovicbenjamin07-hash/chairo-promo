@@ -1,5 +1,40 @@
 # Sin ili kći: review log
 
+## v5 (2026-12-14): the real voices
+Ivan = Filip, Davor = the policeman, Dominik = Boris (Downloads 10:07–10:09, untouched copies in `assets/vo-takes/raw/`). Last line is now
+"Žena ti se porađa, je li?". 39.05 s. Word times by parakeet, "Gdje" set by hand at the end of the pause. Sources of v4 are in `src-v4/`.
+Not verified: nobody on our side has listened to it.
+
+## v4 (2026-12-14): the owner's notes on v3
+Sources of v3 are in `src-v3/`. 35.05 → 38.05 s, 14 lines.
+
+| Owner's note | What changed |
+|---|---|
+| From "Pa što ne kažete" to the barber shop it is empty, no vehicle noise | Engine from the moment he pulls away until he brakes (about 11 dB under the voice), brakes, car door |
+| The main character should make fun of the policeman | New shot in the moving car: he imitates him ("Pa što ne kažete, vozite!"), then "Nasjeo je ko dijete!"; the policeman still waves behind him |
+| "Your wife is giving birth", then he slaps a ticket on his forehead | "Žena ti se porađa, a?", the towel drops, the ticket out of his pocket, slap, it stays on the forehead |
+
+Sounds (CC0, Freesound HQ previews in assets/sfx/dl/): 450778 car pull away (kyles), 208695 car door close (monotraum), 209764 Slap 2
+(peridactyloptrix). The brake is slijece's skid.mp3 (its source is not noted there).
+Render v12: 38.07 s, check 0 errors; whole file looked at in stills at 2 fps. Only the end card stands still.
+Not verified: levels were set by number, nobody has listened to it.
+
+## v3 (2026-12-14): the owner's notes on v2
+Sources of v2 are in `src-v2/`. 41.0 → 35.05 s, 16 → 12 lines.
+
+| Owner's note | What changed |
+|---|---|
+| Too much going on at the beginning, remove the police car | Van removed; the car, the policeman and the "50" sign are left |
+| On the wall keep only his name and the digital clock | Mirrors, shelves, bottles, price list, barber pole, wall stripes and the cap hook are out. The policeman keeps his cap on |
+| "Sin, ili kći?" is not clear, why would he uncover him? | Boris no longer asks or pulls the towel. The policeman sees the curls (close-up), and lifts it himself |
+| End on "wife is giving birth?" | "Žena se porađa, a?", Filip looks at us, end card. "Frizura", the ticket and "Meni isto" are out |
+| Maybe it is the narration | v2 sent every question to the voices without "?", so they were read as statements (measured: "jurio" ended at 88 Hz, with "?" at 250 Hz). Punctuation is back; voices slower and closer to their natural pitch |
+
+Note for other films: `say` lines need their "?" and "!" with edge-tts. kod-njenih and ko-je-mirela configs are also written without them.
+
+Render v11: 35.07 s, −14.1 LUFS, −2.2 dBTP, check 0 errors; whole file looked at in stills at 2 fps, the ending at 6 fps. Only the end card stands still.
+Not verified: nobody has listened to it. The film no longer says "sin ili kći"; the folder and file name are kept.
+
 ## v2 (2026-12-13): new, simpler story
 Delivered: `video/Sin ili kći v2.mp4` = `renders/v10-final.mp4`, 41.0 s. Why: the owner could not follow v1 and found it unrealistic.
 Sources of v1 are in `src-v1/`.
