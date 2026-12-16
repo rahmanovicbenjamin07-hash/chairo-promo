@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo Ne zvoni</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans + Inter, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Geist"; font-weight: 300 800; src: url(assets/fonts/geist-latin-ext.woff2) format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Geist"; font-weight: 300 800; src: url(assets/fonts/geist-latin.woff2) format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07090b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #07090b;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+      .scn { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+      /* ---- the drawn 2.5D world (lib/njenih2d.js: flat layers at depths, one multiplane camera) ---- */
+      #glwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F4E2BE; }
+      #w2d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .w2s .set { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; transform-origin: 540px 960px; }
+      .w2s .layer { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+      .w2s .lsvg { position: absolute; overflow: visible; }
+      .w2s .pp { position: absolute; width: 160px; height: 440px; transform-origin: 80px 432px; }
+      .w2s .pp svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      #flash { position: absolute; inset: 0; background: #fffaf0; opacity: 0; pointer-events: none; z-index: 60; }
+
+      #bub { position: absolute; inset: 0; z-index: 54; pointer-events: none; }
+      /* ---- round 4: the END = frizer-me-ostavio's glass quick CTA over the still-playing Wednesday shot (no logo, no counter; one
+         block, all at once). Same CSS as frizer-me-ostavio/index.html; only the z-index is higher (70/71), because here the bubbles
+         (54) and the flash (60) are not inside a transformed #cam ---- */
+      #endg { position: absolute; inset: 0; z-index: 70; opacity: 0; pointer-events: none; background: rgba(11,11,11,.5);
+        -webkit-backdrop-filter: blur(22px) saturate(.85); backdrop-filter: blur(22px) saturate(.85); }
+      #endq { position: absolute; left: 0; right: 0; top: 0; height: 1920px; z-index: 71; opacity: 0; pointer-events: none; color: #F2EFE6; text-align: center; }
+      #endq .ln { position: absolute; left: 0; right: 0; white-space: nowrap; text-shadow: 0 2px 3px rgba(0,0,0,.35), 0 6px 30px rgba(0,0,0,.6); }
+      #endq .big { font: 800 100px/1.04 'Plus Jakarta Sans', sans-serif; letter-spacing: -3px; }
+      #endq .s { font: 700 58px/1.1 'Plus Jakarta Sans', sans-serif; letter-spacing: -1.5px; color: rgba(242,239,230,.92); }
+      #endq .ask { font: 800 54px/1.1 'Plus Jakarta Sans', sans-serif; letter-spacing: -1.5px; color: #E7C266; }
+      #endq .chip { display: inline-flex; align-items: center; height: 76px; padding: 0 34px; border-radius: 38px; background: #F2EFE6; color: #141414; font: 700 33px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.5px; box-shadow: 0 14px 40px rgba(0,0,0,.45); text-shadow: none; }
+
+      /* ---- the held phones ---- */
+      .holder { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; perspective: 2400px; perspective-origin: 540px 960px; }
+      .hrig { position: absolute; left: 540px; top: 960px; width: 0; height: 0; transform-style: preserve-3d; visibility: hidden; }
+      .hshadow { position: absolute; left: -180px; top: -400px; width: 360px; height: 800px; border-radius: 70px; background: rgba(0,0,0,.4); filter: blur(40px); transform: translate(20px, 50px); }
+      .hrig .hands { z-index: 60; position: absolute; left: -360px; top: -560px; overflow: visible; pointer-events: none; }
+      .hrig svg.hand { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+      .hrig svg.hand.front { z-index: 50; }
+      .lay { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+      .touch { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 43;
+        background: rgba(255, 255, 255, 0.42); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.75), 0 2px 10px rgba(0, 0, 0, 0.35); opacity: 0; }
+      .sweep { position: absolute; top: -12px; bottom: -12px; left: 0; z-index: -1; opacity: 0; pointer-events: none; transform: skewX(-18deg);
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, var(--wo, 0.5)) 38%, rgba(255, 255, 255, var(--wo, 0.5)) 62%, rgba(255, 255, 255, 0)); }
+      .ab { position: absolute; white-space: nowrap; }
+
+      /* ---- the app's own dark look (client side) ---- */
+      .dk { position: absolute; inset: 0; background: linear-gradient(180deg, #141414, #0b0b0b); color: #F2EFE6; font-family: "Inter", system-ui, sans-serif; }
+
+      /* ---- the push, big, out of Zlatko's phone (origin = its centre) ---- */
+      .bn { position: absolute; left: -432px; top: -104px; width: 864px; height: 208px; border-radius: 56px; background: #1C1C1E; color: #fff; z-index: 50; visibility: hidden;
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,.10), 0 14px 34px rgba(0,0,0,.36); display: flex; align-items: center; padding: 0 28px 0 28px; gap: 24px;
+        font-family: "Inter", system-ui, sans-serif; transform-origin: 432px 104px; will-change: transform; }
+      .bn .av { width: 112px; height: 112px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 600; color: #fff; letter-spacing: -1px; }
+      .bn .tx { flex: 1; min-width: 0; } .bn .nm { font-size: 48px; font-weight: 700; letter-spacing: -1.2px; line-height: 58px; white-space: nowrap; }
+      .bn .sb { font-size: 34px; font-weight: 500; line-height: 42px; color: rgba(235,235,245,.66); white-space: nowrap; font-feature-settings: "tnum"; }
+      .bn .bt { width: 108px; height: 108px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; }
+      .bn .bt.no { background: #F0433A; } .bn .bt.yes { background: #2FBF5B; }
+      .bn.push { padding: 0 34px 0 28px; gap: 26px; } .bn.push .ai { width: 136px; height: 136px; border-radius: 28px; background: #000; flex: none; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 2px rgba(255,255,255,.14); }
+      .bn.push .h { display: flex; justify-content: space-between; align-items: baseline; font-size: 27px; font-weight: 600; line-height: 34px; color: rgba(235,235,245,.62); }
+      .bn.push .m { font-size: 48px; font-weight: 700; line-height: 58px; letter-spacing: -.8px; } .bn.push .s { font-size: 46px; font-weight: 600; line-height: 56px; white-space: nowrap; letter-spacing: -.5px; } .bn.push .s b { font-weight: 700; }
+
+      /* ---- the lock screens (lap + table phones) ---- */
+      .scr { position: absolute; inset: 0; }
+      .scr .wall { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.12) 34%, rgba(0,0,0,0) 55%, rgba(0,0,0,.25) 100%), url(assets/img/lock-wall.jpg) center / cover no-repeat; }
+      .scr .ld { position: absolute; top: 86px; left: 0; right: 0; text-align: center; font-family: -apple-system, system-ui, sans-serif; font-weight: 600; font-size: 21px; color: rgba(255, 255, 255, 0.86); }
+      .scr .lt { position: absolute; top: 108px; left: 0; right: 0; text-align: center; font-family: -apple-system, system-ui, sans-serif; font-weight: 700; font-size: 106px; line-height: 1; letter-spacing: -2px; color: rgba(255, 255, 255, 0.94); text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+      /* ---- the world-placed phones: LAP (face down → face up, his palm) and TABLE (face up) ---- */
+      .wrig { position: absolute; left: 540px; top: 960px; width: 0; height: 0; visibility: hidden; transform-origin: 0 0; }
+      .wrig .pw { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+      #phLb { position: absolute; left: -206px; top: -433px; width: 412px; height: 866px; border-radius: 66px; background: #3A3C42;
+        box-shadow: inset 0 0 0 4px #55585F, inset 0 0 0 9px #2E3035, 0 30px 70px rgba(0,0,0,.45); }
+      #phLb .cam { position: absolute; left: 26px; top: 26px; width: 150px; height: 150px; border-radius: 40px; background: #2C2E33; box-shadow: inset 0 0 0 3px #4A4D54; }
+      #phLb .cam i { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: #121316; box-shadow: inset 0 0 0 7px #3B3E45; }
+      #phLb .logo { position: absolute; left: 176px; top: 400px; width: 60px; height: 66px; border-radius: 30px; background: rgba(255,255,255,.07); }
+      /* the generic messenger banner on the lap phone (same geometry as ChairoNotif, its own neutral icon; no WhatsApp/Viber/iMessage look) */
+      .cn .cn-ic.msg { background: #E8833A; box-shadow: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24.06" data-width="1080" data-height="1920">
+      <div id="cam" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
+      <div id="stage">
+        <div id="glwrap" data-layout-ignore><div id="w2d" class="w2s" data-layout-ignore></div></div>
+        <div class="wrig" id="rigL" data-layout-ignore><div class="pw" id="phLw"><div id="phLb"><div class="cam"><i style="left:14px;top:14px"></i><i style="left:82px;top:14px"></i><i style="left:14px;top:82px"></i></div><div class="logo"></div></div><div class="pw" id="phLf"><div id="phL"></div></div></div>
+</div>
+        <div class="wrig" id="rigT" data-layout-ignore><div class="pw" id="phTw"><div id="phT"></div></div></div>
+        <div class="holder" data-layout-ignore>
+          <div class="hrig" id="rigK"><svg class="hand" id="hb-k" width="1" height="1"></svg><div id="phK"></div><svg class="hand front" id="hf-k" width="1" height="1"></svg></div>
+          <div class="hrig" id="rigS"><svg class="hand" id="hb-s" width="1" height="1"></svg><div id="phS"></div><svg class="hand front" id="hf-s" width="1" height="1"></svg></div>
+        </div>
+      </div>
+      <div id="bub" data-layout-ignore></div>
+      <div id="flash" data-layout-ignore></div>
+      <svg id="logo-src" width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true"><path d="M337 462V362C337 342.109 344.902 323.032 358.967 308.967C373.032 294.902 392.109 287 412 287H612C631.891 287 650.968 294.902 665.033 308.967C679.098 323.032 687 342.109 687 362V462" />
+            <path d="M612 587V537C612 522.166 616.399 507.666 624.64 495.332C632.881 482.999 644.594 473.386 658.299 467.709C672.003 462.032 687.083 460.547 701.632 463.441C716.18 466.335 729.544 473.478 740.033 483.967C750.522 494.456 757.665 507.82 760.559 522.368C763.453 536.917 761.968 551.997 756.291 565.701C750.614 579.406 741.001 591.119 728.668 599.36C716.334 607.601 701.834 612 687 612V687H337V612C322.166 612 307.666 607.601 295.332 599.36C282.999 591.119 273.386 579.406 267.709 565.701C262.032 551.997 260.547 536.917 263.441 522.368C266.335 507.82 273.478 494.456 283.967 483.967C294.456 473.478 307.82 466.335 322.368 463.441C336.917 460.547 351.997 462.032 365.701 467.709C379.406 473.386 391.119 482.999 399.36 495.332C407.601 507.666 412 522.166 412 537V587" />
+            <path d="M412 512H612" /><path d="M387 687V737" /><path d="M637 687V737" />
+        </svg>
+      </div>
+
+      <div id="endg" data-layout-ignore></div>
+      <div id="endq" data-layout-ignore>
+        <div class="ln big" id="eq0" style="top:640px"></div>
+        <div class="ln big" id="eq1" style="top:748px"></div>
+        <div class="ln ask" id="eq4" style="top:906px"></div>
+        <div class="ln" style="top:1012px"><span class="chip" id="eq5"></span></div>
+      </div>
+
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="24.06" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+
+    <script src="config.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/people2d.js"></script>
+    <script src="lib/fit.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/zvoni2d.js"></script>
+    <script src="lib/screens.js"></script>
+    <script src="lib/notif.js"></script>
+    <script src="lib/film.js"></script>
+    <script>
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.world = new Promise((resolve) => { window.__worldReady = resolve; });
+    </script>
+    <script>
+      document.fonts.ready.then(() => { World2D.finish(); if (window.__worldReady) window.__worldReady(); });
+    </script>
+  </body>
+</html>

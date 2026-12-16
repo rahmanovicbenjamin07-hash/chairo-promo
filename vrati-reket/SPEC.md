@@ -1,0 +1,12 @@
+# SPEC: Vrati reket, ep1
+- **GOAL:** start the series and get comments (A/B vote; 1 comment = 1 KM off the debt), plus follows for ep2.
+- **AUDIENCE:** young people in BiH (18–30) scrolling Reels/TikTok.
+- **OUTPUT:** 1080×1920, 30 fps, 28.9 s, renders/ep1-vN.mp4 + -tg.mp4.
+- **ONE SELLING POINT:** none in ep1 (Chairo enters in ep3). Ep1 sells the series: debt + deadline + a terrible barber.
+- **LOOK:** kod-njenih 2.5D multiplane, flat matte bright colours, camera pushes/whips with motion blur, no moving mouths.
+- **OBJECTS:** basement (sofa, TV, controller, 8th-grade photo, coffee table, kitchen chair, flowered sheet), bathroom drawer + trimmer, house exterior + fence, generic white car, gold chain, sushi, teddy bear, sushi scooter, phone group chat "Raja", HUD sticker, glass vote card.
+- **MOTION:** something new every ~0.5–1 s; whips at fb/photo/bath/ext/ph.
+- **SHOTS per line:** b1 wide hook (bad guys in the door, Tarik small on the sofa, HUD slams) → t1 punch on Tarik → b2 back on the bad guys, bad guy 2's shades come off (second pair underneath) → n1 flash street: car, chain, sushi, bear → n2 Amra hops on the sushi scooter, waves, leaves → n3 the 8th-grade photo, push in, the frame tilts on "jednom" → n4 bathroom: drawer, trimmer, look down, look at us, rinse → m1 exterior: curtains part, Mama, bad guy 2 waves politely → t2 Tarik's head pops out of the basement window → n5 phone: "Šišam džaba" (0 replies) → "+ burek" (9 replies) → h1 Haris in the chair → BZZZ one pass through the middle, the music stops dead → h2 Haris looks up → t3 Tarik to us → sunglasses at the window, HUD ZARADIO 0 KM → cta glass vote card over the scene.
+- **SOUND:** music-funk.wav (dead stop at the buzz, back at the window), SFX under the voice; mix −14.1 LUFS, TP −1.8.
+- **BANNED:** ElevenLabs (until asked), sr-RS voices, alcohol/pork, religious markers/flags, link u biu, Chairo pill, captions for narration.
+- **QA:** npm run check 0 errors; Whisper word match; snapshots reviewed.
