@@ -20,7 +20,18 @@
     for (const x of [-200, 200]) s += circ(x, -8, 56, "#232327") + circ(x, -8, 32, "#C9CED3") + circ(x, -8, 12, "#8E979D");
     return s;
   };
-  P.teddy = () => {
+  /* ep2: the teddy as the practice head. P.teddy() is ep1's bear (unchanged); P.teddy({ id }) adds two hair states on its head the episode
+     fades between: #<id>Shag (a shaggy dark tuft, "before") and #<id>Fade (a short flat top, sides fading into the fur, a crisp line-up) */
+  P.teddyHair = (id) => {
+    const H = "#4A2A14";
+    let shag = ""; [[-80, -520, 34], [-40, -548, 38], [0, -556, 40], [40, -548, 38], [80, -520, 34], [-100, -488, 24], [100, -488, 24], [-20, -530, 30], [24, -532, 30]].forEach(([x, y, r]) => { shag += circ(x, y, r, H); });
+    shag += [[-60, -566, -90, -600], [10, -590, 18, -628], [70, -566, 100, -598]].map(([a, b, c2, d]) => line(`M${a} ${b} Q${(a + c2) / 2 + 8} ${(b + d) / 2 - 6} ${c2} ${d}`, H, 12)).join("");
+    const fade = path("M-96 -486 Q-100 -560 0 -566 Q100 -560 96 -486 Q80 -510 40 -514 Q0 -520 -40 -514 Q-80 -510 -96 -486Z", H) +
+      path("M-108 -470 Q-112 -500 -98 -514 L-94 -478Z M108 -470 Q112 -500 98 -514 L94 -478Z", H, 'opacity=".4"') +
+      line("M-60 -514 Q0 -526 60 -514", "rgba(255,255,255,.16)", 4) + line("M-96 -486 Q-80 -508 -40 -514 M96 -486 Q80 -508 40 -514", "#2B170A", 3);
+    return `<g id="${id}Shag">${shag}</g><g id="${id}Fade" opacity="0">${fade}</g>`;
+  };
+  P.teddy = (o) => {
     const B = "#B9773F", D = "#9A5E2E", L = "#E6C095";
     let s = ell(0, 0, 170, 18, "rgba(0,0,0,.16)");
     s += ell(-92, -50, 74, 56, B) + ell(92, -50, 74, 56, B) + ell(-92, -40, 40, 30, L) + ell(92, -40, 40, 30, L);   // feet
@@ -31,8 +42,41 @@
     s += circ(-46, -446, 13, "#1b1b1b") + circ(46, -446, 13, "#1b1b1b") + circ(-42, -450, 4, "#fff") + circ(50, -450, 4, "#fff");
     s += line("M-14 -372 Q0 -362 14 -372", "#3B2416", 5);
     s += path("M-60 -300 L-10 -282 L-60 -262Z M60 -300 L10 -282 L60 -262Z", "#D8463C") + circ(0, -282, 14, "#B83A31");   // a red bow
+    if (o && o.id) s += P.teddyHair(o.id);
     return s;
   };
+  /* ---- ep2 props ----
+     P.clippers()  the NEW pro clippers (chrome body, gold trim, wide blade up), origin = the grip centre (bigger than the trimmer)
+     P.can(c)      an energy can (no brand, no alcohol), origin = the bottom centre
+     P.bin()       a small grey bin, origin = the bottom centre
+     P.box()       the clippers' box (a drawn clipper on the lid), origin = the bottom centre
+     P.towel()     a folded white towel, origin = its bottom centre
+     P.mirror()    the bathroom mirror propped up (leaning), origin = the bottom centre
+     P.jar(id, n)  the BAKŠIŠ glass jar with n coins inside (#<id>c<i>, posed visible one by one), origin = the bottom centre
+     P.coin(i)     one KM coin (gold or silver by i), origin = centre
+     P.note10()    a 10 KM note, origin = centre
+     P.phone(id)   a phone lying on a table, its screen lit (an incoming call: #<id>Scr), origin = the centre */
+  P.clippers = () => `${rect(-19, -22, 38, 84, CHROME, 14)}${rect(-19, 30, 38, 30, "#2B3036", 12)}${rect(-20, -6, 40, 8, GOLD, 3)}${rect(-5, 6, 10, 14, "#C8343B", 4)}` +
+    `<path d="M-22 -20 H22 L20 -36 H-20Z" fill="${CHROME2}"/><path d="M-18 -36 v-9 M-11 -36 v-9 M-4 -36 v-9 M4 -36 v-9 M11 -36 v-9 M18 -36 v-9" stroke="#5E666C" stroke-width="3.5" stroke-linecap="round"/>` + rect(-12, -16, 6, 40, "rgba(255,255,255,.45)", 3);
+  P.can = (c = "#2F8A4E") => rect(-17, -62, 34, 62, c, 7) + rect(-17, -62, 34, 8, CHROME, 4) + rect(-17, -6, 34, 6, CHROME2, 3) + path("M2 -48 L-8 -30 L0 -30 L-4 -16 L8 -36 L0 -36Z", "#F2C230") + rect(-13, -54, 5, 44, "rgba(255,255,255,.25)", 2);
+  /* ep2 r2 (owner: the energy cans "feel bad"): P.mug(c) = a plain coffee mug (coloured, a white rim, the handle on the right, a dark coffee ring
+     inside), origin = the bottom centre. Empty mugs pile up on the table over the sleepless nights. */
+  P.mug = (c = "#E8742E") => path("M14 -36 Q34 -36 34 -20 Q34 -6 14 -8", "none", `stroke="${c}" stroke-width="7"`) +
+    rect(-22, -46, 40, 46, c, 7) + ell(-2, -45, 20, 5, "#F7F2E6") + ell(-2, -44, 15, 3.2, "#4A2C1A") + rect(-17, -38, 6, 30, "rgba(255,255,255,.28)", 3) + rect(-22, -8, 40, 8, "rgba(0,0,0,.14)", 4);
+  P.bin = () => path("M-46 -120 L46 -120 L38 0 L-38 0Z", "#8E979D") + rect(-52, -130, 104, 16, "#6F777D", 6) + line("M-22 -104 L-18 -14 M0 -104 V-14 M22 -104 L18 -14", "rgba(0,0,0,.14)", 5);
+  P.box = () => rect(-80, -70, 160, 70, "#D8B47E", 6) + rect(-84, -78, 168, 16, "#C9A26A", 5) + rect(-60, -54, 120, 40, "#F2EFE6", 5) + `<g transform="translate(-20 -34) rotate(-90) scale(0.42)">${P.clippers()}</g>` + txt(26, -27, 15, "#141414", "PRO");
+  P.towel = () => rect(-90, -30, 180, 30, "#F7F5EF", 8) + rect(-90, -18, 180, 5, "#D9D3C5") + rect(-90, -30, 180, 6, "rgba(255,255,255,.6)", 3);
+  P.mirror = () => `<g transform="rotate(-8)">${rect(-56, -170, 112, 170, "#D9D3C5", 10)}${rect(-46, -160, 92, 150, "#BFE0EA", 6)}${path("M-36 -150 L-10 -150 L-36 -100Z", "rgba(255,255,255,.55)")}</g>` + line("M20 -10 L52 -2", "#8A5A3B", 8);
+  P.coin = (i = 0) => (i % 3 === 1 ? ell(0, 0, 17, 6, "#C9CED3") + ell(0, -2, 13, 4, "#E6EAEE") : ell(0, 0, 17, 6, "#D9A82E") + ell(0, -2, 13, 4, GOLD));
+  P.jar = (id, n = 26) => {
+    let coins = "";
+    for (let i = 0; i < n; i++) { const row = Math.floor(i / 5), col = i % 5; coins += `<g id="${id}c${i}" opacity="0" transform="translate(${-48 + col * 24 + (row % 2) * 10} ${-14 - row * 11})">${P.coin(i)}</g>`; }
+    return ell(0, 2, 82, 10, "rgba(0,0,0,.16)") + path("M-70 -150 Q-78 -150 -78 -140 L-78 -16 Q-78 0 -62 0 L62 0 Q78 0 78 -16 L78 -140 Q78 -150 70 -150Z", "rgba(214,236,244,.55)") +
+      coins + path("M-70 -150 Q-78 -150 -78 -140 L-78 -16 Q-78 0 -62 0 L62 0 Q78 0 78 -16 L78 -140 Q78 -150 70 -150Z", "none", 'stroke="#9CC3D3" stroke-width="5"') +
+      rect(-82, -168, 164, 22, "#9CC3D3", 8) + rect(-60, -110, 120, 46, "#F2EFE6", 6) + txt(0, -78, 26, "#141414", "BAKŠIŠ", 'letter-spacing="1"') + rect(-62, -146, 12, 120, "rgba(255,255,255,.5)", 6);
+  };
+  P.note10 = () => rect(-70, -34, 140, 68, "#B58BC4", 6) + rect(-62, -26, 124, 52, "none", 4, 'stroke="rgba(255,255,255,.5)" stroke-width="3"') + circ(-30, 0, 16, "rgba(255,255,255,.35)") + txt(32, 12, 30, "#3E2350", "10 KM");
+  P.phone = (id) => `<g id="${id}">${rect(-34, -64, 68, 128, "#141414", 12)}<g id="${id}Scr">${rect(-28, -56, 56, 112, "#2A6FDB", 7)}${circ(0, -16, 12, "#F2EFE6")}${circ(0, 30, 10, "#3FBF6A")}</g></g>`;
   P.sushi = () => {
     let s = rect(-110, -18, 220, 36, "#B98A52", 8) + rect(-110, 10, 220, 8, "rgba(0,0,0,.14)", 4) + rect(-96, 18, 24, 12, "#8E6634", 3) + rect(72, 18, 24, 12, "#8E6634", 3);
     for (const x of [-80, -46, -12]) s += circ(x, -34, 17, "#1F2A22") + circ(x, -34, 12, "#FBF8F0") + circ(x, -34, 6, "#E8744A");

@@ -28,7 +28,8 @@ Follow the video-playbook as orchestrator: the owner approves the ep2 SCRIPT bef
 - Build: `npm run build` (tools/build.mjs: voice → cues → music dead stops → mix; supports `line.at`, `line.fadeUnder`, per-line squeeze; saved master gains), `npm run check` (0 errors required), `npm run render` (`--no-browser-gpu`). Telegram copy: `ffmpeg -i in.mp4 -vf scale=1080:1920,setsar=1 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 192k out-tg.mp4`. `maxLength` in config.js (49) blocks longer builds: raise it only when needed.
 - Stop any preview/check processes (and their headless Chrome) you start.
 
-## Voices: ElevenLabs v4 is ON for this series (owner said so in r7)
+## Voices: edge-tts stand-ins until the owner says "generate" (owner rule, ep2 r2, 2026-12-16; replaces "ElevenLabs v4 is ON")
+NO ElevenLabs call unless the owner says so for that episode / round. New or changed lines get a free edge-tts stand-in (tools/tts.py → `assets/vo-takes/edge/<id>.mp3`, bs-BA-GoranNeural / hr-HR-SreckoNeural, never sr-RS), pointed at by `voice.map` in the episode file; existing ElevenLabs takes stay on disk and keep playing for unchanged lines. When the owner says generate: make the EL take as `assets/vo-takes/<id>.mp3` and delete that line's `voice.map` entry. The table below is the ElevenLabs cast for when that happens.
 | Role | Voice | ID | tempo |
 |---|---|---|---|
 | Tarik (in scene) | Ivan | `jJ1MUnCKtrOI23TlUUHc` | 1.12 |
@@ -36,6 +37,8 @@ Follow the video-playbook as orchestrator: the owner approves the ep2 SCRIPT bef
 | Bad guy 1 | Davor | `kpx2bGcCm6NK1UJ5jxMH` | 1.0 (drill-sergeant shout on the intro) |
 | Haris | Slobodan | `adxhr4Ei7ASJ3Cz7fxwX` | 1.12 |
 | Mama | Sara | `4vkn1E85GfXGoH86xgU7` | 1.12 |
+| 3rd bad guy (ep2, from r9) | Jusuf | `mP6GNwIkel9neaN9zZIg` | 1.0 (calm, deep, mocking; Martin `CgDf4YS1Sotf0h6n2vtV` until r8) |
+| Client 3 (ep2) | Marko (Conversational, Detached) | `peXmQaCErbfrWCM5FqjH` | 1.12 (r11; Adnan `FXFcxnjikw0naYO1PPrU` until r10: echoey, avoid) |
 - Tools: `tools/eleven-v7.mjs` (calls), `tools/v7-pick.mjs` (picks takes → `assets/vo-takes/`, keeps hand-fixed `words.json` entries that have a `note`), prompts in `assets/vo-takes/raw/prompts.json`. Owner's voiceEq in config.js. Key in repo-root `.env` (never print/commit).
 - Credit rules: ONE take per line, check with free local Whisper (`transcribe.mjs --free`, large-v3 for doubtful lines), max ONE retry only if clearly wrong, log every call. Whisper often mis-splits words (digits, "u raditi") → fix word times by hand, keep the raw whisper json.
 - Ep1 used ~1,330 characters total.

@@ -17,6 +17,17 @@
     amra: { shirt: "#F2C230", top: "tee", acc2: "#D9A81E", hair: "lady", hairC: "#3A2216", skin: S.a, pants: "#3B5BA0", browC: "#3A2216", lashes: 1, lipC: "#B8434F", browW: 4.5, belt: false },
     driver: { shirt: "#C8343B", top: "puffer", hair: "short", hairC: "#2A1D15", skin: S.c, pants: "#2B2B33", helmet: "#D8463C", belt: false },
   };
+  /* ep2: Tarik with eye bags + the phone light (people2d bags / glow, posed by st.bags / st.glow); Haris after the real fade;
+     the three clients of the split-screen timelapse (young guys, each his own colour + hair) */
+  LOOK.tarikZ = Object.assign({}, LOOK.tarik, { bags: 1 });
+  LOOK.harisF = Object.assign({}, LOOK.haris, { hair: "fade" });
+  /* ep2 r2: the fade keeps ep1's stripe as an EMPTY gap down the middle of the short top (pose cut: 1 = empty, 0 = grown back);
+     the gap lives inside the fade's cap (y 44–68), so no skin pokes above the hair; it shrinks towards cutBase */
+  LOOK.harisF.cutPath = `<path d="M65 69 Q64 52 68 45.5 Q80 41 92 45.5 Q96 52 95 69 Q80 63 65 69Z" fill="${LOOK.haris.cutC}"/><path d="M72 64 V49 M80 63 V45 M88 64 V49" stroke="rgba(60,35,20,.16)" stroke-width="3" stroke-dasharray="2 6" fill="none"/>`;
+  LOOK.harisF.cutBase = 69;
+  LOOK.cl1 = { shirt: "#3FA37A", top: "tee", acc2: "#2F8A63", hair: "long", hairC: "#3A2716", skin: S.c, pants: "#2B2B33", browC: "#2A1D15", belt: false };
+  LOOK.cl2 = { shirt: "#7C5EA6", top: "hoodie", acc2: "#634A88", hair: "wild", hairC: "#1E1A17", skin: S.a, pants: "#3B4870", browC: "#1E1A17", belt: false };
+  LOOK.cl3 = { shirt: "#F2C230", top: "tee", acc2: "#D9A81E", hair: "side", hairC: "#6A4424", skin: S.b, pants: "#2E3A5C", browC: "#4A2A18", belt: false, shades: 1 };
 
   /* ================= the series MOODS (r3, owner: "smirk ONLY when things go his way or he is being cool") =================
      Map the hero's face to every beat; reuse these names in later episodes (P2.pose(box, { mood: "…" })).
@@ -35,6 +46,9 @@
     hopeful: ["eyesO", "browU", "mS"],
     cool: ["eyesO", "lidK", "browK", "mK"],
     angry: ["eyesO", "browF", "mD"],
+    confused: ["eyesO", "browK", "mW"],   /* ep2 r2: one brow up, the wobbly mouth (Haris: "A sredina?") */
+    suspicious: ["eyesO", "lidK", "browK", "mF"],   /* ep2 r5: half lids, one brow up, a flat mouth (Haris: "Gdje si učio šišat?") */
+    annoyed: ["eyesO", "lidK", "browA", "mF"],   /* ep2 r7: half lids, brows pulled down, a flat mouth: a bit annoyed, no smile (Haris paying) */
   });
 
   /* ================= the BAD GUYS ================= */
@@ -115,5 +129,88 @@
     }
   }
   const lerp2 = (a, b, q) => a + (b - a) * q;
-  window.CAST = { LOOK, BGL, BG: { el, pose, svg, headSvg, parts, SHL, SHR } };
+  /* ================= ep2: the THIRD bad guy (BG3), "the investor" =================
+     Same all-black family as BG, a DIFFERENT silhouette: very tall and SKINNY, narrow shoulders, a long black leather coat to the knees,
+     slicked-back black hair, narrow rectangular sunglasses, a toothpick, pointed shoes. The coat OPENS like a watch dealer's (st.open
+     0 … 1: the flaps swing out with his hands, a dark-red lining with clippers hanging inside). The shades can slide down his nose
+     (st.peek 0 … 1) so his eyes show for a look (st.look / st.lookY move the pupils). Box 300 × 870, feet at y 860.
+     BG3.el(id, x, y) · BG3.pose(box, st) st = { on, x, y, s, flip, bob, lean, head, headX, headY, open, peek, look, lookY, pick (toothpick
+     wobble, deg), sit (px: the upper body drops onto a seat; legs hidden: the scene draws them), coat (seated coat length), needL / needR (arm length, default 250), browUp, handL / handR ([x, y] local, override), legL, legR } */
+  const B3 = { skin: "#D7A47E", coat: "#17171A", coat2: "#24242A", lining: "#6E1F25", pants: "#141416", shoe: "#0A0A0B", hair: "#0E0E10" };
+  const CX = 150;
+  const clip3 = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 -26 V-8" stroke="#8E979D" stroke-width="3"/><rect x="-11" y="-8" width="22" height="46" rx="8" fill="#C9CED3"/><rect x="-11" y="22" width="22" height="16" rx="6" fill="#2B3036"/><rect x="-12" y="-14" width="24" height="9" rx="2" fill="#E7C266"/><rect x="-3" y="6" width="6" height="10" rx="3" fill="#C8343B"/></g>`;
+  function svg3(id) {
+    const sk = B3.skin;
+    const legs = `<ellipse cx="${CX}" cy="862" rx="62" ry="10" fill="rgba(0,0,0,.16)"/>
+      <g class="b3Legs"><g class="b3LegL"><rect x="${CX - 30}" y="600" width="22" height="250" rx="9" fill="${B3.pants}"/><path d="M${CX - 34} 846 Q${CX - 64} 850 ${CX - 70} 860 L${CX - 8} 860 L${CX - 8} 844Z" fill="${B3.shoe}"/></g>
+      <g class="b3LegR"><rect x="${CX + 8}" y="600" width="22" height="250" rx="9" fill="${B3.pants}"/><path d="M${CX + 34} 846 Q${CX + 64} 850 ${CX + 70} 860 L${CX + 8} 860 L${CX + 8} 844Z" fill="${B3.shoe}"/></g></g>`;
+    /* the inside of the coat: the dark shirt + the lining panels with the clippers (hidden under the closed flaps) */
+    const inner = `<path d="M${CX - 50} 214 L${CX + 50} 214 L${CX + 56} 660 L${CX - 56} 660Z" fill="#1E1E22"/>
+      <clipPath id="${id}Lc"><path class="b3CpL"/><path class="b3CpR"/></clipPath>
+      <g class="b3Lin" clip-path="url(#${id}Lc)" opacity="0"><path d="M${CX - 112} 250 L${CX - 30} 222 L${CX - 26} 650 L${CX - 118} 646Z" fill="${B3.lining}"/><path d="M${CX + 112} 250 L${CX + 30} 222 L${CX + 26} 650 L${CX + 118} 646Z" fill="${B3.lining}"/>
+      ${[[-92, 300, -6], [-58, 300, 4], [-92, 420, 5], [-58, 420, -4], [-80, 540, 2], [92, 300, 6], [58, 300, -4], [92, 420, -5], [58, 420, 4], [80, 540, -2]].map(([dx, y, r]) => clip3(CX + dx, y, r)).join("")}</g>
+      <path d="M${CX - 14} 214 L${CX} 250 L${CX + 14} 214Z" fill="#F2EFE6" opacity=".14"/>`;
+    const flap = (sg) => `<path class="b3Fl${sg < 0 ? "L" : "R"}" fill="${B3.coat}"/><path class="b3Lp${sg < 0 ? "L" : "R"}" fill="${B3.coat2}"/>`;
+    const arm = (sg) => `<g class="b3Arm${sg < 0 ? "L" : "R"}"><path class="ua" fill="none" stroke="${B3.coat}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle class="hd" r="15" fill="${sk}"/></g>`;
+    const neck = `<rect x="${CX - 15}" y="150" width="30" height="64" fill="${sk}"/><path d="M${CX - 26} 196 L${CX} 226 L${CX + 26} 196 L${CX + 34} 214 L${CX} 240 L${CX - 34} 214Z" fill="${B3.coat2}"/>`;
+    const head = `<g class="b3Head"><ellipse cx="${CX - 40}" cy="116" rx="9" ry="13" fill="${sk}"/><ellipse cx="${CX + 40}" cy="116" rx="9" ry="13" fill="${sk}"/>
+      <path d="M${CX - 40} 92 Q${CX - 42} 52 ${CX} 50 Q${CX + 42} 52 ${CX + 40} 92 L${CX + 38} 140 Q${CX + 30} 172 ${CX} 176 Q${CX - 30} 172 ${CX - 38} 140Z" fill="${sk}"/>
+      <path d="M${CX - 30} 150 Q${CX} 178 ${CX + 30} 150 Q${CX + 24} 168 ${CX} 170 Q${CX - 24} 168 ${CX - 30} 150Z" fill="rgba(60,40,30,.14)"/>
+      <path d="M${CX - 44} 96 Q${CX - 48} 40 ${CX + 4} 34 Q${CX + 50} 34 ${CX + 46} 92 Q${CX + 40} 66 ${CX + 18} 62 Q${CX - 14} 60 ${CX - 34} 70 Q${CX - 42} 78 ${CX - 44} 96Z" fill="${B3.hair}"/>
+      <path d="M${CX - 22} 46 Q${CX + 6} 38 ${CX + 30} 48" stroke="rgba(255,255,255,.28)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g class="b3Brw"><path d="M${CX - 32} 90 L${CX - 8} 94 M${CX + 32} 90 L${CX + 8} 94" stroke="#141414" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="b3Eyes"><ellipse cx="${CX - 17}" cy="108" rx="9" ry="6" fill="#fff"/><ellipse cx="${CX + 17}" cy="108" rx="9" ry="6" fill="#fff"/><g class="b3Pup"><circle cx="${CX - 17}" cy="108" r="4" fill="#1b1b1b"/><circle cx="${CX + 17}" cy="108" r="4" fill="#1b1b1b"/></g></g>
+      <g class="b3Sh"><rect x="${CX - 36}" y="98" width="30" height="18" rx="4" fill="#0B0B0C"/><rect x="${CX + 6}" y="98" width="30" height="18" rx="4" fill="#0B0B0C"/><path d="M${CX - 6} 104 H${CX + 6} M${CX - 36} 103 L${CX - 44} 100 M${CX + 36} 103 L${CX + 44} 100" stroke="#0B0B0C" stroke-width="4"/><path d="M${CX - 30} 102 L${CX - 22} 102" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-linecap="round"/></g>
+      <path d="M${CX} 112 Q${CX + 5} 128 ${CX + 1} 134" stroke="rgba(0,0,0,.22)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path class="b3M" d="M${CX - 14} 150 Q${CX} 147 ${CX + 14} 149" stroke="#5a2a22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g class="b3Pick"><path d="M${CX + 10} 149 L${CX + 46} 138" stroke="#E2C48E" stroke-width="4" stroke-linecap="round"/></g></g>`;
+    /* r3: the arms are no longer inside b3Body, so the seated coat fold (a vertical scale) never squashes an arm */
+    return `${legs}<g class="b3Up"><g class="b3Body">${inner}${flap(-1)}${flap(1)}<path d="M${CX - 56} 640 L${CX + 56} 640" stroke="rgba(255,255,255,.05)" stroke-width="4"/></g>${arm(-1)}${arm(1)}${neck}${head}</g>`;
+  }
+  const el3 = (id, x, y) => `<div class="pp bg3" id="${id}" style="left:${x - 150}px;top:${y - 860}px;width:300px;height:870px;transform-origin:150px 860px"><svg width="300" height="870" viewBox="0 0 300 870" overflow="visible" xmlns="http://www.w3.org/2000/svg">${svg3(id)}</svg></div>`;
+  const cache3 = new WeakMap();
+  const parts3 = (box) => { let p = cache3.get(box); if (p) return p; const q = (c) => box.querySelector("." + c);
+    p = { up: q("b3Up"), body: q("b3Body"), legs: q("b3Legs"), legL: q("b3LegL"), legR: q("b3LegR"), head: q("b3Head"), sh: q("b3Sh"), pup: q("b3Pup"), brw: q("b3Brw"), pick: q("b3Pick"), lin: q("b3Lin"), cp: { L: q("b3CpL"), R: q("b3CpR") },
+      fl: { L: q("b3FlL"), R: q("b3FlR") }, lp: { L: q("b3LpL"), R: q("b3LpR") }, arm: { L: q("b3ArmL"), R: q("b3ArmR") } };
+    for (const s of ["L", "R"]) { const g = p.arm[s]; p.arm[s] = { ua: g.querySelector(".ua"), hd: g.querySelector(".hd") }; }
+    cache3.set(box, p); return p; };
+  function pose3(box, st) {
+    const p = parts3(box), L = lerp2;
+    const tr = `translate(${f1(st.x || 0)}px,${f1(st.y || 0)}px) scale(${f1((st.flip ? -1 : 1) * (st.s || 1))},${f1(st.s || 1)})`;
+    if (box.__tr !== tr) { box.style.transform = tr; box.__tr = tr; }
+    const vis = st.on === false ? "hidden" : "visible"; if (box.__v !== vis) { box.style.visibility = vis; box.__v = vis; } if (st.on === false) return;
+    sA(p.up, "transform", `translate(0 ${f1(-(st.bob || 0) + (st.sit || 0))}) rotate(${f1(st.lean || 0)} ${CX} 600)`);
+    sA(p.legs, "opacity", st.sit ? 0 : 1);
+    /* seated: the long coat folds onto the lap (the body below the collar is shortened to 0.72), the knees come up in front (the episode's shins) */
+    /* r3: st.coat = how much of the coat shows below the collar when seated (default 0.72; the sofa pose uses ~0.52: the hem ends at the lap) */
+    sA(p.body, "transform", st.sit ? `translate(0 214) scale(1 ${st.coat || 0.72}) translate(0 -214)` : "");
+    sA(p.legL, "transform", `rotate(${f1(st.legL || 0)} ${CX - 19} 600)`); sA(p.legR, "transform", `rotate(${f1(st.legR || 0)} ${CX + 19} 600)`);
+    sA(p.head, "transform", `translate(${f1(st.headX || 0)} ${f1(st.headY || 0)}) rotate(${f1(st.head || 0)} ${CX} 160)`);
+    sA(p.sh, "transform", `translate(0 ${f1(14 * (st.peek || 0))})`);
+    sA(p.pup, "transform", `translate(${f1(st.look || 0)} ${f1(st.lookY || 0)})`);
+    sA(p.brw, "transform", `translate(0 ${f1(-(st.browUp || 0))})`);
+    sA(p.pick, "transform", `rotate(${f1(st.pick || 0)} ${CX + 10} 149)`);
+    const o = Math.max(0, Math.min(1, st.open || 0));
+    sA(p.lin, "opacity", o > 0.02 ? 1 : 0);
+    for (const s of ["L", "R"]) {
+      const sg = s === "L" ? -1 : 1, S0 = [CX + sg * 50, 222];
+      const H = st["hand" + s] || [L(CX + sg * 58, CX + sg * 150, o), L(470, 330, o)];
+      /* the flap: collar → shoulder → (the hand pulls the front edge out) → the hem; the lapel follows the inner edge */
+      const inX = L(CX + sg * 4, CX + sg * 112, o), hemIn = [L(CX + sg * 2, CX + sg * 116, o), L(656, 640, o)], hemOut = [L(CX + sg * 70, CX + sg * 150, o), L(660, 650, o)];
+      const d = `M${CX + sg * 10} 200 L${S0[0] + sg * 6} 214 Q${CX + sg * 68} 400 ${f1(hemOut[0])} ${f1(hemOut[1])} L${f1(hemIn[0])} ${f1(hemIn[1])} Q${f1(L(inX, H[0], 0.5 * o))} ${f1(L(450, H[1] + 40, o))} ${f1(L(CX + sg * 6, inX, o))} 240Z`;
+      sA(p.fl[s], "d", d);
+      /* ep2 r4 (owner: "the clippers show before the coat opens and still after it closes"): the lining is CLIPPED to the open gap,
+         the area between the centre line and this flap's inner edge (the same curve as the flap), so it only shows where the flap has
+         swung away; at open 0 the gap is a 2–6 px sliver with no lining in it. Pure function of st.open (seek-safe). */
+      sA(p.cp[s], "d", `M${CX} 196 L${CX + sg * 10} 200 L${f1(L(CX + sg * 6, inX, o))} 240 Q${f1(L(inX, H[0], 0.5 * o))} ${f1(L(450, H[1] + 40, o))} ${f1(hemIn[0])} ${f1(hemIn[1])} L${CX} ${f1(hemIn[1])}Z`);
+      sA(p.lp[s], "d", `M${CX + sg * 10} 200 L${CX + sg * 34} 214 L${f1(L(CX + sg * 18, inX + sg * 26, o))} 330 L${f1(L(CX + sg * 6, inX, o))} 250Z`);
+      /* the sleeve: shoulder → elbow (bent out) → the hand at the coat's front edge */
+      const dx = H[0] - S0[0], dy = H[1] - S0[1], len = Math.hypot(dx, dy) || 1, need = st["need" + s] || 250, bend = len < need ? Math.sqrt(Math.max(0, (need / 2) ** 2 - (len / 2) ** 2)) : 6;
+      let nx = dy / len, ny = -dx / len; if (nx * sg < 0) { nx = -nx; ny = -ny; }
+      const ex = (S0[0] + H[0]) / 2 + nx * bend, ey = (S0[1] + H[1]) / 2 + ny * bend;
+      sA(p.arm[s].ua, "d", `M${f1(S0[0])} ${f1(S0[1])} L${f1(ex)} ${f1(ey)} L${f1(H[0])} ${f1(H[1])}`);
+      sA(p.arm[s].hd, "transform", `translate(${f1(H[0])} ${f1(H[1])})`);
+    }
+  }
+  window.CAST = { LOOK, BGL, BG: { el, pose, svg, headSvg, parts, SHL, SHR }, BG3: { el: el3, pose: pose3, LOOK: B3 } };
 })();

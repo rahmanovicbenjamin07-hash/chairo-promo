@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import { needKey } from "./env.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RAW = path.join(ROOT, "assets/vo-takes/raw");
-const V = { ivan: "jJ1MUnCKtrOI23TlUUHc", sara: "4vkn1E85GfXGoH86xgU7", dominik: "5yVJCbHWDunWzfyT4PLW", davor: "kpx2bGcCm6NK1UJ5jxMH", slobodan: "adxhr4Ei7ASJ3Cz7fxwX", martin: "CgDf4YS1Sotf0h6n2vtV" };
+const V = { ivan: "jJ1MUnCKtrOI23TlUUHc", sara: "4vkn1E85GfXGoH86xgU7", dominik: "5yVJCbHWDunWzfyT4PLW", davor: "kpx2bGcCm6NK1UJ5jxMH", slobodan: "adxhr4Ei7ASJ3Cz7fxwX", martin: "CgDf4YS1Sotf0h6n2vtV", adnan: "FXFcxnjikw0naYO1PPrU", jusuf: "mP6GNwIkel9neaN9zZIg", markoc: "peXmQaCErbfrWCM5FqjH" };   // ep2 r11: markoc = Marko "Conversational, Detached" (NOT the echoey Marko ocaele7k…)
 const P = JSON.parse(readFileSync(path.join(RAW, "prompts.json"), "utf8"));
 const args = process.argv.slice(2);
 const jobs = [];

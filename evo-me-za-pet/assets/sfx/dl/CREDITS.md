@@ -1,0 +1,21 @@
+# assets/sfx/dl credits (round 3, 2026-12-16): Freesound CC0 only, HQ previews (cdn.freesound.org/previews/…-hq.mp3), trimmed + faded; level set in episodes/evo.js `fx`
+- clack-a.wav: "Small Wood Piece Sound" by qubodup, CC0, https://freesound.org/people/qubodup/sounds/822567/
+- clack-b.wav: "Wood.wav" by danielpodlovics, CC0, https://freesound.org/people/danielpodlovics/sounds/530358/
+- knock-glass.wav: "Knocking on glass pane" by Robson220pl, CC0, https://freesound.org/people/Robson220pl/sounds/483499/
+- streetlight-clunk.wav: "Light - Heavy lights turned on" by TILIADESIGN, CC0, https://freesound.org/people/TILIADESIGN/sounds/486536/
+- vibrate-strong.wav: "iPhone 15 Pro Vibrates twice" by loganzsound, CC0, https://freesound.org/people/loganzsound/sounds/805443/
+- vibrate-wood.wav: "iPhone Vibrate on Wood Table" by steeltowngaming, CC0, https://freesound.org/people/steeltowngaming/sounds/537738/
+- door-handle.wav: "door handle 7.wav" by FenrirFangs, CC0, https://freesound.org/people/FenrirFangs/sounds/214002/
+- bite.wav: "Eating a Toastie.wav" by squashy555, CC0, https://freesound.org/people/squashy555/sounds/235905/
+- cushion.wav: "Cushion Impacts.wav" by mincedbeats, CC0, https://freesound.org/people/mincedbeats/sounds/593948/
+- cup-down.wav: "putting down a mug on a table.wav" by squidge316, CC0, https://freesound.org/people/squidge316/sounds/404922/
+- chair-sit.wav: "Office Chair - Sitting.wav" by MWsfx, CC0, https://freesound.org/people/MWsfx/sounds/573705/
+- clock-tick.wav: "clock-tick-01.flac" by pbimal, CC0, https://freesound.org/people/pbimal/sounds/534094/
+- bag-shoulder.wav: "Backpack Shuffling.wav" by VaderNinja, CC0, https://freesound.org/people/VaderNinja/sounds/574457/
+- keys.wav: "keys jingling.wav" by MeganH2304, CC0, https://freesound.org/people/MeganH2304/sounds/650513/
+- msg-send.wav: "Message Sent Swoosh" by Qvantor, CC0, https://freesound.org/people/Qvantor/sounds/879792/
+- whoosh.wav: "Whoosh Fast Pass-By" by Qvantor, CC0, https://freesound.org/people/Qvantor/sounds/877978/
+- rustle.wav: "Jacket/Cloth Rustle 9" by brandondelehoy, CC0, https://freesound.org/people/brandondelehoy/sounds/494797/
+- step.wav: "Footsteps with floor creak" by TheBuilder15, CC0, https://freesound.org/people/TheBuilder15/sounds/367050/
+- coffee-pour.wav: "Pouring coffee" by Maajora, CC0, https://freesound.org/people/Maajora/sounds/432775/
+- car-pass.wav: "Passing Car (Wet road)" by Breviceps, CC0, https://freesound.org/people/Breviceps/sounds/462862/

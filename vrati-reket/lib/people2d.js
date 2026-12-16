@@ -224,9 +224,10 @@
             ${L.cap ? `<path d="M24 90 Q22 40 80 38 Q138 40 136 90Z" fill="${L.cap}"/><path d="M24 90 Q80 78 136 90 L150 98 Q80 84 18 96Z" fill="${L.capB || "#141414"}"/><circle cx="80" cy="40" r="6" fill="${L.capB || "#141414"}"/>` : ""}
             ${L.beanie ? beanieF(L.beanie) : ""}
             ${L.helmet ? `<path d="M14 104 Q10 22 80 18 Q150 22 146 104 L146 118 Q80 108 14 118Z" fill="${L.helmet}"/><path d="M34 54 Q80 30 126 54" stroke="rgba(255,255,255,.3)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M14 112 Q80 100 146 112" stroke="rgba(0,0,0,.18)" stroke-width="6" fill="none"/>` : ""}
-            <g class="cutS" opacity="0"><path d="M64 98 Q63 40 67 16 Q80 8 93 16 Q97 40 96 98 Q80 92 64 98Z" fill="${L.cutC || "#D8A27E"}"/><path d="M70 90 V24 M80 92 V16 M90 90 V24" stroke="rgba(60,35,20,.16)" stroke-width="3" stroke-dasharray="2 7" fill="none"/></g>
+            <g class="cutS" opacity="0">${L.cutPath || `<path d="M64 98 Q63 40 67 16 Q80 8 93 16 Q97 40 96 98 Q80 92 64 98Z" fill="${L.cutC || "#D8A27E"}"/><path d="M70 90 V24 M80 92 V16 M90 90 V24" stroke="rgba(60,35,20,.16)" stroke-width="3" stroke-dasharray="2 7" fill="none"/>`}</g>
             ${beard}
             <g class="facemv"><g class="cheeks"><ellipse cx="46" cy="130" rx="11" ry="7" fill="#F08F7D" opacity=".45"/><ellipse cx="114" cy="130" rx="11" ry="7" fill="#F08F7D" opacity=".45"/></g>
+            ${L.bags ? `<g class="bags" opacity="0"><path d="M47 119 Q60 129 73 119 M87 119 Q100 129 113 119" stroke="#7A5A8C" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M50 124 Q60 131 70 124 M90 124 Q100 131 110 124" stroke="#7A5A8C" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/></g>` : ""}
             <g class="eyesO">${lash}<circle cx="60" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="100" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><g class="pup"><g class="pupL"><circle cx="61" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="63" cy="105" r="2" fill="#fff"/></g><g class="pupR"><circle cx="101" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="103" cy="105" r="2" fill="#fff"/></g></g></g>
             <g class="eyesH" opacity="0" fill="none" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round">${lash}<path d="M49 110 Q60 98 71 110"/><path d="M89 110 Q100 98 111 110"/></g>
             <g class="eyesC" opacity="0" fill="none" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"><path d="M49 108 H71"/><path d="M89 108 H111"/></g>
@@ -251,6 +252,7 @@
             ${stache}
             </g>
             ${L.hair === "slept" ? `<path class="creaseP" d="M30 128 Q42 130 48 142 M27 138 Q36 141 41 150" stroke="#D9826A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".75"/>` : ""}
+            ${L.bags ? `<g class="glow" opacity="0"><ellipse cx="80" cy="128" rx="52" ry="40" fill="#BFE0FF" opacity=".28"/><ellipse cx="80" cy="140" rx="36" ry="24" fill="#DDF0FF" opacity=".22"/></g>` : ""}
             <g class="drool" opacity="0"><path d="M90 146 Q96 150 95 164 Q94 172 90 172 Q86 172 86 164 Q86 154 90 146Z" fill="#BFE3F2" stroke="#7FB8D0" stroke-width="2"/></g><g class="zz" opacity="0"><text x="150" y="40" font-family="Plus Jakarta Sans" font-weight="800" font-size="30" fill="#F2EFE6">z</text><text x="172" y="10" font-family="Plus Jakarta Sans" font-weight="800" font-size="40" fill="#F2EFE6">Z</text></g><g class="sweat" opacity="0"><path d="M0 -14 Q11 2 0 9 Q-11 2 0 -14Z" fill="#7FC4E0" stroke="#4E9CBD" stroke-width="2"/></g>
             ${L.headscarf ? headscarfFront(L.headscarf, L.scarfDot || "#E7C266") : ""}
             <g class="snowH" opacity="0"><path d="M30 70 Q40 36 80 34 Q120 36 130 70 Q118 58 104 62 Q92 50 80 56 Q66 48 56 60 Q42 56 30 70Z" fill="#F7F9FB"/></g>
@@ -292,7 +294,7 @@
   }
   const wrap = (body, w = 160, h = 440) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" overflow="visible" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
   /* a positioned figure box (feet at layer point x, y); returns the HTML */
-  const el = (id, L, x, y, back) => `<div class="pp" id="${id}" style="left:${x - 80}px;top:${y - 432}px">${wrap(back ? svgBack(id, L) : svg(id, L))}</div>`;
+  const el = (id, L, x, y, back) => `<div class="pp" id="${id}"${L.cutBase ? ` data-cut-base="${L.cutBase}"` : ""} style="left:${x - 80}px;top:${y - 432}px">${wrap(back ? svgBack(id, L) : svg(id, L))}</div>`;
 
   /* ---------- per-frame pose ---------- */
   const FACE = ["eyesO", "eyesH", "eyesC", "browN", "browA", "browS", "browU", "mS", "mG", "mF", "mD", "mT", "lidK", "browK", "mK", "browF", "mP", "mW"];   /* vrati-reket r3: mW = the wobbly nervous mouth (CAST moods) */
@@ -313,7 +315,7 @@
     const q = (c) => box.querySelector("." + c);
     p = { box, legL: q("legL"), legR: q("legR"), legs: q("legs"), lshad: q("lshad"), upper: q("upper"), head: q("head"), armL: q("armL"), armR: q("armR"), armsDown: q("armsDown"),
       armsPhone: q("armsPhone"), pup: q("pup"), pupL: q("pupL"), pupR: q("pupR"), snowH: q("snowH"), snowS: q("snowS"), armMe: q("armMe"), armEar: q("armEar"), facemv: q("facemv"), clip: q("clip"), flush: q("flush"), smush: q("smush"),
-      steam: q("steam"), cutS: q("cutS"), st: [q("st0"), q("st1"), q("st2")], hwild: q("hwild"), hflat: q("hflat"), stG: q("stG"), ears: q("ears"), sweat: q("sweat"), drool: q("drool"), zz: q("zz"), creaseP: q("creaseP"), hoodB: q("hoodB"), hoodF: q("hoodF"), hoodIn: q("hoodIn"), hoodCol: q("hoodCol"), hoodFR: q("hoodFR"), hoodHR: q("hoodHR"), hairF: q("hairF"), flake: q("flake"), face: {} };
+      steam: q("steam"), cutS: q("cutS"), st: [q("st0"), q("st1"), q("st2")], hwild: q("hwild"), hflat: q("hflat"), stG: q("stG"), ears: q("ears"), sweat: q("sweat"), drool: q("drool"), zz: q("zz"), creaseP: q("creaseP"), hoodB: q("hoodB"), hoodF: q("hoodF"), hoodIn: q("hoodIn"), hoodCol: q("hoodCol"), hoodFR: q("hoodFR"), hoodHR: q("hoodHR"), hairF: q("hairF"), flake: q("flake"), bags: q("bags"), glow: q("glow"), face: {} };
     FACE.forEach((f) => (p.face[f] = q(f)));
     cache.set(box, p);
     return p;
@@ -378,9 +380,11 @@
       setO(p.hoodIn, f2(B)); setO(p.hoodCol, f2(1 - A)); setO(p.hairF, B >= 1 ? 0 : 1); setO(p.ears, f2(1 - sstep(0.55, 0.9, h))); }
     if (p.drool) { const d = st.drool || 0; setO(p.drool, d > 0 ? 1 : 0); if (d > 0) setT(p.drool, `translate(90 146) scale(1 ${f2(0.4 + 0.8 * d)}) translate(-90 -146)`); }
     if (p.zz) { setO(p.zz, st.zz ? f2(st.zz) : 0); }
+    if (p.bags) setO(p.bags, f2(st.bags || 0));   /* vrati-reket ep2: eye bags (looks with bags: 1) grow over the sleepless nights */
+    if (p.glow) setO(p.glow, f2(st.glow || 0));   /* … and the cold phone light on the face */
     if (p.flush) setO(p.flush, f2(0.5 * (st.boil || 0)));
     /* vrati-reket: the trimmer channel through the middle of the hair (0 … 1: it grows from the brow up over the crown) */
-    if (p.cutS) { const k = st.cut || 0; setO(p.cutS, k > 0 ? 1 : 0); if (k > 0) setT(p.cutS, `translate(0 ${f2(98 * (1 - k))}) scale(1 ${f2(Math.max(0.01, k))})`); }
+    if (p.cutS) { const k = st.cut || 0; setO(p.cutS, k > 0 ? 1 : 0); if (k > 0) { const cb = box.__cb ??= +(box.dataset.cutBase || 98); setT(p.cutS, `translate(0 ${f2(cb * (1 - k))}) scale(1 ${f2(Math.max(0.01, k))})`); }; }
     if (p.steam) { const b = st.boil || 0; setO(p.steam, b > 0.05 ? 1 : 0);
       if (b > 0.05) p.st.forEach((g, k) => { const u = (((st.tt || 0) * 1.6 + k / 3) % 1 + 1) % 1, x = [24, 80, 136][k] + (k - 1) * 30 * u, y = 40 - 70 * u;
         setT(g, `translate(${f2(x)} ${f2(y)}) scale(${f2(0.5 + 0.9 * u)})`); g.setAttribute("opacity", f2(b * (1 - u) * 0.95)); }); }

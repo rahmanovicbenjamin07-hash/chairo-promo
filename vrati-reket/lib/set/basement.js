@@ -20,6 +20,7 @@
     SOFA: { x: -330, seat: 566 }, TAR: { x: -300 },          // Tarik on the sofa
     TV: { x: -800, y: 340 },
     CHAIR: { x: 40 }, STAND: { x: 300 },                     // the shop slot: the client chair · the barber beside it (never behind it)
+    TOOLS: { x: -190, top: 512 }, BIN: { x: 500 },           // ep2 shop slot "tools": the side table left of the chair (top at y 512) · the bin right of the barber
     BULB: { x: 120, y: -330 },
   };
   const WALL = "#EAD7AE", WLINE = "#D7BF8E";
@@ -205,8 +206,12 @@
     const L = [
       { Z: 1130, html: svgAt(-3000, -2600, 6000, 3400, wall(o)) },
       { Z: 1120, html: svgAt(-5000, 520, 10000, 1400, planks(520, 1900, 640, { tones: ["#C99A66", "#BE8E5A", "#D2A672", "#B8875A"] }) + ell(-60, 760, 620, 120, "#B5524A") + ell(-60, 760, 560, 100, "#C9645A") + ell(-60, 760, 440, 70, "#B5524A", 'opacity=".5"')) },
-      { Z: 1062, html: o.door || "" },
-      { Z: 1050, html: svgAt(-200, -1600, 600, 1400, `<g id="bulbG">${line(`M${X.BULB.x} -1600 V${X.BULB.y - 40}`, "#3B3F45", 4) + rect(X.BULB.x - 12, X.BULB.y - 50, 24, 30, "#7A7F86", 4) + ell(X.BULB.x, X.BULB.y, 24, 30, "#FFE7A0") + ell(X.BULB.x - 7, X.BULB.y - 8, 6, 10, "rgba(255,255,255,.6)")}</g>`) },
+      /* ep2: opts.doorClip = whoever is in the doorway is clipped to the opening (people coming down the stairs never show over the wall) */
+      /* ep2 r3 (owner: "they come out of the WALL, top and right side"): the clip is the doorway AS SEEN from the camera. The figures live on
+         Z 1062, the wall (and its door opening) on Z 1130, so a fixed clip box only matched for one camera; the episode now calls
+         W.SETX.poseDoorClip(C0) every frame and the clip is the opening projected onto the figures' plane (no parallax gap, dutch angle safe). */
+      { Z: 1062, html: o.doorClip ? `<div id="doorClip" style="position:absolute;left:${X.DOOR.x0}px;top:${X.DOOR.y0}px;width:${X.DOOR.x1 - X.DOOR.x0}px;height:3000px;overflow:hidden"><div id="doorClipIn" style="position:absolute;left:${-X.DOOR.x0}px;top:${-X.DOOR.y0}px">${o.door || ""}</div></div>` : (o.door || "") },
+      { Z: 1050, html: svgAt(-200, -1600, 600, 1400, `<g id="bulbG">${line(`M${X.BULB.x} -1600 V${X.BULB.y - 40}`, "#3B3F45", 4) + rect(X.BULB.x - 12, X.BULB.y - 50, 24, 30, "#7A7F86", 4) + `<g id="bulbOk">${ell(X.BULB.x, X.BULB.y, 24, 30, "#FFE7A0") + ell(X.BULB.x - 7, X.BULB.y - 8, 6, 10, "rgba(255,255,255,.6)")}</g>` + bulbBroken()}</g>${bulbFx()}`) },
       { Z: 1000, html: svgAt(-1100, 100, 700, 600, tv()) },
       { Z: 1000, html: svgAt(-700, 300, 800, 400, sofaBack(o)) },
       { Z: 1000, html: o.sofaWho || "" },
@@ -218,12 +223,56 @@
       { Z: 990, html: svgAt(-400, 200, 800, 600, chairFront(o)), on: o.shopOn },
       { Z: 985, html: o.standWho || "", on: o.shopOn },
     );
+    /* ep2: "tools" = the shop's first real gear on a small side table left of the chair: the new clippers on a towel (#tlClip), the
+       bathroom mirror propped up (#tlMir), the BAKŠIŠ jar (#tlJar, its coins #jarc<i>), + the bin right of the barber (#tlBin).
+       Each piece has an id; the episode poses visibility. opts.toolsOn = (t) => bool; opts.toolsFront = extra html on the table layer. */
+    if ((o.shop || []).includes("tools")) { const T = X.TOOLS, P = W.PROP, y0 = T.top;
+      L.push({ Z: 990, on: o.toolsOn || o.shopOn, html: svgAt(-600, 200, 1400, 600,
+        rect(T.x - 130, y0, 260, 22, "#8A5A3B", 8) + rect(T.x - 116, y0 + 22, 20, 640 - y0 - 22, "#6B4426", 5) + rect(T.x + 96, y0 + 22, 20, 640 - y0 - 22, "#6B4426", 5) + rect(T.x - 106, y0 + 70, 212, 12, "#6B4426", 4) +
+        `<g id="tlTowel" transform="translate(${T.x - 66} ${y0})">${P.towel()}</g><g id="tlClip" transform="translate(${T.x - 66} ${y0 - 18}) rotate(-90)">${P.clippers()}</g>` +
+        `<g id="tlMir" transform="translate(${T.x + 18} ${y0})">${P.mirror()}</g><g id="tlJar" transform="translate(${T.x + 86} ${y0}) scale(0.62)">${P.jar("jar", 26)}</g>` +
+        `<g id="tlBin" transform="translate(${X.BIN.x} 640)">${P.bin()}</g>` + (o.toolsFront || "")) }); }
     /* the low coffee table in front (chips, cans, the second controller): it fills the floor in the wide shots; away once the chair comes */
-    L.push({ Z: 880, on: o.tableOn, html: svgAt(-700, 500, 1000, 400, rect(-520, 660, 560, 40, "#8A5A3B", 12) + rect(-500, 696, 26, 90, "#6B4426", 6) + rect(-6, 696, 26, 90, "#6B4426", 6) +
+    L.push({ Z: 880, on: o.tableOn, html: svgAt(-700, 500, 1000, 400, rect(-520, 660, 560, 40, "#8A5A3B", 12) + rect(-500, 696, 26, 90, "#6B4426", 6) + rect(-6, 696, 26, 90, "#6B4426", 6) + (o.tableItems != null ? o.tableItems :   // ep2: opts.tableItems replaces ep1's chips / cans / controller
       path("M-420 668 L-400 600 Q-360 580 -320 600 L-300 668Z", "#E8C46A") + txt(-360, 640, 22, "#C8343B", "ČIPS") + rect(-250, 612, 34, 56, "#4C7FC9", 8) + rect(-204, 620, 34, 48, "#7BC47F", 8) + rect(-252, 606, 30, 8, "#C9CED3", 3) +
-      `<g transform="translate(-90 644) rotate(-14) scale(0.8)">${W.PROP.pad()}</g>`) });
+      `<g transform="translate(-90 644) rotate(-14) scale(0.8)">${W.PROP.pad()}</g>`)) });
     if (o.front) L.push({ Z: 980, html: o.front });
     return L;
+  };
+  /* ep2 r3: the doorway clip for camera C0 (wall point p → the Z 1062 point on the same sight line: c + (p − c) · (1062 − cz) / (1130 − cz)) */
+  W.SETX.poseDoorClip = (C0) => {
+    const D = X.DOOR, r = (1062 - C0.z) / (1130 - C0.z), px = (x) => C0.x + (x - C0.x) * r, py = (y) => C0.y + (y - C0.y) * r;
+    const l = px(D.x0), tp = py(D.y0), w = px(D.x1) - l, o = W.byId("doorClip"), i = W.byId("doorClipIn"); if (!o) return;
+    const k = `${l.toFixed(1)}|${tp.toFixed(1)}|${w.toFixed(1)}`; if (o.__k === k) return; o.__k = k;
+    Object.assign(o.style, { left: `${l.toFixed(1)}px`, top: `${tp.toFixed(1)}px`, width: `${w.toFixed(1)}px` });
+    Object.assign(i.style, { left: `${(-l).toFixed(1)}px`, top: `${(-tp).toFixed(1)}px` });
+  };
+  /* ---- ep2 r4 (owner: "make the lightbulb break/explode from the tension in the room"): the BULB STATE, like the cracked photo.
+     W.SETX.poseBulb(t, { state, at }) state = "ok" (default, ep1: whole, the gentle sway) | "breaks" (whole until `at`, then ONE pop:
+     a small burst at the glass, 7 shards + 6 sparks fly out and fall, the bulb swings hard and settles) | "broken" (ep3+: the jagged
+     glass stump on the socket, the dead filament, the gentle sway). Pure function of t (seek-safe). The pop never dims the room by
+     itself: an episode that wants the one light dip draws it (never a strobe). */
+  const SHARDS = [[-260, -520, 30], [180, -600, -40], [-120, -760, 80], [320, -380, 60], [-380, -240, -70], [60, -820, 20], [250, -700, -90]];
+  const SPARKS = [[-520, -300], [460, -420], [-300, -640], [620, -180], [120, -720], [-640, -80]];
+  function bulbBroken() { const { x, y } = X.BULB;
+    return `<g id="bulbBr" opacity="0">${path(`M${x - 18} ${y - 22} L${x - 22} ${y - 6} L${x - 12} ${y - 12} L${x - 8} ${y + 4} L${x - 2} ${y - 10} L${x + 6} ${y + 2} L${x + 10} ${y - 12} L${x + 20} ${y - 4} L${x + 18} ${y - 22}Z`, "rgba(240,236,220,.55)", 'stroke="rgba(255,255,255,.8)" stroke-width="1.5"')}` +
+      line(`M${x - 4} ${y - 22} L${x - 3} ${y - 10} M${x + 4} ${y - 22} L${x + 5} ${y - 12} M${x - 3} ${y - 10} Q${x + 1} ${y - 4} ${x + 5} ${y - 12}`, "#4A4038", 2) + `</g>`; }
+  function bulbFx() { const { x, y } = X.BULB;
+    return `<g id="bulbFx" opacity="0"><g id="bulbBurst">${circ(x, y, 50, "#FFD866", 'opacity=".8"')}${circ(x, y, 26, "#FFFFFF")}</g>` +
+      SHARDS.map((_, i) => `<g id="bsh${i}">${path(i % 2 ? "M-9 -6 L10 -2 L-2 9Z" : "M-6 -10 L8 -4 L3 10 L-7 4Z", "rgba(235,240,245,.9)", 'stroke="#FFFFFF" stroke-width="1.5"')}</g>`).join("") +
+      SPARKS.map((_, i) => `<g id="bsp${i}">${circ(0, 0, 6, "#FFD54A")}${circ(0, 0, 3, "#FFFFFF")}</g>`).join("") + `</g>`; }
+  W.SETX.poseBulb = (t, o = {}) => {
+    const { x, y } = X.BULB, st = o.state || "ok", dt = st === "breaks" ? t - o.at : st === "broken" ? 99 : -1, broke = dt >= 0;
+    const kick = broke && dt < 6 ? 11 * Math.exp(-dt * 1.4) * Math.sin(dt * 5.2) : 0;
+    W.setT("bulbG", `rotate(${W.f1(1.2 * Math.sin(t * 1.4) + kick)} ${x} -1600)`);
+    W.setO("bulbOk", broke ? 0 : 1); W.setO("bulbBr", broke ? 1 : 0);
+    const fx = broke && dt < 1.0; W.setO("bulbFx", fx ? 1 : 0); if (!fx) return;
+    W.setO("bulbBurst", dt < 0.16 ? (dt < 0.04 ? 1 : 1 - (dt - 0.04) / 0.12) : 0);
+    W.setT("bulbBurst", `translate(${x} ${y}) scale(${W.f1(0.5 + 3 * Math.min(dt, 0.16))}) translate(${-x} ${-y})`);
+    SHARDS.forEach(([vx, vy, vr], i) => { const d = dt * (0.9 + 0.05 * i);
+      W.setT(`bsh${i}`, `translate(${W.f1(x + vx * d)} ${W.f1(y + vy * d + 1300 * d * d)}) rotate(${W.f1(vr * d * 8)}) scale(1.8)`); W.setO(`bsh${i}`, d < 0.7 ? 1 : Math.max(0, 1 - (d - 0.7) / 0.25)); });
+    SPARKS.forEach(([vx, vy], i) => { const d = dt;
+      W.setT(`bsp${i}`, `translate(${W.f1(x + vx * d)} ${W.f1(y + vy * d + 900 * d * d)}) scale(${W.f1(1.6 * Math.max(0, 1 - d / 0.45))})`); W.setO(`bsp${i}`, d < 0.45 ? 1 : 0); });
   };
   /* the TV game: a seamless loop (a pure function of t, no visible reset) */
   W.SETX.poseTV = (t) => { const { x, y } = X.TV, a = t * 1.3;

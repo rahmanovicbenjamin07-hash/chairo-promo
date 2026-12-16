@@ -132,6 +132,40 @@
     s += [[-480, 0], [-260, 60], [240, 20], [460, 80]].map(([x, y]) => circ(x, y, 40, "#E8743E", 'opacity=".55"')).join("");   // lanterns behind the glass (flat)
     return s;
   }
+  /* ------------------------------------------------ GARAGE (ep2: night, behind the garages) ------------------------------------------------
+     A row of old garages at night: a dark sky with a few stars and a moon, the block wall, two corrugated garage doors (one half up,
+     a dark gap), ONE wall lamp with a steady warm pool of light (never flickers), cracked asphalt with a puddle. opts: { who, front, back } */
+  W.SETX.garage = { GROUND: 640, LAMP: { x: 60, y: -330 } };
+  function garageBack() {
+    let s = rect(-5000, -4000, 10000, 5000, "#1B2140") + rect(-5000, -1400, 10000, 800, "#232A4C");
+    [[-1300, -1700], [-700, -2100], [-200, -1650], [500, -2000], [1100, -1750], [1600, -2150], [-1700, -2050], [300, -1500]].forEach(([x, y], i) => { s += circ(x, y, 6 + (i % 3) * 2, "#E9E6D8"); });
+    s += circ(1250, -1350, 90, "#EFE9CF") + circ(1290, -1380, 80, "#1B2140");                      // the crescent moon
+    s += rect(-3000, -900, 6000, 1560, "#5A5F6E");                                                   // the block wall
+    for (let y = -900, r = 0; y < 660; y += 70, r++) { s += rect(-3000, y, 6000, 4, "#4C5160"); for (let x = -3000 + (r % 2) * 90; x < 3000; x += 180) s += rect(x, y, 4, 70, "#4C5160"); }
+    for (const [x0, up] of [[-1000, 0], [-340, 0.45], [320, 0]]) {
+      const w = 560, top = -360, h = 640 + 20 - top;
+      s += rect(x0 - 20, top - 30, w + 40, 30, "#3B3F4A") + rect(x0, top, w, h, "#1B1E25");
+      const dh = h * (1 - up);
+      s += rect(x0, top, w, dh, "#7E8594"); for (let y = top + 18; y < top + dh; y += 26) s += rect(x0, y, w, 6, "#6A7180");
+      s += rect(x0 + w / 2 - 40, top + dh - 26, 80, 12, "#4A4F5C", 5);
+    }
+    s += rect(-40, -530, 200, 60, "#2C303A", 6) + txt(60, -488, 34, "#9EA4A8", "17", 'letter-spacing="2"');   // a garage number plate
+    return s;
+  }
+  function garageLight() {
+    const { x, y } = W.SETX.garage.LAMP;
+    return `<path d="M${x - 40} ${y + 20} L${x - 520} 700 L${x + 520} 700 L${x + 40} ${y + 20}Z" fill="#FFE2A0" opacity=".13"/>` + ell(x, 690, 520, 60, "#FFE2A0", 'opacity=".12"') +
+      rect(x - 50, y - 30, 100, 40, "#2C303A", 8) + path(`M${x - 34} ${y + 10} L${x + 34} ${y + 10} L${x + 24} ${y + 30} L${x - 24} ${y + 30}Z`, "#FFE9B8");
+  }
+  W.SET.garage = (o) => [
+    { Z: 1400, html: svgAt(-5000, -4000, 10000, 5000, garageBack()) },
+    { Z: 1150, html: svgAt(-5000, 560, 10000, 1400, rect(-5000, 600, 10000, 1400, "#34373F") + Array.from({ length: 40 }, (_, i) => rect(-5000 + i * 260, 600, 3, 1400, "#2C2F36")).join("") + ell(-420, 820, 260, 40, "#4A5878") + ell(-440, 816, 180, 24, "#5D6E92", 'opacity=".6"') + path("M300 700 L360 760 L340 840 L420 900", "none", 'stroke="#2A2C32" stroke-width="5"')) },
+    { Z: 1140, html: svgAt(-1200, -800, 2400, 1700, garageLight()) },
+    { Z: 1060, html: o.back || "" },
+    { Z: 1000, html: o.who || "" },
+    { Z: 980, html: o.front || "" },
+  ];
+
   W.SET.street = (o) => [
     { Z: 1500, html: svgAt(-5000, -4000, 10000, 5000, town(o)) },
     { Z: 1150, html: svgAt(-5000, 560, 10000, 1400, rect(-5000, 600, 10000, 1400, "#B8A9A0") + Array.from({ length: 70 }, (_, i) => rect(-5000 + i * 150, 600, 4, 1400, "#A8988E")).join("") + rect(-5000, 600, 10000, 12, "rgba(0,0,0,.1)")) },

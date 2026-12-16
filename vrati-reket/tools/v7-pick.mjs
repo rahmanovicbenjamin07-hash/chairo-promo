@@ -15,7 +15,8 @@ import { mapWords, finish, takeHash } from "./sara-words.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(ROOT, "assets/vo-takes"), RAW = path.join(DIR, "raw");
 // v7 retries: n3 ("Sad" lost), h2 ("bilo" heard "bio"); r8 re-voices: b1 (shouting drill sergeant), cta ("za pet maraka", not "petaka")
-const PICK = { n3: "n3-r", h2: "h2-r", b1: "b1-v8", cta: "cta-v13", h3: "h3-v10" };   // r10: h3 re-voiced (cut inside "pičke" in the build); r13: cta re-voiced ("sve iz zgrade")
+const PICK = { n3: "n3-r", h2: "h2-r", b1: "b1-v8", cta: "cta-v13", h3: "h3-v10",
+  e2n2: "e2n2-v8", e2t1: "e2t1-v9", e2h2: "e2h2-v8", e2n6: "e2n6-v8", e2b3: "e2b3-v9", e2n4: "e2n4-v10", e2c3: "e2c3-v11" };   // ep2 r11: e2c3 re-voiced (Marko peXmQ…, Adnan sounded echoey)   // ep2 r10: e2n4 reworded "Ljudi iz komentara su ostavili…"   // ep2 r9: e2t1 / e2b3 (new voice Jusuf) / e2n4 re-voiced   // ep2 r8: the stand-in lines voiced on ElevenLabs (e2h3 / e2t3 = new ids)   // r10: h3 re-voiced (cut inside "pičke" in the build); r13: cta re-voiced ("sve iz zgrade")
 const ctx = { window: {} }; vm.runInNewContext(readFileSync(path.join(ROOT, "config.js"), "utf8"), ctx);
 vm.runInNewContext(readFileSync(path.join(ROOT, `episodes/${ctx.window.Z.episode}.js`), "utf8"), ctx);   // vrati-reket: the lines live in the episode file
 const Z = ctx.window.Z, clean = (s) => s.split("|").map((x) => x.trim()).join(" "), r3 = (v) => Math.round(v * 1000) / 1000;
@@ -25,8 +26,9 @@ function envDb(file) {
   for (let i = 0; i + F <= x.length; i += F) { let e = 0; for (let k = i; k < i + F; k++) e += x[k] * x[k]; db.push(10 * Math.log10(e / F + 1e-12)); }
   return db;
 }
-const cacheFile = path.join(DIR, "words.json"), cache = {};
-const prev = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};   // r12: an entry fixed by hand (has a `note`, same take) is kept as is
+const cacheFile = path.join(DIR, "words.json");
+const prev = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, "utf8")) : {};
+const cache = { ...prev };   // ep2: the other episodes' entries stay (the picker only rewrites the lines of config.episode)   // r12: an entry fixed by hand (has a `note`, same take) is kept as is
 for (const line of Z.vo) {
   const take = PICK[line.id] || line.id, src = path.join(RAW, `${take}.mp3`), dst = path.join(DIR, `${line.id}.mp3`);
   if (!existsSync(src)) throw new Error(`missing ${src}`);
