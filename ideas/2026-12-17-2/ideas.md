@@ -49,7 +49,7 @@ Feature facts and prices: same sources as `ideas/2026-12-17/ideas.md`.
 ## 6. Frizer zna sve (slug: frizer-zna-sve) · Bilješke o klijentu · SPICY
 - HOOK: Amar in the chair: "Selma i ja smo na pauzi." Cape flip, next client, Mirza: "Upoznao sam jednu. Selma." Kenan, to us, frozen: "Ja samo šišam."
 - REWARD: ping-pong, faster each time. Amar: "Vratiće se." Mirza: "Kaže da s bivšim nema ništa." Kenan's eye starts twitching. He's biting the comb.
-- RE-HOOK: ★ "Pop zna pola. Hodža zna pola. Frizer zna sve." [owner: keep or drop the religious line; safe version: "Mama zna pola. Jaran zna pola. Frizer zna sve."]
+- RE-HOOK: ★ "Mama zna pola. Jaran zna pola. Frizer zna sve."
 - TURN: Kenan is off on Friday, Adnan takes over. Bilješka (vidi samo osoblje): "Fade 2 sa strane. NE SPOMINJI SELMU."
 - REWARD: Adnan reads it, nods, perfect professional. Mirza's leaving, Amar's coming in. They hold the door for each other: "Izvoli, brate." Adnan stops breathing.
 - PAYOFF: Amar sits: "Šta je bilo?" Adnan, far too fast: ★ "NIŠTA. KO JE SELMA?"
