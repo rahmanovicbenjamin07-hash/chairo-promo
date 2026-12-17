@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="bs" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Chairo · Platio je na maturi</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Plus Jakarta Sans + Inter, local; the latin-ext files carry č ć š ž đ */
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400; src: url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 500; src: url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 600; src: url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 700; src: url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Plus Jakarta Sans"; font-weight: 800; src: url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 400; src: url(assets/fonts/inter-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02AF; }
+      @font-face { font-family: "Inter"; font-weight: 700; src: url(assets/fonts/inter-latin-700-normal.woff2) format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #07090b; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #07090b;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: #141414; -webkit-font-smoothing: antialiased; }
+      .scn { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      #stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+      /* ---- the drawn 2.5D world (lib/world2d.js: flat layers at depths, one multiplane camera) ---- */
+      #glwrap { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F4E2BE; }
+      #w2d { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .w2s .set { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; transform-origin: 540px 960px; }
+      .w2s .layer { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+      .w2s .lsvg { position: absolute; overflow: visible; }
+      .w2s .pp { position: absolute; width: 160px; height: 440px; transform-origin: 80px 432px; }
+      .w2s .pp svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      #flash { position: absolute; inset: 0; background: #fffaf0; opacity: 0; pointer-events: none; z-index: 60; }
+
+      #bub { position: absolute; inset: 0; z-index: 54; pointer-events: none; }
+      /* ---- the END (Round 3): frizer-me-ostavio v1's glass quick CTA over the still-playing set (no logo, no counter; one block, all at once) ---- */
+      #endg { position: absolute; inset: 0; z-index: 55; opacity: 0; pointer-events: none; background: rgba(11,11,11,.5);
+        -webkit-backdrop-filter: blur(22px) saturate(.85); backdrop-filter: blur(22px) saturate(.85); }
+      #endq { position: absolute; left: 0; right: 0; top: 0; height: 1920px; z-index: 56; opacity: 0; pointer-events: none; color: #F2EFE6; text-align: center; }
+      #endq .ln { position: absolute; left: 0; right: 0; white-space: nowrap; text-shadow: 0 2px 3px rgba(0,0,0,.35), 0 6px 30px rgba(0,0,0,.6); }
+      #endq .big { font: 800 92px/1.04 'Plus Jakarta Sans', sans-serif; letter-spacing: -2.76px; }   /* v5: 92 px so the widest line keeps ≥ 120 px side padding */
+      #endq .chip { display: inline-flex; align-items: center; height: 76px; padding: 0 34px; border-radius: 38px; background: #F2EFE6; color: #141414; font: 700 33px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.5px; box-shadow: 0 14px 40px rgba(0,0,0,.45); text-shadow: none; }
+      #roll, #print { position: absolute; inset: 0; visibility: hidden; pointer-events: none; z-index: 40; }
+      #roll { height: 1946px; z-index: 53; }
+      .holdp { position: absolute; inset: 0; visibility: hidden; pointer-events: none; z-index: 50; }
+      .tp { position: absolute; left: -19px; top: -19px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.34); border: 1.5px solid rgba(255,255,255,.6); opacity: 0; z-index: 5; }
+      .sweep2 { position: absolute; top: -6px; bottom: -6px; left: 0; opacity: 0; pointer-events: none;
+        background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,var(--wo,.5)) 45%, rgba(255,255,255,var(--wo,.5)) 55%, rgba(255,255,255,0)); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46.056" data-width="1080" data-height="1920">
+      <div id="stage">
+        <div id="glwrap" data-layout-ignore><div id="w2d" class="w2s" data-layout-ignore></div></div>
+        <div id="print" data-layout-ignore></div>
+        <div class="holdp" id="hK" data-layout-ignore></div>
+        <div class="holdp" id="hM2" data-layout-ignore></div>
+        <div id="roll" data-layout-ignore></div>
+      </div>
+      <div id="bub" data-layout-ignore></div>
+      <div id="endg" data-layout-ignore></div>
+      <div id="endq" data-layout-ignore>
+        <div class="ln big" id="eq0" style="top:660px"></div>
+        <div class="ln big" id="eq1" style="top:756px"></div>
+        <div class="ln big" id="eq2" style="top:852px"></div>
+        <div class="ln" style="top:1024px"><span class="chip" id="eq5"></span></div>
+      </div>
+      <div id="flash" data-layout-ignore></div>
+      <!-- BEGIN:timeline -->
+      <audio id="mix" class="clip" src="assets/audio/mix.wav" data-start="0" data-duration="46.056" data-track-index="2" data-volume="1"></audio>
+      <!-- END:timeline -->
+    </div>
+    <script src="config.js"></script>
+    <script src="episodes/matura.js"></script>
+    <script src="timing.js"></script>
+    <script src="lib/people2d.js"></script>
+    <script src="lib/engine2d.js"></script>
+    <script src="lib/cast/cast.js"></script>
+    <script src="episodes/matura-picture.js"></script>
+    <script src="lib/iphone.js"></script>
+    <script src="lib/handphone.js"></script>
+    <script src="lib/chairo-app.js"></script>
+    <script src="lib/app-posebni.js"></script>
+    <script>
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.world = new Promise((resolve) => { window.__worldReady = resolve; });
+      World2D.build();
+    </script>
+    <script src="lib/film.js"></script>
+    <script>
+      document.fonts.ready.then(() => { World2D.finish(); if (window.__worldReady) window.__worldReady(); });
+    </script>
+  </body>
+</html>
