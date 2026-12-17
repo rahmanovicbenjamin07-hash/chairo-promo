@@ -1,4 +1,4 @@
-# Scripts, round 2026-12-17-2 (waiting for the owner's OK, nothing built)
+# Scripts, round 2026-12-17-2 (owner, 2026-12-17: B picked, A dropped)
 Recipe from vjeran-frizeru (liked): kod-njenih engine, short lines nearly end to end, the barber dry and cool, people big, dialogue in bubbles.
 Outro = current default (glass blur, one spoken line + "Uzmi Chairo besplatno · link u bio"). Times are estimates. Edge-tts only.
 
