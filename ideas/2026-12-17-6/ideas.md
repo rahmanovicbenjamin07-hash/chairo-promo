@@ -19,6 +19,15 @@ Sources (web, 2026-12-17)
 - App: one question, "Kako zakazuješ?" Client: "Pišem mu." Barber holds up 40 unread messages. Next client: "Chairo." Barber: "Koji je to? Taj šuti."
 - Can be a series: new questions every week, taken from the comments.
 
+## 1b. Anketa, PICKED version (slug: anketa) · one question: "Kako zakazuješ?"
+The owner asked what the goal of card 1 was: it was only reach, and the app could be cut. This version replaces it.
+- GOAL: leads. Message: clients think booking is easy because the barber carries all the work. Chairo is the answer to the question itself.
+- Format: street interview. A microphone, a client on the street, hard cut to his barber in the shop. They never meet.
+- Client 1: "Samo mu pišem. Odmah odgovori." Barber: holds up his phone, 40 unread messages.
+- Client 2: "Nazovem ga, uvijek se javi." Barber, mid-cut, the phone ringing: "Evo ga opet."
+- Client 3: "Samo svratim, uvijek ima mjesta." Barber points at the full bench.
+- Last client: "Na Chairu. Petak, pet sati." Barber: "Koji je to?" Checks his schedule. "A, on. S njim nikad nisam ni pričao."
+
 ## 2. Ko neće doći? (slug: ko-nece-doci) · format: a guessing game, the viewer plays
 - Five guys on the bench, each with a number, each promises Saturday at 10:00. "Jedan od njih neće doći. Pogodi koji."
 - 1: "Dolazim, brate." 2: "Ako ne padne kiša." 3: "STO POSTO dolazim." 4: just nods. 5: "Upiši me, pa ćemo vidjeti."

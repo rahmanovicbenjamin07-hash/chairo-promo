@@ -126,3 +126,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-17 PICKED ista-svadba — Ista svadba (round 2026-12-17-5; owner: "we can do 4 i guess lets try", lukewarm; three barbers ask for the same Saturday off; Slobodni dani na zahtjev; own nebula session)
 - 2026-12-17 NOT PICKED treci-put, necu-skidat, osisan-je, dvije-marke, dobro-je-bilo (round 2026-12-17-5; no reason given)
 - 2026-12-17 (round 2026-12-17-6) NEW PROCESS after the owner said every card uses the same template: start from something real, choose a format no other card in the round uses, add the feature last
+- 2026-12-17 PICKED anketa — Anketa, version 1b (round 2026-12-17-6; owner first: "i dont know like whats the goal for anketa"; picked after it was narrowed to one question, "Kako zakazuješ?", with Chairo as the last answer; own nebula session)
+- 2026-12-17 NOT PICKED ko-nece-doci, ritam, stolica, sest-i-trideset, prava-glasovna (round 2026-12-17-6; no reason given; prava-glasovna needs real voice messages from barbers)
