@@ -16,7 +16,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(ROOT, "assets/vo-takes"), RAW = path.join(DIR, "raw");
 // v7 retries: n3 ("Sad" lost), h2 ("bilo" heard "bio"); r8 re-voices: b1 (shouting drill sergeant), cta ("za pet maraka", not "petaka")
 const PICK = { n3: "n3-r", h2: "h2-r", b1: "b1-v8", cta: "cta-v13", h3: "h3-v10",
-  e2n2: "e2n2-v8", e2t1: "e2t1-v9", e2h2: "e2h2-v8", e2n6: "e2n6-v8", e2b3: "e2b3-v9", e2n4: "e2n4-v10", e2c3: "e2c3-v11" };   // ep2 r11: e2c3 re-voiced (Marko peXmQ…, Adnan sounded echoey)   // ep2 r10: e2n4 reworded "Ljudi iz komentara su ostavili…"   // ep2 r9: e2t1 / e2b3 (new voice Jusuf) / e2n4 re-voiced   // ep2 r8: the stand-in lines voiced on ElevenLabs (e2h3 / e2t3 = new ids)   // r10: h3 re-voiced (cut inside "pičke" in the build); r13: cta re-voiced ("sve iz zgrade")
+  e2n2: "e2n2-v8", e2t1: "e2t1-v9", e2h2: "e2h2-v8", e2n6: "e2n6-v8", e2b3: "e2b3-v9", e2n4: "e2n4-v10", e2c3: "e2c3-v11",
+  e3t7: "e3t76-evoga", e3t6: "e3t76-evoga", e3g1: "e3g1-slob-join3" };   // ep3 r8: every ep3 line on ElevenLabs; e3t7 retried (the first take was a whisper)
+//   // ep2 r11: e2c3 re-voiced (Marko peXmQ…, Adnan sounded echoey)   // ep2 r10: e2n4 reworded "Ljudi iz komentara su ostavili…"   // ep2 r9: e2t1 / e2b3 (new voice Jusuf) / e2n4 re-voiced   // ep2 r8: the stand-in lines voiced on ElevenLabs (e2h3 / e2t3 = new ids)   // r10: h3 re-voiced (cut inside "pičke" in the build); r13: cta re-voiced ("sve iz zgrade")
 const ctx = { window: {} }; vm.runInNewContext(readFileSync(path.join(ROOT, "config.js"), "utf8"), ctx);
 vm.runInNewContext(readFileSync(path.join(ROOT, `episodes/${ctx.window.Z.episode}.js`), "utf8"), ctx);   // vrati-reket: the lines live in the episode file
 const Z = ctx.window.Z, clean = (s) => s.split("|").map((x) => x.trim()).join(" "), r3 = (v) => Math.round(v * 1000) / 1000;

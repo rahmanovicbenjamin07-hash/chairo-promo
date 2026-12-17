@@ -90,7 +90,7 @@
     s += rect(D.x0 - 26, D.y0 - 26, D.x1 - D.x0 + 52, 900, "#8A5A3B", 8) + rect(D.x0, D.y0, D.x1 - D.x0, 900, "#5E4430");
     for (let i = 0; i < 9; i++) { const sy = 600 - i * 92, sx0 = D.x0 + 40 + i * 52; s += rect(sx0, sy - 22, D.x1 - sx0, 22, "#A27650") + rect(sx0, sy, D.x1 - sx0, 70, "#7A5638"); }
     s += rect(D.x0, D.y0, D.x1 - D.x0, 70, "#4A3424") + rect(D.x1 - 50, D.y0 + 120, 22, 480, "#8A5A3B", 6);   // the lintel shadow, the handrail post
-    return s;
+    return s + (o.wallExtra || "");   // ep3: opts.wallExtra (the wall clock)
   }
   function tv() {
     const { x, y } = X.TV;
@@ -211,6 +211,7 @@
          Z 1062, the wall (and its door opening) on Z 1130, so a fixed clip box only matched for one camera; the episode now calls
          W.SETX.poseDoorClip(C0) every frame and the clip is the opening projected onto the figures' plane (no parallax gap, dutch angle safe). */
       { Z: 1062, html: o.doorClip ? `<div id="doorClip" style="position:absolute;left:${X.DOOR.x0}px;top:${X.DOOR.y0}px;width:${X.DOOR.x1 - X.DOOR.x0}px;height:3000px;overflow:hidden"><div id="doorClipIn" style="position:absolute;left:${-X.DOOR.x0}px;top:${-X.DOOR.y0}px">${o.door || ""}</div></div>` : (o.door || "") },
+      ...(o.roomWho ? [{ Z: 1062, html: o.roomWho }] : []),   // ep3 v4: people standing in the room by the back wall (not in the doorway, not clipped)
       { Z: 1050, html: svgAt(-200, -1600, 600, 1400, `<g id="bulbG">${line(`M${X.BULB.x} -1600 V${X.BULB.y - 40}`, "#3B3F45", 4) + rect(X.BULB.x - 12, X.BULB.y - 50, 24, 30, "#7A7F86", 4) + `<g id="bulbOk">${ell(X.BULB.x, X.BULB.y, 24, 30, "#FFE7A0") + ell(X.BULB.x - 7, X.BULB.y - 8, 6, 10, "rgba(255,255,255,.6)")}</g>` + bulbBroken()}</g>${bulbFx()}`) },
       { Z: 1000, html: svgAt(-1100, 100, 700, 600, tv()) },
       { Z: 1000, html: svgAt(-700, 300, 800, 400, sofaBack(o)) },
@@ -230,7 +231,7 @@
       L.push({ Z: 990, on: o.toolsOn || o.shopOn, html: svgAt(-600, 200, 1400, 600,
         rect(T.x - 130, y0, 260, 22, "#8A5A3B", 8) + rect(T.x - 116, y0 + 22, 20, 640 - y0 - 22, "#6B4426", 5) + rect(T.x + 96, y0 + 22, 20, 640 - y0 - 22, "#6B4426", 5) + rect(T.x - 106, y0 + 70, 212, 12, "#6B4426", 4) +
         `<g id="tlTowel" transform="translate(${T.x - 66} ${y0})">${P.towel()}</g><g id="tlClip" transform="translate(${T.x - 66} ${y0 - 18}) rotate(-90)">${P.clippers()}</g>` +
-        `<g id="tlMir" transform="translate(${T.x + 18} ${y0})">${P.mirror()}</g><g id="tlJar" transform="translate(${T.x + 86} ${y0}) scale(0.62)">${P.jar("jar", 26)}</g>` +
+        `<g id="tlMir" transform="translate(${T.x + 18} ${y0})">${P.mirror()}</g><g id="tlJar" transform="translate(${T.x + 86} ${y0}) scale(0.62)">${P.jar("jar", o.jarCap || 26)}</g>` +
         `<g id="tlBin" transform="translate(${X.BIN.x} 640)">${P.bin()}</g>` + (o.toolsFront || "")) }); }
     /* the low coffee table in front (chips, cans, the second controller): it fills the floor in the wide shots; away once the chair comes */
     L.push({ Z: 880, on: o.tableOn, html: svgAt(-700, 500, 1000, 400, rect(-520, 660, 560, 40, "#8A5A3B", 12) + rect(-500, 696, 26, 90, "#6B4426", 6) + rect(-6, 696, 26, 90, "#6B4426", 6) + (o.tableItems != null ? o.tableItems :   // ep2: opts.tableItems replaces ep1's chips / cans / controller
@@ -240,9 +241,10 @@
     return L;
   };
   /* ep2 r3: the doorway clip for camera C0 (wall point p → the Z 1062 point on the same sight line: c + (p − c) · (1062 − cz) / (1130 − cz)) */
-  W.SETX.poseDoorClip = (C0) => {
+  W.SETX.poseDoorClip = (C0, inRoom) => {   // inRoom (ep3 v4): the figure has stepped through: in front of the frame, no clip
     const D = X.DOOR, r = (1062 - C0.z) / (1130 - C0.z), px = (x) => C0.x + (x - C0.x) * r, py = (y) => C0.y + (y - C0.y) * r;
     const l = px(D.x0), tp = py(D.y0), w = px(D.x1) - l, o = W.byId("doorClip"), i = W.byId("doorClipIn"); if (!o) return;
+    const ov = inRoom ? "visible" : "hidden"; if ((o.__ov || "hidden") !== ov) { o.style.overflow = ov; o.__ov = ov; }
     const k = `${l.toFixed(1)}|${tp.toFixed(1)}|${w.toFixed(1)}`; if (o.__k === k) return; o.__k = k;
     Object.assign(o.style, { left: `${l.toFixed(1)}px`, top: `${tp.toFixed(1)}px`, width: `${w.toFixed(1)}px` });
     Object.assign(i.style, { left: `${(-l).toFixed(1)}px`, top: `${(-tp).toFixed(1)}px` });

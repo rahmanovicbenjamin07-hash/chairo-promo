@@ -459,3 +459,154 @@ Voice rule unchanged (NO ElevenLabs; every voice as v5 except the one changed de
 3. **Other line endings, scanned, not changed:** the source level at each line's cut (with the build's tempo and EQ) and the loudest 20 ms in the 0.3 s after it. e2n1 −60, e2n2 −60, e2t1 −46, e2n3 −49, e2h1 −51, e2h3 −63, e2t3 −50, e2h2 −64, e2t2 −54, e2n4 −54, e2n5 −59, e2c3 −47, e2n6 −49, e2b3 −57, e2cta −56 dB. Nothing after any cut is louder than the cut itself (within 3 dB), so no word carries on past a cut. Five cuts sit at −46 to −50 dB: e2t1 and e2c3 were checked by voicing, and both are unvoiced exhale tails after the word has ended ("…tori" voicing ends at 1.24 s; "sutra" at ~0.96 s). Each fades out over 50 ms. **No other chopped endings.**
 **Measured:** npm run check 0 errors (3 warnings as v9/v10: 2× dead_stretch, line_unread "+0 KM"). Mix −14.1 LUFS, −1.9 dBTP. Free Whisper on the final mix at 39.4–46 s: "500? Vraćaš 700." ("700" ends at 41.87 s), then "Sumnljivi lig ti je udario kamatu, ostalo ti je 10 dana. Šta ćeš uraditi?". The one-frame outlier scan (1510 frames) found the same isolated hits as v11 (the film's own cuts and stamps), nothing new. A still strip at 41.6–42.2 s shows the "Petsto? / Vraćaš 700." bubble through the word, then the cut to Tarik. ep1 still builds (48.032 s); config left on ep2.
 **NOT heard:** nothing was listened to by ear.
+
+## Ep3 round 1 (renders/ep3-v1.mp4 + ep3-v1-tg.mp4, 44.87 s film / 44.90 s file, 1080×1920, 30 fps, 2026-12-17): first draft
+Script ep3-SCRIPT.md as locked; draft voices (edge-tts). Waiting for the owner's notes.
+- Built: the whole picture in episodes/ep3.js (basement + lib/set/square.js + lib/handphone.js). Shared code, opt-in only: `HUD.whole` (PLAĆENO in whole %), `HUD.recap2` without a stamp when `pct` is null, basement `wallExtra` (the clock) and `jarCap`.
+- Time added (39.6 → 44.9 s): the recap card, the sit-down, the half-cut beat, the DM read, the bar jump, the boots, the bad guy leaving, the vote card.
+- Checked: `npm run check` 0 errors on ep1, ep2, ep3; stills of every beat; from the finished render 4 frames around each of 15 cuts and one frame every 0.73 s; ep2 stills at 3 times match ep2-v12; longest silence (−45 dB) under 1 s.
+- Fixed on the way: bad guy 1's arm showed at the end of the "Znam." shot; the flowered cape was invisible in the basement (a pattern id shared with the hidden square); bubbles over faces ("Ovo je prevara.", "…Hvala?").
+- Open: the ep2 vote % (`recap.pct` in episodes/ep3.js, then add the stamp sound); real voices; Chairo app 2.0.0 live before posting.
+
+## Ep3 round 2: owner notes on ep3-v1 (2026-12-17)
+1. On the square the counter must show DAN 6.
+2. From 0:09 he is already cutting; the client asks "Koliko dugo šišaš?" while being cut; people laugh in the background; the client is worried, eyes wide open.
+3. Highlight the clippers breaking (electricity or similar); his hand brings them down, toward himself; he hits them, says something like "Uvijek radi" and continues.
+4. Then "Otišao si viralno! 300K pregleda!" and "Odmah si dobio sumnjivu poruku za sponzorstvo."
+5. "Svi te zovu" isn't a real pain point yet: he cuts like that for one day, sees he can't, then installs the app.
+6. "Dvadeset maraka / u pet je deset" is bad: replace or remove. (Removed, replaced with the +10 → +20 money beat.)
+Glitches fixed unasked: bubbles too close to the HUD, the HUD covering the wall clock.
+
+### Ep3 round 2 build (renders/ep3-v2.mp4 + ep3-v2-tg.mp4, 49.70 s film / 49.73 s file, 1080×1920, 30 fps, 2026-12-17): V2 CHANGES only
+- Square: DAN 6 from its first frame; he cuts from 9.0 s (cape on, hair falling), the question and answer happen during the cut; from "Šesti dan" the bystanders laugh with the whole body (one points), the client's eyes go wide.
+- The break (12.3–14 s): yellow ink-lined bolts + sparks local to the clippers (redrawn 12 × a second, no full-frame flash), the motor chokes and dies, music stops, smoke, he draws them down to his chest, the smack (star + jolt), "Uvijek radi.", they run, the fade.
+- Viral: the counter races to a gold 300.000, confetti, hearts, Tarik jumps with a fist up. Then the DM on its own line.
+- DAN 7: three rings, each one stops the cut; the third stays at his ear for "Brate, šišaš mene ili telefon?"; night, 83 propuštena poziva, DUG −150, then the app.
+- DAN 8: +10, +10, the clock at 21:00 (+ a "21:00" sticker), +20, +20, −400, 4 % → 11 %. One steady shot; the cape flies up to swap clients.
+- Glitches: bubbles moved to ≥ ~75 px below the HUD; the wall clock moved and the basement shots reframed, so the HUD covers neither clock nor window (the clock is hidden in the jar close-up).
+- New sounds: zap.wav + clipper-die.wav (made locally), dl/laugh.mp3 (copied from sin-ili-kci).
+- Checked: npm run check 0 errors (ep1, ep2, ep3), ep1 / ep2 build; stills of every changed beat; from the render 4 frames around each of 12 cuts; −14.1 LUFS; no silence ≥ 0.5 s at −45 dB; free Whisper large-v3 on the 9 new takes: word-exact. Nothing was listened to by ear.
+- Known: scrubbing BACKWARDS in the preview shows "DAN 0/14" (the HUD counters); the render is not affected.
+- Open: recap % (still null), real voices, app 2.0.0 live before posting.
+
+## Ep3 round 3: owner notes on ep3-v2 (2026-12-17)
+1. "Ovo je prevara" → "Ne mogu reklamirat prevaru", so it connects with the question at the end.
+2. B won with 67 %.
+3. 60 comments = 60 KM bakšiš (was 48).
+4. The electric shock is too much; easier on the eye, and probably the sound too.
+5. He adds the app but our branding is nowhere, and the screen doesn't match our app. Fitting the film's style is no reason to depart from the real app.
+
+### Ep3 round 3 build (renders/ep3-v3.mp4 + ep3-v3-tg.mp4, 49.92 s film / 49.93 s file, 1080×1920, 30 fps, 2026-12-17): V3 CHANGES only
+- Row 7: "Ne mogu reklamirat prevaru." (bubble on screen ~1.7 s, the swipe comes at the end of the line).
+- Recap: 67 % stamp, opacity 0 until the hit, with ep2's stamp + punch sounds. 60 coins fall; DUG 5.644 → 5.584 → 5.434 → 5.034, PLAĆENO 1 → 2 → 5 → 12 %, TREBA 839 KM/DAN.
+- The break: bolts, glow disc and flicker are gone. Six thin sparks leave the blade once (≤ 60 px), a wisp of smoke, a small 5-ray smack mark, half the camera jolt. zap.wav, clipper-die.wav and the record scratch are out of ep3; new local sounds clipper-choke.wav (the house motor slowing down, low-passed) + crackle-soft.wav. In the render: choke −28 dB mean / −14 dB peak, the line before it −18 / −3 (v2: −23 / −5).
+- App beat: lib/chairo-app.js = the app's screens in pt, rebuilt from bsaas-app (price-rule-sheet.tsx, discounts-rewards-modal.tsx and their components, global.css, bs copy, the app's Inter files in assets/fonts/app). Chairo icon tap → launch screen (chair on black) → Popusti i nagrade → Dodaj pravilo → Novo pravilo: Doplata, all 7 days, 21:00–24:00, 100 % → Sačuvaj → the saved row "Pon–Ned · 21:00–24:00, +100%". The phone comes close (1.28 → 2.3 ×), the hand stays. White touch dots = the film's, not app UI.
+- Known differences from the app: the chair launch screen is Android's (iOS launches on plain black; our phone is an iPhone); no spinner on Sačuvaj; sample-price note is below the fold (as in the app until you scroll); the home screen behind the icon is generic; CSS corners instead of iOS "continuous" ones.
+- Gaps trimmed to stay ≤ 50 s: before "Uvijek radi." 2.0 → 1.8, before the client's line 1.25 → 1.15, before "Gledali smo video." 1.45 → 1.35. The app beat got +0.45 s.
+- dl/laugh.mp3 licence: same file (sha1 e0ed04f4…) as aukcija/assets/sfx/a/laugh.mp3 and sin-ili-kci; its tags say Epidemic Sound, "Crowds, Laughter, Crowd Laughs, Small Medium Group 04" (aukcija/src-v3/REVIEW.md says the same). Needs an active Epidemic Sound licence; not CC0.
+- Checked: npm run check 0 errors (ep1, ep2, ep3), ep1 48.03 s / ep2 50.33 s still build; stills of every changed beat; 4 frames around each of 10 changed moments from the render; −14.6 LUFS, peak −1.2 dBFS, no silence ≥ 0.5 s at −45 dB; free Whisper large-v3 on both new takes: correct. Nothing was listened to by ear.
+- Open: real voices, app 2.0.0 live before posting, the Epidemic licence.
+
+## Ep3 round 4: owner notes on ep3-v3 (2026-12-17)
+1. (approved fix) Hide the debt counter while the phone is up close in the Chairo beat.
+2. (approved fix) Give the Chairo beat about 1 s more, taken from the end vote card hold; the saved rule must be readable.
+3. (approved fix) Pull the phone back a little so Tarik's face is visible.
+4. ~0:36: people in the shop end up behind the door, and the bad guy passes over the people in the shop, coming down AND going back: looks weird. Fix the layering / positions.
+5. The before/after figures in the scam DM: proper figures instead of "potatoes".
+Voices: still free edge-tts; the owner has NOT said "generate".
+
+### Ep3 round 4 build (renders/ep3-v4.mp4 + ep3-v4-tg.mp4, 49.95 s film / 49.97 s file, 1080×1920, 30 fps, 2026-12-17): only the five notes
+- Counter: leaves just before the phone comes close (27.9 s), back with the DAN 8 scene (32.9 s: 8/14, 5.434 KM, 5 %), 3 s before the −400. The 7 → 8 change itself happens while it is hidden.
+- Chairo beat 4.95 → 5.92 s: the same take at tempo 1.12 (was 1.18) + a 0.3 s breath after "Ne može ovako.", then 1.08 s after the last word. 100 % stands ~0.5 s before Sačuvaj; the saved row is on screen ~1.1 s (~0.9 s fully still). Paid for by the vote card's hold after the last word: 1.3 → 0.36 s (the card is up ~5 s in total).
+- Phone 2.3 → 1.92 × (2.25 × for the saved row), top edge below his chin; camera `SH.app` moves his face to the top of the frame. lib/chairo-app.js untouched.
+- Bad guy: he moves in depth. Z 1130 on the stairs (feet on the drawn treads, cut off by the door frame) → Z 1062 in the room (clip released while he is wholly inside the opening). Leaves the same way, now with his back to us (ep1's back figure). The two waiting men moved from the doorway to the wall right of it (basement `roomWho`, opt-in); the low shot is wider and further right (1.2 → 1.04). DAN 7 and DAN 8 had the same man in the doorway: gone there, since his new place is outside those frames.
+- Scam DM: one people2d man twice (glasses, side tufts, same jumper): sad and bald / beaming with a huge glossy wig, white cut-out edge, pasted on crooked. The picture is 30 pt taller, PRIJE / POSLIJE sit on a black strip, so the buttons sit 30 pt lower.
+- Checked: npm run check 0 errors (ep1, ep2, ep3), ep1 48.03 s / ep2 50.33 s build; from the render: walk-in every 2nd frame, walk-out every frame, the app beat, both DMs, DAN 7, the vote card; −14.7 LUFS, peak −1.2 dBFS, no silence ≥ 0.5 s at −45 dB. Nothing was listened to by ear.
+- Known: 2.9 s without a voice between the app line and "Četiristo maraka…" (was 2.4; music, the save click and the pings play).
+
+## Ep3 round 5: owner notes on ep3-v4 (2026-12-17)
+1. 0:32, the last phone scene: 0.3 s shorter.
+2. 0:13, when the clippers stop he says "A jeb…", doesn't finish the swear, hits the clippers and says "Uvijek radi."
+3. "Gledali smo video." → "Još šest dana." (added "Još").
+Voices: still free edge-tts; the owner has NOT said "generate".
+
+### Ep3 round 5 build (renders/ep3-v5.mp4 + ep3-v5-tg.mp4, 49.96 s film / 49.97 s file, 1080×1920, 30 fps, 2026-12-17): only the three notes
+- Saved rule: `c.full` 1.08 → 0.78 s after the last word, so the shot is 0.3 s shorter, all from the still hold (save tap and narration unchanged). Row on screen ~1.1 → ~0.8 s, fully still ~0.6 s. The voice gap to "Četiristo maraka…" is 2.63 s (was 2.93).
+- "A jeb…": new line e3t7 (12.78–13.19 s) in the gap where the clippers are dead. The take says "A jebem ti."; the build cuts it inside the closure of the b, before its release, with a 30 ms fade. The smack (picture + sound) sits on the cut, 0.08 s earlier than in v4; "Uvijek radi." starts at 13.43 s as in v4, so the moment did not grow. Annoyed face, eyes on the clippers; bubble up ~0.6 s. The line sits 1.5 dB under the others (muttered).
+- "Još šest dana.": new take e3b2-v3, same settings; 1.33 s (was 1.05).
+- The 0.3 s saved went mostly to the longer "Još šest dana."; hold after the last word 0.36 → 0.39 s.
+- tools/build.mjs: lines under 0.45 s are measured for loudness as a repeated clip (R128 needs 0.4 s); optional `line.db`. Neither touches ep1 / ep2 (no line that short, none uses db).
+- Checked: npm run check 0 errors (ep1, ep2, ep3); ep1 48.03 s / ep2 50.33 s build; stills of the changed beats; render frames around 12.6–13.6, 31.3–32.9, 39.7–42.4 s; Whisper large-v3 on the final mix: "A jeb, uvijek radi." / "Još šest dana."; −14.0 LUFS, peak −1.5 dBFS. Nothing was listened to by ear.
+
+## Ep3 round 6: owner note on ep3-v5 (2026-12-17)
+1. The ad offer goes to 1.200 KM, so the benefit / risk choice is close.
+
+### Ep3 round 6 build (renders/ep3-v6.mp4 + ep3-v6-tg.mp4): text only, in both DM shots and vote card A. No voice or timing change.
+
+## Ep3 round 7: owner note on ep3-v6 (2026-12-17)
+1. Card A's "ali ljudi ti možda okrenu leđa" speculates about the next episode; needs something else. → "1.200 KM za jedan video".
+
+### Ep3 round 7 build (renders/ep3-v7.mp4 + ep3-v7-tg.mp4): that one line only. No voice or timing change.
+
+## Ep3 round 8: owner on ep3-v7 (2026-12-17)
+"its good generate voices": picture approved, vote card B stays as is, **ElevenLabs approved for ep3**. Also in this round: a longer hold after the last word.
+
+### Ep3 round 8 build (renders/ep3-v8.mp4 + ep3-v8-tg.mp4, 51.78 s film / 51.80 s file, 1080×1920, 30 fps, 2026-12-17): real voices + the longer end hold
+- All 18 lines on ElevenLabs eleven_v4 (table in NARACIJA.md): 19 calls, 942 characters, 1 retry (e3t7 "A jebem ti.": the first take was whispered).
+- Length: the real takes laid out on v7's gaps gave 54.25 s (with v7's 0.39 s hold). Gaps and picture holds trimmed to 51.78 s. Over the 50 s target, inside the 52 s limit; narrator tempo stays at ep2's 1.18. `maxLength` in config.js 51 → 52.
+- Hold after the last word 0.39 → 0.80 s.
+- Retimed: recap out 0.22 s before "ostavili" (was 0.3); the sparks → dead clippers slightly shorter; phone rings closer together; app taps start 0.25 s before "stavio" because the take runs faster there, 100 % stands ~0.45 s before Sačuvaj; +10 / +10 / +20 / +20 slightly closer; "Četiristo maraka…" starts as the second +10 lands, both +20s fall inside it, the bar jumps on "jedan dan". Longest stretch without a voice 2.15 s (was 2.63). Picture content unchanged.
+- Checked: npm run check 0 errors (ep1, ep2, ep3; ep1 and ep2 built in a scratch copy, 48.03 s / 50.33 s); Whisper large-v3 on the final mix: every line right; level and sample jumps at every line edge (no clicks); frames of the final render at every cue. Nothing was listened to by ear.
+- Open: the licence of laugh.mp3 (owner's answer pending).
+
+## Ep3 round 9: owner notes on ep3-v8 (2026-12-17)
+1. "A jeb…" should start about 0.1 s after the trimmer breaks.
+2. The square guy's "Koliko dugo šišaš?" sounds weird, unclear, hollow.
+3. The cut at 0:09 is weird: the camera is there and the guy arrives, then a cut: no camera, cape already on. Make it smooth; the camera must not disappear.
+
+### Ep3 round 9 build (renders/ep3-v9.mp4 + ep3-v9-tg.mp4, 51.65 s film / 51.67 s file, 1080×1920, 30 fps, 2026-12-17): only the three notes
+- **"A jeb…"**: the clippers now choke for 0.40 s (was 0.58) and their sound stops when they die (13.10 s). The voiced "A" starts at 13.20 s = 0.10 s later; the breathy lead-in of the take is audible from ~13.12. v8: ~0.2 s after the die cue, but ~0.8 s after the first sparks (now 0.50). Bubble at 13.16. The smack is still on the cut-off.
+- **"Koliko dugo šišaš?"**: the hollow sound is in the raw Marko take: boom at 80–300 Hz, 500–3000 Hz 14–22 dB under the total, nothing above ~8 kHz, a weak last "šaš". Our EQ took another 2 dB out at 300–500 Hz (makes it slightly worse, not the cause); tempo, squeeze and levelling changed nothing. The shared EQ stays. New voice: Martin (the only approved one left), +1.5 semitones, length kept. 2 calls, 69 characters (first take whispered the last syllable).
+- **One continuous square scene** (6.5–15.1 s, no cut): chair + phone down, the guy sits (8.35), Tarik swings the flowered sheet (carried folded on his shoulder) over him (8.31–8.83), takes the clippers out of the hoodie pocket, the camera eases in, bystanders walk in from both sides, cutting from 9.16, question at 9.73. The old cut at "Šesti dan." is a 0.4 s push-in.
+- The phone stays at x −250 in all square framing, with a live picture on its screen and the lens side to the chair. Bystanders moved so nobody stands in it; close framing 2.05 → 1.76 so part of it stays in view.
+- Hair: a stripe from the middle out to his left side while he cuts, then the right side after the smack (v8 jumped to half, then to done).
+- Checked: npm run check 0 errors (ep3 here; ep1 48.03 s and ep2 50.33 s built + checked in a scratch copy); Whisper large-v3 on the final mix: "Koliko dugo šišaš? / A jeb... / Uvijek radi." right; every 3rd frame 6.9–15 s of the final render, then one frame per second to the end; −14.1 LUFS; hold after the last word 0.80 s. Nothing was listened to by ear.
+- Weak: the square guy is high-pitched (median f0 ~310 Hz; raw retry ~290); if he sounds too young, use the retry unshifted (raw/e3g1-v9-r.mp3, no new call). During the close shot only about two thirds of the phone is in the frame.
+
+## Ep3 round 10: owner note on ep3-v9 (2026-12-17)
+1. "Koliko dugo šišaš?" must be a casual question, not sceptical / worried; and the new voice "sounds like a woman, bad voice" (Martin, worried, +1.5 st, ~310 Hz median).
+2. (added) The contrast between "A jeb…" and "Uvijek radi." is too big.
+
+### Ep3 round 10 build (51.61 s, built + checked, NOT RENDERED 2026-12-17: note 1 still needs a voice)
+- **"Koliko dugo šišaš?" OPEN.** Martin, both allowed calls failed: `[casual, relaxed]` median f0 267 Hz, `[casual, firm, deep]` (speed 1.0, stability 0.5) 235 Hz, and both whisper the last "šaš" (retry: 27 dB under the peak). Same tracker: v9 film take 314, DAN 7 client (e3k3) 250. The film still plays v9's take. No more calls without a new OK.
+- **Face**: relaxed, small smile from sitting down through the question; worried + wide eyes from "Šesti dan." (11.62), as in v9 afterwards.
+- **"A jeb…" / "Uvijek radi."**: v9 cause: "jeb" rose to ~270 Hz, then "Uvijek" started at 136 and fell to ~108, duller, and 2.1 LU louder. Now both come from the joint prompt "A jebem ti. Uvijek radi." (2 calls): "A jeb" from the retake (cut at raw 0.60, inside the b), "Uvijek radi." from the first take (its own "A jebem ti" is a whisper). They are two takes: the retake's own "Uvijek" starts at 291 Hz, a jump up; the first take's starts at ~225, next to "jeb" ~200. Both lines -18.9 LUFS, same EQ / tempo, no squeeze, -1.5 dB offset gone.
+- Audible "A" from ~13.16, peak 13.22 (dies 13.10); smack 13.605, on the cut. Everything after is 0.04 s earlier than v9.
+- Checked: npm run check 0 errors; Whisper large-v3 on the mix: words right; stills 9.0-14.1 s. Nothing was listened to by ear.
+
+### Ep3 round 10, owner on the "A jeb… / Uvijek radi." preview (2026-12-17)
+"its not working like this": → "A jeb… evo ga" is enough; "evo ga" emotion = finally, bored, annoyed.
+Owner on the voice for "Koliko dugo šišaš?": "u can use slobodan ok" (Slobodan approved; which voice = closed, a usable take is still missing, see below).
+
+### Ep3 round 10b build: "A jeb… Evo ga." (renders/ep3-preview-evoga.mp4, 3.5 s clip = film 11.40-14.90; film 51.58 s; ep3-v10 NOT rendered)
+- **Voice**: both halves from ONE Ivan take (raw/e3t76-evoga, `[annoyed, bored] A jebem ti... evo ga.`). In the film: "A jeb" -19.2 LUFS, median 160 Hz; "Evo ga" -19.2 LUFS, median 139 Hz, falling from ~155 to ~85. Raw, "A jeb" was about 8 dB quieter and it is breathy. The last "ga" is breathy too (lifted 10 dB). The one retry (`[annoyed, bored, firm] A jebem ti. Evo ga, brate.`) is not used: its "Evo ga" sits ~3 semitones above its "A jeb".
+- **Timing**: die 13.10, "A" audible ~13.18, smack 13.66, motor on 13.76, "Evo ga." 13.99-14.63, fade 14.59, next shot 15.05. The motor (clipper-on.wav) now runs until the fade; before, it dropped to about -60 dB under the line.
+- **Face** on "Evo ga.": the `annoyed` mood (half lids, brows down, flat mouth). Bubble "Evo ga."
+- Checked: npm run check 0 errors (1 dead_stretch warning); Whisper large-v3 + medium on the mix: "Šesti dan. A jeb... Evo ga."; frames 12.0-15.0 s. Nothing was listened to by ear.
+- **"Koliko dugo šišaš?" was still open here (solved in round 10c below).** Slobodan, both allowed calls miss the brief: take 1 median 173 Hz but the last "šaš" is whispered; the retry has every syllable voiced but median ~220 Hz ("dugo" 220-270). The film still plays the rejected v9 take, so v10 was not rendered. No more calls without a new OK. Possible without a call, not in the film: take 1 + the retry's "šaš" joined inside the "š" (median 140 Hz, all voiced, word-exact; "dugo" still rises to ~300 Hz).
+
+### Ep3 round 10c build (renders/ep3-v10.mp4 + ep3-v10-tg.mp4, 51.14 s film / 51.17 s file, 1080×1920, 30 fps, 2026-12-17): "Koliko dugo šišaš?" with Slobodan. No new calls.
+- **Voice**: his two takes joined inside the second "š" (take 1 = the casual read, the retry = a voiced last "šaš"); recipe in NARACIJA.md + tools/e3g1-join.py. No click or doubled "š" on the spectrogram; the retry's piece is level-matched across the join. The rise on "dugo" is eased from ~308 to ~255 Hz (PSOLA); stronger flattening made Whisper medium mishear the line. Median 146 Hz (v9 film take: 314), every syllable voiced, -19.0 LUFS.
+- **Timing**: the question is 0.44 s shorter, everything after it 0.44 s earlier. Question 9.73-10.88, "Šesti dan." 11.03, die 12.66, smack 13.22, "Evo ga." 13.55-14.19. The "A jeb" gap, faces and 0.8 s end hold as in 10b.
+- **Sound fix**: this hyperframes render came out 3 dB under the mix (-17.1 LUFS), so the delivered file is the render's picture + assets/audio/mix.wav (tools/final.mjs). The Telegram copy takes that audio with `-c:a copy`: the usual second AAC encode peaked at +1.6 dBFS.
+- Checked: npm run check 0 errors (1 dead_stretch warning); both files -14.1 LUFS, sound in sync with the mix (0 ms); frames 8.5-15.5 s at 3 per second and one per second for the whole film; Whisper large-v3 on the final render: "Koliko dugo šišaš / šesti dan / A jeb... / evo ga". Nothing was listened to by ear.
+
+## Ep3 round 11: owner note on ep3-v10 (2026-12-17)
+1. 0:11 "Koliko dugo šišaš?": the guy is cut off before he finishes.
+
+### Ep3 round 11 build (renders/ep3-v11.mp4 + ep3-v11-tg.mp4, 51.29 s film / 51.30 s file, 1080×1920, 30 fps)
+- Cause: the r10c join took the ending from "… šišaš brate?", where the final "š" is ~60 ms and runs into the voiced "b" of "brate"; the fade-out stopped inside that "b".
+- Fix (no new call): tools/e3g1-join.py now also writes raw/e3g1-slob-join3.mp3 = take 1 "Koliko dugo ši-" + the retry's "ša" (1.080–1.260 s) + take 1's own final "š" with its whole decay (1.215–1.540 s, +4 dB). Line tail 0.12 s; the gap before "Šesti dan." is 0.2 s (was 0.15).
+- Checked: npm run check 0 errors; the voice track decays to silence at 10.97 s, "Šesti dan." from 11.17 s; Whisper large-v3 on the final render hears "Koliko dugo šišaš? Šesti dan. A jeb... Evo ga"; stills; −14.2 LUFS, peak −2.3 dBFS. Not listened to by ear.
+
+Owner after ep3-v11: "we are done with this one". **ep3-v11 = FINAL.** Next: HANDOFF-ep4.md.

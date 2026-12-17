@@ -398,7 +398,9 @@ if (VO_LUFS != null) {
     let o = 0;
     for (const ln of lns) { const a = ln.audio; for (let i = idx(ln.trim0); i < idx(ln.trim1); i++, o++) { Lc[o] = a.L[i]; Rc[o] = a.R[i]; } }
     const tmp = path.join(tmpdir(), `odmor-level-${process.pid}.wav`);
-    wavOf(tmp, Lc, Rc, n);
+    /* vrati-reket ep3 r5: R128 needs 0.4 s of signal; a shorter line (a cut-off word) is measured as the same clip repeated */
+    if (n < 0.45 * SR) { const k = Math.ceil(1.2 * SR / n), Lr = new Float32Array(n * k), Rr = new Float32Array(n * k); for (let q = 0; q < k; q++) { Lr.set(Lc, q * n); Rr.set(Rc, q * n); } wavOf(tmp, Lr, Rr, n * k); }
+    else wavOf(tmp, Lc, Rc, n);
     const I = ebur(tmp);
     rmSync(tmp, { force: true });
     gainOf[G] = Number.isFinite(I) ? 10 ** ((VO_LUFS - I) / 20) : 1;
@@ -427,7 +429,7 @@ for (const ln of Object.values(lines)) {
 }
 for (const ln of Object.values(lines)) {
   const a = ln.audio, i0 = idx(ln.trim0), i1 = idx(ln.trim1), n = i1 - i0, G = grp(ln);
-  const g = lineGain[ln.id] ?? gainOf[G] ?? (gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1);
+  const g = (lineGain[ln.id] ?? gainOf[G] ?? (gcnt[G] ? TARGET_RMS / Math.sqrt(gss[G] / gcnt[G]) : 1)) * 10 ** ((Z.vo.find((v) => v.id === ln.id)?.db ?? 0) / 20);   // ep3 r5: line.db = a muttered line sits lower
   const o = ln.joinOf ? endAt[ln.joinOf] : idx(ln.start), fi = idx(ln.fadeIn ?? 0.01), fo = idx(ln.fadeOut ?? 0.01);
   endAt[ln.id] = o + n;
   /* vrati-reket r9: line.fadeUnder = { word, off, len, db }: from that word (+ off) the line glides down by db over len s (an S-curve)

@@ -25,11 +25,12 @@ kod-njenih 2.5D drawn world, flat matte colours, no moving mouths. Dialogue goes
 | Ep | File | Length | Vote |
 |---|---|---|---|
 | 1 | renders/ep1-v14.mp4 (v1 28.9 s … v6 39.0 s, v12 47.77 s) | 48.03 s | A: Pozajmi još za mašinice (dug +500 KM) · B: Šišaj sve iz zgrade za 5 maraka (trimerom). **A won, 77 %; 26 comments** |
-| 2 | renders/ep2-v2.mp4 (v1 43.28 s) | 50.93 s | A: Digni cijenu na 20 KM · B: Radi od 7 do ponoći |
+| 2 | renders/ep2-v12.mp4 | 50.33 s | A: Digni cijenu na 20 KM · B: Radi od 7 do ponoći. **B won, 67 %; 60 comments** |
+| 3 | renders/ep3-v11.mp4 | 51.3 s | A: Reklamiraj prevaru (1.200 KM za jedan video) · B: Šišaj 24 sata na lajvu. *Result pending* |
 
 ## Arc (5 episodes, owner 2026-12-16)
 1. **Ep1** opens the shop: the debt, the basement, the botched first cut (Haris's stripe).
 2. **Ep2** first money + the kamata: the investor's clippers, three sleepless days of YouTube, Haris's fade, the comments' bakšiš, the phone starts ringing, "Platit ću ti sutra.", then +200 kamata: TREBA 544 KM/DAN.
-3. **Ep3** the big win: Chairo fills his day by itself (the booking chaos ends, the bar jumps). Setback: Amra books a cut for the sushi driver.
-4. **Ep4** a big group job (matura or a wedding) + the knockoff clippers die mid-job.
+3. **Ep3** "Na trgu" (as built): nobody comes 7 to midnight → a free cut on the trg goes viral → the phone ruins his day → Chairo + Doplata after 21:00 = 400 KM/day → "Još šest dana." Ends DAN 8/14, DUG 5.034, TREBA 839/DAN. (The Amra + sushi driver booking was rejected as forced.)
+4. **Ep4** a big group job (matura or a wedding) + the knockoff clippers die mid-job. Starts from the ep3 vote; see HANDOFF-ep4.md.
 5. **Ep5** day 14: short by a few hundred KM, the comments close the gap → he PAYS (the happy ending is shown). Final gag: the bad guys book their own haircuts through Chairo.

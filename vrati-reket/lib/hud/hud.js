@@ -128,7 +128,7 @@
      HUD.progTo(tl, t, from, to, d, back)            the fill + the % go from one fraction to another (0 … 1); back = the kamata: the fill
                                                       turns red while it shrinks, then green again
      The % is printed with one decimal ("0,7 %"): at this debt size whole numbers would not move. */
-  const pct = (f) => `${(Math.round(f * 1000) / 10).toFixed(1).replace(".", ",")} %`;
+  const pct = (f) => window.HUD.whole ? `${Math.round(f * 100)} %` : `${(Math.round(f * 1000) / 10).toFixed(1).replace(".", ",")} %`;
   function prog(tl, t, on, f) {
     if (!pctSet) { const P = document.getElementById("hpP"); pctSet = setter((v) => { const h = tight(pct(v)); if (P.__h !== h) { P.innerHTML = h; P.__h = h; } }); }
     if (on) { if (f != null) { tl.set("#hpF", { scaleX: f }, t); tl.fromTo(pctSet, { v: f + 1e-7 }, { v: f, duration: 0.01, ...IR }, t); /* from ≠ to: else GSAP makes no property tween */ }
@@ -148,7 +148,7 @@
   /* ep2: the GLASS RECAP card ("VI STE IZABRALI"): the glass over the still-playing scene, the kicker, the winning option card, the % stamp.
      r = { kicker, a: { tag, main }, pct, stampAt } · HUD.recap2(tl, t0, t1, r) */
   function recap2(tl, t0, t1, r) {
-    document.getElementById("recap2").innerHTML = `<div class="kk">${esc(r.kicker)}</div><div class="op"><div class="tg">${esc(r.a.tag)}</div><div class="mn">${tight(esc(r.a.main))}</div></div><div class="st"><span id="rcPct">${esc(r.pct)}</span></div>`;
+    document.getElementById("recap2").innerHTML = `<div class="kk">${esc(r.kicker)}</div><div class="op"><div class="tg">${esc(r.a.tag)}</div><div class="mn">${tight(esc(r.a.main))}</div></div>${r.pct == null ? "" : `<div class="st"><span id="rcPct">${esc(r.pct)}</span></div>`}`;   // ep3: pct null = no result from the owner yet → no stamp at all
     /* ep2 r2 (owner: "it should HIT the screen"): the kicker + the option card SLAM down (big → 1 with an accelerating ease, impact at
        t0 + 0.12), the 77 % stamp slams on r.stampAt (impact + 0.14); each impact shakes the whole picture (#cam) and the card */
     const SHK = (t, a) => { ["#cam", "#recap2"].forEach((q) => tl.fromTo(q, { x: 0, y: 0 }, { keyframes: [{ x: -a, y: a * 0.6 }, { x: a * 0.8, y: -a * 0.7 }, { x: -a * 0.5, y: a * 0.4 }, { x: a * 0.25, y: -a * 0.2 }, { x: 0, y: 0 }], duration: 0.3, ease: "none", ...IR }, t)); };
@@ -159,10 +159,12 @@
     SHK(t0 + 0.12, 22);
     /* ep2 r6 (owner: the 77 % showed on screen BEFORE it stamped): hidden (opacity 0) from frame 0 to the stamp, then it appears at the
        big size in one frame and slams down to rest */
+    if (r.pct != null) {
     tl.set("#rcPct", { opacity: 0, scale: 2.8, rotation: -16 }, 0);
     tl.set("#rcPct", { opacity: 1 }, r.stampAt);
     tl.fromTo("#rcPct", { scale: 2.8, rotation: -16 }, { scale: 1, rotation: -5, duration: 0.14, ease: "power3.in", ...IR }, r.stampAt);
     SHK(r.stampAt + 0.14, 16);
+    }
     tl.fromTo("#recapg", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power2.in", ...IR }, t1);
     tl.fromTo("#recap2", { opacity: 1, y: 0 }, { opacity: 0, y: -80, duration: 0.2, ease: "power2.in", ...IR }, t1);
   }
