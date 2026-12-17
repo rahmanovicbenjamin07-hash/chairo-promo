@@ -7,6 +7,26 @@ Credits are scarce (owner, 2026-12-14). Rules:
 - Log every call below.
 
 ## Known problems → fixes (newest first)
+- 2026-12-17 anketa v6: 1 call, 67 characters, 0 retries. Sara `[warm, firm] Napiši frizer u komentar i šaljemo ti Čeiro besplatno!` = "Napiši" right by medium + large-v3 (v5's `[energetic, friendly]` gave "Natiši"), no pause before "i". Adding a line at the END moves the whole film's master gain: replay it with `mixGains` (config.js). Owner verdict pending.
+- 2026-12-17 anketa v5: 10 calls, 812 characters, 1 retry call (2 short lines). One call per character; pauses 0.26-0.5 s, clean to cut. (1) Sara's untagged `Odmah odgovoriš?` / `Uvijek se javiš?` fell in pitch = statements; `[curious, surprised] …?!` fixed "javiš" (f0 157 → 390 Hz at the end) and gave "odgovoriš" a higher peak. (2) Sara `[energetic, friendly] Napiši frizer u komentar!` heard "Natiši" by medium + large-v3: reused the end of dvanaest-recenzija `nar-b` (same voice, settings, text; word-exact). (3) A whispered last syllable ("odgovori") was heard "odgovorim" on the MIX only, because the music sat on it: +7 dB on the last syllable (`fadeUnder` with a positive db) fixed it. (4) This API key cannot read the remaining quota (401, no user_read); `/v1/usage/character-stats?metric=credits` shows only what was used. Owner verdict pending.
+- 2026-12-17 dvanaest-recenzija v11: 7 calls, 1041 characters, 0 retries, no quota error (one call per character, narrator split in two; stability 0.5, speed 1.05, blank line between lines). Pauses between lines 0.17-0.5 s, all cuttable. "Guglu", "Gugl", "Gugl Maps", "Čeiru" all heard right by large-v3. `[firm] Ti.` = voiced, 0.3 s; `[alarmed, loud] Ko ti je rekao?!` (Martin) -14.6 LUFS raw, voiced to the end; `[proud, firm] … [warm, firm] …` inside one line works without a whisper. Cut single lines are misheard more than the whole call ("Majstor je vrh", "Večera sigurno"): judge on the whole call and the mix. large-v3 word times on short cut lines are up to 0.3 s off: cue words set from a spectrogram. Edge → v4: 41.0 → 43.9 s at atempo 1.15 narrator / 1.1-1.14 others. Owner verdict pending.
+- 2026-12-17 ista-svadba v11: 7 calls, 810 characters, 0 retries, one call per character (stability 0.5, speed 1.05, blank line between lines). Gaps were 0.2-0.5 s, enough to cut on (Slobodan "loud" only 0.1-0.2 s: cut from a spectrogram). Davor `[sheepish, firm] Moja.` opens with 0.6 s of breath: cut. "Ámare" (accent on the first a) is heard "Amare" by large-v3 (Ivan). Owner verdict pending.
+- 2026-12-17 ista-svadba v10: 9 of 16 calls went through (8 Sara, 1 Martin with Adnan's 2 lines), then HTTP 401 quota_exceeded. The quota counter falls slower than characters: 108 credits for 239 characters, 47 for 103 (about 0.45 per character). Check the remaining quota BEFORE a batch. The outro take was reused from pola-sest (`ctab`, same text, same voice).
+- 2026-12-17 obracun v17: 1 call, 60 characters. Owner: the v16 fix made "teermini" (accent on e). Never stretch a whole word to slow it: the stressed-sounding vowel grows too. Mark the accent in the text ("Termíni": short e, pitch peak on the i), then lengthen only the needed vowels with `obracun/tools/vowel-stretch.py` (i ×2.1 +4.5 dB, n ×1.3, last i ×1.5). Owner verdict: BAD ("weirdly focused teermini, then aplikaciju really fast"). Don't patch accents by stretching vowels; the owner made the take (v18, then a better first half in v19; used at tempo 1). For a wrong accent: reword the line or ask the owner for a take.
+- 2026-12-17 pola-sest v8 (owner on v7): 2 calls, 130 characters, 0 retries. A ":" or comma before a spoken button name makes Sara stop ("klijent klikne: Obavijesti me"); written as one lowercase phrase, `[firm] Dan je pun, klijent klikne obavijesti me.`, it runs through.
+- 2026-12-17 obracun v16: 1 call, 61 characters. Sara rushes the long i in "Termini" (owner). "Termiini" at speed 1.0 lengthens that vowel 0.05 → 0.09 s only; the rest came from stretching the word (tempo 0.8, joined in the gap before "idu") and a lower line tempo (1.12, not 1.25).
+- 2026-12-17 obracun v14: 2 calls, 264 characters, 0 retries. Owner on v13: Slobodan (Adnan) "is changing, sometimes really hollow": separate calls with different tags at stability 0.3 gave 250–600 Hz vs 1.5–4 kHz balance from 7.9 to 17.5 dB ("Osam. Uvijek osam." worst), and quiet takes were lifted 7.8 dB. Fix: Martin, ALL lines of the character in ONE call (blank line between, a light tag per line, stability 0.5, speed 1.05), cut at the pauses: word-exact, clean 0.35 s gaps. Do this for any character with several short lines. Ivan's vocative "Amare" is mispronounced ("A Mare"): renamed to Mirza (vocative = same word), fine.
+- 2026-12-17 pola-sest v7 (owner on v6): Sara at atempo 1.3 with pauses cut to 0.1 s = "sped up too much" on the feature line and the CTA. Those two now run at 1.1 with pauses up to 0.24 s (`tempo` + `squeeze` on the line).
+- 2026-12-17 obracun v12: 22 calls, 904 characters, 2 retries (Sara narrator, Ivan Kenan, Slobodan Adnan, Luka Amar). Slobodan can't do the clipped "Ima l šta": heard "i malo / imao šta" (untagged and `[cheerful]`), and "Imal" = "Imam"; write the full "Ima li šta brate?" (word-exact, quiet at −26 LUFS raw, voiced, levelled). 4-digit amounts come back as digits: word times by hand from a spectrogram. On the mix large-v3 lost "obračun" (next line overlapped by 0.06 s) and heard "Seska" for "Sveska" (raw take fine; lowering the drawer sfx did not change it): no negative gaps on real takes. Edge → v4: 39.6 → 42.4 s at atempo 1.25 narrator / 1.18–1.2 others.
+- 2026-12-17 pola-sest v6 (owner on v5): 2 calls, 46 characters. (1) Sara's "Amaru" = "pronunciation completely off", although large-v3 was word-exact: avoid the name Amar in the dative, "Pišeš Harisu." used instead. (2) Luka `[stressed, loud] Radim do osam!` = "too much emotion, angry" (median f0 258 Hz); a man turning someone down is just sorry: `[apologetic, calm] Radim do osam.` with a full stop (116 Hz, −27 LUFS raw) opens with ~0.5 s of breath, skipped with `from`.
+- 2026-12-17 pola-sest v5: 33 calls, 1080 characters, 3 retries, all 3 fixed it (Sara narrator, Ivan Kenan, Martin Emir, Dominik Dino, Slobodan Faruk, Luka Amar, Boris Tarik, Jusuf the bearded man). (1) Boris `[cheerful] Može petak?` heard "Može to je tako" → untagged is word-exact. (2) Martin `[pleading] Ni pola sata?` heard "Mi pola sata" → untagged `Ni pola sata?!`. (3) Sara `[excited, firm] … stigne obavijest.` heard "odavijest" by 2 models → `[firm]`. Pattern: short questions go untagged. "Čijih šest?" (Ivan `[calm, firm]`) is fine as written by large-v3 (medium hears "Čih"). Edge → v4: 46.9 → 49.4 s at atempo 1.3 narrator / 1.2–1.24 others. On a mix of real voices the fx that fitted edge sat above the voice in 3 spots: read the per-line fx column of the build.
+- 2026-12-17 platio-na-maturi v13: 23 calls, 996 characters, 2 retries. (1) Ivan `[energetic] Pošalji ovo…` heard "Pošalje" by medium + large-v3; `[firm, friendly]` = word-exact by large-v3 on the raw take. (2) Ivan `[warm, firm] Svi su se smijali.` heard "smijeli" by both; with "!" medium hears "smijali", large-v3 still "smijeli". (3) One character at two ages: Ivan +3 semitones (`asetrate=44100*1.189207,aresample=44100,atempo=0.840896`, length kept) = Kenan at 16, words still right. (4) Edge → v4 grew the film 41.7 → 46.1 s even at atempo 1.2–1.3. (5) Check the MIX, not only the takes: a laugh sfx hid a whole line (overFx −0.4 dB in levels.json); aim for ≥ 6 dB.
+- 2026-12-17 oslobodio-se v6: 16 calls, 661 characters, 0 retries (Sara Ajla, Martin Tarik, Ivan Kenan; API speed 1.1, atempo 1.14–1.16). Every line word-right in large-v3 ("ni kad" is written "nikad", same sound). Worked: Sara `[shouting, angry] Prekidamo!` (−16.7 LUFS raw), `[shocked, angry] Šta, frizer?!`, `[disappointed, firm]`; Ivan `[calm, firm]`; Martin `[casual, hopeful]`. One-word lines ("Slušam.", "Raskid?") untagged at speed 1.0. Film 34.8 → 36.6 s against the edge stand-ins.
+- 2026-12-17 jesi-otvoren v5: 17 calls, 663 characters, 0 retries. New to the cast: Luka "Pleasant" `olecVpv03asgm9w2Vs6l` (Edin; free preview decay ~50 ms = dry, −25.6 LUFS raw, levelled) and Boris `ORj2QX1ZOw3xbwFO9F41` (Senad, `[cheerful, loud]` −16.3 raw, carries well). Medium misheard 5 lines (m1, s1, n1, m2, cta), large-v3 had them right: not retries. Ivan `[calm, slightly smug] Ne radi nedjeljom.` opens with ~0.65 s of breath: skip with `from`. Hand word starts go in words.json as `fix: {word: s}`; editing `words` directly is overwritten by the build. "šiške", "Čeiru" fine as written.
+- 2026-12-17 vjeran-frizeru v4: 24 calls, 875 characters, 3 retries, all 3 fixed it. (1) Sara `[disgusted, cold] Fuj, gadiš mi se.` = a whisper (−30 LUFS raw, 36 % voiced) although large-v3 was word-exact: "cold" whispers; `[disgusted, angry, firm] Fuj, gadiš mi se!` is voiced (−18.7). (2) Ivan `[calm, firm] Čeiro. Ja samo šišam.` was heard "ja sam ušišan" by medium + large-v3; `Ja... samo šišam.` at speed 1.0 is word-exact. (3) Martin `[sheepish, hopeful] Jel i dalje…` lost "Jel"; untagged at speed 1.0 is word-exact. Real takes made the film 33.2 → 42.2 s at atempo 1.08; 1.2–1.22 + tighter gaps = 38.0 s. Run large-v3 on the MIX too: clipper, applause and "uuu" sfx masked "Fuj", "čast", "rođendan" while the voice track alone was right.
+- 2026-12-17 vrati-reket ep3-v10: 4 calls, 156 characters, 2 retries. (1) Martin can't do "Koliko dugo šišaš?" low: 4 takes in v9-v10 (worried / casual / deep) have a median f0 of 222-290 Hz, and only `[worried, loud]` voices the last "šaš". His lower takes were other lines (dolazim-27 `[casual, hopeful]` 157 Hz). Cast another voice for this line. (2) Two lines in one call do share the tone, but Ivan `[annoyed, dry] A jebem ti... Uvijek radi.` whispered the first sentence ("dry" + "..." ); `[annoyed, firm]` voiced it, with "Uvijek" starting high (291 Hz). Measure the pitch where two takes meet, not only the level.
+- 2026-12-17 vrati-reket ep3-v9: 2 calls, 69 characters, 1 retry. Marko Conversational sounded "hollow, not clear" to the owner: the raw take is boomy (80–300 Hz), thin at 500–3000 Hz and band-limited at ~8 kHz; our EQ is not the cause. Recast to Martin. `[worried, firm] Koliko dugo šišaš?` whispered the last "šaš" (no harmonics, 23 dB under the peak) although large-v3 was word-exact: Whisper does not catch a swallowed syllable, look at the spectrogram. `[worried, loud] … šišaš?!` is voiced to the end, but high (f0 ~290 Hz).
+- 2026-12-17 vrati-reket ep3-v8: 19 calls, 942 characters, 1 retry. (1) Ivan `[annoyed, muttering] A jebem ti.` = a whisper (noise, hardly any harmonics, −31.7 LUFS raw): avoid "muttering"; retry `[annoyed, firm] A jebem ti.` is voiced (−19.2) and gets its mutter from −1.5 dB in the build. (2) v4 whispers the last syllable of some lines ("dolazi", "skuplje", "dana"): it sits at −36…−42 dB after a short gap and looks like breath on an envelope. A `to` cut there made Whisper hear "skup". Look at a spectrogram (formants = speech) before trimming a tail, and run Whisper on the mix afterwards. (3) Ivan `[nervous] Hvala?` opens with 0.85 s of breath: skip it with `from`. (4) Davor `[calm, firm, threatening]` = voiced, −19…−22 LUFS (ep1 "[low, menacing]" was −27). (5) Marko Conversational `[worried]` −21.1 LUFS raw, fine once levelled to −19. (6) Real takes ran ~4 s longer than the edge stand-ins over a 50 s film.
 - 2026-12-16 evo-me-za-pet r8 (v8): 1 call, 44 characters, 0 retries. Owner on v7: Edin (Marko "Conversational, Detached" `peXmQ…`, `[annoyed, dry]`, mixed at −5 dB) was "so muted and can't be heard properly". Recast to Martin `[annoyed, firm] Ja sam bio u pola jedanaest.` (speed 1.1): fully voiced, −17.0 LUFS raw (Marko −20.5), large-v3 word-exact (medium "jedanast!"), mixed at the same −19 LUFS as everyone. Lessons: don't push a secondary character down in the mix to make him "further away" (−5 dB on a dry detached voice reads as inaudible on a phone); Marko Detached is quiet/flat for an annoyed line, Martin + "[firm]" carries. Build gotcha: one louder line moves the sfx VREF (median line peak) and the master −14 LUFS gain for the whole film; evo build.mjs now takes `Z.vref` + `Z.mixGains` to pin them so the rest of the mix stays bit-identical.
 - 2026-12-16 dolazim-27 r8 (v9): 19 calls, 774 characters, 0 retries (Ivan Kenan, Slobodan Faruk, Davor Haris, Martin Emir, Marko-Conversational Dino, Dominik narrator; chorus "Čuvaš mi termin?" = 5 real takes Slobodan/Davor/Martin/Marko/Jusuf + 3 copies pitch-shifted ±1.5–2 st with `asetrate,aresample,atempo` (length kept; Whisper still word-right) instead of 8 calls). **"Zakaže se sam." works on v4**: `[light] Zakaže se sam.` (Dominik) = large-v3 word-exact "Zakaže se sam." (medium "Zakarže": an a, not the imperative i); edge Vesna had been heard as "Zakaži/Zakazaj" in every spelling. Tag before a short first word was fine on all of: `[dry, cool] U koliko?` (heard "Ukoliko." by medium AND large-v3: the "?" came out flat, which suits the dry read), `[flat, deadpan] Kad slećeš?`, `[casual] I ja dvadeset sedmog`, and `[relaxed, shrugging] Pa, kad sletim.` (the comma after "Pa" kept it whole; the 0.47 s pause squeezed to 0.12; compare burek "Pa sad i mama" lost twice). Dominik "podsjetnik" → medium "pocjetnik", large-v3 "pocijetnik" (natural d→t assimilation before sj; not retried, needs an ear). Medium mangles Ivan "komšiluka" ("koj skonšiluka") and "Pošalji ovo frizeru" ("Posad je ovo frizer u"): large-v3 word-exact on both, not retries. "dvadeset sedmog/sedmi" → digits "27." on all four DM lines: word starts set by hand (tools/fix-words.mjs). Build gotcha: the files provider matched takes against the bubble text (`say` "27.") so cue words like "sedmog" were missing: dolazim-27 build.mjs now aligns files against `speak`. Film 33.87 → 36.03 s (+6 %) at atempo narrator 1.12 / Kenan 1.06 / Faruk 1.08 / DMs 1.1 / chorus 1.06.
 - 2026-12-16 evo-me-za-pet v7: 15 calls, 590 characters, 0 retries (Slobodan Adnan, Ivan Kenan, Marko-Conversational Edin, Dominik narrator; API speed 1.1, atempo 1.12 / narrator 1.18). The v4 film came out SHORTER than the edge stand-ins (36.37 → 35.28 s): with atempo the takes are not always longer, so don't pre-pad. Whisper medium mistimes words after a closure / pause in 4 of 15 lines (a6 "bradu" 0.13 s early, n3 "stigne"/"podsjetnik" 0.15 s late, n4 "zauzeto" 0.12 s late, k1 digits "11."): set the cue words from the 3-band envelope (`fix` + `note` in words.json). Medium heard "Evo mi je za pet" for Slobodan's "Evo me za pet" (large-v3 word-exact) and "Adnan ostigne" for "Adnanu stigne" (large-v3 right): not retries. Plain untagged short lines (Krenuo sam / Skrećem / Parkiram!) came out 0.6–0.8 s, no drag. A 2-sentence CTA in ONE call with the "?" + per-line squeeze (maxPause 0.12) = 0.12 s pause left, no need for 2 calls.
@@ -55,6 +75,8 @@ Credits are scarce (owner, 2026-12-14). Rules:
 | Jusuf | `mP6GNwIkel9neaN9zZIg` | male | dolazim-27 chorus voice; the 3rd bad guy (vrati-reket ep2 from v9; hr middle-aged "Calm, Narrative", deepest unused BCS male: preview f0 median 104 Hz) |
 | Adnan | `FXFcxnjikw0naYO1PPrU` | male | client 3 "Platit ću ti sutra." (vrati-reket ep2) |
 | Dominik | `5yVJCbHWDunWzfyT4PLW` | male | Senad (jesi-budan, burek; voice list: "young, casual, calm and friendly"), narrator (vrati-reket) |
+| Boris | `ORj2QX1ZOw3xbwFO9F41` | male | Senad (jesi-otvoren), preko-puta |
+| Luka (Pleasant) | `olecVpv03asgm9w2Vs6l` | male | Edin (jesi-otvoren) |
 | Sara | `4vkn1E85GfXGoH86xgU7` | female | Amra (jesi-budan), Mama (burek, vrati-reket) |
 
 ## Call log (film · line · voice · chars · result)
@@ -189,3 +211,194 @@ Credits are scarce (owner, 2026-12-14). Rules:
 | dolazim-27 r8 | k3 | Ivan | 65 | ok (`[dry, slightly smug] Iz Minhena se zakazuje isto ko iz komšiluka.`; large-v3 word-exact) |
 | dolazim-27 r8 | cta | Ivan | 70 | ok (`[warm, direct] Pošalji ovo frizeru kod kojeg ne možeš uhvatiti termin.`; large-v3 word-exact) |
 | evo-me-za-pet r8 | e1 (e1-v8) | Martin | 44 | ok (`[annoyed, firm] Ja sam bio u pola jedanaest.`; recast from Marko Detached ("so muted"); voiced, −17.0 LUFS raw; medium "jedanast!", large-v3 word-exact) |
+| vrati-reket ep3-v8 | e3n1 | Dominik | 52 | ok; "60" digits, no pause before "I" (`Vi ste izabrali. I ostavili šezdeset maraka bakšiša.`) |
+| vrati-reket ep3-v8 | e3n2 | Dominik | 56 | ok (`[dry] Radiš od sedam do ponoći. Samo što niko ne dolazi.`) |
+| vrati-reket ep3-v8 | e3n3 | Dominik | 51 | ok (`Pa izneseš stolicu na trg i šišaš prvog lika džaba.`) |
+| vrati-reket ep3-v8 | e3g1 | Marko Conversational | 28 | ok (`[worried] Koliko dugo šišaš?`) |
+| vrati-reket ep3-v8 | e3t1 | Ivan | 20 | ok (`[deadpan] Šesti dan.`) |
+| vrati-reket ep3-v8 | e3t7 | Ivan | 32 | WRONG DELIVERY: whispered, −31.7 LUFS (`[annoyed, muttering] A jebem ti.`) |
+| vrati-reket ep3-v8 | e3t6 | Ivan | 22 | ok (`[deadpan] Uvijek radi.`) |
+| vrati-reket ep3-v8 | e3n4 | Dominik | 53 | ok (`[excited] Otišao si viralno! Trista hiljada pregleda!`) |
+| vrati-reket ep3-v8 | e3n6 | Dominik | 52 | ok; medium "poroku", large-v3 exact (`[dry] Odmah si dobio sumnjivu poruku za sponzorstvo.`) |
+| vrati-reket ep3-v8 | e3t2 | Ivan | 34 | ok (`[firm] Ne mogu reklamirat prevaru.`) |
+| vrati-reket ep3-v8 | e3n7 | Dominik | 39 | ok (`[dry] Sutradan te svi zovu. Cijeli dan.`) |
+| vrati-reket ep3-v8 | e3k3 | Martin | 46 | ok (`[annoyed, firm] Brate, šišaš mene ili telefon?`) |
+| vrati-reket ep3-v8 | e3n8 | Dominik | 114 | ok; large-v3 "stario" on the raw take, "stavio" on the mix and by medium (`[resigned] Ne može ovako. [matter-of-fact] Ubacio si aplikaciju i stavio si da je poslije devet sve duplo skuplje.`) |
+| vrati-reket ep3-v8 | e3n9 | Dominik | 39 | ok (`[amused] Četiristo maraka za jedan dan.`) |
+| vrati-reket ep3-v8 | e3b1 | Davor | 44 | ok (`[calm, firm, threatening] Gledali smo video.`) |
+| vrati-reket ep3-v8 | e3t5 | Ivan | 16 | ok (`[nervous] Hvala?`) |
+| vrati-reket ep3-v8 | e3b2 | Davor | 40 | ok (`[calm, firm, threatening] Još šest dana.`) |
+| vrati-reket ep3-v8 | e3cta | Dominik | 177 | ok (`[dry] Zarađuješ četiristo na dan a treba ti više nego duplo. [curious, energetic] Šta ćeš uraditi? Reklamiraj prevaru ili šišaj dvadeset četiri sata na lajvu. Pišite u komentar.`) |
+| vrati-reket ep3-v8 | e3t7 retry (e3t7-r) | Ivan | 27 | ok (`[annoyed, firm] A jebem ti.`; cut inside the b in the build) |
+| vrati-reket ep3-v9 | e3g1-v9 | Martin | 34 | WRONG DELIVERY: last syllable whispered (`[worried, firm] Koliko dugo šišaš?`; large-v3 word-exact) |
+| vrati-reket ep3-v9 | e3g1-v9 retry (e3g1-v9-r) | Martin | 35 | ok (`[worried, loud] Koliko dugo šišaš?!`; large-v3 word-exact; +1.5 semitones in the film = e3g1-v9-up) |
+| vrati-reket ep3-v10 | e3g1-v10 | Martin | 36 | WRONG: high (267 Hz median), last syllable whispered (`[casual, relaxed] Koliko dugo šišaš?`) |
+| vrati-reket ep3-v10 | e3g1-v10 retry (e3g1-v10-r) | Martin | 39 | WRONG: 235 Hz median, last syllable whispered (`[casual, firm, deep] Koliko dugo šišaš?`, speed 1.0, stability 0.5) |
+| vrati-reket ep3-v10 | e3t76-v10 | Ivan | 41 | HALF: "A jebem ti" whispered, "Uvijek radi." ok and used (`[annoyed, dry] A jebem ti... Uvijek radi.`) |
+| vrati-reket ep3-v10 | e3t76-v10 retry (e3t76-v10-r) | Ivan | 40 | ok, "A jeb" used; large-v3 "jeben" (`[annoyed, firm] A jebem ti. Uvijek radi.`) |
+| vrati-reket ep3-v10 | e3t76-evoga | Ivan | 38 | ok, both halves used; "A jeb" breathy and ~8 dB quieter, last "ga" breathy (`[annoyed, bored] A jebem ti... evo ga.`; 154 / 138 Hz median) |
+| vrati-reket ep3-v10 | e3t76-evoga retry (e3t76-evoga-r) | Ivan | 49 | NOT USED: "Evo ga" ~3 semitones above "A jeb" (`[annoyed, bored, firm] A jebem ti. Evo ga, brate.`) |
+| vrati-reket ep3-v10 | e3g1-slob | Slobodan | 36 | WRONG: last syllable whispered, 173 Hz median (`[relaxed, casual] Koliko dugo šišaš?`); used joined with the retry |
+| vrati-reket ep3-v10 | e3g1-slob retry (e3g1-slob-r) | Slobodan | 42 | WRONG: high, ~220 Hz median; "šaš" voiced thanks to the trailing word (`[relaxed, casual] Koliko dugo šišaš brate?`); only "šaš" used |
+| vjeran-frizeru v4 | l1 | Sara | 42 | ok (`[furious, shouting] Ti nisi vjeran nikome!`) |
+| vjeran-frizeru v4 | l2 | Sara | 35 | ok (`[angry] Ni meni, ni Ameli, ni Sari!`) |
+| vjeran-frizeru v4 | l3 | Slobodan | 22 | ok (`[shocked] Ima i Sara?!`) |
+| vjeran-frizeru v4 | l4 | Martin | 44 | ok (`[panicked, loud] Ljubavi, usred šišanja sam!`) |
+| vjeran-frizeru v4 | l5 | Ivan | 24 | ok (`[calm, firm] Meni jeste.`) |
+| vjeran-frizeru v4 | l6 | Sara | 7 | ok (`Molim?!`) |
+| vjeran-frizeru v4 | l7 | Ivan | 58 | ok (`Pet termina. [calm, firm] Nijednom nije otišao kod drugog.`) |
+| vjeran-frizeru v4 | l8 | Sara | 29 | ok (`[suspicious] A otkud ti znaš?`) |
+| vjeran-frizeru v4 | l9 | Ivan | 28 | ok (`[dry, firm] Vidi se po kosi.`) |
+| vjeran-frizeru v4 | l10 | Sara | 60 | ok (`Pet puta kod njega, [angry, offended] a meni ni na rođendan!`) |
+| vjeran-frizeru v4 | l11 | Sara | 41 | ok (`[suspicious, curious] I šta dobije za to?`) |
+| vjeran-frizeru v4 | l12 | Ivan | 37 | ok (`[calm, firm] Šesto šišanje besplatno.`) |
+| vjeran-frizeru v4 | l13 | Sara | 26 | ok (`[skeptical] A ko to broji?`) |
+| vjeran-frizeru v4 | l14 | Ivan | 34 | WRONG WORD ("ja sam ušišan") (`[calm, firm] Čeiro. Ja samo šišam.`) |
+| vjeran-frizeru v4 | l15 | Martin | 37 | ok (`[hopeful, loud] Sa Sarom sam otkazao!`) |
+| vjeran-frizeru v4 | l16 | Ivan | 37 | ok (`[deadpan, firm] Otkazani se ne broje.`) |
+| vjeran-frizeru v4 | l17 | Sara | 35 | WRONG DELIVERY: whispered (`[disgusted, cold] Fuj, gadiš mi se.`) |
+| vjeran-frizeru v4 | l18 | Dominik | 29 | ok (`[impressed, loud] Svaka čast!`) |
+| vjeran-frizeru v4 | l19 | Martin | 42 | WRONG WORD: "Jel" lost (`[sheepish, hopeful] Jel i dalje besplatno?`) |
+| vjeran-frizeru v4 | l20 | Ivan | 47 | ok (`[dry, firm] Jeste. Nju si izgubio, pečate nisi.`) |
+| vjeran-frizeru v4 | cta | Ivan | 60 | ok (`[warm, direct] Pošalji ovo nekome ko je vjeran samo frizeru.`) |
+| vjeran-frizeru v4 | l17-r | Sara | 42 | ok (`[disgusted, angry, firm] Fuj, gadiš mi se!`) |
+| vjeran-frizeru v4 | l19-r | Martin | 22 | ok (`Jel i dalje besplatno?`) |
+| vjeran-frizeru v4 | l14-r | Ivan | 37 | ok (`[calm, firm] Čeiro. Ja... samo šišam.`) |
+| vjeran-frizeru v5 | l11 (l11b) | Sara | 50 | ok (`[angry, offended, shaming] I šta sad imaš od tog?!`; replaces "I šta dobije za to?", owner: too big a jump in emotion after l10; median 263 Hz vs l10 254) |
+| jesi-otvoren v5 | m1 | Slobodan | 37 | ok (`[casual, hopeful] Jesi otvoren danas?`) |
+| jesi-otvoren v5 | a1 | Martin | 29 | ok (`[casual, hopeful] Samo šiške.`) |
+| jesi-otvoren v5 | t1 | Jusuf | 23 | ok (`[casual] Na pet minuta.`) |
+| jesi-otvoren v5 | d1 | Davor | 31 | ok (`[casual, hopeful] A sutra rano?`) |
+| jesi-otvoren v5 | e1 | Luka | 46 | ok (`[casual, hopeful] Jesi kući mogu doć kod tebe?`) |
+| jesi-otvoren v5 | c1 | Sara | 25 | ok (`[annoyed, firm] Ugasi to.`) |
+| jesi-otvoren v5 | s1 | Boris | 48 | ok (`[cheerful, loud] E Kenane! Imaš mašinicu u autu?`) |
+| jesi-otvoren v5 | k1 | Ivan | 39 | ok (`[calm, firm] Nedjelja je brate odmaram.`) |
+| jesi-otvoren v5 | s2 | Boris | 46 | ok (`[hopeful, persuasive] A samo malo ovdje vidiš?`) |
+| jesi-otvoren v5 | n1 | Dominik | 62 | ok (`[light, storytelling] Kenan u Čeiru nedjelju stavi da ne radi.`) |
+| jesi-otvoren v5 | n2 | Dominik | 58 | ok (`[light, storytelling] Klijenti vide da je danas zatvoreno.`) |
+| jesi-otvoren v5 | m2 | Slobodan | 45 | ok (`[casual, satisfied] Onda ponedjeljak u devet.`) |
+| jesi-otvoren v5 | a2 | Martin | 20 | ok (`[casual] Pola deset.`) |
+| jesi-otvoren v5 | t2 | Jusuf | 6 | ok (`Deset.`) |
+| jesi-otvoren v5 | c2 | Sara | 50 | ok (`[happy, relaxed] Kako je lijepo kad više ne zvoni.`) |
+| jesi-otvoren v5 | k2 | Ivan | 40 | ok (`[calm, slightly smug] Ne radi nedjeljom.`) |
+| jesi-otvoren v5 | cta | Ivan | 58 | ok (`[warm, direct] Pošalji ovo frizeru koji ne spušta telefon.`) |
+| platio-na-maturi v13 | l3 | Slobodan | 34 | ok (`[confused, loud] Kakve šesnaeste?!`) |
+| platio-na-maturi v13 | l1 | Slobodan | 40 | ok (`[shocked, loud] Brate, onaj nije platio!`) |
+| platio-na-maturi v13 | l2 | Ivan | 48 | ok (`[calm, firm] Platio je. Dvije hiljade šesnaeste.`) |
+| platio-na-maturi v13 | l6 | Ivan | 22 | ok (`[nervous] Milion puta.`) |
+| platio-na-maturi v13 | l5 | Martin | 50 | ok (`[cheerful] Sredi me za maturu. Radio si ovo prije?`) |
+| platio-na-maturi v13 | l4 | Ivan | 62 | ok (`[warm] Imam šesnaest godina, garažu i prvog klijenta u životu.`) |
+| platio-na-maturi v13 | l8 | Martin | 8 | ok (`Večeras.`) |
+| platio-na-maturi v13 | l7 | Ivan | 29 | ok (`[nervous] A kad ti je matura?`) |
+| platio-na-maturi v13 | l9 | Ivan | 23 | ok (`[nervous] Imaš li kapu?`) |
+| platio-na-maturi v13 | l10 | Sara | 37 | ok (`[loud, bossy] Zadnji red, skini kapu!`) |
+| platio-na-maturi v13 | l11 | Ivan | 42 | ok (`[serious] Sedam dana nisam otvarao garažu.`) |
+| platio-na-maturi v13 | l12 | Martin | 40 | ok (`[cheerful] Može opet? Gore ne može biti.`) |
+| platio-na-maturi v13 | l13 | Ivan | 52 | MISHEARD: "smijeli" (2 models) (`[warm, firm] Svi su se smijali. Jedini on se vratio.`) |
+| platio-na-maturi v13 | l14 | Ivan | 49 | ok (`[warm, proud] Na njegovoj glavi sam naučio zanat.`) |
+| platio-na-maturi v13 | l15 | Slobodan | 37 | ok (`[curious] I svaki put to objašnjavaš?`) |
+| platio-na-maturi v13 | l17 | Ivan | 39 | ok (`[warm] I čim krene zakazivati, piše mu.`) |
+| platio-na-maturi v13 | l16 | Ivan | 67 | ok (`[confident] Od danas ne. Čeiro, posebni klijenti, Mirza, besplatno.`) |
+| platio-na-maturi v13 | l18 | Martin | 44 | ok (`[pleased] Za tebe besplatno. I zaslužio sam.`) |
+| platio-na-maturi v13 | l19 | Dominik | 40 | ok (`[shocked, loud] Brate, onaj nije platio!`) |
+| platio-na-maturi v13 | l20 | Slobodan | 54 | ok (`[calm, firm, smug] Platio je. Dvije hiljade šesnaeste.`) |
+| platio-na-maturi v13 | cta | Ivan | 61 | MISHEARD: "Pošalje" (2 models) (`[energetic] Pošalji ovo frizeru kod kojeg ideš od prvog dana.`) |
+| platio-na-maturi v13 | cta retry | Ivan | 66 | ok (`[firm, friendly] Pošalji ovo frizeru kod kojeg ideš od prvog dana.`) |
+| platio-na-maturi v13 | l13 retry | Ivan | 52 | ok (`[warm, firm] Svi su se smijali! Jedini on se vratio.`) |
+| pola-sest v5 | l1 | Sara | 86 | ok (`[energetic, firm] Zamisli da si frizer, petak je, pun si i u pola šest ti neko otkaže.`) |
+| pola-sest v5 | l2 | Dominik | 42 | ok (`[rushed, apologetic] Brate ne mogu u šest!`) |
+| pola-sest v5 | l3 | Ivan | 30 | ok (`[angry, loud] Sad mi javljaš?!`) |
+| pola-sest v5 | l4 | Sara | 29 | ok (`[tense, firm] Imaš pola sata.`) |
+| pola-sest v5 | l5 | Sara | 12 | OWNER: "Amaru" pronounced wrong (`Pišeš Amaru.`) |
+| pola-sest v5 | l6 | Luka | 31 | OWNER: too angry (`[stressed, loud] Radim do osam!`) |
+| pola-sest v5 | l7 | Sara | 28 | ok (`[firm] Pišeš Mirzi, ne čita.`) |
+| pola-sest v5 | l8 | Slobodan | 6 | ok (`A ja?!`) |
+| pola-sest v5 | l9 | Sara | 45 | ok (`[firm] Staviš na stori. Javi se neko u devet.`) |
+| pola-sest v5 | l10 | Boris | 17 | ok (`Jel još slobodno?`) |
+| pola-sest v5 | l11 | Ivan | 29 | ok (`[disappointed, firm] Bilo je.`) |
+| pola-sest v5 | l12 | Sara | 61 | ok (`A u srijedu si petorici rekao [disappointed] da je petak pun.`) |
+| pola-sest v5 | l13a | Luka | 29 | ok (`[hopeful] Ima li šta u petak?`) |
+| pola-sest v5 | l13b | Boris | 22 | MISHEARD: "Može to je tako" (`[cheerful] Može petak?`) |
+| pola-sest v5 | l13c | Jusuf | 22 | ok (`[hopeful] Petak brate?`) |
+| pola-sest v5 | l14 | Martin | 24 | MISHEARD: "Mi pola sata" (`[pleading] Ni pola sata?`) |
+| pola-sest v5 | l15 | Ivan | 23 | ok (`[calm, firm] Ni minute.`) |
+| pola-sest v5 | l16 | Sara | 42 | ok (`Sad ti trebaju, [firm] a ne znaš ni ko su.`) |
+| pola-sest v5 | l17 | Ivan | 44 | ok (`[frustrated, thinking] Jedan je imao kapu...`) |
+| pola-sest v5 | l18 | Sara | 43 | ok (`[warm, firm] Sa Čeirom ih ne moraš pamtiti.`) |
+| pola-sest v5 | l19 | Sara | 49 | ok (`[firm] Dan je pun, klijent klikne: Obavijesti me.`) |
+| pola-sest v5 | l20 | Martin | 21 | ok (`[cheerful] Nema veze!`) |
+| pola-sest v5 | l21 | Sara | 37 | ok (`[firm] Petak, pola šest, neko otkaže.`) |
+| pola-sest v5 | l22 | Sara | 51 | MISHEARD: "odavijest" (2 models) (`[excited, firm] Svima koji čekaju stigne obavijest.`) |
+| pola-sest v5 | l23 | Sara | 49 | ok (`[excited, firm] Ko prvi zakaže, njegov je termin.`) |
+| pola-sest v5 | l24 | Martin | 4 | ok (`Moj!`) |
+| pola-sest v5 | l25 | Dominik | 44 | ok (`[friendly, apologetic] Brate izvini za šest!`) |
+| pola-sest v5 | l26 | Ivan | 24 | ok (`[calm, firm] Čijih šest?`) |
+| pola-sest v5 | l27 | Martin | 6 | ok (`Mojih.`) |
+| pola-sest v5 | cta | Sara | 63 | ok (`[warm, firm] Hoćeš ovo za svoj salon? Napiši frizer u komentar.`) |
+| pola-sest v5 | l13b retry | Boris | 11 | ok (`Može petak?`) |
+| pola-sest v5 | l14 retry | Martin | 14 | ok (`Ni pola sata?!`) |
+| pola-sest v5 | l22 retry | Sara | 42 | ok (`[firm] Svima koji čekaju stigne obavijest.`) |
+| pola-sest v6 | l5b | Sara | 13 | ok (`Pišeš Harisu.`) |
+| pola-sest v6 | l6b | Luka | 33 | ok, breath first (`[apologetic, calm] Radim do osam.`) |
+| obracun v12 | l1 | Sara | 79 | ok (`[energetic, firm] Zamisli da imaš dva frizera na procenat i večeras je obračun.`) |
+| obracun v12 | l2 | Slobodan | 16 | BAD: "Ima l" heard "i malo" / "imao" by medium + large-v3 (`Ima l šta brate?`) |
+| obracun v12 | l3 | Ivan | 37 | ok (`[nervous, firm] Evo, samo da saberem.`) |
+| obracun v12 | l4 | Sara | 56 | ok (`[firm, amused] Prvi put ti izađe jedno, drugi put drugo.`) |
+| obracun v12 | l5 | Ivan | 46 | ok (`[confused, firm] Adnane, jel ovo tri ili osam?`) |
+| obracun v12 | l6 | Slobodan | 35 | ok (`[firm, offended] Osam. Uvijek osam.`) |
+| obracun v12 | l7 | Sara | 39 | ok (`[tense, firm] Treći put više ne smiješ.`) |
+| obracun v12 | l8 | Luka | 33 | ok (`[calm, firm] Kod mene piše drugo.`) |
+| obracun v12 | l9 | Ivan | 33 | ok (`[annoyed, firm] Dobro. Ispočetka.`) |
+| obracun v12 | l10 | Slobodan | 42 | ok (`[impatient, firm] Hoćemo završit do devet?`) |
+| obracun v12 | l11 | Sara | 64 | ok (`[warm, firm] U Čeiru svakom frizeru jednom postaviš udio salona.`) |
+| obracun v12 | l12 | Sara | 60 | ok (`[warm, firm] Termini idu kroz aplikaciju, a ona računa sama.`) |
+| obracun v12 | l13 | Sara | 13 | ok (`Kraj mjeseca.`) |
+| obracun v12 | l14 | Slobodan | 27 | BAD: "Ima l" heard "i malo" / "imao" by medium + large-v3 (`[cheerful] Ima l šta brate?`) |
+| obracun v12 | l15 | Ivan | 59 | ok (`[confident, firm] Adnane, tebi hiljadu četiristo četrdeset.`) |
+| obracun v12 | l17 | Ivan | 43 | ok (`[confident, firm] Amare, hiljadu i dvjesto.`) |
+| obracun v12 | l16 | Slobodan | 36 | ok (`[surprised, firm] Toliko i kod mene.`) |
+| obracun v12 | l19 | Slobodan | 21 | ok (`[excited] Evo krećem!`) |
+| obracun v12 | l20 | Ivan | 56 | ok (`[relaxed, firm] Obračun je gotov. Sveska može u penziju.`) |
+| obracun v12 | cta | Sara | 77 | ok (`[warm, firm] Nemoj više trošiti vrijeme na obračun. Napiši frizer u komentar.`) |
+| obracun v12 | l2 retry | Slobodan | 15 | BAD, not used (`Imal šta brate?`, heard "Imam šta") |
+| obracun v12 | l14 retry | Slobodan | 17 | ok, used for l2 AND l14 (`Ima li šta brate?`) |
+| obracun v14 | adnan-all (l2, l6, l10, l14, l16, l19) | Martin | 221 | ok (6 lines in one call) |
+| obracun v14 | l17 | Ivan | 43 | ok (`[confident, firm] Mirza, hiljadu i dvjesto.`) |
+| obracun v16 | l12 | Sara | 61 | ok (`[warm, firm] Termiini idu kroz aplikaciju, a ona računa sama.`) |
+| pola-sest v8 | l19b | Sara | 48 | ok (`[firm] Dan je pun, klijent klikne obavijesti me.`) |
+| pola-sest v8 | ctab | Sara | 82 | ok (`[warm, firm] Hoćeš ovo u svoj salon? Napiši frizer u komentar i dobiješ besplatno.`) |
+| obracun v17 | l12 | Sara | 60 | ok (`[warm, calm] Termíni idu kroz aplikaciju, a ona računa sama.`) |
+| ista-svadba v10 | n1 | Sara | 87 | sent (`[energetic, firm] Zamisli da imaš tri frizera i sva trojica traže slobodno istu subotu.`) |
+| ista-svadba v10 | n7 | Sara | 46 | sent (`[firm, amused] I svaki kaže da je tražio prvi.`) |
+| ista-svadba v10 | n11 | Sara | 35 | sent (`[firm] A ti to nisi nigdje zapisao.`) |
+| ista-svadba v10 | n13 | Sara | 37 | sent (`[firm] Dođe subota. Dogovorili su se.`) |
+| ista-svadba v10 | n18 | Sara | 55 | sent (`[warm, firm] Sa Čeirom slobodan dan traže u aplikaciji.`) |
+| ista-svadba v10 | n19 | Sara | 70 | sent (`[firm] Ti vidiš sva tri zahtjeva. Ko je tražio prvi, prvi je na listi.`) |
+| ista-svadba v10 | n23 | Sara | 58 | sent (`[firm] A kod njih dvojice tu subotu niko ne može zakazati.`) |
+| ista-svadba v10 | n24 | Sara | 26 | sent (`[firm] Subota, deset sati.`) |
+| ista-svadba v10 | adnan-all (d2, d9) | Martin | 59 | sent (`[cheerful, firm] Svadba. / [offended, firm] Ja sam ti pisao!`) |
+| ista-svadba v11 | kenan-all | Ivan | 271 | ok (`[confused, firm] Čija svadba? / [offended, firm] A mene kad si mislio zvati? / [annoyed, firm] Dogovorite se. / [surprised, firm] Svi u deset? / [calm, firm] Faruk može. Adnan može. Ámare, ti radiš. / [calm, firm] Zadnji si tražio. / [disappointed, firm] A mene niko nije zvao.`) |
+| ista-svadba v11 | amar-all | Luka | 164 | ok (`[casual, firm] Svadba. / [offended, firm] Rekao sam ti na stepenicama! / [offended, firm] Što baš ja?! / [friendly, firm] Sjedi, brate. / [calm, firm] Neko mora raditi.`) |
+| ista-svadba v11 | faruk-all | Slobodan | 100 | ok (`[excited, loud] Svadba, brate! / [offended, loud] Ja još u oktobru! / [triumphant, loud] Jesam rekao?!`) |
+| ista-svadba v11 | haris-all | Davor | 62 | ok (`[sheepish, firm] Moja. / [sheepish, firm] Pa, neko mora raditi.`) |
+| ista-svadba v11 | tarik-all | Boris | 109 | ok (`[cheerful, firm] Ja sam kod Amara u deset. / [confused, firm] Svi. / [cheerful, firm] Ja sam kod Amara u deset.`) |
+| ista-svadba v11 | dino-all | Dominik | 52 | ok (`[casual, firm] Ja kod Adnana. / [confused, firm] Svi.`) |
+| ista-svadba v11 | mirza-all | Jusuf | 52 | ok (`[casual, firm] Ja kod Faruka. / [confused, firm] Svi.`) |
+| dvanaest-recenzija v11 | nar-a | Sara | 227 | ok (`[warm, firm] Zamisli da si frizer deset godina a na Guglu imaš dvanaest recenzija. / [warm, firm] A iz stolice svi kažu isto. / [amused, firm] Večeras se niko ne sjeti. / [warm, firm] A ko je nov u gradu to ne čuje. On gleda Gugl.`) |
+| dvanaest-recenzija v11 | nar-b | Sara | 282 | ok (`[warm, firm] U Čeiru jednom dodaš link na Gugl Maps. / [warm, firm] Par sati nakon šišanja klijentu stigne pitanje. / [warm, firm] Svako bira sam. / [warm, firm] Isto što ti kaže u stolici. Samo sad čuju i drugi. / [energetic, friendly] Hoćeš to za svoj salon? Napiši frizer u komentar.`) |
+| dvanaest-recenzija v11 | mirza-all | Martin | 245 | ok (`[surprised, firm] Samo dvanaest?! / [proud, firm] Top si brate! [warm, firm] Nikom ne govorim za tebe. / [casual, firm] Hoću, večeras! / [casual, firm] Ista dva dugmeta. / [casual, firm] Ja ću na Gugl. Top si brate! / [alarmed, loud] Ko ti je rekao?!`) |
+| dvanaest-recenzija v11 | kenan-all | Ivan | 47 | ok (`[calm, firm] Ostavi mi to na Guglu. / [firm] Ti.`) |
+| dvanaest-recenzija v11 | dino-all | Dominik | 104 | ok (`[cheerful, firm] Ludilo brate! / I tebi stiglo? / [cheerful, firm] Ja ću privatno. Vrh je, samo duže gore.`) |
+| dvanaest-recenzija v11 | tarik-all | Boris | 66 | ok (`[cheerful, firm] Majstore, vrh! / [cheerful, firm] Večeras sigurno!`) |
+| dvanaest-recenzija v11 | edin-all | Luka | 70 | ok (`[casual, firm] Dvanaest? Idem dalje. / [friendly, firm] Kažu da si top.`) |
+| anketa v5 | kenan-all | Ivan | 210 | ok (`[calm, firm] Ovo je od jutros. Odgovaram do ponoći. / [calm, firm] Evo ga opet. Zove dok se ne javim. / [calm, firm] Ima. Stojećih. / Koji je to? / [calm, firm] A, on se sam upisao. / [calm, firm] Nismo se još čuli.`) |
+| anketa v5 | rep-all | Sara | 283 | ok except l3, l7 (flat questions) and the CTA ("Natiši") (`[friendly, curious] Kako zakazuješ šišanje? / Odmah odgovoriš? / Kako zakazuješ? / Uvijek se javiš? / Kako zakazuješ? / Ima li mjesta? / Kako zakazuješ? / A šta kaže frizer? / Edin, petak u pet? / [friendly, firm] Frizeru, jel istu muku mučiš? / [energetic, friendly] Napiši frizer u komentar!`) |
+| anketa v5 | edin-all | Davor | 73 | ok (`[calm, firm] Na Čeiru. Petak, pet sati. / [calm, firm] Ništa. Zakazano je.`) |
+| anketa v5 | mirza-all | Martin | 45 | ok (`[casual, firm] Samo mu pišem. Odmah odgovori.`) |
+| anketa v5 | dino-all | Dominik | 42 | ok (`[casual, firm] Nazovem ga. Uvijek se javi.`) |
+| anketa v5 | tarik-all | Slobodan | 48 | ok (`[relaxed, firm] Samo svratim. Uvijek ima mjesta.`) |
+| anketa v5 | b1-all | Boris | 17 | ok (`Samo sam svratio.`) |
+| anketa v5 | b2-all | Jusuf | 5 | ok (`I ja.`) |
+| anketa v5 | b3-all | Luka | 11 | ok (`I ja brate!`) |
+| anketa v5 | rep-all retry (l3, l7) | Sara | 78 | ok (`[curious, surprised] Odmah odgovoriš?! / [curious, surprised] Uvijek se javiš?!`) |
+| anketa v6 | cta6 | Sara | 67 | ok (`[warm, firm] Napiši frizer u komentar i šaljemo ti Čeiro besplatno!`) |
