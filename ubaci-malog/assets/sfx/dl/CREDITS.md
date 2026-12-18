@@ -1,0 +1,3 @@
+- rewind-b.mp3 (from dolazim-27 / oslobodio-se): DJ vinyl spin-back, TasmanianPower, CC0, https://freesound.org/s/162493/
+- cloth.mp3 (from vjeran-frizeru): WasabiWielder, CC0, https://freesound.org/s/334219/
+- aah.mp3 (round 2, the shop's relieved "aaah" on "Tata!"): "Group Ooh Aah", CHallSmith (same group as vjeran-frizeru's ooh.mp3), CC0 1.0, https://freesound.org/s/870652/ (HQ preview https://cdn.freesound.org/previews/870/870652_18412227-hq.mp3). Used: the second event ("aah", 3.88–5.50 s) as ../aah-fade.wav: 0.05 s fade in (no buildup, peaks at once), 1.0 s fade out from 0.6 s.
