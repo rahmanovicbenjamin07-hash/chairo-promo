@@ -8,3 +8,19 @@
 - boom.wav: "Movie Trailer Boom" by hykenfreak, CC BY 4.0, https://freesound.org/people/hykenfreak/sounds/207755
 CC BY sounds must be credited where the video is published.
 - step-a.wav … step-d.wav (ep2 round 4): single boots cut from stairs-steps.wav above ("Footsteps Walking Stairs.WAV" by Solar01, CC0, https://freesound.org/people/Solar01/sounds/662866); c and d pitched down (asetrate ×0.84 / ×0.9)
+- ep4 v4 (2026-12-18), copied from other films in this repo:
+  - boots.mp3 (from var-provjera/assets/sfx/x/, **source not recorded there: licence unknown, check before posting**); boot-h1.wav / boot-h2.wav = single steps cut from it, pitched down (asetrate ×0.8 / ×0.74): the bad guys' heavy steps.
+  - step-run.wav: evo-me-za-pet step.wav ("Footsteps with floor creak" by TheBuilder15, CC0, https://freesound.org/people/TheBuilder15/sounds/367050/), pitched up ×1.2, first 0.25 s: Tarik's running steps.
+  - rustle.wav: "Jacket/Cloth Rustle 9" by brandondelehoy, CC0, https://freesound.org/people/brandondelehoy/sounds/494797/ (+17 dB): the bush.
+  - win-creak.wav: obracun drawer-open.wav (Timmeh515, CC0, https://freesound.org/people/Timmeh515/sounds/413284/), pitched down ×0.78: the basement window.
+  - ../yelp-t.wav: a free edge-tts "Aaaaa!" (bs-BA-GoranNeural, Tarik's stand-in voice), pitched up, 0.55 s: the yelp in the fight.
+- ep4 v5 (2026-12-18): **boots.mp3, boot-h1.wav, boot-h2.wav DELETED** (licence unknown). New, all made in this repo (no third-party audio):
+  - ../syn/sneak-1…4.wav (Tarik's light sneaker steps), ../syn/boot-1…2.wav (the bad guys' heavy steps), ../syn/body-1…2.wav (the body-hit tail under each punch), ../syn/coins-pour.wav (the BAKŠIŠ jar emptied): synthesized with numpy (scratch script, seeded), public domain / own work.
+  - ../crowd/c1–c4.mp3 (crowd lines), l1–l3.mp3 → laughs.wav (laughter), m1–m8.mp3 → murmur.wav (the crowd murmur: 8 edge takes layered, low-passed, room echoes), sob.wav (Mama's sob: edge bs-BA-Vesna + vibrato/tremolo): free Microsoft edge-tts voices (hr-HR-Srecko, hr-HR-Gabrijela, bs-BA-Vesna, bs-BA-Goran, sl-SI-Rok, sl-SI-Petra). Stand-ins, like the other edge voices.
+  - The v5 score (tools/build.mjs "music.score"): the series funk track (assets/audio/music-funk.wav, as before) + sad / tense / hit / fight / drone beds synthesized in build.mjs (own work).
+  - Reused from this folder (licence as recorded above or in earlier films, not re-checked in v5): punch-u3/k3/u5, glass-crack, smash, wood-break, rec-scratch, whip-crack, birds, car-door, switch; ../impact-bass-1.mp3, ../zap.wav.
+- ep4 v6 (2026-12-18):
+  - knock-heavy.wav: dvanaest-recenzija/assets/sfx/dl/knock.wav = "SingleKnock_Wood" by NoisyRedFox, CC0, https://freesound.org/s/742356/ (as recorded in dvanaest-recenzija/REVIEW.md), pitched down ×0.8 + low shelf +6 dB, padded to 0.33 s; onset 0.020 s. Played 3× on the bad guy's knocks.
+  - ping-phone.wav: copy of jesi-otvoren/assets/sfx/chime-tight.wav (the repo's shared `_template/assets/sfx/chime.mp3` with its 0.40 s lead silence cut; onset 0.021 s). The shared sfx set's chime is most likely from the HyperFrames media-use bundle (Pixabay Content License), but the file's md5 differs from that bundle's chime.mp3, so the source is **not confirmed**.
+  - ../crowd/swell.wav: made in this repo from the v5 crowd takes (murmur.wav ×3, m1–m8 ×13 pitch-varied, l1–l3 + laughs.wav ×9 pitch-varied; free edge-tts voices), with a −15 → 0 dB rising envelope over 5.6 s: the trg crowd that grows to the boom.
+  - The v6 sad piano (tools/build.mjs score kind "sadp"): synthesized in build.mjs (own work).

@@ -443,7 +443,7 @@ for (const ln of Object.values(lines)) {
     voL[o + k] += a.L[i0 + k] * g * env; voR[o + k] += a.R[i0 + k] * g * env;
   }
   const dk = Z.vo.find((v) => v.id === ln.id)?.duck ?? 0;
-  for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) { voActive[b] = 1; voDuck[b] = Math.min(voDuck[b], 10 ** (dk / 20)); }
+  for (let b = Math.floor(o / 480); b <= Math.floor((o + n) / 480); b++) { voActive[b] = 1; voDuck[b] = dk > 0 ? Math.max(voDuck[b], 10 ** (dk / 20)) : Math.min(voDuck[b], 10 ** (dk / 20)); }   // ep4 v6: duck > 0 LIFTS the floor under that line
 }
 
 /* ---- 3D v1: the MEME echo (config.meme): the user's clip played N times, overlapping (cues.memes), each through its own ffmpeg
@@ -989,7 +989,7 @@ if (M.synth && M.style === "fight") {
   // the riser into the morning + a crash on the whip
   if (Number.isFinite(cues.morning)) { const f = bp(2600, 0.7), r0 = Math.max(lift, cues.morning - 1.0); add(r0, cues.morning - r0, (q) => f(rnd()) * Math.pow(q / (cues.morning - r0), 2) * 1.2, 0.22, 0, 0.3); crash(cues.morning, 1); kick(cues.morning, 1); }
 }
-if (!M.synth && M.file) {
+if (!M.synth && M.file && !M.score) {
   const a = decode(P(M.file));
   /* ja-sam-prvi: music.edit = { stop: cue, resume: cue, endFade: cue, endGain }: a dead stop (25 ms) on the comic beat, the track
      PAUSED until the turn (it resumes where it stopped, 40 ms in), then a fade under the end card down to endGain */
@@ -1013,6 +1013,74 @@ if (!M.synth && M.file) {
     if (src < a.n && g > 0) { muL[i] += a.L[src] * g; muR[i] += a.R[src] * g; }
   }
 }
+/* ---- vrati-reket ep4 v5: the SCORE (config music.score = [[fromCue, toCue, kind, gain, opts], …]). The series funk track plays
+   in the "funk" sections (it picks up where it left off); the rest is synthesized here in D minor:
+     sad       72 BPM: a soft pad (Dm – B♭ – Gm – A), a sub, a slow falling piano line
+     tense     100 BPM: a low 8th pulse, a dark string drone, ticking hats, a heartbeat kick (opts.drive: four-on-the-floor + snare,
+               opts.rise: grows over the section, opts.riser: a noise riser into the end)
+     hit       one heavy hit (kick + sub boom + a low minor stab + crash) at the section start
+     fight     128 BPM hard drums + a driven bass; a stab + crash on every cue in opts.hits
+     funkslow  the funk track slowed to ×0.72 (lower, darker, low-passed) over a sad pad: the trg
+     drone     a low D drone + air (under the eyes line)
+   Every section gets a 40 ms fade in and a 120 ms fade out (no clicks); "dead" sections are simply not listed. ---- */
+if (M.score) {
+  const FA = M.file ? decode(P(M.file)) : null; let funkPos = idx(M.funkStart ?? 0);
+  const env = (i, i0, i1, fi = idx(0.04), fo = idx(0.12)) => Math.min(1, (i - i0) / fi, (i1 - i) / fo);
+  const D = { Dm: [146.83, 174.61, 220], Bb: [116.54, 146.83, 174.61], Gm: [98, 116.54, 146.83], A: [110, 138.59, 164.81] }, PR = ["Dm", "Bb", "Gm", "A"];
+  const piano = (t0, fr, g = 1) => add(t0, 1.6, (q) => (Math.sin(TAU * fr * q) + 0.35 * Math.sin(TAU * fr * 2 * q) * Math.exp(-q * 4) + 0.12 * Math.sin(TAU * fr * 3 * q) * Math.exp(-q * 7)) * Math.exp(-q * 2.2) * Math.min(1, q / 0.004), 0.16 * g, 0.1, 0.5);
+  const sub = (t0, fr, len, g = 1) => add(t0, len, (q) => Math.sin(TAU * fr * q) * Math.min(1, q / 0.2, (len - q) / 0.2), 0.22 * g);
+  const crashN = (t0, g = 1) => { const f = bp(6500, 0.5); add(t0, 1.4, (q) => f(rnd()) * 2 * Math.exp(-q * 3) * Math.min(1, q / 0.001), 0.18 * g, 0.1, 0.3); };
+  const snare = (t0, g = 1) => { const f = bp(1800, 0.8); add(t0, 0.25, (q) => (f(rnd()) * 2 + Math.sin(TAU * 190 * q) * Math.exp(-q * 30)) * Math.exp(-q * 16), 0.32 * g, -0.05, 0.15); };
+  const riser = (t1, len, g = 1) => { const f = bp(2200, 0.6); add(t1 - len, len, (q) => (f(rnd()) * 1.3 + 0.25 * Math.sin(TAU * (200 + 600 * (q / len) ** 2) * q)) * (q / len) ** 2.2, 0.25 * g, 0, 0.3); };
+  const K = {
+    sad(t0, t1, g, o) { const B = 60 / 72, bar = 4 * B, MEL = [2, 1, 0, 1, 2, 0, 1, 0];
+      for (let b = 0; t0 + b * bar < t1 - 0.1; b++) { const tb = t0 + b * bar, ch = D[PR[b % 4]], len = Math.min(bar + 0.4, t1 - tb);
+        pad(tb, ch.map((f) => f * (o.oct ?? 1)), len, 0.9 * g, o.fc ?? 650); sub(tb, ch[0] / 2 * (o.oct ?? 1), len, 0.8 * g);
+        for (let k = 0; k < 4; k += o.sparse ? 2 : 1) { const tn = tb + k * B; if (tn < t1 - 0.3) piano(tn, ch[MEL[(b * 4 + k) % 8]] * 2 * (o.oct ?? 1), (k ? 0.7 : 1) * g); } } },
+    tense(t0, t1, g, o) { const B = 60 / (o.bpm ?? 100), len = t1 - t0;
+      pad(t0, [73.42, 110, 146.83], len + 0.2, 1.1 * g, 520); pad(t0, [311.13, 293.66], len + 0.2, 0.25 * g * (o.dis ?? 1), 1400);
+      for (let k = 0; t0 + k * B / 2 < t1 - 0.05; k++) { const tt = t0 + k * B / 2, p = o.rise ? 0.6 + 0.4 * (tt - t0) / len : 1, beat = k % 2 === 0, pos = (k / 2) % 4;
+        bass(tt, k % 8 === 7 ? 77.78 : 73.42, Math.min(B / 2 - 0.02, t1 - tt), 0.75 * g * p);
+        hat(tt, (beat ? 0.5 : 0.3) * g * p, 0.3); if (o.drive) hat(tt + B / 4, 0.22 * g * p, -0.3);
+        if (beat) { if (o.drive) { kick(tt, 0.95 * g * p); if (pos === 1 || pos === 3) snare(tt, 0.7 * g * p); } else if (pos === 0 || pos === 2) { kick(tt, 0.8 * g * p); kick(tt + 0.2, 0.45 * g * p); } } }
+      if (o.riser) riser(t1, o.riser, g); },
+    hit(t0, t1, g) { kick(t0, 1.5 * g, 0.5); sub(t0, 36.71, 1.6, 2.2 * g); stab(t0, [73.42, 110, 146.83, 174.61], 1.3, 1.3 * g, 0.6); crashN(t0, 1.2 * g); },
+    fight(t0, t1, g, o) { const B = 60 / (o.bpm ?? 128);
+      for (let k = 0; t0 + k * B / 2 < t1 - 0.03; k++) { const tt = t0 + k * B / 2, beat = k % 2 === 0, pos = (k / 2) % 4;
+        if (beat) { kick(tt, 1.1 * g); if (pos === 1 || pos === 3) { snare(tt, 1.1 * g); clap(tt, 0.6 * g); } }
+        hat(tt, 0.6 * g, 0.25); bass(tt, k % 4 === 3 ? 87.31 : 73.42, Math.min(B / 2 - 0.01, t1 - tt), 1.1 * g); }
+      (o.hitsCue ? cues[o.hitsCue] : []).forEach((h) => { const v = cueT(h); if (Number.isFinite(v)) { stab(v, [146.83, 174.61, 207.65], 0.35, 0.8 * g, 1); crashN(v, 0.7 * g); } }); },
+    /* ep4 v6: SAD PIANO (owner: "real sad music" on the floor shot): 70 BPM, D minor, a felt-piano melody A–G–F–E over a broken-chord
+       left hand and a slow string section (Dm → B♭ → A); the last melody note rings on past t1 under the next section */
+    sadp(t0, t1, g) { const B = 60 / 70, hz = (m) => 440 * 2 ** ((m - 69) / 12);
+      const pno = (t, m, len, v = 1, pan = 0) => { const fr = hz(m), amp = [1, 0.55, 0.3, 0.16, 0.09, 0.05], d = len + 1.4;
+        add(t, d, (q) => { let x = 0; for (let h = 1; h <= 6; h++) x += amp[h - 1] * Math.sin(TAU * fr * h * Math.sqrt(1 + 0.0004 * h * h) * q) * Math.exp(-q * (0.9 + 0.7 * h));
+          const rel = q < len ? 1 : Math.exp(-(q - len) * 5); return (x + 0.12 * rnd() * Math.exp(-q * 260)) * Math.min(1, q / 0.004) * rel; }, 0.2 * v * g, pan, 0.4); };
+      const strings = (t, ms, len, v = 1) => { const f = lp(), f2 = lp(); add(t, len, (q) => { let x = 0; for (const m of ms) { const fr = hz(m) * (1 + 0.003 * Math.sin(TAU * 5.2 * q)); x += saw(fr * q) + saw(fr * 1.005 * q + 0.3) + saw(fr * 0.995 * q + 0.6); }
+          return f2(f(x, 1500), 1500) * Math.min(1, q / 0.45) * Math.min(1, (len - q) / 0.5) * 0.06; }, 0.55 * v * g, 0, 0.5); };
+      /* chords: [beat, string voicing, left-hand arpeggio] */
+      const CH = [[0, [50, 53, 57, 62], [38, 45, 50, 53]], [2, [46, 50, 53, 58], [34, 41, 46, 50]], [3, [45, 49, 52, 57], [33, 40, 45, 49]]];
+      CH.forEach(([b, sv, lh], k) => { const ts = t0 + b * B, te = k < CH.length - 1 ? t0 + CH[k + 1][0] * B : t1 + 0.5; strings(ts, sv, te - ts + 0.3, 1);
+        for (let i = 0; ts + i * B / 2 < te - 0.05 && ts + i * B / 2 < t1; i++) pno(ts + i * B / 2, lh[i % 4] + 12, B / 2, i % 4 === 0 ? 0.55 : 0.38, -0.2); });
+      /* the melody (beats, midi, length in beats): A4 – G4 F4 – F4 – E4 (into the next section) */
+      [[0, 69, 1.5, 1], [1.5, 67, 0.5, 0.8], [2, 65, 1, 0.95], [3, 64, 1.2, 0.9]].forEach(([b, m, l, v]) => pno(t0 + b * B, m, l * B, 1.25 * v, 0.1));
+      sub(t0, hz(38), 2 * B, 0.5 * g); sub(t0 + 2 * B, hz(34), B, 0.5 * g); sub(t0 + 3 * B, hz(33), t1 - t0 - 3 * B + 0.4, 0.5 * g); },
+    drone(t0, t1, g) { const len = t1 - t0, f = bp(900, 0.7); add(t0, len, (q) => (Math.sin(TAU * 36.71 * q) * 0.9 + Math.sin(TAU * 55 * q) * 0.5 + Math.sin(TAU * 73.42 * q + 0.3 * Math.sin(TAU * 0.3 * q)) * 0.3 + f(rnd()) * 0.25) * Math.min(1, q / 0.5, (len - q) / 0.3), 0.3 * g, 0, 0.3); },
+  };
+  for (const [a0, b0, kind, g = 1, o = {}] of M.score) {
+    const t0 = cueT(a0), t1 = cueT(b0); if (!(t1 > t0)) continue;
+    if (kind === "funk" || kind === "funkslow") {
+      const i0 = idx(t0), i1 = Math.min(N, idx(t1)), r = kind === "funk" ? 1 : 0.72, f1 = lp(), f2 = lp(), fc = o.fc ?? 900;
+      for (let i = i0; i < i1; i++) { const s = funkPos + (i - i0) * r, j = Math.floor(s), u = s - j; if (j + 1 >= FA.n) break;
+        let l = FA.L[j] * (1 - u) + FA.L[j + 1] * u, rr = FA.R[j] * (1 - u) + FA.R[j + 1] * u;
+        if (r !== 1) { l = f1(l, fc) * 1.6; rr = f2(rr, fc) * 1.6; }
+        const e = env(i, i0, i1) * g; muL[i] += l * e; muR[i] += rr * e; }
+      funkPos += Math.round((i1 - i0) * r);
+      if (kind === "funkslow") { SG = 0.55 * g * (M.scoreGain ?? 1); K.sad(t0, t1, 1, { oct: 0.5, sparse: 1, fc: 420 }); SG = 1; }
+    } else { SG = M.scoreGain ?? 1; K[kind](t0, t1, g, o); SG = 1; }
+    EVENTS.push([t0, `score: ${kind}`, g, t1 - t0]);
+  }
+}
 // reverb on the music send
 function reverb(inp, out, tweak) {
   const combs = [1557, 1617, 1491, 1422].map((d) => ({ b: new Float32Array(d + tweak), i: 0, f: 0 }));
@@ -1024,7 +1092,7 @@ function reverb(inp, out, tweak) {
     out[n] += s * 0.1;
   }
 }
-if (M.synth) { reverb(rvL, muL, 0); reverb(rvR, muR, 23); }
+if (M.synth || M.score) { reverb(rvL, muL, 0); reverb(rvR, muR, 23); }
 /* duck the music under the voice to a FIXED FLOOR (kako-radi v2). Round 1 ducked by a fixed −11 dB, so the louder sections
    (section gain) sat only 4–6 dB under the voice. Now, while the voice speaks, the music's level (RMS over 0.4 s) is pulled
    down to music.floorDb (dBFS RMS, before music.volume) whatever the section, so the voice keeps the same margin everywhere;

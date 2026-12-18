@@ -27,7 +27,7 @@ if (process.argv.includes("--free")) {
      First run downloads Whisper + the "medium" model (~1.5 GB) and takes several minutes; later runs a few seconds per chunk. */
   const dir = mkdtempSync(path.join(os.tmpdir(), "hf-transcribe-"));
   const whisper = (f, d) => {
-    const r = spawnSync("npx", ["--yes", "hyperframes@0.9.94", "transcribe", path.resolve(f), "--engine", "whisper", "--model", "medium", "--language", "bs", "--json", "-d", d], { encoding: "utf8", maxBuffer: 1 << 28 });
+    const r = spawnSync("npx", ["--yes", "hyperframes@0.9.94", "transcribe", path.resolve(f), "--engine", "whisper", "--model", process.env.WHISPER_MODEL || "medium", "--language", "bs", "--json", "-d", d], { encoding: "utf8", maxBuffer: 1 << 28 });
     if (r.status !== 0) { console.error(r.stderr.slice(-1500)); process.exit(1); }
     const j = JSON.parse(readFileSync(JSON.parse(r.stdout.trim().split("\n").pop()).transcriptPath, "utf8"));
     return (Array.isArray(j) ? j : j.words || []).map((w) => ({ type: "word", text: (w.text ?? w.word ?? "").trim(), start: w.start, end: w.end })).filter((w) => w.text);

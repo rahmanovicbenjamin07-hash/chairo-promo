@@ -610,3 +610,207 @@ Owner on the voice for "Koliko dugo šišaš?": "u can use slobodan ok" (Sloboda
 - Checked: npm run check 0 errors; the voice track decays to silence at 10.97 s, "Šesti dan." from 11.17 s; Whisper large-v3 on the final render hears "Koliko dugo šišaš? Šesti dan. A jeb... Evo ga"; stills; −14.2 LUFS, peak −2.3 dBFS. Not listened to by ear.
 
 Owner after ep3-v11: "we are done with this one". **ep3-v11 = FINAL.** Next: HANDOFF-ep4.md.
+
+## Ep4 "Lajv" (season finale), round v1 (2026-12-18)
+Script: episodes/ep4-SCRIPT.md (approved). Recap: B 73 % + 143 KM bakšiš.
+
+### Ep4 round v1 build (renders/ep4-v1.mp4 + ep4-v1-tg.mp4, 53.5 s, 1080×1920, 30 fps). Edge-tts stand-in voices only, no ElevenLabs.
+- **New**: episodes/ep4.js; lib/hud/live.js (a generic live overlay: LIVE pill, viewers, BAKŠIŠ ticker, time-of-day clock pill, a chat with initial avatars, tip/spam/mama rows, hearts; no platform branding); cast.js BG gets `sh2` (2nd pair of shades), `eyes` (the eyes under them), `sit`; People2d mood `asleep`; HUD.floor (PLAĆENO never rounds to 100 % before it is paid). Voices: assets/vo-takes/edge/e4*.mp3 (narrator Srecko, Tarik/inv/bad1 Goran pitched, Mama Vesna).
+- **Money** (HUD): 5.034 → 4.891 (tips) → 2.891 DAN 14 → the cut = +200 red (2.811 → 3.011) → tips drain → 640 (20:00) → 160 (23:00) → FALI 20 at 23:58 → the price flip 10 → 20 KM → 0, PLAĆENO 100 %, VRAĆENO stamp. Chat tips total 2.551 KM.
+- **Timing** (line starts): n1 0.22 · n2 3.77 · t1 7.19 · t2 11.70 · i1 14.57 · i2 16.55 · n3 19.78 · t3 22.58 · n4 24.35 · m1 28.45 · b1 36.60 · b2 38.47 · t4 40.32 · b3 41.37 · t5 43.78 · n5 47.77 · cta 50.36. Music: the funk track with dead stops at the die, the 20:00 sleep, and 23:00 (bad guys).
+- **Edge number words**: edge's word times are wrong around numbers (it times digits; "sto" matched inside "posto"). The stamp, recap-out, coins, "Dvjesta", FALI, price flip and notif cues are anchored to Whisper-measured offsets in ep4.js. They must be re-measured when the voices change.
+- **Fixed after the first look**: the chat rows rendered as black bars (the class `.row` collided with an existing style, so the classes are now `lv*`); the investor stayed on screen in later shots (the wrappers now use display:none outside their beats); the investor shot was reframed (his head was cut); the chat moved below the faces (top 1296); the new chat row slides up from below instead of overlapping; the time stickers moved into the live overlay as a clock pill; the montage pacing now follows the line end.
+- Checked: npm run check passed (0 errors, 0 warnings); snapshots at ~60 times plus 7 frames of the render; Whisper (free) heard every line; final.mjs put mix.wav back (-14.1 LUFS, peak -1.2 dBFS on both files). **Not listened to by ear.**
+- **NOT verified**: the funk dead stops by ear; the bubble at 16.5–19 s ("Dvjesta maraka. Do ponoći.") sits over the left live pills; the 23:00 close on bad guy 2 crops the bald guy at the left edge; whether the chat is readable at phone speed (rows hold ~1.5–3 s).
+- **Weakest shot**: the 23:00 two-pairs-of-shades gag (34–36 s). It is one big face filling the frame and the joke is only the small sh1 → sh2 → eyes change; it needs a sharper beat (a push-in on each pair, or a hand pulling them off).
+
+### Ep4 v1: owner notes (2026-12-18)
+"its so shit" / "story and execution both are underwhelming": donations like it's nothing, so many views; clipper rent effortless; falls asleep standing while cutting; app put in is forced; end out of thin air, no resistance to the bad guys, no tension. → v1 story dropped; new pitch (ep4-SCRIPT V2) before any build.
+
+## Ep4 V2: owner note on ep4-v1 (2026-12-18)
+"its so shit": donations and views came like nothing, the rent was effortless, asleep standing while cutting, the app forced, the ending from thin air with no resistance or tension. New story: ep4-SCRIPT.md "# V2: NEW STORY" (he does NOT pay; they take everything; tease "Kako da im se Tarik osveti?").
+
+### Ep4 V2, round v2 build (renders/ep4-v2.mp4 + ep4-v2-tg.mp4, 56.2 s, 1080×1920, 30 fps). Edge-tts stand-ins only.
+- **Rebuilt** episodes/ep4.js (v1 kept as episodes/ep4-v1.js, not loaded). No Chairo, investor, rent, sleeping, mama walking down, sunglasses gag. New edge takes e4n6 e4n7 e4t6–e4t9 e4b4–e4b8 e4n8 e4n9 (bad1 = Goran −10 % −22 Hz ×0.86).
+- **Through the phone**: the live parts are a close camera on Tarik in a phone frame (rounded black border) with the chat, LIVE and the clock pill; the close shots (stairs, the look, knuckles, Haris, the head turn) drop the frame and the chat. One HUD bar: DAN · DUG/FALI · UŽIVO (viewers).
+- **Numbers**: UŽIVO 4 → 38 (15:00) → 31 (ajla.m leaves) → 40 → 3.000 during the tug/lift (no tips) → 41.200 while the phone lies on the floor; LIVE ZAVRŠEN · 41.200 gledalaca. Tips +1, +2, +0,50 KM. DUG 2.891 → FALI 2.400 at 23:00 → DAN 15/14 · DUG 2.400 KM + NIJE VRAĆENO.
+- **Beats built**: boots on the stairs; "Ugasi to." with the point; bad2 takes the jar + lifts the chair; tug of war (4 scrapes); bad1 lifts Tarik by the hoodie (tear); the two look at each other over him (music off); drop; knuckles (2 crunches); bad2 sits; shaking hands, 🙏 chat; 0.4 s sepia flash of Haris with ep1's stripe; the clippers spark and die with half the flat-top done (cast.js: tufts per half, st.tuftL/tuftR); bad2's slow head turn; the old ep1 trimmer; finish; the cracked mirror, he touches his hair, nods, Tarik's first smile; "Nosite sve."; Tarik jumps; the phone falls: ceiling, swinging broken bulb, 5 thuds, the chat explodes; bad1's face upside down over the phone; "Lajv je gotov."; black LIVE ZAVRŠEN; dawn on the trg (warm tint, birds), bruised (black eye, plaster), cracked phone with notifications piling; end card KRAJ SEZONE 1 · "Kako da im se Tarik osveti?" · "Napiši u komentar." · "Ako bude dovoljno komentara, ide sezona 2."
+- **Fixed during the round**: the ceiling's bad-guy figure and the chat rows set their own visibility:visible and showed through hidden parents (a small bald man over Tarik in every shot; the chat on the trg in the render) → both now hide with display:none (live.js too).
+- Checked: npm run check passed (0 errors, 1 lint warning); ~55 snapshots + 15 frames of the render; Whisper (free) heard every line (it writes "Ugasito", "Ostavit' to", "Lajv je goto"); −14.4 LUFS, true peak −2.4 dBTP after final.mjs. **Not listened to by ear.**
+- **NOT verified / simplified**: the old trimmer comes out of his hoodie pocket (not off a shelf: no shelf within reach in the set); the "carry everything out" is bad2 with the jar + chair (the mirror stays, it is the cracked-mirror shot); the tear in the hoodie at dawn is barely visible; the time stickers are a small clock pill in the phone UI.
+- **Weakest shot**: the tug of war (23.5–24.7 s) in the wide phone view: the bad guys fill the frame, the chair is small behind Tarik and the pull reads weakly.
+
+## Ep4 V3, round v3 (2026-12-18)
+Story: ep4-SCRIPT.md "# V3: NEW STORY" (owner rewrite after v2). Owner change during the build: the notification behind the garages reads **"mama: gdje si ti???"** (the live-chat "jesi jeo?" on DAN 11 stays).
+
+### Ep4 V3 build (renders/ep4-v3.mp4 + ep4-v3-tg.mp4, 54.17 s, 1080×1920, 30 fps). Edge-tts stand-ins only, 0 ElevenLabs calls.
+- **Files**: new episodes/ep4.js (V2 kept as episodes/ep4-v2.js, not loaded). lib/people2d.js: `TOP.briefs` (bare chest + white briefs) and three opt-in look hooks `bodyX` / `faceUnder` / `faceOver` (older looks unchanged). Sets: `ext4` = the exterior without the fence, lawn strip and street (registered in the episode); `gar4` = the garages + a near layer at Z 880.
+- **New edge takes** (assets/vo-takes/edge/): e4n10, e4n11, e4n12 (narrator, hr-HR-Srecko +0 % +8 Hz) · e4k1 "Ja idem." (the live client: Srecko −6 % +6 Hz, size ×1.16, tempo 1.12) · e4t10 "Ja bježim." (Tarik, Goran −6 Hz) · e4t11 "Ovo im nije trebalo." (Tarik, Goran −10 % −12 Hz, tempo 1.0: colder, slower) · e4b9, e4b10, e4b11 (bad1, Goran −10 % −22 Hz ×0.86) · e4m2 "Nema ga." (Mama, bs-BA-Vesna). Reused: e4n1, e4t1, e4n6, e4n7.
+- **Line starts (s)**: n1 0.22 · n10 3.77 · t1 6.96 · n6 9.52 · n7 12.26 · k1 17.46 · n11 19.27 · t10 22.13 · b9 26.73 · m2 29.17 · b10 30.15 · b11 38.80 · t11 46.74 · n12 49.08.
+- **Beats built**: recap + coins (as v2) → DAN 9 / DAN 10 one steady wide, two clients a day (4.891 → 4.091) → DAN 11 00:00 the live through the phone (4 viewers, mama "jesi jeo?", +1/+2/+0,50) → 15:00, 38 viewers, a client with half a head: the clippers spark, smoke, die (music dead from here to the end card), punch-in → "Ja idem.": he flings the cape, stands, walks out left; chat 😂😂, two "napustio lajv" rows, viewers 38 → 2 → the live ends; close on Tarik: "Tri dana do roka…", HUD FALI 3.600 → night, he stuffs a tee into a backpack: "Ja bježim." → exterior at night (blue tint): the basement window pane swings up, the bag is shoved out, he rises from below the sill (clipped), climbs out, grabs the bag, runs left → DAN 14 day: bad1 knocks (his hand at the door), the door opens, Mama in the doorway: "Dobar dan. Gdje je Tarik?" (a small nod) → Mama steps out, arms cross: "Nema ga." → "Onda uzimamo ovo." → whip → they come out of the dark doorway past her (lit as they step out): bad2 with the TV on the console (the mirror on top), bad1 with the kitchen chair over his head and the BAKŠIŠ jar with the clippers in it; Mama turns sad → behind the garages (DAN 14 night): Tarik crouched hugging the bag, the two pass in the foreground (legs + lower bodies, 6 steps), heartbeat, silence, the ping + the banner "mama · gdje si ti???" (his face lit by the phone) → they walk back → wide: both over him, bad1 lifts him by the hoodie (bag + phone fall): "Nije ti to trebalo." → black, 5 thuds → DAN 15 the trg: briefs only, black eyes, plasters, split lip, body bruises, hunched with arms covering; 7 bystanders (P2 cast quality) holding phones up beside their heads with flashes + shutter clicks (no laugh sfx); DAN 15/14 · DUG 3.600 KM + NIJE VRAĆENO slam → fade to black → his eyes (big, low light, cold half-lid stare, black eyes), "Ovo im nije trebalo." in a bubble below the face → SEZONA 1 GOTOVA · "Šta da Tarik radi u sezoni 2?" · "Piši u komentarima." (music back quietly under the card).
+- **No bruise look before the beating**: Tarik's eye-bag group is posed at 0 in every shot (v2's tired circles are gone).
+- **Checked**: npm run check 0 errors / 0 warnings; ~90 snapshots (every beat; the door, the carry-out, the pass, the ping, the lift, the trg, the eyes looked at and fixed: Mama hidden behind the open door leaf, Mama's arms drawn off her body, the chair covering bad1's face, the garage pass fist over Tarik's face, two bubbles covering bad1's face / the HUD, the eye bubble hidden under the overlay); 9 frames of the final render. final.mjs: −14.3 LUFS, true peak −2.3 dBTP; the tg copy re-encodes video only (`-c:a copy`).
+- **Whisper (free) on vo.wav**: every line heard except **"Ja bježim." (heard "i obježi")**, and "hiljade" heard "fiđade". The edge take of e4t10 is weak; retake it before the owner's final.
+- **NOT verified / simplified**: not listened to by ear. The entry into the house is hidden by a whip (they never walk in on screen). The carry is two trips (one per bad guy) because there is only one door: each carries three things. The clock pill + the wall clock sit together top-left in the POV shots (as v2). Flashes are 0.1 s, so only some frames show them. The night exterior is a multiply tint over the day set (no lit windows).
+- **Weakest shot**: the climb out of the basement window (23.3–25.6 s): the figure rises cleanly but the pull-up arms are stiff and the house at night reads flat brown-grey; it is the least "drawn" shot of the film.
+
+### Ep4 v3: owner notes (2026-12-18) → build exactly these for v4
+1. 0:16 narrator: "pola marke" instead of "pedeset feninga" ("Bakšiš: jedna marka. Dvije. Pola marke.").
+2. 0:19 when the client walks out, Tarik reacts: both hands on his head, "NEEE, gdje ćeš?!"
+3. 0:20 "Tri dana do roka": Tarik has no eyes in this shot (bug). He sits on the floor, curled up a bit, thinking while the narrator speaks → a light bulb appears over his head + click sfx → "Bježim!" (replaces "Ja bježim.") → he jumps out of the scene.
+4. Window escape: too bland ("few bland blocks, hella boring", no proper sfx). Add bushes and real exterior detail at night; when he comes out he falls and hits himself (crack/thud sfx), then runs off.
+5. 0:30 house/door scene also too bland: richer background, more going on.
+6. Mama answers "Nema ga." crying, sad, she doesn't know. Bad guy 1: "Nema?" (replaces "Onda uzimamo ovo."), they go INTO the house, take everything, leave.
+7. Garages → a bush: Tarik in a bush close to camera (foreground), the two bad guys walk slowly behind the bush without seeing him; his phone lights up with the notification; a record-scratch "hold up" sfx; they walk back to the bush. The footstep sfx is reused and not good: new steps.
+8. Beating: darken the background but not fully (we still see what's happening), fight sfx, comic colour pops/flashes.
+9. Then a slow fade in: the trg, Tarik on the floor curled up in the briefs, shaking a bit like he's cold. One guy comes, takes photos and video, then a few more join.
+10. Hard cut with a boom to black; he appears out of the black shaking his head and says "Ovo im nije trebalo."
+
+## Ep4, round v4 (2026-12-18)
+Built exactly the 10 owner notes on v3 (above). V3 code kept as episodes/ep4-v3.js (not loaded). Edge-tts stand-ins only, 0 ElevenLabs calls. config.js maxLength 64 → 66.
+
+### Per note
+1. n7 retaken (edge/e4n7b, Srecko +0 % +8 Hz): "Bakšiš: jedna marka. Dvije. Pola marke." Tip chip stays +0,50 KM.
+2. New line e4t12 "NEEE, gdje ćeš?!" (Goran +10 % +6 Hz, text "Neeeeee! Gdje ćeš."): from the client's exit Tarik puts both hands on his head (clippers stay in the left hand), mood shock, bubble.
+3. Eyes fixed (mood dead + lookY −9 hid the pupils): floor shot, Tarik sits on the floor hugging his knees (sad → thinking → hopeful), clippers lie on the rug; light bulb pops over his head with a click (switch + ting) on "…hiljade"; "Bježim!" (e4t13 retake, text "Bježimm!"), then he jumps up and out of the top of the frame (whoosh).
+4. New night set `night4`: sky gradient, ~90 stars, moon, clouds, far town with lit windows, house with mama's lit upstairs window and TV flicker, porch lamp + glow, moth, hedge, flowers, grass, bin, fence, street lamp cone, foreground bushes, fireflies. Camera tilts down from the sky. Bag thrown out, he climbs out of the basement window, trips and falls flat on his face (crunch + thud + punch, dust puffs, daze stars, ouch face, no voice), scrambles up, grabs the bag, runs off. Sfx: window creak (new, CC0), rustle (new, CC0), running steps (new step-run.wav, CC0).
+5. Day door set: neighbour fence, curtain window with a moving curtain, flower pot, lantern with a sparrow (flies off when they go in), doormat, bushes, flowers, birdsong bed.
+6. Mama "Nema ga." retaken crying (Vesna −22 %, pitched, vibrato + tremolo): tears + streams, hand at her mouth, trembling. Bad1 "Nema?" (e4b12, replaces "Onda uzimamo ovo."). They turn (back view), walk into the house one after the other (heavy boot steps), come back out carrying everything (v3 carry: TV, console, chair, BAKŠIŠ jar, mirror, clippers) and leave.
+7. Garages → bush: Tarik crouched big in the foreground behind a bush (`bigBush`); the two walk slowly past behind (new heavier boot steps boot-h1/boot-h2, alternating, distinct from v3); phone lights "mama · gdje si ti???", record scratch, they freeze, turn, walk back to the bush. Lift shot: bad1 pulls him up out of the bush by the hoodie, feet clearly off the ground, "Nije ti to trebalo."
+8. Beating: background darkened (radial, still readable), comic dust cloud with flailing limbs, POP bursts and stars, 8 hits (4 punch sfx alternating), whip-crack + yelp (edge take), jolts.
+9. Slow fade (1.1 s) into the trg: Tarik lying curled on the ground in the white briefs, bruised, shivering; bystander 1 walks in, photos (flash + shutter) then video (REC dot), three more walk in one by one and film. DAN 15 · DUG 3.600 and NIJE VRAĆENO stay.
+10. Hard cut on a boom to black (HUD and stamp cut with it); his bruised face comes out of the black (high angle, low light), shakes his head, "Ovo im nije trebalo."; outro as v3.
+
+### Measured
+- Delivered renders/ep4-v4.mp4 (63.40 s, 1080×1920, 30 fps; final.mjs −14.4 LUFS, −2.2 dBTP) + renders/ep4-v4-tg.mp4. Film 63.39 s, 15 lines. npm run check: 0 errors (1 craft warning: dead_stretch on the root, same as v3).
+- Line starts (s): n1 0.22 · n10 3.77 · t1 6.96 · n6 9.52 · n7 12.26 · k1 17.29 · t12 18.35 · n11 20.83 · t13 23.79 · b9 30.88 · m3 33.42 · b12 34.68 · b11 45.19 · t11 55.98 · n12 58.32.
+- Whisper large-v3 on the new takes: n7b "…pola marke" ✓, t12 "Neeeee... Gdje Češ?" ✓, t13 "Bježim." ✓, b12 "Nema." ✓, m3 heard "Ne maga" (crying smears it). The build's transcriber (weaker) heard t13 as "Bijažim" and m3 as "Nemaga".
+- ~110 snapshots incl. every transition frame (whips into the floor shot, night, door, bush; cut to wide; beat → black → trg; boom → eyes).
+
+### NOT verified / simplified
+- Not listened to by ear. Edge voices: "Bježim!" and crying "Nema ga." are the weakest takes; the crying is processed (vibrato/tremolo), not acted.
+- No parked car / mailbox in the door scene (lantern + sparrow + curtain + fence instead).
+- The walk-in is a squash-turn to a back view then the figure darkens into the door frame (no interior shown).
+- boots.mp3 (source of the new heavy steps) was copied from var-provjera/assets/sfx/x/; its licence is not recorded there.
+- The yelp in the fight is an edge-tts "Aaaa!" pitched up.
+
+### Weakest shot
+- The lift (44.3–46.7 s): bad1's grabbing hand is hidden behind Tarik's chest, so the "by the hoodie" grip reads only from Tarik's feet off the ground and his hands at his collar.
+
+### Ep4 v4: owner notes (2026-12-18) → build exactly these for v5
+1. 0:22 floor shot: start as now (curled), then hands on his face, looking down: really sad. "Bježim!" bubble is too high and fully hides the light bulb: bubble lower, bulb clearly visible.
+2. Window escape: the walking/footstep sounds are bad. Do NOT fall ("falls like a statue… you can't make it nicely"): he climbs out and runs.
+3. Mama opens the door ALREADY crying.
+4. The bad guys taking things out is bland: "can't see the seriousness of the situation".
+5. 0:40 bush: Tarik sits facing us, on his butt, knees up to face height, bush right behind him, arms over his face again (sad), phone on the grass beside him. The sudden notification + screen light is what alerts the bad guys; they come to check.
+6. When they find him: one says "A tu si.", then the one who picks him up says "Nije ti to trebalo."
+7. The fight effect in the centre of the screen is "insanely bad": replace it.
+8. Scene transitions have nothing exciting; from the fight to the trg no emotion; "muted video for half the time" (measured: music stopped 16.7 s → 58 s).
+9. Trg: when people appear, crowd sounds + lines like "Ko je ovaj levat?".
+
+## Ep4, round v5 (2026-12-18)
+Built the 9 owner notes on v4. V4 code kept as episodes/ep4-v4.js (not loaded). Edge-tts stand-ins only, 0 ElevenLabs calls. maxLength 66 → 68.
+Delivered **renders/ep4-v5.mp4** (66.23 s, 1080×1920, 30 fps; final.mjs −14.1 LUFS, −1.2 dBTP) + **renders/ep4-v5-tg.mp4** (x264 crf 23, `-c:a copy`). npm run check: 0 errors.
+
+### Per note
+1. Floor: curled up → on "Fali" both hands over his face, head down, a small sob bob → the bulb pops (hands drop, looks up). Camera moved so Tarik sits left of centre: the "Bježim!" bubble sits beside his head (top 1060), the bulb fully visible above his head, clear of the HUD.
+2. Window: the fall is gone (he climbs out, grabs the bag, runs). Steps = new synthesized light sneaker steps (syn/sneak-*), 6 quick ones + 2 on the climb. boots.mp3 / boot-h1 / boot-h2 (unknown licence) deleted; the bad guys' steps are synthesized (syn/boot-1/2).
+3. Mama: crying from the first frame of the door (tears + streams, hand at her mouth, trembling).
+4. The strip (34.1–39.3 s): "Nema?" → whip + bass hit INTO the basement; close cuts, one hit every 0.7 s, a dark arm comes into frame each time, hard jolt: chair yanked out (scrape + wood + thud) → mirror pulled up (glass) → BAKŠIŠ jar flipped over a bag, coins pour (synth coin pour) → TV screen dies and is carried off (switch + zap + heavy step) → the 8th-grade photo swiped off, falls, glass shards fly up from the bottom (smash) → wide: the empty room, the bulb swinging, Mama crying at the bottom of the stairs (sob). Driving tense music under it. Then straight to the night bush.
+5. Bush: Tarik sits facing us, knees up to his face, arms over his face, the bush right behind him, the phone lying on the grass to his right; the two walk slowly behind the bush; ping + "mama · gdje si ti???" banner, the screen glow on the grass; record scratch (dead stop 0.75 s); they turn and come back over the bush.
+6. New line e4b13 "A tu si." (bad2: sl-SI-RokNeural −8 % −14 Hz, then ×0.88 lower/slower; Whisper: "A tu si." ✓), bubble over the bush. Then the lift: bad1's fist is drawn on top of the hoodie (visible), feet off the ground, "Nije ti to trebalo."
+7. Fight replaced: from behind their backs (two big back-view figures fill the frame, background darkened but readable), 6 punches on the 128 BPM grid: wind-up → drive, hard camera shake, 2-frame white/yellow flash, punch + synthesized body-thud tail, a stab + crash in the music; the yelp + the sneaker flying out on the 4th punch, landing near the camera; they dust off their hands and walk off left/right → only the sneaker on the grass. No cloud, no blood.
+8. Score (tools/build.mjs `music.score`, new): funk (live) → dead stop on the die (0.75 s) → funk under the walk-out → SAD pad + piano from the live ending (starts 0.15 s before the floor picture) → sneaky pulse for the escape → TENSE from the knock → DRIVING through the strip → tense at the bush → dead stop on the scratch (0.75 s) → driving as they come back + riser → HIT + drone on the lift → FIGHT drums → drone while they walk off → the funk SLOWED ×0.72, low-passed, + a low sad pad on the trg (starts 0.45 s before the fade-in) → boom (0.45 s black) → low drone under the eyes line → funk under the card. Whooshes/hits on the cuts (whoosh-rev into the floor, whoosh into the bush, impact on the strip and the lift).
+9. Trg: crowd murmur bed (8 edge voices layered, 3 overlapping layers so it grows as people arrive), lines from edge voices (off-screen): "Ko je ovaj levat?" (Srecko +18 Hz), laughter (3 edge laughs), "Snimaj, snimaj!" (Gabrijela), "Jel to onaj s lajva?" (Vesna +34 Hz), "Joj, bruka, brate." (Rok); shutters as before. laugh.mp3 NOT used.
+
+### Line starts (s)
+n1 0.22 · n10 3.77 · t1 6.96 · n6 9.52 · n7 12.26 · k1 17.29 · t12 18.35 · n11 20.83 · t13 23.79 · b9 29.43 · m3 31.97 · b12 33.23 · b13 43.64 · b11 44.98 · t11 58.82 · n12 61.16. Crowd: 53.03 / 54.13 / 55.03 / 56.13, laughs 53.88.
+
+### Audio map (mix.wav + music.wav, 0.5 s windows)
+- Full mix never below −40 dBFS except the last 0.5 s (the master fade-out). Loudest window −8 dBFS (the strip).
+- Music absent (< −50 dB) only at: 16.5 s (the clippers die, 0.75 s dead stop), plus dips to −44 at 42.0 (the record scratch, 0.75 s) and −47 at 57.0 (the boom, 0.45 s); the mix stays −10…−21 dB there (sfx). No other gap; v4's 16.7 → 58 s silence is gone.
+- Levels: funk sections −38…−45 dB (ducked under the voice), synthesized sections −25…−35 dB, voice over music min 14 dB.
+
+### NOT verified / simplified
+- Not listened to by ear. The score is synthesized (plain synth pad/pulse/drums), not a composed track; the tension sections sit ~8–10 dB above the funk in the stem.
+- The strip shows only the bad guys' arms (no full figures in the basement); the TV and mirror leave the frame fast.
+- Crowd lines are off-screen voices (no bubbles); c3 heard by Whisper as "Je li to ona iz lajva", c4 "bruke".
+- During the fight Tarik is never seen; after they walk off only the sneaker remains (as recommended).
+- tools/transcribe.mjs overwrites the take's .json: e4b13.json was restored after the check; assets/sfx/crowd/c*.json are Whisper outputs (unused).
+
+### Weakest shot
+- The fight punches (46.5–49.2 s): the back-view arms are drawn limbs on a flat back, so the wind-up/drive reads mostly through the shake, flash and sound, not the body.
+
+### Ep4 v5: owner notes (2026-12-18) → build exactly these for v6
+1. 0:23 as he sits down: real sad music (clearly audible, melodic: piano/strings), not a faint pad.
+2. The bad guys knocking on the door have no sfx: add a heavy knock.
+3. The notification sound is "so bad, not at all like a noti": one clean ping.
+4. Beating: the flying shoe looks like a bug: it is fully bright and sharp while everything else is dimmed. It must sit in the same dim light and move like a real object (arc, spin, bounce, roll), or come out.
+5. 0:52 trg: start TOP-DOWN on Tarik lying on his back on the trg; he slowly wakes, opens his eyes, blinks; then the camera zooms out and he curls up (tucks in). Then the people arrive.
+6. The sounds at the end (crowd) should grow and get louder toward the end.
+
+## Ep4, round v6 (2026-12-18)
+Built the 6 owner notes on v5. V5 code kept as episodes/ep4-v5.js (not loaded). Edge-tts only, 0 ElevenLabs calls, no new voice lines. maxLength 68 → 72.
+Delivered **renders/ep4-v6.mp4** (69.83 s, 1080×1920, 30 fps; final.mjs −14.2 LUFS, −1.7 dBTP) + **renders/ep4-v6-tg.mp4** (x264 crf 23, `-c:a copy`). npm run check: 0 errors, 0 warnings.
+
+### Per note
+1. Sad music on the floor shot: a new score kind `sadp` in tools/build.mjs (70 BPM, D minor: a felt-piano melody A4 → G4 F4 → F4 → E4 over a broken-chord left hand, a slow string section Dm → B♭ → A, a sub), sad0 → bulb (20.03–23.29 s); the last note rings into the escape pulse, which still starts on the bulb. vo `duck: 14` on e4n11 (build.mjs: a positive `duck` now RAISES the music's floor under that line), so it stays present under the narrator. Music stem there −27…−28 dB (v5 −35); e4n11 voice over music +9.7 dB (v5 ~+15). The spectrogram shows the four melody notes clearly.
+2. Knock: assets/sfx/dl/knock-heavy.wav (CC0 "SingleKnock_Wood" from dvanaest-recenzija, pitched ×0.8, low shelf +6 dB, onset 0.020 s) ×3 + a soft thud under each, at door +0.22 / +0.44 / +0.66 s (28.43 / 28.65 / 28.87). Picture: bad1's fist pulls back and hits the door exactly on each knock (34 px), and the door leaf shudders (3 px, 0.12 s).
+3. Notification: ONE clean ping (assets/sfx/dl/ping-phone.wav = jesi-otvoren chime-tight.wav, onset 0.021 s, compensated); the banner now appears on the ping's onset (41.79 s; v5 0.08 s later). notification.mp3 no longer used.
+4. The shoe: moved under the night tint + the beating's darkening layer (z 48, the same grade as the scene); an arc up out of the pile toward the camera with two slowing turns, motion blur while flying (from its speed), a soft ground shadow that tightens as it comes down, a hit on the grass at 48.56 s (thud), a small bounce, then it rolls/rocks to a stop on its sole (second tap + a little rustle at 48.76 s). It stays lying, dim, until the fade.
+5. Trg re-staged (trg 50.93 s, all after it +3.6 s): fade from black onto a TOP-DOWN close shot (a camera rolled 90°, his head at the top), Tarik on his back on square stone tiles (a top-down paving plane with a crack, gum, cigarette end, leaves, a drain, a bottle cap, his soft shadow), legs out, arms along his sides, eyes shut. New eyelids on the figure: a crack open (51.78), hold, open (52.83), blink 52.98, blink 53.35, a look to one side and back. Then one eased move: pull-out + roll back to 0 (53.73 → 55.53), while he curls up on his side (53.93–54.53: the upper body drops onto drawn-up knees, the arms come in, the shivering starts), the top-down paving dissolves into the trg (54.68–55.38), and the move lands on the v5 wide, then the slow push in as v5. HUD DAN 15 at 55.43; bystanders from 55.43 as in v5; NIJE VRAĆENO 59.23; boom 60.73.
+6. Crowd: new assets/sfx/crowd/swell.wav (3 murmur layers + 13 pitch-varied voices + 9 laughs from the v5 edge crowd takes, rising −15 → 0 dB over 5.6 s), on top of the v5 layers/lines; every crowd sound is cut at the boom. fx stem: −37 dB at 55.5 → −32 (56) → −22…−17 (56.5–59.5) → −15.7 at 60.0 → the boom.
+
+### Line starts (s)
+Unchanged up to e4b11 (44.98). e4t11 62.42 · e4n12 64.76. Crowd lines 57.43 / 58.53 / 59.43 / 60.53.
+
+### Audio map (music.wav, fx.wav, mix.wav, 0.5 s windows, 0–69.8 s)
+- Music < −50 dB only at 16.5 s (the clippers-die dead stop, 0.75 s, as v5). Mix never below −40 dB except the last 0.5 s (master fade-out).
+- 20.0–23.0 s (floor shot): music −25.7…−27.9 dB; voice −17.6…−22.7; mix −12…−18.
+- Trg: the crowd climbs as above; music (funk slowed + pad) −28…−31 dB under it; the boom cuts the crowd dead (fx −56 dB at 63.0 apart from the boom tail).
+
+### NOT verified / simplified
+- Not listened to by ear. The sad piano is synthesized (additive piano + saw strings), not a recorded instrument.
+- ping-phone.wav: its source (the shared chime.mp3) is not confirmed (most likely Pixabay, md5 differs from the media-use bundle's file).
+- The top-down → trg change is a dissolve of the paving during the continuous camera move (not a true 3D tilt); the buildings fade in over ~0.7 s.
+- The tuck is 0.6 s: for ~2 frames (≈54.1 s) the straight legs and the drawn-up knees overlap half-transparent.
+- The top-down figure is the front rig lying flat (seen from above, a person on his back = the front view).
+- The HUD/banner overlap at the bush is unchanged from v5.
+
+### Weakest shot
+- The tuck (53.93–54.53 s): the legs fold up as a quick crossfade into the knees while the camera rolls; it reads as "he curls up" in motion, but the single frames around 54.1–54.3 are a tangle of arms and fading legs.
+
+### Ep4 v6: owner notes (2026-12-18) → build exactly these for v7
+1. "Some rewind sound on the phone ding": the record scratch sat on the ping (ping 41.79, scratch 41.91).
+2. "Else is ok i guess, just make the voices" = ElevenLabs for every line.
+
+## Ep4, round v7 (2026-12-18)
+V6 code kept as episodes/ep4-v6.js (not loaded; it still plays the edge stand-ins). maxLength 72 → 74.
+Delivered **renders/ep4-v7.mp4** (71.97 s, 1080×1920, 30 fps; final.mjs −14.2 LUFS, −1.5 dBTP) + **renders/ep4-v7-tg.mp4** (x264 crf 23, `-c:a copy`). npm run check: 0 errors (2 known dead_stretch warnings).
+
+### Per note
+1. The ping plays ALONE: it rings out and is faded just before the scratch (sfx maxDur → "scratch"); no boot steps under it (the step that landed on the ping and the 2nd guy's step 0.25 s later are gone). The record scratch is cut to one short stroke (0.36 s) and moved to **ping + 0.65 s** (41.78 → 42.43): the bad guys now stop walking and turn their heads on the scratch (their freeze/turn is tied to the scratch cue), and the music's dead stop (0.75 s) starts there as in v6. Everything up to "A tu si." moved 0.53 s later with it (e4b13 gap 9.8 → 10.33).
+2. Every line is a real ElevenLabs eleven_v4 take (table in NARACIJA.md "Ep4 voice"): ONE call per character, cut per line by tools/e4-cut.mjs; the four trg crowd lines too (crowd/c1-el … c4-el.wav). 9 calls, 918 characters, 1 retry (unused).
+
+### Side changes the real voices forced (report)
+- Cues re-pinned to real word times (hand word starts, FIXALL in tools/e4-cut.mjs): the 73 % stamp on "posto", recap out after "lajv", coins from "sto"; the tips on "marka" / "Dvije" / "Pola", "Jedno", "Fali", the bulb, "Bježim", knocks → "Dobar dan", "Nema?", "A tu si", "Nije ti to trebalo", the boom → eyes line, the outro all follow the lines (cues are relative to the line times as in v6).
+- The trg is 1.35 s longer (boom TB + 6.2 → TB + 7.55; e4t11 gap 16.1 → 17.45): the real crowd lines run longer than the edge ones; c3 / c4 now come after the NIJE VRAĆENO stamp (TB + 4.98 / 6.05; v6 3.9 / 5.0), the crowd laugh moved to TB + 4.25 (it sat on "levat?" / "Snimaj"); the swell starts where it did and is stretched to the boom (crowd/swell-v7.wav, atempo 0.806), at 0.45 (v6 0.75); crowd lines at 1.1 / 1.25 / 1.15 / 1.7 (louder toward the boom: the crowd still grows); shutters 0.36 → 0.2. The camera push on the trg is the same move, 1.35 s longer.
+- Sfx that covered words: the tip tings 0.22/0.22/0.16 → 0.07/0.14/0.06 and tip1/tip3 0.25 s long; coin dings 0.07 → 0.045; the client's steps under "NEEE, gdje ćeš?!" 0.55/0.55/0.5/0.45 → 0.3/0.25/0.1/0.1; the "wrong" sting moved after "Fali" (+0.05 → +0.4, 0.16 → 0.1), the face flap 0.16 → 0.1; the impact tail before "Nije" 1.0 → 0.6 s, the lift thud 0.25 → 0.12; the boom tail 2.2 → 1.6 s (it sat on "Ovo"); the card thud moved before "Sezona"; the cape whooshes 0.14 → 0.08, the first whoosh 0.15 s earlier; the clipper buzz 0.12 → 0.08.
+- Music: e4n11 duck 14 → 7 (the sad piano still rises between lines; under the narrator −35 dB vs v6 −28); e4b13 duck −4, e4b11 −5, e4t11 −4.
+- Line tempos: narrator 1.18 (e4n6 / e4n7 1.12), Tarik / client 1.12, eyes line / Mama / bad guy 2 1.1, bad guy 1 1.0.
+
+### Line starts (s)
+n1 0.22 · n10 4.00 · t1 6.95 · n6 9.74 · n7 12.50 · k1 17.70 · t12 18.93 · n11 21.22 · t13 24.31 · b9 30.07 · m3 32.06 · b12 33.41 · b13 44.16 · b11 45.90 · t11 64.70 · n12 66.97. Ping 41.78 · scratch 42.43 · back 43.18 · crowd 57.36 / 58.46 / 60.44 / 61.51 · NIJE 60.16 · boom 63.01 · eyes 63.46.
+
+### Measured
+- Whisper large-v3 on the MIX (per line): e4n1 "73% za live i 143 marke bakšiša." · n10 "Još dva dana po 400, palaj!" (voice stem: "Pa live") · t1 "24 sata. Ne spavam." · n6 "Live gleda četvero ljudi…" · n7 "…pola marki." (also on the voice stem: the whispered "-ke") · k1 "Ja idem" · t12 "Ne, gdje ćeš?" · n11 "Tri dana do roka, fali tri i po hiljade." · t13 "Bježim!" · b9 "Dobar dan, gdje je Tarik?" · m3 "Ne, maga." (crying; spectrogram = "Nema ga") · b12 "Nema." (pitch rises 105 → 198 Hz) · b13 "A tu si..." · b11 "Nije ti to trebalo." · t11 "Ovo im nije trebalo" · n12 "Sezona 1 je gotova. Šta da Tarik radi u sezoni 2? Pišite u komentar." Crowd on the mix: c1 "Koja ovaj leva?" (alone: "Koji je ovaj levat?") · c2 "Snimaj, snimaj!" · c3 "Jel to onaj slajd?" · c4 "Bruka, brate!".
+- Voice over music + fx per word (250 Hz high-passed, active voice frames): all ≥ 6 dB except the voice-bar onset of "Dvadeset" (the sparkle of the live button) and "marke" at 6.
+- Audio map (0.5 s windows): the mix never under −40 dB; music < −50 dB only at 17.0 (the clippers' dead stop), 42.5 (the scratch's dead stop) and 63.0 (the boom's black), as planned since v5.
+- Snapshots at every line + the ping, scratch, back, crowd, boom, eyes, card: the bubbles sit with their lines, nothing covers a face.
+
+### NOT verified / simplified
+- Not listened to by ear. "Fali" is whispered by the take (and by the retry): lifted +10 dB, large-v3 hears it on the mix, but it is a breathy word. "Bježim!" is excited and high (peak ~330 Hz), not low. The crowd line c1's "levat" is soft on the mix.
+- Crowd lines are off-screen sfx (no bubbles), sped ×1.1 like the other characters.
+
+### Weakest line
+- e4n11 "…Fali tri i po hiljade." (whispered "Fali", music pulled down under it).

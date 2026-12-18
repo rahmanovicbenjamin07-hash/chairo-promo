@@ -7,7 +7,7 @@
    Voices: v1–v6 free edge-tts stand-ins; v7 every role on ElevenLabs v4 (owner OK, 2026-12-15). Never sr-RS.
    ep2 r2 (owner, 2026-12-16): NO ElevenLabs until the owner says "generate": new / changed lines = edge stand-ins via voice.map in the episode. */
 window.Z = {
-  episode: "ep3",
+  episode: "ep4",
 
   /* ---------- 1. voice ----------  v7 (owner: "u can generate elevenlabs v4 voices"): EVERY role on ElevenLabs eleven_v4, ONE take per
      line (credits are scarce). tools/eleven-v7.mjs → assets/vo-takes/raw (prompts.json = the exact texts + audio tags; API speed 1.1,
@@ -22,7 +22,7 @@ window.Z = {
   squeeze: { thr: -36, maxPause: 0.08, keep: 0.06, head: 0.02, tail: 0.04 },
   captions: false,
   headline: null,
-  maxLength: 52, endHold: 0.6, fadeOut: 0.35, endSeconds: 0,
+  maxLength: 68, endHold: 0.6, fadeOut: 0.35, endSeconds: 0,
 
   /* ---------- 2. music: kod-njenih's REAL recorded funk track at a fixed level; the episode sets the dead stops ---------- */
   music: { file: "assets/audio/music-funk.wav", volume: 0.27, floorDb: -36, edit: { stops: [], endFade: "cta", endFadeLen: 1.9, endGain: 0.3 } },

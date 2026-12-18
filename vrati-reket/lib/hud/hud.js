@@ -11,7 +11,7 @@
    Seek-safe: tweens only (immediateRender: false), no timers. */
 (function () {
   const IR = { immediateRender: false };
-  const KEYS = ["day", "debt", "earned", "need"];   // ep2: + "need" (TREBA 544 KM/DAN)
+  const KEYS = ["day", "debt", "earned", "need", "view"];   // ep4 V2: + "view" (the live viewers, one clean bar)   // ep2: + "need" (TREBA 544 KM/DAN)
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const css = `
   #hudbar { position: absolute; left: 540px; top: 214px; z-index: 72; transform: translateX(-50%); display: flex; align-items: stretch; pointer-events: none;
@@ -39,6 +39,7 @@
   #vote .fl { position: absolute; left: 0; right: 0; top: 1236px; }
   #vote .fl span { display: inline-flex; align-items: center; height: 84px; padding: 0 40px; border-radius: 42px; background: #F2EFE6; color: #141414; font: 800 40px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: -.5px; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
   #hudbar .cl.need b { color: #C8343B; }
+  #hudbar .cl.view i::before { content:''; display:inline-block; width:16px; height:16px; border-radius:50%; background:#E5484F; margin-right:10px; position:relative; top:-2px; }
   #hudprog { position: absolute; left: 540px; top: 326px; width: 600px; z-index: 72; transform: translateX(-50%); opacity: 0; pointer-events: none; font-family: 'Plus Jakarta Sans', sans-serif; }
   #hudprog { background: #FBF8F0; border: 5px solid #141414; border-radius: 20px; box-shadow: 6px 6px 0 #141414; padding: 10px 18px 14px; box-sizing: border-box; width: 520px; top: 318px; }
   #hudprog .pl { text-align: center; font: 800 28px/1 'Plus Jakarta Sans', sans-serif; letter-spacing: 1.5px; color: rgba(20,20,20,.62); margin-bottom: 9px; }
@@ -128,7 +129,7 @@
      HUD.progTo(tl, t, from, to, d, back)            the fill + the % go from one fraction to another (0 … 1); back = the kamata: the fill
                                                       turns red while it shrinks, then green again
      The % is printed with one decimal ("0,7 %"): at this debt size whole numbers would not move. */
-  const pct = (f) => window.HUD.whole ? `${Math.round(f * 100)} %` : `${(Math.round(f * 1000) / 10).toFixed(1).replace(".", ",")} %`;
+  const pct = (f) => window.HUD.whole ? `${window.HUD.floor ? Math.floor(f * 100 + 1e-6) : Math.round(f * 100)} %`   /* ep4: HUD.floor (opt-in) = never show 100 % before it is paid */ : `${(Math.round(f * 1000) / 10).toFixed(1).replace(".", ",")} %`;
   function prog(tl, t, on, f) {
     if (!pctSet) { const P = document.getElementById("hpP"); pctSet = setter((v) => { const h = tight(pct(v)); if (P.__h !== h) { P.innerHTML = h; P.__h = h; } }); }
     if (on) { if (f != null) { tl.set("#hpF", { scaleX: f }, t); tl.fromTo(pctSet, { v: f + 1e-7 }, { v: f, duration: 0.01, ...IR }, t); /* from ≠ to: else GSAP makes no property tween */ }

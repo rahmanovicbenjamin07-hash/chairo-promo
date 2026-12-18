@@ -40,17 +40,17 @@
     "warningCount": 0,
     "infoCount": 0,
     "findings": [],
-    "duration": 51.286,
+    "duration": 54.15,
     "samples": [
-      2.849,
-      8.548,
-      14.246,
-      19.945,
-      25.643,
-      31.341,
-      37.04,
-      42.738,
-      48.437
+      3.008,
+      9.025,
+      15.042,
+      21.058,
+      27.075,
+      33.092,
+      39.108,
+      45.125,
+      51.142
     ],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
@@ -80,11 +80,11 @@
     "findings": [],
     "enabled": true,
     "samples": [
-      2.849,
-      14.246,
-      25.643,
-      37.04,
-      48.437
+      3.008,
+      15.042,
+      27.075,
+      39.108,
+      51.142
     ],
     "checked": 0,
     "passed": 0
@@ -92,13 +92,13 @@
   "craft": {
     "ok": true,
     "errorCount": 0,
-    "warningCount": 1,
+    "warningCount": 2,
     "infoCount": 0,
     "findings": [
       {
         "code": "dead_stretch",
         "severity": "warning",
-        "message": "Nothing on screen changes for 47.16 s (1.12–48.29 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "message": "Nothing on screen changes for 42.17 s (1.25–43.42 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
         "selector": "[data-composition-id]",
         "dataAttributes": {},
         "sourceFile": "index.html",
@@ -108,15 +108,33 @@
           "width": 0,
           "height": 0
         },
-        "time": 1.123,
-        "seconds": 47.163,
+        "time": 1.248,
+        "seconds": 42.172,
         "floorSeconds": 3,
-        "until": 48.286
+        "until": 43.42
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 7.36 s (43.79–51.15 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 43.794,
+        "seconds": 7.356,
+        "floorSeconds": 3,
+        "until": 51.15
       }
     ],
     "enabled": true,
     "step": 0.125,
-    "samples": 411
+    "samples": 434
   },
   "audio": {
     "ok": true,

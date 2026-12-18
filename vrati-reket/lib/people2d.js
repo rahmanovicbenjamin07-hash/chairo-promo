@@ -130,6 +130,9 @@
   /* aukcija: the hoodie (Haris): the hood folded behind the neck, two drawstrings, the kangaroo pocket, a ribbed hem */
   TOP.hoodie = (id, L) => `<path class="hoodCol" d="M44 196 Q46 170 80 170 Q114 170 116 196 Q100 186 80 186 Q60 186 44 196Z" fill="${L.acc2 || "rgba(0,0,0,.18)"}"/><path d="M70 190 V232 M90 190 V232" stroke="#F2EFE6" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="234" r="4" fill="#F2EFE6"/><circle cx="90" cy="234" r="4" fill="#F2EFE6"/>
           <path d="M48 256 H112 L120 292 H40Z" fill="rgba(0,0,0,.12)"/><path d="M32 294 H128" stroke="rgba(0,0,0,.16)" stroke-width="10"/>`;
+  /* vrati-reket ep4 V3: bare chest + classic white briefs (the trg); L.shirt = the skin colour, L.pants = skin, L.boot = skin (bare feet) */
+  TOP.briefs = (id, L) => `<path d="M80 236 V262" stroke="rgba(0,0,0,.10)" stroke-width="3" stroke-linecap="round"/><ellipse cx="80" cy="270" rx="3" ry="4" fill="rgba(0,0,0,.18)"/><path d="M50 214 Q62 222 74 214 M86 214 Q98 222 110 214" stroke="rgba(0,0,0,.10)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M31 286 Q80 294 129 286 L129 318 Q114 318 108 338 Q94 330 80 328 Q66 330 52 338 Q46 318 31 318Z" fill="#F7F6F0"/><path d="M31 286 Q80 294 129 286 L129 295 Q80 303 31 295Z" fill="#E4E2DA"/><path d="M80 304 V326" stroke="rgba(0,0,0,.10)" stroke-width="3"/>`;
   /* frizer-me-ostavio-b: Kemo's gold chain (L.chain) over a tee */
   const teeTop = TOP.tee;
   TOP.tee = (id, L) => teeTop(id, L) + (L.chain ? `<path d="M58 188 Q80 236 102 188" fill="none" stroke="#E7C266" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="226" r="7" fill="#E7C266"/>` : "");
@@ -195,7 +198,7 @@
           <path d="${TORSO}" fill="${sh}"/>
           <path d="M112 188 Q130 192 130 218 L128 306 L108 306Z" fill="${shade}"/>
           ${L.hood ? `<clipPath id="hcB-${id}" clipPathUnits="userSpaceOnUse"><rect x="-40" y="-120" width="240" height="360"/></clipPath><clipPath id="hcF-${id}" clipPathUnits="userSpaceOnUse"><path class="hoodFR" d="M0 0Z"/></clipPath><clipPath id="hcH-${id}" clipPathUnits="userSpaceOnUse"><path class="hoodHR" d="M-200 -200 H360 V500 H-200Z"/></clipPath><g clip-path="url(#hcB-${id})"><g class="hoodB" opacity="0"><path d="M34 214 Q18 198 10 162 Q0 120 6 84 Q16 22 80 14 Q144 22 154 84 Q160 120 150 162 Q142 198 126 214 Q80 228 34 214Z" fill="${L.shirt}"/><path d="M126 34 Q154 62 154 112 Q154 172 126 214 L114 216 Q140 172 141 112 Q140 64 126 34Z" fill="${shade}"/></g></g>` : ""}
-          ${L.top ? TOP[L.top](id, L) : TOP.shirt(id, L)}
+          ${L.top ? TOP[L.top](id, L) : TOP.shirt(id, L)}${L.bodyX || ""}
           ${apron}
           ${L.tie ? `<path d="M72 188 L88 188 L84 198 L76 198Z" fill="${L.tie}"/><path d="M76 198 L84 198 L90 262 L80 274 L70 262Z" fill="${L.tie}"/><path d="M66 186 L80 196 L94 186" fill="none" stroke="#fff" stroke-width="5"/>` : ""}
           ${L.scarf ? scarfF(L.scarf) : ""}
@@ -228,7 +231,7 @@
             ${beard}
             <g class="facemv"><g class="cheeks"><ellipse cx="46" cy="130" rx="11" ry="7" fill="#F08F7D" opacity=".45"/><ellipse cx="114" cy="130" rx="11" ry="7" fill="#F08F7D" opacity=".45"/></g>
             ${L.bags ? `<g class="bags" opacity="0"><path d="M47 119 Q60 129 73 119 M87 119 Q100 129 113 119" stroke="#7A5A8C" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M50 124 Q60 131 70 124 M90 124 Q100 131 110 124" stroke="#7A5A8C" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/></g>` : ""}
-            <g class="eyesO">${lash}<circle cx="60" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="100" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><g class="pup"><g class="pupL"><circle cx="61" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="63" cy="105" r="2" fill="#fff"/></g><g class="pupR"><circle cx="101" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="103" cy="105" r="2" fill="#fff"/></g></g></g>
+            ${L.faceUnder || ""}<g class="eyesO">${lash}<circle cx="60" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><circle cx="100" cy="106" r="12" fill="#fff" stroke="#2a2a2a" stroke-width="1.5"/><g class="pup"><g class="pupL"><circle cx="61" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="63" cy="105" r="2" fill="#fff"/></g><g class="pupR"><circle cx="101" cy="108" r="6.5" fill="#1b1b1b"/><circle cx="103" cy="105" r="2" fill="#fff"/></g></g></g>
             <g class="eyesH" opacity="0" fill="none" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round">${lash}<path d="M49 110 Q60 98 71 110"/><path d="M89 110 Q100 98 111 110"/></g>
             <g class="eyesC" opacity="0" fill="none" stroke="#1b1b1b" stroke-width="4.5" stroke-linecap="round"><path d="M49 108 H71"/><path d="M89 108 H111"/></g>
             <g class="browN" fill="none" stroke="${L.browC || "#2a1d15"}" stroke-width="${bw}" stroke-linecap="round"><path d="M48 86 Q60 80 72 85"/><path d="M88 85 Q100 80 112 86"/></g>
@@ -250,6 +253,7 @@
             <path class="mW" opacity="0" d="M64 145 Q70 139 76 145 Q82 151 88 145 Q93 140 97 144" fill="none" stroke="${mc}" stroke-width="${mw}" stroke-linecap="round" stroke-linejoin="round"/>
             <g class="mT" opacity="0"><ellipse cx="80" cy="144" rx="12" ry="10" fill="#4a1f1a"/><ellipse cx="80" cy="150" rx="7" ry="3.5" fill="#D9675A"/></g>${L.walrus ? "</g>" : ""}
             ${stache}
+            ${L.faceOver || ""}
             </g>
             ${L.hair === "slept" ? `<path class="creaseP" d="M30 128 Q42 130 48 142 M27 138 Q36 141 41 150" stroke="#D9826A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".75"/>` : ""}
             ${L.bags ? `<g class="glow" opacity="0"><ellipse cx="80" cy="128" rx="52" ry="40" fill="#BFE0FF" opacity=".28"/><ellipse cx="80" cy="140" rx="36" ry="24" fill="#DDF0FF" opacity=".22"/></g>` : ""}

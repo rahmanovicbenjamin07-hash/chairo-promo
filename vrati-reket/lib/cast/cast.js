@@ -66,6 +66,9 @@
     s += `<path d="M118 92 Q118 52 170 50 Q222 52 222 92 L222 150 Q218 186 170 190 Q122 186 118 150Z" fill="${sk}"/>`;               // a square-ish skull, heavy jaw
     s += `<path d="M126 150 Q130 182 170 186 Q210 182 214 150 Q200 172 170 174 Q140 172 126 150Z" fill="${L.stub}"/>`;              // the jaw stubble
     if (L.head === "bald") s += `<path d="M138 62 Q160 52 186 56" stroke="rgba(255,255,255,.35)" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+    /* ep4 V2: the grown-out flat-top: stray tufts over the top, a left and a right half (st.tuftL / st.tuftR = 0 … 1 = still there) */
+    const tuft = (x0) => [0, 1, 2, 3].map((k) => { const x = x0 + k * 13; return `<path d="M${x} 48 q3 -16 9 -22 q-1 12 4 22Z" fill="${L.hairC}"/>`; }).join("");
+    if (L.head === "flat" && !back) s += `<g class="tfL" opacity="0">${tuft(118)}<path d="M116 46 q-8 10 -6 26 l6 0Z" fill="${L.hairC}"/></g><g class="tfR" opacity="0">${tuft(172)}<path d="M224 46 q8 10 6 26 l-6 0Z" fill="${L.hairC}"/></g>`;
     if (L.head === "flat") s += back ? `<path d="M116 98 L116 52 L224 52 L224 98 Q222 130 214 138 L126 138 Q118 130 116 98Z" fill="${L.hairC}"/>` : `<path d="M116 100 L116 46 L224 46 L224 100 L214 100 L214 74 L126 74 L126 100Z" fill="${L.hairC}"/>`;
     if (back) {
       s += `<path d="M132 176 Q170 186 208 176 M136 188 Q170 198 204 188" stroke="rgba(0,0,0,.14)" stroke-width="5" fill="none" stroke-linecap="round"/>`;   // the neck rolls
@@ -75,6 +78,8 @@
     s += `<path class="brw" d="M124 98 L164 106 M216 98 L176 106" stroke="#2A1D15" stroke-width="8" stroke-linecap="round" fill="none"/>`;
     s += `<path d="M164 128 Q170 146 176 130" stroke="rgba(0,0,0,.22)" stroke-width="4" fill="none" stroke-linecap="round"/>`;         // the nose
     s += `<path class="mth" d="M150 164 Q170 160 190 164" stroke="#5a2a22" stroke-width="6" fill="none" stroke-linecap="round"/><path class="mthS" opacity="0" d="M150 164 Q172 168 192 156" stroke="#5a2a22" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    /* ep4: the eyes under BOTH pairs (hidden until both are off: st.eyes) — small, deadpan, a little tired */
+    s += `<g class="bgEyes" opacity="0"><ellipse cx="141" cy="121" rx="12" ry="7.5" fill="#FBF8F0"/><ellipse cx="199" cy="121" rx="12" ry="7.5" fill="#FBF8F0"/><circle cx="143" cy="122" r="5" fill="#1b1b1b"/><circle cx="201" cy="122" r="5" fill="#1b1b1b"/><path d="M127 122 Q141 109 155 122Z M185 122 Q199 109 213 122Z" fill="${sk}"/><path d="M128 121 L154 121 M186 121 L212 121" stroke="rgba(40,20,10,.45)" stroke-width="3" stroke-linecap="round"/></g>`;
     s += shades("sh2") + shades("sh1");
     return s;
   }
@@ -96,7 +101,7 @@
   const el = (id, look, x, y, back) => `<div class="pp bg" id="${id}" style="left:${x - 170}px;top:${y - 810}px;width:340px;height:820px;transform-origin:170px 810px"><svg width="340" height="820" viewBox="0 0 340 820" overflow="visible" xmlns="http://www.w3.org/2000/svg">${svg(BGL[look], back)}</svg></div>`;
   const cache = new WeakMap();
   const parts = (box) => { let p = cache.get(box); if (p) return p; const q = (s) => box.querySelector(s);
-    p = { upper: q(".upper"), head: q(".head"), legL: q(".bgLegL"), legR: q(".bgLegR"), sh1: q(".sh1"), sh2: q(".sh2"), mth: q(".mth"), mthS: q(".mthS"), brw: q(".brw"),
+    p = { upper: q(".upper"), head: q(".head"), legL: q(".bgLegL"), legR: q(".bgLegR"), sh1: q(".sh1"), sh2: q(".sh2"), eyes: q(".bgEyes"), tfL: q(".tfL"), tfR: q(".tfR"), mth: q(".mth"), mthS: q(".mthS"), brw: q(".brw"),
       arm: { L: q(".bgArmL"), R: q(".bgArmR") } };
     for (const s of ["L", "R"]) { const g = p.arm[s]; p.arm[s] = { ua: g.querySelector(".ua"), ua2: g.querySelector(".ua2"), fa: g.querySelector(".fa"), fist: g.querySelector(".fist") }; }
     cache.set(box, p); return p; };
@@ -113,6 +118,11 @@
     sA(p.legL, "transform", `rotate(${f1(st.legL || 0)} 153 470)`); sA(p.legR, "transform", `rotate(${f1(st.legR || 0)} 187 470)`);
     if (p.mth) { sA(p.mth, "opacity", st.smirk ? 0 : 1); sA(p.mthS, "opacity", st.smirk ? 1 : 0); }
     if (p.brw) sA(p.brw, "transform", `translate(0 ${f1(-(st.browUp || 0))})`);
+    /* ep4: st.sh2 / st.noSh2 (the second pair underneath), st.eyes (the eyes under both), st.sit (px: the upper body drops onto a seat, the legs hide: the scene draws the shins) */
+    if (p.sh2) { const s2 = st.sh2 || [0, 0, 0]; sA(p.sh2, "transform", `translate(${f1(s2[0])} ${f1(s2[1])}) rotate(${f1(s2[2])} 170 120)`); sA(p.sh2, "opacity", st.noSh2 ? 0 : 1); }
+    if (p.eyes) sA(p.eyes, "opacity", st.eyes ? 1 : 0);
+    if (p.tfL) { sA(p.tfL, "opacity", st.tuftL || 0); sA(p.tfR, "opacity", st.tuftR || 0); }   /* ep4 V2 (default off: older episodes unchanged) */
+    if (st.sit != null) { sA(p.upper, "transform", `translate(0 ${f1(-(st.bob || 0) + st.sit)}) rotate(${f1(st.lean || 0)} 170 470)`); sA(p.legL, "opacity", st.sit ? 0 : 1); sA(p.legR, "opacity", st.sit ? 0 : 1); }
     if (p.sh1) { const s1 = st.sh1 || [0, 0, 0]; sA(p.sh1, "transform", `translate(${f1(s1[0])} ${f1(s1[1])}) rotate(${f1(s1[2])} 170 120)`); sA(p.sh1, "opacity", st.noSh1 ? 0 : 1); }
     for (const s of ["L", "R"]) {
       const A = p.arm[s], S0 = s === "L" ? SHL : SHR, sg = s === "L" ? -1 : 1;

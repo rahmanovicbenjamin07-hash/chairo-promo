@@ -86,3 +86,30 @@ ep3-v9: + 2 calls, 69 characters (e3g1-v9 + retry). "A jeb…" keeps its take; i
 ep3-v10: + 4 calls, 156 characters (e3g1-v10 + retry, both unused; e3t76-v10 + retry, one half of each used).
 ep3-v10, round 10b: + 4 calls, 165 characters (e3t76-evoga 38, used for both halves; its retry 49, unused; e3g1-slob 36 + retry 42, both unused).
 ep3-v10, round 10c: 0 calls. **How e3g1-slob-join was made** (`python3 tools/e3g1-join.py`, needs praat-parselmouth + numpy): e3g1-slob 0.000-1.060 s + e3g1-slob-r 1.080-1.400 s, 30 ms equal-power crossfade inside the second "š"; the retry piece starts at -3.5 dB and glides to +2 dB over 0.10 s; 40 ms fade-out. `-join.mp3` = pitch untouched; `-join-flat.mp3` (in the film) = take 1 with pitch above 190 Hz compressed to 190 * (f / 190) ^ 0.6. To go back to the untouched pitch: PICK e3g1 in tools/v7-pick.mjs → "e3g1-slob-join" (transcribe it first).
+
+# Ep4 voice ("Lajv", season finale, ep4-v7, 2026-12-18: ALL ElevenLabs eleven_v4; owner: "just make the voices")
+ONE call per character (all of that character's lines, a blank line between lines, a light tag per line; stability 0.5, speed 1.05), raw takes in assets/vo-takes/raw/e4-<who>.mp3 (prompts in raw/prompts.json, ids `e4-*`), cut per line in the pauses by `tools/e4-cut.mjs` → assets/vo-takes/<id>.wav (`voice.ext: "wav"`, `voice.map` empty in episodes/ep4.js). The four trg crowd lines are sfx: cut, ×1.1, owner's voiceEq, −19 LUFS → assets/sfx/crowd/c1-el … c4-el.wav. The edge stand-ins of v1–v6 stay in assets/vo-takes/edge/ (episodes/ep4-v6.js points at them).
+| id | who | voice | tagged text sent | take (raw s) |
+|---|---|---|---|---|
+| e4n1 | Narrator | Dominik `5yVJCbHWDunWzfyT4PLW` | [matter-of-fact] Sedamdeset tri posto za lajv. I sto četrdeset tri marke bakšiša. | e4-narrator 0–4.70 |
+| e4n10 | Narrator | Dominik | [dry] Još dva dana po četiristo. Pa lajv. | e4-narrator 4.70–7.62 |
+| e4n6 | Narrator | Dominik | [dry] Lajv gleda četvero ljudi. Jedno ti je mama. | e4-narrator 7.62–10.77 (tempo 1.12) |
+| e4n7 | Narrator | Dominik | [deadpan] Bakšiš: jedna marka. Dvije. Pola marke. | e4-narrator 10.77–14.77 (tempo 1.12) |
+| e4n11 | Narrator | Dominik | [resigned, sad] Tri dana do roka. Fali tri i po hiljade. | e4-narrator 14.77–18.06; "Fali" whispered → +10 dB, rest of the sentence +3 dB in the cut. Retry `[sad, firm] …` (raw/e4-narrator-r.mp3) whispered "Fali" too: not used |
+| e4n12 | Narrator | Dominik | [warm, firm] Sezona jedan je gotova. [curious, energetic] Šta da Tarik radi u sezoni dva? Pišite u komentar. | e4-narrator 18.06–23.04 |
+| e4t1 | Tarik | Ivan `jJ1MUnCKtrOI23TlUUHc` | [determined, firm] Dvadeset četiri sata. Ne spavam. | e4-tarik 0–2.76 |
+| e4t12 | Tarik | Ivan | [panicked, shouting] NEEEE, gdje ćeš?! | e4-tarik 2.76–4.45 |
+| e4t13 | Tarik | Ivan | [excited, urgent] Bježim! | e4-tarik 4.45–5.41 |
+| e4t11 | Tarik | Ivan | [cold, firm, menacing] Ovo im nije trebalo. | e4-tarik 5.41–7.20 (tempo 1.1) |
+| e4b9 | Bad guy 1 | Davor `kpx2bGcCm6NK1UJ5jxMH` | [calm, firm, threatening] Dobar dan. Gdje je Tarik? | e4-bad1 0–2.20 (tempo 1.0) |
+| e4b12 | Bad guy 1 | Davor | Nema? (untagged) | e4-bad1 2.20–2.95 |
+| e4b11 | Bad guy 1 | Davor | [calm, firm, threatening] Nije ti to trebalo. | e4-bad1 2.95–4.56 |
+| e4b13 | Bad guy 2 | Jusuf `mP6GNwIkel9neaN9zZIg` | [calm, deep, satisfied] A tu si. | e4-bad2 0–1.36 (tempo 1.1; "si" +6 dB in the cut) |
+| e4m3 | Mama | Sara `4vkn1E85GfXGoH86xgU7` | [crying, sad] Nema ga. | e4-sara 1.77–3.52 (tempo 1.1; opens with a crying in-breath) |
+| e4k1 | Live client | Martin `CgDf4YS1Sotf0h6n2vtV` | [annoyed, firm] Ja idem. | e4-martin 0–0.98 |
+| c1 | Trg crowd | Slobodan `adxhr4Ei7ASJ3Cz7fxwX` | [mocking, amused] Ko je ovaj levat? | e4-slobodan 0.03–1.50 → crowd/c1-el.wav |
+| c2 | Trg crowd | Martin | [excited, loud] Snimaj, snimaj! | e4-martin 1.07–2.40 → crowd/c2-el.wav |
+| c3 | Trg crowd | Sara | Jel to onaj s lajva? (untagged) | e4-sara 0.02–1.62 → crowd/c3-el.wav |
+| c4 | Trg crowd | Boris `ORj2QX1ZOw3xbwFO9F41` | [laughing, amused] Joj, bruka brate! | e4-boris 1.08–2.72 (the laugh before "Joj" dropped) → crowd/c4-el.wav |
+Build: atempo narrator 1.18 (e4n6 / e4n7 1.12: at 1.18 "četvero" was heard "Čecero"), Tarik / client 1.12, Tarik's eyes line / Mama / bad guy 2 1.1, bad guy 1 1.0; owner's voiceEq; −19 LUFS per line. Word starts set by hand (FIXALL in tools/e4-cut.mjs, from the 3-band envelope + spectrograms) on e4n1, n10, n6, n7, n11, n12, t1, m3. Edge stand-ins kept: crowd murmur / swell layers, laughs, Mama's sob in the strip, the fight yelp.
+**9 calls, 918 characters, 1 retry (e4n11, unused); 30-day credit counter 42,556 → 42,978 (+422).**
