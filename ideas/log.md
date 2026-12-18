@@ -128,3 +128,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-17 (round 2026-12-17-6) NEW PROCESS after the owner said every card uses the same template: start from something real, choose a format no other card in the round uses, add the feature last
 - 2026-12-17 PICKED anketa — Anketa, version 1b (round 2026-12-17-6; owner first: "i dont know like whats the goal for anketa"; picked after it was narrowed to one question, "Kako zakazuješ?", with Chairo as the last answer; own nebula session)
 - 2026-12-17 NOT PICKED ko-nece-doci, ritam, stolica, sest-i-trideset, prava-glasovna (round 2026-12-17-6; no reason given; prava-glasovna needs real voice messages from barbers)
+- 2026-12-18 PICKED tier-lista — Tier lista (round 2026-12-18; owner: "lets try 6 why not"; barber ranks client types S–F, S tier → Posebni klijenti + Kartica vjernosti; own nebula session)
+- 2026-12-18 NOT PICKED prevod, vrijeme-ekrana, racun, tutorijal, zasto-petak (round 2026-12-18; owner asked for ideas that "go a different way")
