@@ -1,0 +1,86 @@
+  /* ================= THE SHOP: one frame ================= */
+  const frozen = (t) => t >= c.frz && t < c.fix;
+  function poseShop(tReal) {
+    const t = frozen(tReal) ? c.frz : tReal;               // everything stops; the camera alone keeps creeping in
+    const back = t >= c.fix;
+    /* ---- Miro ---- */
+    const st = { s: ZS, noL: 1, noR: 1, mood: "smile", look: -2, lookY: 6, faceY: 5, faceX: -2, bob: 1.6 * Math.sin(t * 1.9), head: 1.2 * Math.sin(t * 1.2), blink: blink(t, 2.1), x: 0, y: 0 };
+    if (t < c.q) { /* cutting */ }
+    else if (t < c.know) Object.assign(st, { mood: "smile", look: t < c.desc ? -1 : -5, head: -4 });
+    else if (t < c.hush) { const k = E(c.know + 0.18, c.know + 0.34, t); Object.assign(st, { mood: "fear", wide: 1.2, look: lerp(-8, 0, k * (t > c.know + 0.45 ? 1 : 0)), lookY: lerp(2, 6, k), faceX: -8, head: -5, blink: 0, sweat: clamp((t - c.know) / 1.1) }); }
+    else if (t < c.best + 0.3) Object.assign(st, { mood: "fear", wide: 1.1, look: Math.sin((t - c.hush) * 6) > 0 ? -8 : 0, lookY: 4, faceX: -3, head: 2 * Math.sin(t * 6), blink: 0 });
+    else if (t < c.peek + 0.1) { const s = Math.sin((t - c.best) * 14); Object.assign(st, { mood: "fearD", wide: 1.2, look: 0, lookY: 4, faceX: 9 * s, head: 5 * s, blink: 0, sweat: clamp((t - c.best - 0.2) / 1.3) }); }
+    else if (t < c.name + 0.3) Object.assign(st, { mood: "fear", wide: 1.22, look: -7, lookY: 4, faceY: 5, head: 0.6 * Math.sin(t * 22), blink: 0, pupS: 0.8 });
+    else if (t < c.crush) Object.assign(st, { mood: "dead", blink: 1, head: 2.5 * Math.sin(t * 9), headY: 5 });
+    else if (!back) Object.assign(st, { mood: "fear", wide: 1.16, look: -6, lookY: 5, head: 3, headY: 3, blink: 0 });
+    else Object.assign(st, { mood: "cheer", head: 2 * Math.sin(t * 3) });
+    P2.pose(byId("miro"), st);
+    const SL = shoulder(ZX, ZY, ZS, st, 0), SR = shoulder(ZX, ZY, ZS, st, 1);
+
+    /* ---- the guy ---- */
+    const g = { sit: SIT, noL: 1, noR: 1, bob: 1.4 * Math.sin(t * 2.3), head: 1.6 * Math.sin(t * 1.5), mood: "smile", look: 0, lookY: 0, blink: blink(t, 0.4) };
+    const talk = (id, a = 3, f = 10) => (inW(t, LS(id), LE(id)) ? a * Math.sin((t - LS(id)) * f) : 0);
+    if (t < c.secret) Object.assign(g, { mood: t < 1.0 ? "smile" : "grin", lookY: t < 1.0 ? -6 : 0, head: talk("g1", 4, 8), bob: 3 * Math.abs(Math.sin(t * 8)) });
+    else if (t < c.q) { const k = E(c.secret, c.secret + 0.16, t); Object.assign(g, { mood: "smirk", look: -7 * Math.sin((t - c.secret) * 6.5), head: -5 * k, headY: 5 * k, blink: 0 }); }
+    else if (t < c.desc) Object.assign(g, { mood: "innocent", look: 3, lookY: -6, head: 3 });
+    else if (t < c.best) Object.assign(g, { mood: t < c.know ? "smirk" : "innocent", lookY: t > c.hush ? -6 : 0, look: t > c.hush ? 3 : 0, head: talk("g2", 4, 9) });
+    else if (t < c.said) { const k = E(c.best, c.best + 0.18, t, (x) => backO(x, 1.6)); Object.assign(g, { mood: "grin", wide: 1.1, head: 5 * Math.sin((t - c.best) * 8), bob: 8 * k + 3 * Math.sin(t * 9), headY: 3, blink: 0 }); }
+    else if (t < c.f1) Object.assign(g, { mood: t < c.peek ? "grin" : "happy", head: 6 * Math.sin((t - c.said) * 7), bob: 5 * Math.abs(Math.sin((t - c.said) * 9)) });
+    else if (t < c.name) Object.assign(g, { mood: "happy", head: -6 + 5 * Math.sin(t * 13), headY: 4 * Math.abs(Math.sin(t * 15)), bob: 7 * Math.abs(Math.sin(t * 14)) });
+    else if (t < c.maja) Object.assign(g, { mood: "smile", look: -5, head: -4 });
+    else if (t < c.rev) { const k = E(c.maja, c.maja + 0.3, t); Object.assign(g, { mood: "cheer", head: 9 * k, headY: 4 * k, bob: 2 * Math.sin(t * 3) }); }
+    else if (t < c.look) Object.assign(g, { mood: "smile", look: -6 });
+    else if (!back) { const k = E(c.look + 0.04, c.look + 0.22, t, eo); Object.assign(g, { mood: "fearD", wide: 1 + 0.32 * k, pupS: lerp(1, 0.5, k), look: -8, lookY: 1, faceX: -8 * k, head: 5 * k + 0.6 * Math.sin(t * 30), bob: 6 * k, blink: 0, sweat: t > c.look + 0.1 ? 0.35 : 0 }); }
+    else Object.assign(g, { mood: t < c.slide ? "smile" : "cheer", look: 0, lookY: 0, head: 3 * Math.sin(t * 3.4) });
+    P2.pose(byId("guy"), g);
+    setA("cape", "transform", `translate(0 ${f1(0.8 * Math.sin(t * 2) - 0.6 * Math.max(0, g.bob))})`);
+
+    /* ---- the father ---- */
+    poseDad(t);
+
+    /* ---- Miro's hands ---- */
+    const off = [st.x, st.y], work = t < c.know - 0.02 || back;
+    const RR = drawKenArm("kR", "hR", SR, 1, t, off), RL = drawKenArm("kL", "hL", SL, 0, t, off), T = (R, ex = "") => `translate(${f1(R.W[0])} ${f1(R.W[1])}) rotate(${f1(R.a)}) ${ex}`;
+    setA("comb", "opacity", work ? 1 : 0); setA("comb", "transform", T(RR, "scale(.84) translate(3 -78)"));
+    setA("sciss", "opacity", work ? 1 : 0); setA("sciss", "transform", T(RL, "scale(.92) translate(0 -50)"));
+    { const s = byId("sciss"), a = t < c.q || back ? 9 + 9 * Math.sin(t * 16) : 7; s.querySelector(".b1").setAttribute("transform", `rotate(${f1(-a)})`); s.querySelector(".b2").setAttribute("transform", `rotate(${f1(a)})`); }
+    /* little locks fall while he cuts */
+    for (let i = 0; i < 10; i++) { const on = t < c.q || back, u = ((t * 0.9 + i / 10) % 1 + 1) % 1; setA(`fh${i}`, "opacity", on && u < 0.75 && i % 3 === 0 ? 1 : 0); if (on) setA(`fh${i}`, "transform", `translate(${f1(-66 - 60 * u * (1 + (i % 4) * 0.3))} ${f1(300 + 330 * u * u)}) rotate(${f1(i * 50 + 300 * u)})`); }
+
+    /* ---- each of them gets a time (after the freeze) ---- */
+    const pop = (id, t0, x, y, ex = 0) => { const k = E(t0, t0 + 0.22, t, (q) => backO(q, 2)), on = t >= t0; setA(id, "opacity", on ? 1 : 0); if (on) setA(id, "transform", `translate(${f1(x + ex)} ${f1(y + 2 * Math.sin(t * 3))}) scale(${Math.max(0.01, 0.84 * k).toFixed(3)})`); };
+    pop("tgG", c.fix + 0.04, 0, 236); pop("tgD", c.fix + 0.2, HX + 6, 262);
+    byId("dclk").textContent = "17:04";
+  }
+
+  function poseDad(t) {
+    const back = t >= c.fix, gone = E(c.slide, c.slide + 0.24, t, ei), spr = (t0, f, d) => spring(t, t0, f, d);
+    /* the paper: py = its middle. Up = his whole head is behind it */
+    const UP = 416, BALD = 480, EYES = 540, LAPP = 644;
+    const kB = E(c.bald - 0.04, c.bald + 0.2, t, (x) => backO(x, 1)), kP = E(c.peek - 0.04, c.peek + 0.16, t, (x) => backO(x, 0.8)), kN = E(c.all, c.all + 0.2, t), kD = E(c.down, c.down + 0.42, t, (x) => backO(x, 0.5)), kC = E(c.crush, c.crush + 0.12, t);
+    let py = lerp(UP, BALD, kB); py = lerp(py, EYES, kP * (1 - 0.0 * kN)); py = lerp(py, LAPP, kD);
+    py += 1.6 * Math.sin(t * 1.7);
+    const shake = kC * (1 - kD) * 3 * Math.sin(t * 60) + (t > c.name && t < c.crush ? 0.8 * Math.sin(t * 40) : 0);
+    const sX = lerp(1, 0.8, kC) * (kD > 0 ? lerp(1, 1.06, kD) : 1), sY = lerp(1, 0.64, kD), rot = 1.2 * Math.sin(t * 1.3) * (1 - kC);
+    const px = HX + shake;
+    /* the man */
+    const d = { sit: SIT, noL: 1, noR: 1, faceY: 15, bob: 1 * Math.sin(t * 1.4), head: 0.8 * Math.sin(t * 1.1), headY: 0, mood: "stern", look: 0, lookY: 5, blink: blink(t, 1.2), stSX: 0.6 };
+    if (t >= c.brk) { d.stSX = 1 + 0.4 * spr(c.brk, 30, 6) - 0.38 * Math.exp(-(t - c.brk) * 30); d.stR = 5 * spr(c.brk, 24, 5); }
+    if (t >= c.bald && t < c.brk) d.headY = -5 * Math.exp(-(t - c.bald) * 6) * Math.abs(Math.cos((t - c.bald) * 16));
+    if (t >= c.turn && t < c.peek) d.head = 2 * Math.sin((t - c.turn) * 9) * Math.exp(-(t - c.turn) * 3);
+    if (t >= c.peek) { const ey = E(c.f1 - 0.26, c.f1 - 0.12, t); Object.assign(d, { mood: t < c.f1 - 0.2 ? "surprised" : "menace", wide: t < c.f1 - 0.2 ? 1.14 : 1, look: lerp(0, 8, ey), lookY: lerp(-2, 0, ey), faceY: 15 * (1 - kP), blink: inW(t, c.peek + 0.3, c.peek + 0.37) ? 1 : 0, head: 0 }); if (inW(t, LS("f1"), LE("f1"))) d.stR = 3 * Math.sin((t - LS("f1")) * 16); if (inW(t, LS("f2"), LE("f2"))) d.stR = 3 * Math.sin((t - LS("f2")) * 16); }
+    if (t >= c.crush) { const k = E(c.down + 0.1, c.down + 0.4, t); Object.assign(d, { mood: "menace", look: 8, lookY: 0, faceX: 7 * k, head: 4 * k, stR: 0, stSX: 1 + 0.05 * spr(c.crush, 40, 5) }); if (inW(t, LS("f3"), LE("f3"))) { d.stR = 3.5 * Math.sin((t - LS("f3")) * 15); d.bob = 1; } }
+    if (back) Object.assign(d, { mood: "smile", look: 6, faceX: 4, head: 2, stR: 2 * Math.sin(t * 8), lookY: 0, on: gone < 1, s: Math.max(0.01, 1 - gone), y: -60 * gone });
+    P2.pose(byId("dad"), d);
+    { const k = Math.max(0.01, 1 - gone); ["dLap", "dFin"].forEach((q) => { setA(q, "transform", `translate(${HX} 580) scale(${k.toFixed(3)}) translate(${-HX} -580)`); setA(q, "opacity", gone < 1 ? 1 : 0); }); }
+    /* he is gone: the paper stays on the empty chair */
+    const left = E(c.slide + 0.08, c.slide + 0.34, t, (x) => backO(x, 0.6)); py = lerp(py, 560, left);
+    /* the paper + the hands on its edges */
+    setA("pap", "transform", `translate(${f1(px)} ${f1(py)}) rotate(${f1(rot)}) scale(${lerp(sX, 0.78, left).toFixed(3)} ${lerp(sY, 0.22, left).toFixed(3)})`);
+    setA("crease", "opacity", f1(kC));
+    const u = clamp((t - c.turn) / 0.42), on = u > 0 && u < 1; setA("page", "opacity", on ? 1 : 0); if (on) setA("page", "transform", `scale(${Math.cos(Math.PI * e3(u)).toFixed(3)} ${(1 + 0.06 * Math.sin(Math.PI * u)).toFixed(3)})`);
+    const hy = py + lerp(46, 14, kD), hw = PW * sX - 4, d0 = Object.assign({}, d, { x: 0, y: 0 });
+    const A = shoulder(HX, DY, 1, d0, 0), B = shoulder(HX, DY, 1, d0, 1), hL = [px - hw, hy], hR = [px + hw - (on ? 60 * Math.sin(Math.PI * u) : 0), hy - (on ? 26 * Math.sin(Math.PI * u) : 0)];
+    drawArm("aL", A, hL, 0, { need: 138 }); drawArm("aR", B, hR, 1, { need: 138 });
+    setA("fL", "transform", `translate(${f1(hL[0])} ${f1(hL[1])}) rotate(${f1(rot)})`); setA("fR", "transform", `translate(${f1(hR[0])} ${f1(hR[1])}) rotate(${f1(rot)})`);
+  }

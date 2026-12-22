@@ -23,7 +23,7 @@ cards are wanted (default 6). **TEST MODE** in the prompt overrides the numbers 
 
 ### 0. Digest (`context.md`, at most ~60 lines)
 Read once, summarise for the subagents:
-- `.claude/video/memory.md`: **Never do**, **Keep doing**, the **Chairo** app truth (real screens, real copy,
+- `.claude/video/memory.md`: **Proven winners** (films with real views; read their scripts), **Never do**, **Keep doing**, the **Chairo** app truth (real screens, real copy,
   names, prices, CTA) and the **Video log**.
 - `_template/README.md` §5 House rules and §6 App truth.
 - `ideas/log.md`: every PICKED / DROPPED card and drop reasons. Picked = more like this; dropped = avoid.

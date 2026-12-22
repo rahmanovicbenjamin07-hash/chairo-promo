@@ -138,3 +138,6 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-18 DROPPED uzimam — Uzimam (built to v5, kod-njenih engine, free voices; v1 ending "corny" → "Javi se" ending; v5 secret-booking phone beat + "Označi lika koji bi prodo mater za fade" outro; owner: "nah i dont see potential anymore"; folder deleted)
 - 2026-12-18 PICKED fantomka, trka (round 2026-12-18-5; owner: "lets try 1 and 5"; each in its own nebula session)
 - 2026-12-18 NOT PICKED skini-dvadeset, po-svoje, rodjaci, mamina-recenzija (round 2026-12-18-5; no reason given)
+- 2026-12-18 DROPPED fantomka — Fantomka (built to v1, kod-njenih engine, free voices; balaclava "DAJ SVE ŠTO IMAŠ!" → three more → "Smrzo sam se" → silent pause → group booking in Raspored → FRIZER outro; owner: "i dont see potential", no other reason; folder deleted)
+- 2026-12-22 RESULTS (owner): platio-na-maturi 220k on TikTok, the strongest; ubaci-malog more shares than likes; kod-njenih, kod-drugarice, nije-termin, vrati-reket ep1–2 all ~50k+; the ulica films (napravio-si-chairo, telefon-zvoni) only ok, "nothing extreme". All other film folders removed. Details: "Proven winners" in .claude/video/memory.md
+- 2026-12-22 DROPPED trka — Trka (picked in round 2026-12-18-5; earlier owner note: "idea can have potential execution is shit"; removed in the folder cleanup, "trka can go")
