@@ -4,7 +4,7 @@ Owner: "make some more ideas", the same day izgubio-50 was dropped because it "c
 people in our region already laugh at. Numbers and links: `research.md`. Story beats are Claude's and not proven; Bosnian lines are drafts.
 Checked for each card: why people here would send it, what he can lose, where it goes wrong, one joke per beat, why each character does what he does.
 
-## 1. Promaha (slug: promaha) · views + leads · Claude's first choice
+## 1. Promaha (slug: promaha) · views + leads · Claude's first choice · PICKED
 - WHY HERE: everybody grew up with "zatvori, promaha!". PROOF: Bosnian skit, 887,503 views, 17,127 likes (https://youtu.be/ChKAuM2lbRk).
 - STORY: December. Haris is in the chair with wet hair; tonight he proposes. The door opens: "Ima l' mjesta?" Wind, the cape flies up, the whole shop: "VRATAAA!"
   Haris: "Au. Vrat." His head is a little crooked. Another one: "Ima l' gužve?" More crooked. A third stands in the open door: "Kod vas nešto puše."
@@ -26,7 +26,7 @@ Checked for each card: why people here would send it, what he can lose, where it
 - APP: he ignores calls, but he books. That is how Kenan gets him.
 - RISKS: Sjedi also holds a man with half-done hair, so don't post them back to back. Use the beard, not the head.
 
-## 3. Na nulu (slug: na-nulu) · shares, "označi jarana koji uvijek kasni"
+## 3. Na nulu (slug: na-nulu) · shares, "označi jarana koji uvijek kasni" · PICKED
 - WHY HERE: everybody has that friend, and "evo me, krenuo sam" is always a lie. PROOF: 276,302 views in two days (https://youtu.be/JokNvzsUdYA), 232,544 (https://youtu.be/YZ4tB6EBs8Q).
 - STORY: 16:55. Dino in front of the full shop: "Ako Haris dođe na vrijeme, brij me na nulu. Ako zakasni, šišaš me džabe godinu dana." Handshake. Haris was late to his own wedding, so Dino can't lose.
   He calls him to enjoy it: "Gdje si?" "Evo me, krenuo sam!" The whole shop laughs. Then Haris walks past the window. Nobody laughs.
@@ -54,7 +54,7 @@ Checked for each card: why people here would send it, what he can lose, where it
 - APP: the prices are there for everybody to see.
 - RISKS: izgubio-50 also ended on a price in Chairo and was dropped today; husband-and-wife humour is close to "boomer". Claude's weakest of the six for this owner.
 
-## 6. Frizer bez frizure (slug: bez-frizure) · leads, barbers tag barbers
+## 6. Frizer bez frizure (slug: bez-frizure) · leads, barbers tag barbers · PICKED
 - WHY HERE: barbers here say it about themselves. PROOF: Belgrade salon, 242,737 views (https://youtu.be/iJXUOO2G3UA).
 - STORY: Kenan's hair is in his eyes and his sister's wedding is tonight. Dino sits him down, lifts the scissors. The door: "Ima l' mjesta?" Kenan jumps up and works. Sits down. Door. Up. Faster each time,
   until he cuts by feel because he can't see. A new client looks at Kenan's hair, then at the chair: "Ja ću ipak kod njega." Kenan stops, takes his phone, books. Dino's phone: Novi termin, Kenan, 18:00.

@@ -240,3 +240,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-24 NOT PICKED ne-gledaj-ga, nikom-ne-govori, kapa (round 2026-12-24; no reason given)
 - 2026-12-24 samo-jos-jedan: script v1 (samo-jos-jedan/NARACIJA.md) approved by the owner as written ("build"); build started
 - 2026-12-24 PICKED sjedi (round 2026-12-24; owner first: "i dont get that at all", then after a scene-by-scene explanation: "ok we can do this one too"; the idea must be clear without any explanation; own nebula session, script first)
+- 2026-12-24 PICKED promaha, na-nulu, bez-frizure (round 2026-12-24-2, every card starts from a habit people here already joke about, proven by local videos; each in its own nebula session, script first)
+- 2026-12-24 NOT PICKED sutra-u-osam, ja-castim, petnaest-maraka (round 2026-12-24-2; no reason given)
