@@ -186,3 +186,53 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-22 sve-kao-na-slici v4 REVIEWED by the owner: one phone only, opening cut to "Sve kao na slici." / "Sve?" / "Sve, sve.", faster app beat, whole film a bit faster; v5 in work
 - 2026-12-22 sve-kao-na-slici v5: owner notes done; sve-kao-na-slici/renders/v5-final.mp4 (33.7 s, no music, free voices), waiting for the owner's review
 - 2026-12-22 DROPPED sve-kao-na-slici — Sve kao na slici (built to v5, 33.7 s, no music, free voices; dropped after the owner's one round of notes on v4; owner: "ditch this one we wont proceed", no reason given). Do not re-pitch the play-button triangle cut into the hair; folder deleted at the owner's request, never committed
+- 2026-12-23 PICKED sat-do-svadbe, samo-sekunda (round 2026-12-23, seeded by viral videos and real comments; each in its own nebula session, script first)
+- 2026-12-23 NOT PICKED oduzete-makaze, 27-godina, potvrdi-na-story, znas-ti-ko-sam-ja (round 2026-12-23; no reason given)
+- 2026-12-23 SCRIPT APPROVED samo-sekunda ("ok build"): all [NEW] lines in (caller Haris lives above the shop, "Svi smo zvali.", "Gore.", Sara comes to the shop), WITH music (kod-njenih funk, one step up per pump, dead stop on "Gore."); free voices, whole film
+- 2026-12-23 sat-do-svadbe: script approved by the owner ("no music dont use music"); v1 in work, free voices
+- 2026-12-23 samo-sekunda: owner changed the music decision after approval, NO MUSIC, "only effects"
+- 2026-12-23 PICKED auto-u-salonu, mamina-frizura, vazan-poziv, pogled-na-vrata (second batch of round 2026-12-23; each in its own nebula session; owner: "go straight to building, no music just sfe and talking" = no script approval stop, only sound effects and voices)
+- 2026-12-23 NOT PICKED moja-glava, slomljena-noga (second batch of round 2026-12-23; no reason given)
+- 2026-12-23 mamina-frizura: script written, straight to building (owner waived script approval); no music, free voices; v1 in work. [NEW] beats: he hears her brag on the phone and puts the clipper down, the office ("Mama me šišala." / "Odlično ti stoji."), she knew all along ("Da mi malo posjediš."), the kitchen ending ("Kako ćemo?" / "Polako.")
+- 2026-12-23 vazan-poziv: script v1 written, v1 in work (no music, free edge-tts voices, no approval stop per the owner)
+- 2026-12-23 auto-u-salonu: script v1 written (no approval stop, owner's word), build started; free voices, no music
+- 2026-12-23 BUILT samo-sekunda: samo-sekunda/renders/v3-final.mp4 (50.1 s, no music, free voices), waiting for the owner's review
+- 2026-12-23 sat-do-svadbe v4: first draft for the owner, sat-do-svadbe/renders/v4-final.mp4 (43.1 s, no music, free voices), waiting for review
+- 2026-12-23 BUILT vazan-poziv: vazan-poziv/renders/v5-final.mp4 (59.9 s, no music, free voices), waiting for the owner's review
+- 2026-12-23 BUILT auto-u-salonu: auto-u-salonu/renders/v6-final.mp4 (47.7 s, no music, free voices), waiting for the owner's review
+- 2026-12-23 BUILT mamina-frizura: mamina-frizura/renders/v5-final.mp4 (52.3 s, no music, free voices), waiting for the owner's review
+- 2026-12-23 BUILT pogled-na-vrata: pogled-na-vrata/renders/v5-final.mp4 (48.6 s, no music, free voices), waiting for the owner's review
+- 2026-12-23 · samo-sekunda · v3 reviewed by the owner: pumping must be continuous mini steps from the start, intensified at the big moments; line 11 now "Došao samo na frizuru"; the app part at 0:34-0:36 was "too bland and boring weird looking". v4 in the works.
+- 2026-12-23 BUILT samo-sekunda: samo-sekunda/renders/v4-final.mp4 (50.9 s, no music, free voices; the three v3 notes in), waiting for the owner's review
+- 2026-12-23 · vazan-poziv · v5 reviewed by the owner: Amra must be furious in the taxi (driver only looks awkward), Kenan calls her from the car and she does not answer (Dino's call cut), hospital = "Tek si sad došao?!" / "Nisam mogao ranije", the kid must look like a boy. v6 in work
+- 2026-12-23 BUILT vazan-poziv v6: vazan-poziv/renders/v6-final.mp4 (57.6 s; the four v5 notes in), waiting for the owner's review
+- 2026-12-23 samo-sekunda: owner changed the outro after v4, no "Napiši FRIZER u komentar", call to the link in bio instead (the website has all the info). v5 in the works.
+- 2026-12-23 BUILT vazan-poziv v8: vazan-poziv/renders/v8-final.mp4 (58.3 s; owner on v6: "00:36 its lagging as the guy stands up and child comes out", fixed), waiting for the owner's review
+- 2026-12-23 sat-do-svadbe: owner found v4 confusing, bland, weird last joke; one-room rewrite (sat-do-svadbe/NARACIJA-v2.md) approved, building v5
+- 2026-12-23 BUILT samo-sekunda: samo-sekunda/renders/v5-final.mp4 (50.5 s, outro "Klikni link u bio, tamo imaš sve."), waiting for the owner's review
+- 2026-12-23 sat-do-svadbe v5: one-room rewrite rendered, sat-do-svadbe/renders/v5-final.mp4 (36.4 s, no music, free voices), waiting for review; v6 fixes the arms and the exit walk (renders/v6-final.mp4)
+- 2026-12-23 DROPPED pogled-na-vrata — Pogled na vrata (round 2026-12-23; built to v5, 48.6 s, no music, free voices; dropped at the first render the owner saw; owner: "interesting animation but we wont proceed delete", no reason given; folder deleted at the owner's request, never committed)
+- 2026-12-23 samo-sekunda: owner on v5: only weird part is Adnan and Dino falling from the ceiling ("they aint connected with the story"); v6: the chair landing is an earthquake that shakes them off their chairs and they face-plant on the shop floor.
+- 2026-12-23 BUILT samo-sekunda: samo-sekunda/renders/v6-final.mp4 (51.7 s, earthquake + face plant), waiting for the owner's review
+- 2026-12-23 auto-u-salonu v6 REJECTED by the owner (joke dialogue instead of real reactions; the drive to the bus has no joke); script v2 written around the owner's reactions, rebuild started
+- 2026-12-23 samo-sekunda: owner on v6: Adnan and Dino should scream "aaaaa" while falling and groan "ajjjj" when they hit the floor; v7 in the works.
+- 2026-12-23 samo-sekunda: owner: outro text sits too low, lift it a bit (also in v7).
+- 2026-12-23 DROPPED sat-do-svadbe after v6 (owner: "we wont proceed wiith this one delete", no reason given for v6; v4 was "bland and boring", confusing, weird last joke). Folder deleted, never committed
+- 2026-12-23 DROPPED vazan-poziv after v8 (owner: "we wont proceed delete this one", no reason given); folder deleted
+- 2026-12-23 DROPPED mamina-frizura after v5, the first render the owner saw (52.3 s, no music, free voices; owner: "delete this one joke not hitting we wont proceed"); folder deleted, never committed
+- 2026-12-23 BUILT auto-u-salonu v8 (script v2 + the owner's freeze at the crash): auto-u-salonu/renders/v8-final.mp4 (32.0 s, no music, free voices), waiting for the owner's review
+- 2026-12-23 BUILT samo-sekunda: samo-sekunda/renders/v7-final.mp4 (52.2 s, screams + groans, outro lifted), waiting for the owner's review
+- 2026-12-23 samo-sekunda: owner on v7: only the camera snap after "Gore." (0:25) is off, "else is ok"; fix it and generate the ElevenLabs voices. v8 in the works.
+- 2026-12-23 auto-u-salonu: owner on v8: "a lot better, generate voices then we will fix"; ElevenLabs voices in v9 (Ivan, Luka, Martin)
+- 2026-12-23 auto-u-salonu v10: silent mouth fixed, Tarik closer on "kad sam već tu"; waiting for the owner's review
+- 2026-12-23 auto-u-salonu v11: opening lines changed (they said Tarik was next, but his slot is tomorrow); waiting for the owner's review
+- 2026-12-23 BUILT samo-sekunda: samo-sekunda/renders/v8-final.mp4 (54.4 s, ElevenLabs voices, camera after "Gore." eased), waiting for the owner's OK
+- 2026-12-23 BUILT samo-sekunda: samo-sekunda/renders/v9-final.mp4 (54.4 s, v8 + the "Drž' se." bubble back above Kenan), waiting for the owner's OK
+- 2026-12-23 BUILT auto-u-salonu v12: lead-in sentence + samo-sekunda link outro (37.3 s), waiting for the owner's review
+- 2026-12-23 BUILT auto-u-salonu v13: replies tightened, whole film 1.1x (31.1 s), waiting for the owner's review
+- 2026-12-23 BUILT auto-u-salonu v14: the trimmer stutters and stops after "Termin ti je sutra!" (31.4 s), waiting for the owner's review
+- 2026-12-23 BUILT auto-u-salonu v15: longer trimmer scene with a third "hope" buzz (32.2 s), waiting for the owner's review
+- 2026-12-23 BUILT auto-u-salonu v16: trimmer gag replaced by a silent wide of all three before "…sutra?" (31.7 s), waiting for the owner's review
+- 2026-12-23 BUILT auto-u-salonu v17: whoosh + soft hit on the pull-back, Emir gasps in the silence (31.9 s), waiting for the owner's review
+- 2026-12-23 BUILT auto-u-salonu v18: the pause rebuilt like ubaci-malog (record scratch + hard cut, gasp, silence, "…sutra?"), 31.7 s, waiting for the owner's review
+- 2026-12-23 BUILT auto-u-salonu v19: comic pause dropped; Tarik close, wide-eyed, one blink with a sound, then "Sutra?" (31.4 s), waiting for the owner's review
