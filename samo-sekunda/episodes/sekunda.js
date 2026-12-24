@@ -1,0 +1,32 @@
+/* episodes/sekunda.js: "Samo sekunda", the lines (NARACIJA.md, approved 2026-12-23, wording fixed). est = the seconds estimated in the script; the voice replaces them.
+   ph: 1 = heard through a phone. Cues, sfx and room tone are added with the voice (next step). */
+Object.assign(window.Z, {
+  vo: [
+    ["l1", "kenan", 0.1, 1.4, "Samo sekunda, brate. Halo?"],
+    ["l2", "tarik", 1.4, 3.2, "Kenane, u osam Sara dolazi po mene!"],
+    ["l3", "kenan", 3.2, 6.0, "Sutra? U pet ne može. U šest ne može."],
+    ["l4", "tarik", 6.0, 6.9, "Kenane? Kenane!"],
+    ["l5", "haris", 7.0, 7.8, "A u sedam?"],
+    ["l6", "tarik", 7.9, 9.4, "Prekini, brate, mene šiša!"],
+    ["l7", "haris", 9.5, 10.4, "Samo sekunda."],
+    ["l8", "tarik", 11.3, 12.4, "Krenula je!"],
+    ["l9", "adnan", 13.2, 14.0, "Prvi put?"],
+    ["l10", "tarik", 14.1, 15.2, "Koliko vi čekate?"],
+    ["l11", "dino", 15.3, 17.0, "Od podne. Došao samo na frizuru."],
+    ["l12", "tarik", 17.1, 18.5, "Zovem ga da me spusti."],
+    ["l13", "oba", 18.5, 19.2, "Ne zovi!"],
+    ["l14", "kenan", 19.3, 20.6, "Halo? Samo sekunda."],
+    ["l15", "dino", 20.9, 21.8, "Svi smo zvali."],
+    ["l16", "tarik", 22.0, 23.0, "Kenane, Tarik je!", 1],
+    ["l17", "kenan", 23.1, 24.3, "Tarik? Pa gdje si ti?"],
+    ["l18", "tarik", 24.5, 25.0, "Gore.", 1],
+    ["l19", "haris", 26.0, 27.0, "Kenane, a petak?", 1],
+    ["l20", "kenan", 27.1, 29.8, "Harise, ne zovi. Otvori Chairo, vidiš šta je slobodno."],
+    ["l21", "haris", 29.9, 33.6, "Petak... u pet. Zakazano."],
+    ["l22", "kenan", 34.0, 34.8, "Drž' se."],
+    ["l23", "sara", 37.7, 38.7, "Jesi dugo čekao?"],
+    ["l24", "tarik", 38.8, 39.4, "Sekundu."],
+    ["l25", "sara", 39.8, 40.7, "Samo sekunda."],
+    ["cta", "kenan", 41.0, 46.0, "Nek ti klijenti zakazuju sami preko aplikacije. Klikni link u bio, tamo imaš sve."],
+  ].map(([id, who, a, b, say, ph]) => ({ id, who, say, speak: say.replace("Chairo", "Čeiro"), est: [a, b], ...(ph ? { ph: 1 } : {}) })),
+});
