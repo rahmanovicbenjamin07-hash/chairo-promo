@@ -21,13 +21,13 @@ FROM THE ORIGINAL = what the proven video does. OURS = Claude's change, not prov
 - REUSE: the stripe from `platio-na-maturi`.
 - RISKS: Kenan must stay likeable (dry, quick, not mean). `klupa` (dropped) was also a bench film, but nothing happened in it.
 
-## 2. Izgubio 50 KM (slug: izgubio-50) · for views and shares
+## 2. Izgubio 50 KM (slug: izgubio-50) · for views and shares · PICKED
 - SOURCE: real Italian barbershop, https://youtu.be/Bxm8id-n8Cw · 3,215,763 views, 52,398 likes, about 184x normal. Same shop's second sign video: 2.9M. Beats checked in the frames.
 - FROM THE ORIGINAL: sign on the door: lost €30, free haircut for whoever finds it. A "clever" client hands over €30 of his own to get the free cut. When he is gone, the barber puts the sign back up.
-- OURS: sign "Izgubio 50 KM. Ko nađe, šišanje besplatno." Pleased with himself, the client opens Chairo to book his next cut and sees the price: Šišanje, 20 KM. Close on his face as he does the sum. Through the glass: the sign is back up and the next man is already holding a fifty.
+- OURS: sign "Izgubio 50 KM. Ko nađe, šišanje besplatno." Pleased with himself, the client opens Chairo to book his next cut and sees the price: Šišanje, 15 KM (owner 2026-12-24: "cut is i guess 15 km"). Close on his face as he does the sum. Through the glass: the sign is back up and the next man is already holding a fifty.
 - AT STAKE: his money and his pride. WRONG TURN: the trick was on him from the start.
 - APP: the price in the app is the moment it lands.
-- RISKS: the barber is a bit of a trickster; keep it playful. The sum must be readable (50 against 20).
+- RISKS: the barber is a bit of a trickster; keep it playful. The sum must be readable (50 against 15).
 
 ## 3. Ne gledaj ga (slug: ne-gledaj-ga) · for barbers and clients
 - SOURCE: "When you make eye contact with the trash barber", https://youtu.be/I8zTK9XzFVA · 9,558,389 views, 477,723 likes (5.0%); French version https://youtu.be/yk86FTvU3JM · 6,074,574 / 344,003 (5.7%). The best like rates of this round. Both channels are big, and the English one uses Dragon Ball characters, which may have helped.
@@ -53,7 +53,8 @@ FROM THE ORIGINAL = what the proven video does. OURS = Claude's change, not prov
 - APP TRUTH: the waiting list reacts to a cancellation, NOT to a no-show ("Obavijesti me ako se oslobodi" → "Oslobodio se termin"). So the client cancels in this version.
 - RISKS: the calmest card; `vracam-se` was dropped as bland. It needs the shame and the near-exit to be strong.
 
-## 6. Samo još jedan (slug: samo-jos-jedan) · for views, New Year rush
+## 6. Samo još jedan (slug: samo-jos-jedan) · for views · PICKED as a New Year special
+- OWNER 2026-12-24: "we can do num 6 as new year special instead of eid". So the day is 31 December and he wants to be cut in time for Nova godina. Has to be ready to post before 31 December 2026.
 - SOURCE: "The barber on the day before Eid", https://youtu.be/QMN5jsIxgHE · 8,888,311 views, 78,721 likes (0.9%, low), about 2,000x normal. The holiday-rush barber is a whole genre in Arabic (21.9M, 15.2M, 9.2M).
 - FROM THE ORIGINAL: a boy waits for his turn; captions jump 11, 17, 26, 62 years. The barber never ages.
 - OURS: "Samo još jedan ispred tebe." Same bench, same sentence, Tarik is 18, 30, 45, 70. Finally: "Izvoli, ti si." He takes off his cap: bald. Kenan: "Pa šta da šišam?" His grandson walks in, "Imam termin u pet", and sits down in his chair.
