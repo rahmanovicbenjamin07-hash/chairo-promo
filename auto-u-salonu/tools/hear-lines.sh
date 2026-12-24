@@ -1,0 +1,3 @@
+#!/bin/bash
+# tools/hear-lines.sh <wav> [ids…] : Whisper large-v3 on every line cut out of the wav (0.12 s before, 0.2 s after)
+F=$1; shift; node -e 'global.window={Z:{}};require("./timing.js");const L=window.Z.T.lines,a=process.argv.slice(1);for(const k in L)if(!a.length||a.includes(k))console.log(k,Math.max(0,L[k].start-.12).toFixed(3),(L[k].end-L[k].start+.32).toFixed(3))' "$@" | while read k s d; do ffmpeg -nostdin -v error -y -ss $s -t $d -i "$F" -af "apad=pad_dur=1" -ar 16000 -ac 1 /tmp/hl-$$.wav; echo "$k: $(whisper-cli -m ~/.cache/hyperframes/whisper/models/ggml-large-v3.bin -l bs -nt -np -f /tmp/hl-$$.wav </dev/null 2>/dev/null | tr '\n' ' ')"; done; rm -f /tmp/hl-$$.wav

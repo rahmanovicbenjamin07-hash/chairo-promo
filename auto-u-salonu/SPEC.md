@@ -1,0 +1,14 @@
+# Auto u salonu · SPEC v2 (2026-12-23, script v2 in NARACIJA.md, with line 2b)
+- GOAL: laugh + "send this to the guy who is always late". The crash is the event; everybody reacts like it. Nobody is cool after the hit.
+- OUTPUT: 1080×1920, 30 fps, 32 s. NO MUSIC. Free edge-tts only.
+- THE HEART: hit → Emir dives out of the chair, the trimmer leaves Kenan's hand → PAUZA (0.36 s after the hit): all hangs, sound cut, rewind; Tarik wide-eyed behind the wheel; only Kenan moves, to the camera, both hands up, line 2b → sound slams back: Emir lands, crawls behind the turning chair and peeks, the trimmer bounces and buzzes on the floor to the end. Kenan never holds it again.
+- THE CLOCK: the shop's clock stands still from c.frz to c.unf (top of episodes/auto-picture.js), so nothing can jump. New cues after the freeze go through R(seconds after the hit) in episodes/auto.js.
+- ONE APP BEAT (~2 s, on "Sutra?"): Tarik's phone opens Chairo and shows his termin. UI 1:1 with bsaas-app `src/components/booking-detail-modal.tsx`; launch screen from `app.json`. It resolves nothing.
+- DATE: Friday 8 January 2027, 17:42; the termin is Saturday 9 January 9:00.
+- LOOK: 2.5D drawn engine, one room, camera moves inside it. People BIG. Kenan identical to the other films.
+- OBJECTS: chair (turns), Emir (cape, half-cut head), Kenan, trimmer, clock, mirror, bench, wall → hole, bricks, car, airbag (fires at the unfreeze), bumper, Tarik's phone. Gone: suitcase, broom, roof case, drive-off.
+- CAR: no plate, no badge. It comes in through the hole and stays to the end; the bumper falls after "Napolje!". The damage stays in every shot.
+- SOUND: only real events, voices, street through the hole, the trimmer. Dead stop after "sutra!" = trimmer alone. No unplanned silence over 0.35 s.
+- TEXT: bubble at the head, top edge ≥ 420 px; nothing important in the bottom 20 %.
+- BANNED: everything in memory.md "Never do"; police, blood, injuries, plates, brands, floating phone, arms crossing faces, elbow flips, idle jitter, a drawing that swaps in plain view.
+- QA: 0, each line's middle, the hit → l3 at 15 fps, freeze and unfreeze at 30 fps, phone in/out, the bumper, the outro.
