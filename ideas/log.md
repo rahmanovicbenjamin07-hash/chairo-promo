@@ -237,4 +237,6 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-23 BUILT auto-u-salonu v18: the pause rebuilt like ubaci-malog (record scratch + hard cut, gasp, silence, "…sutra?"), 31.7 s, waiting for the owner's review
 - 2026-12-23 BUILT auto-u-salonu v19: comic pause dropped; Tarik close, wide-eyed, one blink with a sound, then "Sutra?" (31.4 s), waiting for the owner's review
 - 2026-12-24 PICKED izgubio-50, samo-jos-jedan (round 2026-12-24, each card stays close to one video that already worked elsewhere; owner: "we can do num 6 as new year special instead of eid, and 2 can be like cut is i guess 15 km"; each in its own nebula session, script first)
-- 2026-12-24 NOT PICKED sjedi, ne-gledaj-ga, nikom-ne-govori, kapa (round 2026-12-24; no reason given)
+- 2026-12-24 NOT PICKED ne-gledaj-ga, nikom-ne-govori, kapa (round 2026-12-24; no reason given)
+- 2026-12-24 samo-jos-jedan: script v1 (samo-jos-jedan/NARACIJA.md) approved by the owner as written ("build"); build started
+- 2026-12-24 PICKED sjedi (round 2026-12-24; owner first: "i dont get that at all", then after a scene-by-scene explanation: "ok we can do this one too"; the idea must be clear without any explanation; own nebula session, script first)

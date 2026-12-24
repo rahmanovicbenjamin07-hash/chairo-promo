@@ -12,7 +12,7 @@ FROM THE ORIGINAL = what the proven video does. OURS = Claude's change, not prov
 - A comic pause holds ONE face close with one small action, never a wide with small faces.
 - Something to lose and one wrong turn, both visible on screen.
 
-## 1. Sjedi (slug: sjedi) · for views and shares · Claude's first choice
+## 1. Sjedi (slug: sjedi) · for views and shares · Claude's first choice · PICKED (after a scene-by-scene explanation)
 - SOURCE: US barbers' own skit, https://youtu.be/yU_FVWU3FEk · 12,083,031 views, 177,399 likes, about 4,560x the channel's normal Short. Beats checked in the frames.
 - FROM THE ORIGINAL: a walk-in finds the wait too long and turns to leave. The barber asks what cut he gets ("mid fade"), "look this way", runs one clipper strip into his temple: "take a seat". The man on the bench got the same.
 - OURS: the bench has two men with the same strip. A fourth man walks in, the bench tries to warn him, Kenan comes with the clipper. "Imam termin u pet." The clipper stops a centimetre from his head. He goes straight to the chair. The three on the bench take out their phones.
@@ -60,7 +60,7 @@ FROM THE ORIGINAL = what the proven video does. OURS = Claude's change, not prov
 - OURS: "Samo još jedan ispred tebe." Same bench, same sentence, Tarik is 18, 30, 45, 70. Finally: "Izvoli, ti si." He takes off his cap: bald. Kenan: "Pa šta da šišam?" His grandson walks in, "Imam termin u pet", and sits down in his chair.
 - AT STAKE: his hair, and his life. WRONG TURN: when his turn comes there is nothing left to cut.
 - APP: the grandson's termin.
-- RISKS: `klupa` and `bajramska-noc` were dropped; `zadnji-put` had years passing. Ends on "Imam termin", like card 1: build only one of the two, or change this ending.
+- RISKS: `klupa` and `bajramska-noc` were dropped; `zadnji-put` had years passing. Card 1 is being built too and owns the line "Imam termin u pet": this film must land the grandson's termin with different words.
 
 ## Left out
 - Lying to your barber that you like it (13M): that is our finished `dobro-je`.
