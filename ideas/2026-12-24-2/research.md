@@ -4,7 +4,7 @@ Why: izgubio-50 worked in Italy and was dropped ("i feel this cant be really pop
 
 **How to read it.** Views and likes were read on 2026-12-24 on YouTube's own pages (exact numbers = watch page, rounded = channel list).
 "Frames" = preview stills and burned-in subtitles were looked at; "page only" = title, description, comments. No audio was heard. YouTube only, no TikTok
-numbers. "Reading" = Claude's opinion. Like rates of the local drawn channels are low (about 0.6%), so reach is proven, love is not.
+numbers. "Reading" = Claude's opinion. Like rates of the local drawn channels are low (0.6 to 1.2%), so reach is proven, love is not.
 
 ## Closest to us
 | Video | Views / likes | What happens | Seen |
