@@ -19,6 +19,7 @@ FROM THE ORIGINAL = what the proven video does. OURS = Claude's change, not prov
 - AT STAKE: his hair; he can't go anywhere like that. WRONG TURN: he only wanted to ask if there was room.
 - APP: having a termin is what saves the fourth man. One line, one glance at a phone.
 - REUSE: the stripe from `platio-na-maturi`.
+- WORDING: the approved New Year film (samo-jos-jedan) already uses "Imam termin u pet.", so say this moment differently here, e.g. a panicked "Zakazao sam!" (Claude's suggestion, the owner decides).
 - RISKS: Kenan must stay likeable (dry, quick, not mean). `klupa` (dropped) was also a bench film, but nothing happened in it.
 
 ## 2. Izgubio 50 KM (slug: izgubio-50) · for views and shares · PICKED
