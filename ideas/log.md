@@ -239,8 +239,35 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-24 PICKED izgubio-50, samo-jos-jedan (round 2026-12-24, each card stays close to one video that already worked elsewhere; owner: "we can do num 6 as new year special instead of eid, and 2 can be like cut is i guess 15 km"; each in its own nebula session, script first)
 - 2026-12-24 NOT PICKED ne-gledaj-ga, nikom-ne-govori, kapa (round 2026-12-24; no reason given)
 - 2026-12-24 samo-jos-jedan: script v1 (samo-jos-jedan/NARACIJA.md) approved by the owner as written ("build"); build started
+- 2026-12-24 samo-jos-jedan BUILT: v2 reviewed, owner: "instead of "sretna nova" say sum like "novaa" else is good you can generate voices"; v3 with ElevenLabs voices → owner changed Amra's line to "Ljepotanu, …"; renders/v4-final.mp4 (40.8 s) waiting for the final OK; post before 31 December 2026
 - 2026-12-24 PICKED sjedi (round 2026-12-24; owner first: "i dont get that at all", then after a scene-by-scene explanation: "ok we can do this one too"; the idea must be clear without any explanation; own nebula session, script first)
+- 2026-12-24 izgubio-50: script v1 rejected (no reason to pay 50 for a 15 KM cut); v2 = the owner's fix (prize "kompletan tretman", he guesses 100, Chairo shows 30) APPROVED, building v1
+- 2026-12-24 sjedi: script v1 (sjedi/NARACIJA.md); owner waived the script check ("you are approved with the script dont ask me if it is good… go straight to building video"); build started. [NEW] beats: "Poslije njih dvojice" (the card's "Poslije njega" clashed with the two on the bench), the girl outside the door, "I ti krenuo kod drugog?", the bench's warning is what makes Haris turn to leave, "Zakazao sam u Chairu.", "Ima mjesta u šest!"
+- 2026-12-24 sjedi: owner changed Haris's line to "Zakazao sam!" ("Imam termin u pet." belongs to samo-jos-jedan)
+- 2026-12-24 BUILT sjedi v7: sjedi/renders/v7-final.mp4 (34.9 s, no music, free voices), waiting for the owner's review
+- 2026-12-24 DROPPED izgubio-50 at the first render shown (v3, 34 s), folder deleted (never committed): "animation is cool, idea can maybe work in an another world here no… i feel this cant be really popular". Don't re-pitch the lost-50-KM sign.
+- 2026-12-24 sjedi v7: owner "its good but we are missing something": Tarik shouts "HALO", runs out, the girl laughs, he comes back angry; background sound too bland (no music allowed) → faster, smaller gaps, more fitting effects. Building the next version.
+- 2026-12-24 BUILT sjedi v12: sjedi/renders/v12-final.mp4 (30.0 s; "HALO?!", run, laugh, slam; living shop sound, no music), waiting for the owner's review
 - 2026-12-24 PICKED promaha, na-nulu, bez-frizure (round 2026-12-24-2, every card starts from a habit people here already joke about, proven by local videos; each in its own nebula session, script first)
 - 2026-12-24 NOT PICKED sutra-u-osam, ja-castim, petnaest-maraka (round 2026-12-24-2; no reason given)
+- 2026-12-24 na-nulu: script v1 (na-nulu/NARACIJA.md) written, waiting for the owner's OK; nothing built
+- 2026-12-24 promaha: script v1 written (promaha/NARACIJA.md), waiting for the owner's OK; nothing built
+- 2026-12-24 BUILT sjedi v14: sjedi/renders/v14-final.mp4 (31.0 s, ElevenLabs voices on the owner's "generate voices"), waiting for the owner's review
+- 2026-12-24 promaha: script v1 approved as written ("generate video"); build started
+- 2026-12-24 na-nulu: script v1 approved as written, all [NEW] lines stay ("build it as it is, keep all the new lines"); build started
+- 2026-12-24 bez-frizure: script v1 (bez-frizure/NARACIJA.md) APPROVED by the owner ("build lets see what we get"), all [NEW] lines and the moustache joke in; build started
+- 2026-12-24 promaha: BUILT v2 (promaha/renders/v2-final.mp4, 33.6 s, free voices, no music), waiting for the owner's review
+- 2026-12-24 na-nulu: BUILT v3 (na-nulu/renders/v3-final.mp4, 31.7 s, free voices, no music), waiting for the owner's review; keep days between it and samo-jos-jedan (bald head) and sjedi
+- 2026-12-24 promaha: BUILT v4 (promaha/renders/v4-final.mp4, 35.8 s, ElevenLabs voices on the owner's "generate voices"), waiting for the owner's review
+- 2026-12-24 bez-frizure: BUILT v6 (bez-frizure/renders/v6-final.mp4, 36.4 s, free voices, no music), waiting for the owner's review
+- 2026-12-24 bez-frizure v6: REJECTED by the owner ("looks sped up… cant understand that the barber is the one with the problem… so much unrelated shit"); simpler script v2 (bez-frizure/NARACIJA.md, one problem, normal voice speed) APPROVED by the owner ("build this version"), build started
+- 2026-12-24 na-nulu: round 2 after the owner's notes on v3 (too fast, a man in the doorway, the car trick unclear): BUILT v7 (na-nulu/renders/v7-final.mp4, 47.0 s, normal voice speed, new line "Moram ga zadržati tri minuta!"), waiting for the owner's review
+- 2026-12-24 bez-frizure: BUILT v11 from script v2 (bez-frizure/renders/v11-final.mp4, 52.2 s, free voices at normal speed, no music), waiting for the owner's review
+- 2026-12-24 DROPPED bez-frizure — Frizer bez frizure (round 2026-12-24-2; v6 rejected as sped up and unclear, rebuilt from a simpler script to v11, 52.2 s, free voices, no music; owner after v11: "we aint proceeding delete", no reason given). Folder moved to the Trash, never committed. Do not re-pitch the barber who can't get his own haircut.
+- 2026-12-24 na-nulu: owner's notes on v7: a bit faster; no "Evo me, krenuo sam" bubbles/voices for the bench; Kenan "Dođi na nulu!" instead of "Šta ćemo danas?"; voice must say "minut", not "minuta". Round 3 started
+- 2026-12-24 na-nulu: round 3 BUILT v9 (na-nulu/renders/v9-final.mp4, 43.2 s, free voices, no music), waiting for the owner's review
+- 2026-12-24 na-nulu: owner on v9: after "Dođi na nulu!" they should laugh, "that is the only thing i notice for now, generate voices". Round 4 started (ElevenLabs, 890 characters)
+- 2026-12-24 na-nulu: round 4 BUILT v11 (na-nulu/renders/v11-final.mp4, 45.9 s, ElevenLabs voices, the bench laughs after "Dođi na nulu!"), waiting for the owner's review
 - 2026-12-27 PICKED drzi-ovo, hrabar (round 2026-12-27, six cards from videos that already got big; each in its own nebula session, script first)
 - 2026-12-27 NOT PICKED onaj-novi, ogledalo, 37-2, za-goste (round 2026-12-27; no reason given)
+- 2026-12-27 FINISHED samo-jos-jedan v4, sjedi v14, promaha v4, na-nulu v11 (owner: "the finished ones u listed can wrap up as finished"); the "waiting for review" notes above are closed, folders committed. samo-jos-jedan must be posted before 31 December 2026
