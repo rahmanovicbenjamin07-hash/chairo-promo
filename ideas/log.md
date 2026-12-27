@@ -274,3 +274,10 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-27 PICKED budi-miran, odoh-ja (round 2026-12-27-2; each in its own nebula session, script first). odoh-ja: the card's "his son has a termin" is the same punchline as samo-jos-jedan, found after the pick; the session offers the owner a replacement (son and wife catch the same habit)
 - 2026-12-27 NOT PICKED kolika-je-plata, prvo-sisanje, top-ili-petarda, istina (round 2026-12-27-2; no reason given; top-ili-petarda only fits Ramazan, about 8 February 2027)
 - 2026-12-27 PICKED kolika-je-plata after all (replaces the "not picked" line of this round), reshaped by the owner: the hero talks to the viewer: "i came home from germany i always had a problem how to get a barber for holidays so this time i booked through chairo, i sit in the chair for a cut and instantly the awkward questions". Own nebula session, script first; to be posted by about 10 January 2027
+- 2026-12-27 kolika-je-plata: script v1 written (kolika-je-plata/NARACIJA.md, about 45 s), waiting for the owner's OK; nothing built
+- 2026-12-27 kolika-je-plata: script v1 APPROVED by the owner as written ("ok go on build"), all [NEW] lines in; build started
+- 2026-12-27 kolika-je-plata: v1 rendered (46.8 s, free voices, no music), shown to the owner, waiting for notes; keep some days between it and drzi-ovo
+- 2026-12-27 kolika-je-plata: owner on v1: "from 00:26 everything goes downhill" (not clear whose car it is, he barely cares, the last line makes the app the problem); new second half approved ("ok good go build"), v2 rendered (47.7 s), waiting for notes
+- 2026-12-27 kolika-je-plata: owner on v2: one new line ("ne smijem im reć da je moj, inače je gotovo") + "generate voices"; v4 rendered with ElevenLabs voices (46.5 s), waiting for notes
+- 2026-12-27 kolika-je-plata: owner on v4: four small notes (no extra beat after the gifts go back + sad client, Senad through the door, natural shout, earlier cut); v5 rendered (45.3 s)
+- 2026-12-27 kolika-je-plata: FINISHED by the owner at v5 ("were done"); post by about 10 January 2027

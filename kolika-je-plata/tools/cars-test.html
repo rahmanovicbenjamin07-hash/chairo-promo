@@ -1,0 +1,7 @@
+<!doctype html>
+<!-- lib/cars.js test page: tools/cars-snap.cjs poses it. window.shot({ w, h, x0, y0, k, q }) draws the street with the poses q (k = px per unit, x0/y0 = the unit at the left/top edge). -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#C9D2D8}svg{display:block}</style></head><body>
+<svg id="v" xmlns="http://www.w3.org/2000/svg"></svg><script src="../lib/cars.js"></script><script>
+window.shot = (o) => { const v = document.getElementById("v"); v.setAttribute("width", o.w); v.setAttribute("height", o.h); v.setAttribute("viewBox", `${o.x0} ${o.y0} ${o.w / o.k} ${o.h / o.k}`);
+  v.innerHTML = `<rect x="-3000" y="-2000" width="6000" height="2000" fill="#DCE5EA"/><g fill="#D3C8B8"><rect x="-1500" y="-620" width="640" height="560"/><rect x="-780" y="-540" width="520" height="480" fill="#C9BFC0"/><rect x="-200" y="-640" width="700" height="580"/></g><rect x="-3000" y="-62" width="6000" height="40" fill="#BFC5C8"/><rect x="-3000" y="-26" width="6000" height="8" fill="#F3F6F8"/><rect x="-3000" y="-18" width="6000" height="700" fill="#8D959B"/>` + CARS.html(); CARS.pose(o.q); };
+</script></body></html>
