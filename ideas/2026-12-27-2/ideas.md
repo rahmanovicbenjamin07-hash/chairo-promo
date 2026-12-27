@@ -13,7 +13,8 @@ Numbers and links: `research.md`. Story beats are Claude's and not proven; Bosni
 - APP: Ajdin wants to come back: dad and son in one booking ("Dodaj osobu", Dječije šišanje).
 - RISKS: clearly rubber, no blood. The child must be in on it, never scared by Kenan. ubaci-malog also has a boy and a group booking.
 
-## 2. Kolika je plata? (slug: kolika-je-plata) · shares, "označi svog iz Njemačke" · has to go out by about 10 January
+## 2. Kolika je plata? (slug: kolika-je-plata) · shares, "označi svog iz Njemačke" · has to go out by about 10 January · PICKED
+- OWNER RESHAPED IT: Edin talks to the viewer. He comes home from Germany, never gets a barber for the holidays, so this time he booked through Chairo; he sits down and the awkward questions start at once.
 - WHY HERE: it is the first thing everybody asks a man from Germany, and they are all home right now. PROOF: 682,066 views, Bosnian channel, a month old.
 - STORY: Edin, home from Germany, sits down. Dino from the bench: "I? Kolika je plata gore?" The clipper stops. Nobody breathes. Edin, to us: "Ako kažem pravu, svi će tražiti." Out loud: "Hiljadu i dvjesta."
   Horror. "U NJEMAČKOJ?!" Dino pulls out twenty marks: "Drži, brate." Another gives him his jacket. Kenan: "Tebi džabe." Edin can't say no any more.
