@@ -311,13 +311,22 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-27 PICKED nesto-sam-zaboravio, samo-nemoj-zvat (round 2026-12-27-4; each in its own nebula session, script first). The reminder comes 2 hours before, so nesto-sam-zaboravio must not turn into a race against the clock
 - 2026-12-27 NOT PICKED harisova-mama, bez-price, devet-pecata, tata-spava (round 2026-12-27-4; no reason given; harisova-mama was the recommended one)
 - 2026-12-27 kod-zubara: script v1 APPROVED by the owner ("ok go build it"), all [NEW] lines in; build started, cast and chair stills first
+- 2026-12-27 nesto-sam-zaboravio: script v1 written (nesto-sam-zaboravio/NARACIJA.md, about 38 s; stove out, birthday step and last line changed, two endings with the short one recommended), waiting for the owner's OK; nothing built
+- 2026-12-27 nesto-sam-zaboravio: script v1 APPROVED by the owner ("ok go build it, short ending"), all [NEW] lines in, stove out; build started, cast stills first
 - 2026-12-27 brojim-glave: v2 rendered (brojim-glave/renders/v2-final.mp4, 44.0 s, free voices, no music), waiting for the owner's notes
 - 2026-12-27 kod-zubara: v1 rendered (kod-zubara/renders/v1-final.mp4, 38.7 s, free voices, no music), waiting for the owner's notes
+- 2026-12-27 · nesto-sam-zaboravio: first render v1 (41.4 s, free voices, short ending) shown to the owner; waiting for notes.
 - 2026-12-27 brojim-glave: v3 rendered (brojim-glave/renders/v3-final.mp4, 40.5 s) after the owner's notes on v2: wave out, the whole shop laughs after "Evo ga opet.", the boy says "u Chairu", 1.1x faster; waiting for notes
 - 2026-12-27 kod-zubara: v4 rendered (kod-zubara/renders/v4-final.mp4, 32.6 s, shorter pauses, ElevenLabs voices), waiting for the owner's notes
+- 2026-12-27 · nesto-sam-zaboravio: owner on v1: "its good we can make it probs a bit faster and we can generate voices"; v3 rendered (nesto-sam-zaboravio/renders/v3-final.mp4, 39.2 s, shorter pauses, ElevenLabs voices), waiting for notes.
 - 2026-12-27 brojim-glave: v4 rendered (brojim-glave/renders/v4-final.mp4, 43.0 s) after the owner's notes on v3: Haris asks "U Chairu?" and the app scene starts, the laugh starts on "opet", ElevenLabs voices, 1.07x; waiting for notes
+- 2026-12-27 · nesto-sam-zaboravio: owner on v3: shouts tame, boy sounds like a girl, giggle for her at 0:25, outro "ako si frizer klikni link u bio", 1.1x; v5 rendered (nesto-sam-zaboravio/renders/v5-final.mp4, 38.3 s), waiting for notes.
 - 2026-12-27 kod-zubara: v6 rendered (kod-zubara/renders/v6-final.mp4, 31.3 s) after the owner's notes on v4: "Nema!" for "A-A!", 1.1x, less booking on screen, "Napokon… mir.", outro "Frizeru, odmori i ti"; waiting for the owner's notes
+- 2026-12-27 · nesto-sam-zaboravio: owner on v5: slippers above the boots at the door, phone reminder too long (shorter + highlight); v6 rendered (nesto-sam-zaboravio/renders/v6-final.mp4, 37.6 s), waiting for notes.
 - 2026-12-27 brojim-glave: v5 rendered (brojim-glave/renders/v5-final.mp4, 39.7 s) after the owner's notes on v4: a real boy's voice, lower; "Ovo je prelahko!" and "Eee, Kenane!" fill the silence after the booking; tighter end; 1.2x; waiting for notes
 - 2026-12-27 kod-zubara: FINISHED by the owner ("ok were done"), v6 (kod-zubara/renders/v6-final.mp4, 31.3 s)
+- 2026-12-27 · nesto-sam-zaboravio: owner's idea after v6: she shouts "TI NE ZNAŠ KAD MI JE ROĐENDAN?!", he throws her the flowers on FRIZER and runs; v7 rendered (nesto-sam-zaboravio/renders/v7-final.mp4, 33.8 s), waiting for notes.
 - 2026-12-27 brojim-glave: v6 rendered (brojim-glave/renders/v6-final.mp4, 42.8 s) after the owner's notes on v5: Kenan cuts his hair on screen before the last line, outro speaks to the barber ("Frizeru, pređi na aplikaciju besplatno, klikni link u bio"); waiting for notes
+- 2026-12-27 · nesto-sam-zaboravio: owner on v7: no door shot, she cuts off "Sretan rođe–" straight away; v8 rendered (nesto-sam-zaboravio/renders/v8-final.mp4, 32.6 s), waiting for notes.
 - 2026-12-27 brojim-glave: owner on v6: "commit and push it"; v6 is the version in git (brojim-glave/renders/v6-final.mp4, 42.8 s, local only)
+- 2026-12-27 · nesto-sam-zaboravio: FINISHED by the owner ("ok were done, commit and push it"), v8 (nesto-sam-zaboravio/renders/v8-final.mp4, 32.6 s, the video itself is local only)

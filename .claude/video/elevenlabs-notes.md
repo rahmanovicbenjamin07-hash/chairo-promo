@@ -508,11 +508,20 @@ Credits are scarce (owner, 2026-12-14). Rules:
 | kod-zubara v4 | zubar-all-r (l3) | Martin | 44 | retry, ok: "ima li" + `[curious, hopeful]` |
 | kod-zubara v4 | sestra-all (l7 l14 l16 cta) | Sara | 164 | ok, word-exact |
 | kod-zubara v4 | covjek-all (l8 l17) | Davor | 65 | ok, word-exact |
+| nesto-sam-zaboravio v2 | tata-all (l1-l5 l7-l9 l12-l15 cta, sigh) | Dominik | 593 | ok, word-exact; `[huge sigh of relief] Aaah...` is a real breath, cut to 0.5 s |
+| nesto-sam-zaboravio v2 | zena-all (l10 l11, laugh) | Sara | 101 | ok, word-exact; `[laughing warmly] Hahahaha!` used as her laugh |
+| nesto-sam-zaboravio v2 | sin-all (l6 at +4 st) | Maja | 26 | ok; "tu sam" turns to "trusam" if the pause in the line is squeezed to 0.06-0.16 s, clear at 0.24 s (`keep`) |
 | brojim-glave v4 | haris-all (l1-l6 l8 l12 l13b l14 l15 l17) | Luka | 548 | ok, word-exact; P and T of "Pet" lifted in the cut |
 | brojim-glave v4 | emir-all (l7 l13, +4 st) | Maja | 73 | ok, word-exact |
 | brojim-glave v4 | kenan-all (l10 l16) | Ivan | 62 | ok, word-exact; "-pet" lifted |
 | brojim-glave v4 | sat-all (l9) | Sara | 59 | ok, word-exact |
 | brojim-glave v4 | dino-all (l11) | Dominik | 27 | ok; "put" lifted |
+| nesto-sam-zaboravio v5 | tata-screams (l3 l5 l8 l13) | Dominik | 187 | l5 l8 l13 ok, 394 Hz, stability 0.3 (`[screaming in terror, voice cracking] DIJETEEE!`, `[screaming, horrified] ŽENIN ROĐENDAAAN!`, `[screaming with joy, ecstatic] FRIZEEER!`); l3 `PEGLAAA!` heard Pigla / Brigla / Regla when cut out alone |
+| nesto-sam-zaboravio v5 | tata-screams-r (l3) | Dominik | 32 | retry, ok: `[screaming, panicked] PEEEGLAAA!` (the first vowel written long too) = clear "e" |
+| nesto-sam-zaboravio v5 | tata-cta | Dominik | 61 | ok, word-exact |
+| nesto-sam-zaboravio v5 | zena-giggle | Sara | 42 | ok: `[giggling, trying to hold it in] Hihihihi!` = two runs of short "hi", the first used (0.75 s) |
+| nesto-sam-zaboravio v5 | sin-boy (l6 at +3 st) | Teddy `XjGYkUkzth8BPs29fmcV` | 29 | ok, word-exact in Bosnian; `[deadpan, firm]` comes out at 195 Hz, +3 st = 232 Hz. Replaces Maja +4 (owner: "sounds like a little girl"). In the finished film |
+| nesto-sam-zaboravio v7 | zena-shout (l10) | Sara | 51 | ok, word-exact on the first take: `[furious, shouting] TI NE ZNAŠ KAD MI JE ROĐENDAN?!`, stability 0.35 = a real shout, 345 Hz (calm lines 197). In the finished film |
 | kod-zubara v6 | kenan-b (l6 l18) | Ivan | 58 | ok: "Nema!" `[desperate, loud]`, "Napokon... mir." `[relieved, happy]`; pause in it cut 0.28 s shorter. Replaces "A! A!" from v4: owner "badly made"; wordless "A-A!" shouts don't work, use a real word |
 | kod-zubara v6 | sestra-b (cta) | Sara | 68 | ok, word-exact |
 | brojim-glave v5 | emir-boy (l7; l13 not used) | Teddy | 73 | ok; the question too soft |
