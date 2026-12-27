@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- lib/app-screens.js test page: the film's four phones with the film's cues. window.at(which, t, scale) shows and poses one; window.fits() measures. tools/phone-snap.cjs photographs it -->
+<html><head><meta charset="utf-8"><base href="../"><style>html,body{margin:0;background:#C9D2D8}.h{position:absolute;left:0;top:0;transform-origin:0 0;width:390px;height:844px}</style></head><body>
+<div id="all"></div><script src="lib/people2d.js"></script><script src="lib/cast/cast.js"></script><script src="lib/iphone.js"></script><script src="lib/app-screens.js"></script><script src="config.js"></script><script src="timing.js"></script><script>
+const c = Z.T.cues, st = document.createElement("style"); st.textContent = AppS.css; document.head.appendChild(st);
+const PH = { kenan: ["share", {}, {}], zubar: ["book", {}, c], sestra: ["done", { date: "2027-01-18", time: "17:00" }, { ok: c.k16 - 0.1 }], covjek: ["done", { date: "2027-01-19", time: "12:30" }, { ok: c.k17 - 0.1 }] };
+for (const k in PH) { const h = document.createElement("div"); h.className = "h"; h.id = "h-" + k; all.appendChild(h); IPhone.create(h, { id: "pt-" + k, time: "10:40", battery: 64, glare: false }).content.innerHTML = AppS.html("ap-" + k, PH[k][0], PH[k][1]); }
+window.at = (which, t, s = 2, x = 0, y = 0, rot = 0) => { for (const k in PH) document.getElementById("h-" + k).style.display = k === which ? "" : "none"; document.getElementById("h-" + which).style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${s})`; AppS.pose("ap-" + which, t, PH[which][2]); };
+/* every piece of text: its width, the room it has, on how many lines it stands */
+window.fits = (which) => { const out = [], w = document.createTreeWalker(document.getElementById("ap-" + which), NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { if (!n.data.trim()) continue; const e = n.parentElement; if (getComputedStyle(e).visibility === "hidden") continue; const r = document.createRange(); r.selectNodeContents(n); const R = [...r.getClientRects()], L = new Set(R.map((q) => Math.round(q.top))).size, b = r.getBoundingClientRect(); out.push([n.data.trim().slice(0, 44), +b.width.toFixed(1), L, Math.round(b.left), Math.round(b.top), Math.round(b.bottom)]); } return out; };
+window.box = (id) => { const b = document.getElementById(id).getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map((v) => +v.toFixed(1)); };
+</script></body></html>

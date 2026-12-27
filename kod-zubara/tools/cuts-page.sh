@@ -1,0 +1,4 @@
+#!/bin/bash
+# tools/cuts-page.sh [out.jpg] [cue names…] → snaps/cuts-page.jpg: every cut (or only the named ones) straight from the page, 3 frames before and 3 after, two cuts per row (before a render exists; tools/cuts.sh does the same from an mp4)
+cd "$(dirname "$0")/.."; T=$(node -e 'global.window={Z:{}};require("./timing-real.js");const c=window.Z.T.cues,o=[];const A=process.argv.slice(1);for(const k of A.length?A:"evo2 in2 k3 k4 k5 k6 k7 door k9 tip climb k11 k12 k13 k14 sami k15 k16 k18 kcta".split(" ")){const f=Math.ceil(c[k]*30-1e-6);for(let d=-3;d<3;d++)o.push(+((f+d)/30).toFixed(4))}console.log(o.join(","))' "${@:2}")
+D=snaps/.c$$; tools/qa-snap.sh "$T" $D | grep -v '^ok\|^loaded'; F=(); for t in ${T//,/ }; do F+=("$D/s-$t.jpg"); done; tools/tile.sh "${1:-snaps/cuts-page.jpg}" 12 180 "${F[@]}"; rm -rf $D

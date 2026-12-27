@@ -501,3 +501,10 @@ Credits are scarce (owner, 2026-12-14). Rules:
 | kolika-je-plata v4 | kenan-all (l7 l12) | Ivan | 63 | ok, word-exact; "Kad ćeš" runs together |
 | kolika-je-plata v4 | senad-all (l13 l15) | Boris | 106 | ok, word-exact; the end of "Ničiji" lifted in the cut |
 | kolika-je-plata v5 | edin-b (l16 l18) | Luka | 107 | ok, word-exact |
+| kod-zubara v4 | kenan-all (l1 l4 l6 l10 l11 l13 l18) | Ivan | 249 | ok; numb lines spelled "Fami fakažite!", "Fajro!", "Fad... mir." with `[slurred, …]`; "A! A!" came out three times (last two used); "mira" and "mir" end quiet, lifted 6-7 dB in the cut |
+| kod-zubara v4 | zubar-all (l2 l3 l5 l9 l12 l15) | Martin | 243 | ok except l3: "ima l' mjesta" swallowed the l' and fell like a statement |
+| kod-zubara v4 | zubar-all-r (l3) | Martin | 44 | retry, ok: "ima li" + `[curious, hopeful]` |
+| kod-zubara v4 | sestra-all (l7 l14 l16 cta) | Sara | 164 | ok, word-exact |
+| kod-zubara v4 | covjek-all (l8 l17) | Davor | 65 | ok, word-exact |
+| kod-zubara v6 | kenan-b (l6 l18) | Ivan | 58 | ok: "Nema!" `[desperate, loud]`, "Napokon... mir." `[relieved, happy]`; pause in it cut 0.28 s shorter. Replaces "A! A!" from v4: owner "badly made"; wordless "A-A!" shouts don't work, use a real word |
+| kod-zubara v6 | sestra-b (cta) | Sara | 68 | ok, word-exact |

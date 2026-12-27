@@ -1,0 +1,5 @@
+#!/bin/bash
+# tools/strips.sh [names…] → snaps/strips/<name>.jpg : every beat as a strip, times taken from the cues (F = frames between two pictures). COLS / WID change the sheet
+cd "$(dirname "$0")/.."; mkdir -p snaps/strips
+node -e 'global.window={Z:{}};require("./timing-real.js");const T=window.Z.T,c=T.cues,F=1/30,K={l1:[0,c.in2+.1,6],in:[c.in2-.07,c.k3+.1,3],hair:[c.k3-.07,c.k4+.05,2],wag:[c.k4-.07,c.k5+.5,2],no:[c.k6-.1,c.k7+.05,2],ses:[c.k7-.07,c.door+.05,3],door:[c.door-.07,c.enter,3],enter:[c.enter-.1,c.k9+.2,1],sad:[c.k9-.07,c.tip+.05,3],near:[c.tip-.07,c.climb+.05,2],climb:[c.climb-.07,c.top+.2,2],quiet:[c.top,c.k11+.07,3],numb:[c.k11-.07,c.k13+.1,3],phone:[c.k13-.07,c.k15,4],book:[c.k15-.07,c.quiet2,6],slide:[c.quiet2-.07,c.k18+.35,2],mir:[c.k18-.07,c.kcta,4],cta:[c.kcta-.1,c.filmEnd-.05,4]};
+const a=process.argv.slice(1);for(const k in K)if(!a.length||a.includes(k)){const[x,y,s]=K[k],f0=Math.max(0,Math.round(x*30));console.log(k,(f0/30).toFixed(5),((f0+Math.floor((y-x)*30/s)*s)/30).toFixed(5),(s*F).toFixed(6))}' "$@" | while read n a b s; do tools/seq.sh snaps/strips/$n.jpg ${COLS:-9} ${WID:-220} $a $b $s; done; ls snaps/strips
