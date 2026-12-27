@@ -306,10 +306,18 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-27 PICKED kod-zubara, brojim-glave (round 2026-12-27-3, "the app has to solve exactly his problem"; each in its own nebula session, script first)
 - 2026-12-27 NOT PICKED ne-vodi-jarana, samo-sat-vremena, prije-i-danas, papuca-je-prva (round 2026-12-27-3; no reason given)
 - 2026-12-27 kod-zubara: script v1 written (kod-zubara/NARACIJA.md, about 40 s), waiting for the owner's OK; nothing built
+- 2026-12-27 brojim-glave: script v1 written (brojim-glave/NARACIJA.md, about 43 s), waiting for the owner's OK; nothing built
+- 2026-12-27 brojim-glave: script v1 APPROVED by the owner ("ok go build it"), all [NEW] lines in; build started, stills of the sideways look first
 - 2026-12-27 PICKED nesto-sam-zaboravio, samo-nemoj-zvat (round 2026-12-27-4; each in its own nebula session, script first). The reminder comes 2 hours before, so nesto-sam-zaboravio must not turn into a race against the clock
 - 2026-12-27 NOT PICKED harisova-mama, bez-price, devet-pecata, tata-spava (round 2026-12-27-4; no reason given; harisova-mama was the recommended one)
 - 2026-12-27 kod-zubara: script v1 APPROVED by the owner ("ok go build it"), all [NEW] lines in; build started, cast and chair stills first
+- 2026-12-27 brojim-glave: v2 rendered (brojim-glave/renders/v2-final.mp4, 44.0 s, free voices, no music), waiting for the owner's notes
 - 2026-12-27 kod-zubara: v1 rendered (kod-zubara/renders/v1-final.mp4, 38.7 s, free voices, no music), waiting for the owner's notes
+- 2026-12-27 brojim-glave: v3 rendered (brojim-glave/renders/v3-final.mp4, 40.5 s) after the owner's notes on v2: wave out, the whole shop laughs after "Evo ga opet.", the boy says "u Chairu", 1.1x faster; waiting for notes
 - 2026-12-27 kod-zubara: v4 rendered (kod-zubara/renders/v4-final.mp4, 32.6 s, shorter pauses, ElevenLabs voices), waiting for the owner's notes
+- 2026-12-27 brojim-glave: v4 rendered (brojim-glave/renders/v4-final.mp4, 43.0 s) after the owner's notes on v3: Haris asks "U Chairu?" and the app scene starts, the laugh starts on "opet", ElevenLabs voices, 1.07x; waiting for notes
 - 2026-12-27 kod-zubara: v6 rendered (kod-zubara/renders/v6-final.mp4, 31.3 s) after the owner's notes on v4: "Nema!" for "A-A!", 1.1x, less booking on screen, "Napokon… mir.", outro "Frizeru, odmori i ti"; waiting for the owner's notes
+- 2026-12-27 brojim-glave: v5 rendered (brojim-glave/renders/v5-final.mp4, 39.7 s) after the owner's notes on v4: a real boy's voice, lower; "Ovo je prelahko!" and "Eee, Kenane!" fill the silence after the booking; tighter end; 1.2x; waiting for notes
 - 2026-12-27 kod-zubara: FINISHED by the owner ("ok were done"), v6 (kod-zubara/renders/v6-final.mp4, 31.3 s)
+- 2026-12-27 brojim-glave: v6 rendered (brojim-glave/renders/v6-final.mp4, 42.8 s) after the owner's notes on v5: Kenan cuts his hair on screen before the last line, outro speaks to the barber ("Frizeru, pređi na aplikaciju besplatno, klikni link u bio"); waiting for notes
+- 2026-12-27 brojim-glave: owner on v6: "commit and push it"; v6 is the version in git (brojim-glave/renders/v6-final.mp4, 42.8 s, local only)
