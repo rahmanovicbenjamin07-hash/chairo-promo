@@ -117,7 +117,7 @@ window.Z.picture = function (W) {
   const carTo = (id) => { const h = byId(id), a = byId("crAll"); if (a && h && a.parentNode !== h) h.insertBefore(a, id === "stG" ? byId("bird") : null); };
 
   /* ================= the camera: straight cuts, slow pushes. SH(t0, x, y at sy, k, car [nose x, ground y, scale], { x2, k2, sy2, car2, d }) ================= */
-  const SH = (t0, x, y, sy, k, car, o = {}) => ({ t0, A: cam(x, y + (960 - sy) / k, k), B: cam(o.x2 ?? x, (o.y2 ?? y) + (960 - (o.sy2 ?? sy)) / (o.k2 || k), o.k2 || k), car, car2: o.car2 || car, d: o.d, s: o.s });
+  const SH = (t0, x, y, sy, k, car, o = {}) => ({ t0, A: cam(x, y + (960 - sy) / k, k), B: cam(o.x2 ?? x, (o.y2 ?? y) + (960 - (o.sy2 ?? sy)) / (o.k2 || k), o.k2 || k), car, car2: o.car2 || car, d: o.d, a: o.a || 0, f: o.f || sm3, s: o.s });
   const HS = 374;
   const SHOTS = [
     SH(0, -504, HS, 1246, 1.62, [1058, 966, 0.9], { k2: 1.68, x2: -508, car2: [1062, 962, 0.92] }),
@@ -131,16 +131,23 @@ window.Z.picture = function (W) {
     SH(c.door - 0.02, -748, 300, 900, 3.05, [2150, 900, 1.25], { k2: 3.15 }), SH(c.win13, -392, HS, 1290, 1.7, [1040, 850, 0.8], { k2: 1.73 }),
     SH(c.k14, 0, HS, 1190, 3.3, [968, 694, 1.02], { k2: 3.42 }), SH(c.k15, -748, 300, 900, 3.05, [2150, 900, 1.25], { k2: 3.15 }),
     SH(c.one, 2, HS, 1296, 4.2, [985, 784, 0.82], {}),
-    SH(c.up18, 2, 300, 1150, 2.36, [925, 800, 0.78], { k2: 2.42 }), SH(c.out, 540, 960, 960, 1, null, { s: "out", k2: 1.03 }), SH(c.flop, -66, HS, 1150, 2.3, [960, 790, 0.86], {}),
+    /* v7: starts closer (was 2.36), so that the cut from his big face does not read as a jump */
+    SH(c.up18, 5, 300, 1218, 2.78, [928, 804, 0.792], { k2: 3.02, x2: 8, sy2: 1262, car2: [930, 806, 0.8], a: c.yell - c.up18 - 0.1, d: 0.17, f: eo }),
+    /* v6: AU = one more step in (no cut, the same picture) */
+    SH(c.yell2 - 0.02, 8, 300, 1262, 3.02, [930, 806, 0.8], { k2: 3.3, sy2: 1304, d: 0.12, f: eo }), SH(c.out, 540, 960, 960, 1, null, { s: "out", k2: 1.03 }), SH(c.flop, -66, HS, 1150, 2.3, [960, 790, 0.86], {}),
     SH(c.k20, 30, HS, 1210, 3.0, [800, 780, 0.94], { k2: 3.06 }),
   ];
   const shotI = (t) => { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].t0) i++; return i; };
-  const shotQ = (t) => { const i = shotI(t), q = SHOTS[i], end = i < SHOTS.length - 1 ? SHOTS[i + 1].t0 : c.filmEnd; return [q, q.d ? E(q.t0, q.t0 + q.d, t, sm3) : clamp((t - q.t0) / (end - q.t0))]; };
+  const shotQ = (t) => { const i = shotI(t), q = SHOTS[i], end = i < SHOTS.length - 1 ? SHOTS[i + 1].t0 : c.filmEnd; return [q, q.d ? E(q.t0 + q.a, q.t0 + q.a + q.d, t, q.f) : clamp((t - q.t0) / (end - q.t0))]; };
   const shake = (t) => { for (const [a, m] of [[c.cr1, 13], [c.slam, 14], [M.land, 6]]) { const v = t - a; if (v >= 0 && v < 0.3) return m * (1 - v / 0.3) * cos(v * 58); } return 0; };
+  /* v6 the scream: 0..1 while his mouth is open; the picture jumps on MOOOJ, AU, TOOO and trembles as long as it lasts [px, px, degrees] */
+  const T3 = [c.yell, c.yell2 + 0.03, wd("l16", 2)], yellK = (t) => (inW(t, c.yell - 0.12, c.slam) ? E(c.yell - 0.12, c.yell, t, sm3) * (1 - 0.6 * pulse(t, c.yell2 - 0.13, 0.17)) * (1 - 0.75 * pulse(t, T3[2] - 0.12, 0.15)) : 0);
+  const quake = (t) => { if (!inW(t, c.yell - 0.02, c.slam)) return [0, 0, 0]; const u = t - c.yell + 0.02, a = 6 * yellK(t) + T3.reduce((v, q) => v + (t >= q ? 17 * Math.exp(-7.5 * (t - q)) : 0), 0); return [a * sin(u * 71), a * 0.8 * sin(u * 58 + 1), a * 0.04 * sin(u * 47 + 2)]; };
   function shot(t) {
     const [q, u] = shotQ(t); let C = mixC(q.A, q.B, u); const s = q.s || "shop";
     /* a hit shakes the picture once (the room here, the street in pose) */
     { const v = shake(t); if (v) C = { ...C, y: C.y - v * (1000 - C.z) / 1000 }; }
+    { const [a, b, r] = quake(t); if (a || b) C = { ...C, x: C.x + a * (1000 - C.z) / 1000, y: C.y + b * (1000 - C.z) / 1000, r: C.r + r }; }
     return { s, C, noBlur: true };
   }
   const carPos = (t) => { const [q, u] = shotQ(t); return q.car ? q.car.map((v, i) => lerp(v, q.car2[i], u)) : null; };
@@ -211,8 +218,8 @@ window.Z.picture = function (W) {
   /* he walks, a small hop, drops into the chair; from there to M.capeOn he is exactly where edAt has him */
   const stepPh = (t) => PI / 2 + ((t - c.shop) / (c.sit - c.shop) - 0.14) * 6.83;   /* the feet land at c.shop + 0.07 and + 0.3 */
   const edRAt = (t) => { const o = base(t, 1.3, {}), ph = stepPh(t), q = E(c.shop, c.sit, t, (x) => (x < 0.7 ? x * 1.12 : 0.784 + 0.216 * (1 - sq((1 - x) / 0.3)))), d = E(c.sit - 0.02, M.chair + 0.02, t, sq), k = 1 - E(c.sit - 0.12, c.sit, t); o.s = lerp(1.14, 1, E(c.shop, M.chair, t, lin)); o.x = lerp(-330, 0, q); o.y = lerp(34, 14, q) - 12 * bell(t, c.sit - 0.1, c.sit + 0.02); o.mood = "warm"; o.legL = 22 * sin(ph) * k; o.legR = -o.legL; o.bob = 7 * Math.abs(cos(ph)) * k; o.lean = 4 * k; o.head = 0; if (d > 0) { const e = edAt(t); o.x = lerp(o.x, e.x, d); o.y = lerp(o.y, e.y, d); o.head = lerp(o.head, e.head, d); o.lean = lerp(o.lean, e.lean, d); if (d > 0.45) o.noLegs = 1; } faceK(o, t, [[-1, 6], [c.sit - 0.05, 0, 0.14]], 0); return o; };
-  const edUAt = (t) => { const o = base(t, 1.3, {}), W16 = W.LINES.l16.words, q = E(c.up18 - 0.04, c.up18 + 0.2, t, ov); o.s = 1.2; headTo(o, [lerp(6, 14, q) + 5 * sin((t - c.up18) * 11) * E(c.up18 + 0.1, c.up18 + 0.4, t), lerp(HS - 20, 296, q) + 14 * bell(t, W16[1] - 0.16, W16[1] - 0.02) - 40 * bell(t, W16[1] - 0.02, W16[1] + 0.26) + 12 * bell(t, W16[1] + 0.26, W16[1] + 0.4), lerp(3, -5, q), lerp(0, 3, q) + 5 * sin((t - c.up18) * 11)]); o.noLegs = 0;
-    const op = t > LS("l16") - 0.05; o.sh = op; o.mlk = op ? 1.12 + 0.12 * sin((t - LS("l16")) * 22) : 1; o.mood = op ? "yellA" : "horror3"; if (!op) o.mouth = 1.9; faceK(o, t, [[-1, 0]], -2); o.wide = 1.24; o.by = -6; o.blink = 0; return o; };
+  const edUAt = (t) => { const o = base(t, 1.3, {}), W16 = W.LINES.l16.words, q = E(c.up18 - 0.04, c.up18 + 0.2, t, ov); o.s = 1.2; headTo(o, [lerp(6, 14, q) + 5 * sin((t - c.up18) * 11) * E(c.up18 + 0.1, c.up18 + 0.4, t), lerp(HS - 20, 296, q) + 12 * bell(t, W16[1] - 0.16, W16[1] - 0.02) - 16 * bell(t, W16[1] - 0.02, W16[1] + 0.24) - 5 * yellK(t), lerp(3, -5, q), lerp(0, 3, q) + 5 * sin((t - c.up18) * 11)]); o.noLegs = 0;
+    const op = t > LS("l16") - 0.05; o.sh = op; o.mlk = op ? 0.62 + 0.74 * yellK(t) + 0.05 * sin((t - LS("l16")) * 52) : 1; o.mood = op ? "yellA" : "horror3"; if (!op) o.mouth = 1.9; faceK(o, t, [[-1, 0]], -2); o.wide = 1.24 + 0.16 * yellK(t); o.by = -6 - 4 * yellK(t); o.blink = 0; return o; };
   /* Senad: comes in with the door (from the street, a step, then he leans in); leaves: a step back into the doorway (M.step → M.swap), from M.swap on he is drawn BEHIND the wall (senX) and walks off outside to the right, to his van, past the post and the window; the door falls shut */
   const walkOut = (t) => E(M.swap - 0.05, c.one + 0.02, t, (x) => x * x * (1.7 - 0.7 * x)), senPh = (t) => ((t - M.swap) / 0.27) * PI;
   const senAt = (t) => { const o = base(t, 4.4, {}); o.talk = say(t, "l13", "l15"); o.s = 1.12; let p = mv(t, [[-1, [-774, 330, -3, -4]], [c.door - 0.1, [-760, 296, 2, 0], 0.26], [c.door + 0.12, [-742, 302, 13, 5], 0.32, ov]]); if (t < c.win13) { o.s = lerp(0.9, 1.12, E(c.door - 0.1, c.door + 0.24, t, sm3)); }
@@ -284,7 +291,7 @@ window.Z.picture = function (W) {
 
   function pose(t, C) {
     /* the street */
-    carTo("stG"); const cp = carPos(t); setT("stG", `translate(${f1(cp[0])} ${f1(cp[1] + shake(t))}) scale(${cp[2].toFixed(4)})`); const sa = streetAt(t); CARS.pose(sa); poseBits(t); poseBird(t); ["crSh", "crDb", "crDh"].forEach((k) => setO(k, t >= c.one ? 1 : 0));
+    carTo("stG"); const cp = carPos(t); { const qk = quake(t); cp[0] -= qk[0]; cp[1] -= qk[1]; } setT("stG", `translate(${f1(cp[0])} ${f1(cp[1] + shake(t))}) scale(${cp[2].toFixed(4)})`); const sa = streetAt(t); CARS.pose(sa); poseBits(t); poseBird(t); ["crSh", "crDb", "crDh"].forEach((k) => setO(k, t >= c.one ? 1 : 0));
     doorAt(t < c.de ? 124 : t < c.door - 0.1 ? 0 : t < c.k14 ? 124 * E(c.door - 0.16, c.door + 0.26, t, ov) : inW(t, c.k15, c.one) ? 124 - 92 * E(M.swap + 0.36, c.one + 0.06, t, sq) : 0, C); setO("coatH", t >= c.shop ? 1 : 0);
     /* the bench tips under the three and falls back; the chair gives under Edin */
     { const v = osc(t, c.jump + 0.02, 3.4, 11, 4.5) - osc(t, M.land, 2.2, 24, 7); setT("benchG", `translate(0 ${f1(t < c.k11 ? osc(t, M.land, 9, 22, 8) : 0)}) rotate(${f1(t < c.k11 ? v : 0)} ${v > 0 ? -500 : -196} 640)`); } setT("chairG", `translate(0 ${f1(dip(t))})`);
@@ -310,7 +317,7 @@ window.Z.picture = function (W) {
       else if (N.pat) { const P = arm([Q[0] - 52, Q[1] + 12 - 10 * pat(t)]); put("dAh", [P[0] + 8, P[1] - 2], 74, 0.66); }
       else if (N.h) { const P = arm([Q[0] - 58, Q[1] + 8]); put("dAp", P, 82, 0.74); }
       else if (t < c.k12) { const w = E(N.off, N.off + 0.24, t, sm3), P = arm([lerp(Q[0] - 52, rest[0], w), lerp(Q[1] + 12, rest[1], w)]); if (w < 0.7) put("dAh", [P[0] + 8, P[1] - 2], 74, 0.66); } } else hide("n20", "n20b");
-    if (up(t)) { const o = edUAt(t); P2.pose(byId("edU"), o); CAST.cut("edU", 80 + 20 * o.turn); const u = E(c.up18 + 0.02, c.up18 + 0.24, t, ov); [0, 1].forEach((i) => { const m = i ? 1 : -1, s0 = shl(o, i), A = [s0[0] + m * 24, s0[1] + 110], B = onHead(o, [80 + m * 50, 40]), P = [lerp(A[0], B[0], u) + m * 44 * sin(clamp(u) * PI), lerp(A[1], B[1], u)]; armP("eu" + i, o, i, P, { El: [s0[0] + m * lerp(40, 62, u), s0[1] + lerp(40, -46, u)] }); put("euo" + i, P, -m * 30, i ? -0.76 : 0.76, 0.76); }); }
+    if (up(t)) { const o = edUAt(t); P2.pose(byId("edU"), o); CAST.cut("edU", 80 + 20 * o.turn); const u = E(c.up18 + 0.02, c.up18 + 0.24, t, ov); [0, 1].forEach((i) => { const m = i ? 1 : -1, s0 = shl(o, i), A = [s0[0] + m * 24, s0[1] + 110], B = onHead(o, [80 + m * 50, 40]), P = [lerp(A[0], B[0], u) + m * 44 * sin(clamp(u) * PI), lerp(A[1], B[1], u)]; const Hu = armP("eu" + i, o, i, P, { El: [s0[0] + m * lerp(40, 62, u), s0[1] + lerp(40, -46, u)] }); put("euo" + i, Hu, -m * 30, i ? -0.76 : 0.76, 0.76); }); }
     /* Senad in the door */
     if (senOn(t)) { const o = senAt(t); P2.pose(byId("sen"), o); hide("senf0", "senP", "seno1", "senK"); const s0 = shl(o, 0), s1 = shl(o, 1); if (inW(t, c.win13, c.k14)) { armP("sen0", o, 0); const dn = 0, ju = E(c.win13 - 0.02, c.win13 + 0.24, t, ov), P = [s1[0] + 40 + 34 * ju - 46 * dn, s1[1] - 60 - 112 * ju + 340 * dn]; armP("sen1", o, 1, P, { El: [s1[0] + 86 - 42 * dn, s1[1] - 26 + 120 * dn] }); put("senP", P, 58 + 112 * dn, 1.5); }
       else { const P = t < c.k15 ? [s1[0] + 40, s1[1] - 30] : [s1[0] + 34, s1[1] + 26], q = E(M.step, M.swap, t, sm3), H = senHands(o, t); armP("sen1", o, 1, mix(P, H[1], q), { El: mix([s1[0] + 50, s1[1] + 70], [s1[0] + 20, s1[1] + 66], q) }); put("senK", mix(P, H[1], q), 6 * (1 - q), 1.1 - 0.1 * q); armP("sen0", o, 0, mix([s0[0] - 44, s0[1] + 118], H[0], q)); } }
@@ -319,14 +326,14 @@ window.Z.picture = function (W) {
     hide("tK", "fk0", "fk1", "hk1", "k0", "k1", "k0b"); if (kenOn(t)) { const K = kenAt(t); P2.pose(byId("ken"), K); poseKen(t, K, ed); }
   }
   /* from the street: he comes out of the depth of the shop, hits the glass (c.slam), slides down it, and at c.real remembers who is behind him */
-  const edOAt = (t) => { const o = base(t, 1.3, {}), a = E(c.out - 0.05, c.slam, t, sq), hit = t >= c.slam, sl = 74 * E(c.slide, c.real - 0.05, t, (x) => x * (0.4 + 0.6 * x)); o.s = lerp(2.35, 3.05, a); headTo(o, [540 + lerp(26, 0, a), lerp(742, 756, a) + sl + osc(t, c.slam, 10, 30, 11), 0, lerp(-7, 5, a) + 3 * E(c.slide, c.real, t, sm3)]); o.noLegs = 0;
-    o.squash = hit ? E(c.slam, c.slam + 0.05, t, eo) * (0.82 + 0.18 * Math.exp(-(t - c.slam) * 6)) : 0; o.mood = pick(t, [[-1, "yellA"], [c.slam, "horror"], [c.real, "nervous"]]); o.mlk = t < c.slam ? 1.15 : 0.72; o.wide = t < c.real ? 1.22 : 1.12; o.by = -4; o.blink = 0; faceK(o, t, [[-1, 0], [c.real, 9, 0.12], [c.real + 0.42, 0, 0.14]], ease(t, [[-1, 5], [c.slam, 9, 0.08], [c.real, 0, 0.12]])); return o; };
+  const edOAt = (t) => { const o = base(t, 1.3, {}), a = E(c.out - 0.04, c.slam, t, (x) => x * (0.45 + 0.55 * x)), rn = 1 - E(c.slam - 0.12, c.slam, t), rp = (t - c.out) * 22, hit = t >= c.slam, sl = 74 * E(c.slide, c.real - 0.05, t, (x) => x * (0.4 + 0.6 * x)); o.s = lerp(1.85, 3.05, a); headTo(o, [540 + lerp(18, 0, a) + 10 * rn * sin(rp), lerp(672, 756, a) - 20 * rn * Math.abs(sin(rp)) + sl + osc(t, c.slam, 10, 30, 11), 3.5 * rn * sin(rp), lerp(-6, 5, a) + 3 * E(c.slide, c.real, t, sm3)]); o.noLegs = 0; o.legL = hit ? 0 : 24 * rn * sin(rp); o.legR = -o.legL;
+    o.squash = hit ? E(c.slam, c.slam + 0.05, t, eo) * (0.82 + 0.18 * Math.exp(-(t - c.slam) * 6)) : 0; o.mood = pick(t, [[-1, "yellA"], [c.slam, "horror"], [c.real, "nervous"]]); o.mlk = t < c.slam ? 0.62 + 0.74 * yellK(t) + 0.05 * sin(t * 52) : 0.72; o.wide = t < c.slam ? 1.36 : t < c.real ? 1.22 : 1.12; o.by = -4; o.blink = 0; faceK(o, t, [[-1, 0], [c.real, 9, 0.12], [c.real + 0.42, 0, 0.14]], ease(t, [[-1, 5], [c.slam, 9, 0.08], [c.real, 0, 0.12]])); return o; };
   function poseOut(t) {
     carTo("ouC"); setT("ouC", "translate(150 1590) scale(-1.16 1.16)"); CARS.pose(streetAt(t)); ["crSh", "crDb", "crDh"].forEach((k) => setO(k, 1));
     OUTM.forEach(([n, id, , x, y, s, lk0], i) => { const st = base(t, i * 1.7, {}), b = E(c.slam - 0.02 + i * 0.02, c.slam + 0.16 + i * 0.02, t, ov); st.s = s; headTo(st, [x + (lk0 > 0 ? 8 : -8) * b, y - 10 * bell(t, c.slam, c.slam + 0.2), 0, (lk0 > 0 ? 3 : -3) * b]); st.noLegs = 0; st.mood = t < c.slam ? "shockO" : "stunned"; faceE(st, lk0, 2); st.blink = i === 2 && inW(t, c.real + 0.24, c.real + 0.34) ? 1 : 0; P2.pose(byId(id), st); [0, 1].forEach((k) => armP(id + k, st, k)); });
     const o = edOAt(t); P2.pose(byId("edO"), o); CAST.cut("edO", 80); const tf = `translate(${f1(o.x)} ${f1(FY + o.y)}) scale(${o.s.toFixed(3)}) translate(-80 -432) rotate(${f1(o.lean || 0)} 80 300)`; setT("jkOB", tf); setT("jkOF", tf);
     /* palms: flat on the glass, they slide with him and leave a smear */
-    [0, 1].forEach((i) => { const m = i ? 1 : -1, a = E(c.out - 0.05, c.slam, t, sq), s0 = shl(o, i), y0 = 905, P = [540 + m * lerp(190, 318, a), lerp(985, y0, a) + (o.y - edOAt(c.slam + 0.3).y > 0 && t > c.slide ? 74 * E(c.slide, c.real - 0.05, t, (x) => x * (0.4 + 0.6 * x)) : 0)]; armP("eo" + i, o, i, P, { El: [s0[0] + m * 128, s0[1] + 96], w: 0.86 }); put("eoh" + i, P, m * 7, -m * 2.5, 2.5 * (1 + 0.05 * bell(t, c.slam, c.slam + 0.14))); const d = P[1] - y0; setA("ouS" + i, "d", d > 1 ? `M${f1(P[0] - 58)} ${y0 - 120} Q${f1(P[0])} ${y0 - 170} ${f1(P[0] + 58)} ${y0 - 120} L${f1(P[0] + 52)} ${f1(P[1] - 40)} H${f1(P[0] - 52)}Z` : "M0 0"); });
+    [0, 1].forEach((i) => { const m = i ? 1 : -1, a = E(c.out - 0.04, c.slam, t, (x) => x * (0.45 + 0.55 * x)), hs = 2.5 * o.s / 3.05, s0 = shl(o, i), y0 = 905, P = [540 + m * lerp(196, 318, a), lerp(742, y0, a) + (t < c.slam ? 14 * (1 - a) * sin((t - c.out) * 22 + i * PI) : 0) + (o.y - edOAt(c.slam + 0.3).y > 0 && t > c.slide ? 74 * E(c.slide, c.real - 0.05, t, (x) => x * (0.4 + 0.6 * x)) : 0)]; armP("eo" + i, o, i, P, { El: [s0[0] + m * 128 * o.s / 3.05, s0[1] + 96 * o.s / 3.05], w: 0.86 }); put("eoh" + i, P, m * 7, -m * hs, hs * (1 + 0.05 * bell(t, c.slam, c.slam + 0.14))); const d = P[1] - y0; setA("ouS" + i, "d", d > 1 ? `M${f1(P[0] - 58)} ${y0 - 120} Q${f1(P[0])} ${y0 - 170} ${f1(P[0] + 58)} ${y0 - 120} L${f1(P[0] + 52)} ${f1(P[1] - 40)} H${f1(P[0] - 52)}Z` : "M0 0"); });
     { const q = E(c.slam, c.slam + 0.5, t, eo) * (1 - 0.35 * E(c.real, c.flop, t, lin)), h = onHead(o, [80, 150]); setA("ouF", "cx", f1(h[0])); setA("ouF", "cy", f1(h[1] + 10)); setA("ouF", "rx", f1(150 * q)); setA("ouF", "ry", f1(74 * q)); setO("ouF", 0.34 * q); }
   }
   function poseKen(t, K, ed) {
@@ -353,7 +360,7 @@ window.Z.picture = function (W) {
     B("dinoLow", "l4", ["I? Kolika je", "plata gore?"], 310, 1440, { b: c.k5 }), B("tarik", "l5", ["Kad se vraćaš?"], 420, 672, { b: c.k6 }), B("faruk", "l6", ["Ima l' tamo šta", "za mog malog?"], 420, 430, { b: c.k7 }), B("kenanL", "l7", ["Kad ćeš se ženit?"], 520, 430, { b: LE("l7") + 0.08 }),
     B("edin", "l9", ["Hiljadu", "i dvjesta."], 575, 780, { b: c.jump }), B("tarik", "l10", ["U NJEMAČKOJ?!"], 420, 640, { b: c.k11, kk: 1.25 }), B("dino", "l11", ["Drži, brate."], 600, 836, { b: c.jack + 0.03 }), B("kenan", "l12", ["Tebi džabe."], 660, 520, { b: c.door - 0.02 }),
     B("senad", "l13", ["Čiji je onaj", "novi Mercedes?"], 640, 420, { b: c.win13 }), B("senad", "l13", ["Zatvorio me."], 330, 846, { a: c.win13, b: c.k14 - 0.02 }), B("senad", "l15", ["Ničiji?"], 640, 480, { b: wd("l15", 1) - 0.03 }), B("senad", "l15", ["Onda ću ga", "malo gurnuti."], 640, 420, { a: wd("l15", 1) - 0.02, b: c.go + 0.16 }),
-    B("edin", "l16", ["MOJ AUTO!"], 540, 420, { b: c.out, kk: 1.4 }),
+    B("edin", "l16", ["MOJ AUTO!"], 560, 262, { a: c.yell - 0.06, b: c.out, kk: 1.84, burst: 1, bw: 0.9, rot: -4 }),   /* v6: the jagged burst of nesto-sam-zaboravio; v7: narrower, a little to the right (it tilts around its tail): every spike stays 24 px inside the frame */
   ];
   return { sets: [["shop", {}], ["bau", {}], ["out", {}]], shot, pose: { shop: pose, bau: poseBau, out: poseOut }, bubbles, heads, sharp: [[0, c.filmEnd]], init };
 };

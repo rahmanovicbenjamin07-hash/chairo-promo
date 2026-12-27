@@ -57,3 +57,17 @@
 
 ## Closed · 2026-12-27
 **Owner on v5:** "were done". v5 is the final film: `renders/v5-final.mp4` (45.3 s). Nothing changed after that render.
+
+## Round 5 · v7 · 2026-12-27 (reopened by the owner; v6 = own check render, not shown)
+**Owner on v5:** "it should be in 1.1x / the "moj auto" should be stronger more emphasized / outro should be something related like "frizeru nek..." and something about dijaspora or whatever so barbers know its bout them and we can myb showcase problem shown in this video". On the three outro lines offered: "outro card and all stays the same just the narration over it changes a bit, we can do the third one".
+**Changed:**
+- **1.1x:** `speed: 1.1`, picture, pauses and every v5 line exactly v5 / 1.1, pitch unchanged. Only the new scream keeps its natural tempo. (v6 held ten lines back at 6.2 syllables/s and was only about 5 % faster: the owner's number counts, not our limit.)
+- **"MOJ AUTO!":** new Luka scream (about 420 Hz, v5 310), 4.5 dB over his talking (v5: 2), no effect, no stretch; camera crashes in and shakes, eyes and mouth wider, words in a jagged burst, whoosh + one low hit; he runs at the glass still screaming, the slam ends it.
+- **Outro:** card unchanged; he says "Frizeru, nek te dijaspora ne zove tek kad stigne. Klikni link u bio, tamo imaš aplikaciju besplatno." ("aplikaciju besplatno" = the owner's ending from samo-nemoj-zvat.)
+- **l13:** street and clipper lower under "Zatvorio me", it lost its last syllable at 1.1x.
+
+**Measured on v7-final.mp4:** 45.3 s (the longer outro and scream use up what the speed saves), −14.3 LUFS, true peak −1.3 dBTP, crash > slam > scream in loudness, 18 cuts clean, `npm run check` 0 errors (known false `dead_stretch`). ElevenLabs: 2 calls, 195 characters, no retry.
+**NOT verified (nobody has listened):** the scream, the outro tone, the speed.
+**Weakest:** "Chaira" in l2: Whisper hears "Čeina" in the mix (right on the voice alone; v5 "Čeira"). Less certain too: "plata" (l4), "stigne" (outro).
+**Back to v5 / v6:** `versions/`.
+**Owner on v7:** "yes commit it and push".

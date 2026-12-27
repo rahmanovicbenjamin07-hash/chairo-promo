@@ -12,5 +12,5 @@ def gaps(m, t):
     h = SR // 20; fr = [d(x[i:i + h]) for i in range(0, len(x) - h, h) if not on[i:i + h].any() and not (q["cues"].get("sil", q["cues"].get("flop", 0) + .26) - .02 < i / SR < q["cues"]["jk2"]) and i / SR < q["cues"]["cta"]]
     all_ = [d(x[i:i + h]) for i in range(0, len(x) - h, h) if not (q["cues"].get("sil", q["cues"].get("flop", 0) + .26) - .05 < i / SR < q["cues"]["jk2"])]
     print(m, "gap frames", len(fr), "p10/p50/p90 dB:", [round(float(np.percentile(fr, p)), 1) for p in (10, 50, 90)], "| all frames p5:", round(float(np.percentile(all_, 5)), 1))
-a = sys.argv[1:] or ["assets/audio/mix.wav", "timing.js"]
+a = sys.argv[1:] or ["assets/audio/mix.wav", "timing-real.js"]
 for i in range(0, len(a), 2): gaps(a[i], a[i + 1])

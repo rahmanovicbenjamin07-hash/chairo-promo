@@ -66,3 +66,10 @@ All 56 files (v2) in `assets/sfx/dl/` are from Freesound, HQ mp3 preview, uncut,
 | 215380 | male sigh.wav (Reitanna) | a small breath before "Hiljadu i dvjesta" |
 | 623307 | foley - brushed clothing.wav (chonkdonk) | the brush on his collar; his hand over the new haircut |
 | 452595 | door wood hit +window rattle slam bang (kyles) | the body hits the shop window (the recording has its own window rattle) |
+
+## New in v6 (the scream "MOJ AUTO!")
+All Freesound, CC0 as recorded in `../samo-nemoj-zvat/source/sounds.md` (licence not read again).
+| id | title (author) | used for |
+|---|---|---|
+| 706679 | Low Whoosh Bamboo 4 (Sadiquecat) | the camera crashes in on his face (`whoA`), he flies at the glass (`whoB`) |
+| 401198 | GettingCloserThumps.wav (eardeer) | one low hit under the open vowel: deep (`hitL`) and its middle for a phone speaker (`hitM`) |

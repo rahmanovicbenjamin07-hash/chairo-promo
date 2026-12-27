@@ -1,5 +1,5 @@
 /* episodes/plata-sound.js: every sound of the film (SPEC.md "SOUND"). NO MUSIC. Hung only on the named moments of plata-cues.js; the few offsets are here in xcues. Every file = Freesound CC0 (source/sounds.md); haptic.wav is made in this repo.
-   Order of loudness: the ONE crash (c.cr1 + c.cr2) > the slam into the window (c.slam) > the gasp. Buses (tools/audio.py): effects step back 11 dB under a voice; nd = not ducked; the shop (keep) is never ducked, it steps back only while Edin talks to US (aside). */
+   Order of loudness: the ONE crash (c.cr1 + c.cr2) > the scream (v6, l16) > the slam into the window (c.slam) > the gasp. Buses (tools/audio.py): effects step back 11 dB under a voice; nd = not ducked; the shop (keep) is never ducked, it steps back only while Edin talks to US (aside). */
 (() => {
   /* Edin to us: l1, l3, l8, l14, l18, cta (l2 is at the building site, where there is no shop) */
   const aside = (c, L) => [[0, c.de], [L.s("l3") - 0.1, c.eyes - 0.04], [c.k8, c.back9], [c.k14 + 0.04, c.k15], [L.s("l18") - 0.12, L.e("l18") + 0.04], [L.s("cta") - 0.12, L.e("cta") + 0.06]];
@@ -16,13 +16,15 @@
       /* the gifts */
       c.dig = c.k11 + 0.02; c.note = c.twenty; c.pat = [c.twenty + 0.2, c.twenty + 0.36]; c.jackS = c.jack + 0.1; c.jackT = c.jackL; c.jackC = c.jackL - 0.22; c.hand12 = c.k12 + 0.06; c.onS12 = c.on12;
       /* Senad */
-      c.doorS = c.door; c.bellD = c.door + 0.05; c.foot13 = c.door + 0.24; c.keys = c.door + 0.2; c.keys2 = e("l13") - 0.02; c.offS13 = c.off13;
+      c.doorS = c.door; c.bellD = c.door + 0.05; c.foot13 = c.door + 0.24; c.keys = c.door + 0.2; c.keys2 = e("l13") + 0.05; c.offS13 = c.off13 + 0.05;
       /* to us: the key comes up, the car answers as in l1; Senad goes out through the door */
       c.keyC = c.key; c.bipT = [c.bip3, c.bip4]; c.lockT = c.bip3 + 0.02; c.sh16 = c.k15; c.stepG = [c.go + 0.2, c.go + 0.42, c.go + 0.7]; c.bellG = c.one - 0.34; c.doorG = c.one - 0.2;
       /* the one picture: ONE crash. The hit, the car's nose in the lamp post 0.15 s later: one peak, one tail */
       c.crank = c.eng - 0.06; c.revA = c.cr1 - 0.42; c.crB = c.cr1; c.crA = c.cr1 + 0.01; c.crB2 = c.cr2 - 0.04; c.glsB = c.cr1 + 0.05; c.pole = c.lamp; c.ltD = c.light + 0.26; c.ltG = c.light + 0.5; c.bump = c.cr2 + 0.5;
       /* out of the chair, hands on his head */
       c.jumpU = c.up18; c.jumpU2 = c.up18 + 0.08; c.headU = c.up18 + 0.15;
+      /* v6 the scream: a whoosh as the camera crashes in, one low hit under the open vowel (twice the same hit: deep, and its middle for a phone speaker); air again as he flies at the glass */
+      c.whoA = c.yell - 0.2; c.hitL = c.hitM = c.yell + 0.07; c.whoB = c.slam - 0.42;
       /* from the street: two palms, the body, the pane rattles; his skin squeaks down the glass, stops at c.real */
       c.palm = [c.slam, c.slam + 0.035]; c.body = c.slam + 0.02; c.rattle = c.slam + 0.05; c.squk = [c.slide, c.slide + 0.2, c.slide + 0.4];
       /* back in the chair; everything goes back */
@@ -61,8 +63,9 @@
       ["ltD", "dl/274457.mp3", 8.95, 0.42, -13, { ph: 1, fo: 0.12, hp: 200, pan: -0.25 }], ["ltG", "dl/877216.mp3", 10.62, 0.6, -17, { ph: 1, fo: 0.25, hp: 500, pan: -0.25 }], ["bump", "dl/411525.mp3", 0.84, 0.7, -15, { ph: 1, fo: 0.3, lp: 6000, pan: 0.18 }],
       /* he flies up, the cape, hands on his head */
       ["jumpU", "dl/573719.mp3", 1.4, 0.8, -4, { ph: 1, fo: 0.3, pan: 0.05 }], ["jumpU2", "dl/263454.mp3", 10.7, 0.4, -4, { ph: 1, fo: 0.18 }], ["headU", "dl/393899.mp3", 4.88, 0.4, -9, { ph: 1, fo: 0.18, nd: 1 }],
+      ["whoA", "dl/706679.mp3", 0, 0.6, -9, { fi: 0.02, fo: 0.2, hp: 110, lp: 5200, nd: 1 }], ["hitL", "dl/401198.mp3", 3.7, 0.6, -7, { ph: 1, q: 0.6, lp: 420, hp: 45, drv: 3, fo: 0.4, nd: 1 }], ["hitM", "dl/401198.mp3", 3.7, 0.45, -11, { ph: 1, q: 0.85, hp: 200, lp: 1300, drv: 5, fo: 0.3, nd: 1 }], ["whoB", "dl/706679.mp3", 0, 0.5, -15, { q: 0.8, fi: 0.02, fo: 0.15, hp: 110, lp: 3600, nd: 1 }],
       /* the window from the street: palms on a pane, the heavy hit with its own rattle, panes shake on; wet skin squeaks down the glass, each one lower */
-      ["palm", "dl/483499.mp3", [0.24, 1.19], 0.3, -8, { ph: 1, fo: 0.12, q: 0.72, drv: 1.3 }], ["body", "dl/452595.mp3", 3.6, 0.5, -4.5, { ph: 1, fo: 0.25, hp: 60, drv: 1.5 }], ["rattle", "dl/104347.mp3", 1.17, 0.7, -9, { fi: 0.02, fo: 0.45, hp: 150 }],
+      ["palm", "dl/483499.mp3", [0.24, 1.19], 0.3, -8, { ph: 1, fo: 0.12, q: 0.72, drv: 1.3, nd: 1 }], ["body", "dl/452595.mp3", 3.6, 0.5, -4, { ph: 1, fo: 0.25, hp: 60, drv: 1.5, nd: 1 }], ["rattle", "dl/104347.mp3", 1.17, 0.7, -9, { fi: 0.02, fo: 0.45, hp: 150, nd: 1 }],
       ["squk", "dl/540146.mp3", [4.72, 4.39, 3.71], 0.17, -9, { ph: 1, fi: 0.01, fo: 0.05, hp: 380, q: 0.9, step: -2 }],
       /* inside again: he drops into the chair (not cut by the mute: nd) */
       ["flopS", "dl/573719.mp3", 1.4, 0.4, -7, { ph: 1, fo: 0.2, nd: 1, pan: 0.05 }], ["flopL", "dl/501015.mp3", 0.56, 0.3, -14, { ph: 1, fo: 0.15, nd: 1, pan: 0.05 }],
@@ -79,9 +82,9 @@
       return [
         ["dl/764581.mp3", 56.2, [[0, -31], [c.de - H, -31], [c.de + H, -80], [c.shop - H, -80], [c.shop + H, -30.5], [c.on3, -31], [L.w("l3", 2) - 0.12, -32], [L.w("l3", 2) - 0.02, -37], [L.e("l3"), -37], [c.eyes - 0.05, -34], [c.eyes, -31], [c.k12, -31.5], [L.s("l12"), -34.5], [L.e("l12"), -34.5], [c.door, -31.5], [c.one - H, -31.5], [c.one + H, -40], [c.up18 - H, -40], [c.up18 + H, -35], [c.out - H, -36], [c.out + H, -64], [c.flop - H, -64], [c.flop + H, -42], [c.flop + 0.26, -66], [c.tw2, -64], [c.jk2, -56], [c.k20 - 0.12, -46], [c.k20 + 0.05, -31.5], [c.filmEnd, -31.5]], { lo: 70, ...A }],
         ["dl/244915.mp3", 22, [[0, -38], [c.de - H, -38], [c.de + H, -80], [c.shop - H, -80], [c.shop + H, -38], [L.w("l3", 2) - 0.12, -39], [L.w("l3", 2) - 0.02, -44], [L.e("l3"), -44], [c.eyes, -38], [c.one - H, -39], [c.one + H, -50], [c.up18 + H, -44], [c.out - H, -45], [c.out + H, -75], [c.k20 - 0.12, -55], [c.k20 + 0.05, -39], [c.filmEnd, -39]], { lo: 120, hi: 6000, pan: -0.3, ...A }],
-        /* the street: he stands in the open door; Senad's open door; THE ONE PICTURE = what is behind the glass; c.out = we stand in it */
-        ["dl/727878.mp3", 4, [[0, -35], [c.de - H, -36], [c.de + H, -80], [c.shop - H, -80], [c.shop + H, -42], [L.s("l3"), -47], [c.eyes, -42], [c.door - 0.02, -42], [c.door + 0.1, -32], [c.win13, -30], [c.k14 - H, -32], [c.k14 + H, -41], [c.k15 - H, -40], [c.k15 + H, -39], [L.e("l15") - 0.02, -39], [L.e("l15") + 0.05, -32], [c.one - 0.24, -32], [c.one - 0.14, -39], [c.one - H, -39], [c.one + H, -30], [c.up18 - H, -31], [c.up18 + H, -37], [c.out - H, -36], [c.out + H, -22], [c.flop - H, -22], [c.flop + H, -44], [c.flop + 0.26, -62], [c.k20 - 0.1, -60], [c.k20 + 0.05, -42], [c.filmEnd, -42]], { lo: 90, hi: 5000, flat: 1, pan: -0.1 }],
-        ["dl/553259.mp3", 2.6, [[c.door, -50], [c.door + 0.4, -38], [c.win13, -36], [c.k14, -43], [c.k15, -50]], { lo: 90, flat: 1, pan: -0.25 }],
+        /* the street: he stands in the open door; Senad's open door (v7: it steps back when we are inside with him, it covered the "me" of "Zatvorio me"); THE ONE PICTURE = what is behind the glass; c.out = we stand in it */
+        ["dl/727878.mp3", 4, [[0, -35], [c.de - H, -36], [c.de + H, -80], [c.shop - H, -80], [c.shop + H, -42], [L.s("l3"), -47], [c.eyes, -42], [c.door - 0.02, -42], [c.door + 0.1, -32], [c.win13 - H, -30], [c.win13 + 0.12, -39], [L.e("l13"), -39], [c.k14 + H, -41], [c.k15 - H, -40], [c.k15 + H, -39], [L.e("l15") - 0.02, -39], [L.e("l15") + 0.05, -32], [c.one - 0.24, -32], [c.one - 0.14, -39], [c.one - H, -39], [c.one + H, -30], [c.up18 - H, -31], [c.up18 + H, -37], [c.out - H, -36], [c.out + H, -30], [c.slam - 0.02, -30], [c.slam + 0.1, -22], [c.flop - H, -22], [c.flop + H, -44], [c.flop + 0.26, -62], [c.k20 - 0.1, -60], [c.k20 + 0.05, -42], [c.filmEnd, -42]], { lo: 90, hi: 5000, flat: 1, pan: -0.1 }],
+        ["dl/553259.mp3", 2.6, [[c.door, -50], [c.door + 0.4, -38], [c.win13 - H, -36], [c.win13 + 0.12, -44], [c.k14, -43], [c.k15, -50]], { lo: 90, flat: 1, pan: -0.25 }],
         /* Germany: a crane's hum, somebody hammers on iron, far away */
         ["dl/524579.mp3", 16, [[c.de - H, -70], [c.de + H, -32], [c.shop - H, -32], [c.shop + H, -70]], { lo: 130, hi: 3200, flat: 1, pan: 0.25 }], ["dl/395788.mp3", 45.6, [[c.de - H, -70], [c.de + H, -30], [c.shop - H, -29], [c.shop + H, -70]], { lo: 120, hi: 7000, flat: 1, pan: -0.25 }],
         /* the clipper: soft at his ear (its stop on "Kolika" is the joke), one hard stroke, on again under Senad */
@@ -89,10 +92,10 @@
         ["dl/655747.mp3", 1.6, [[c.on3 + 0.06, -34], [c.on3 + 0.25, -28], [L.w("l3", 2) - 0.14, -29], [L.w("l3", 2) - 0.02, -44], [L.e("l3") - 0.06, -44], [c.eyes, -30], [c.off4 + 0.01, -28]], { ...clp, hi: 700, pan: 0.15 }],
         ["dl/655747.mp3", 1.6, [[L.e("l3") - 0.06, -46], [L.e("l3") + 0.1, -25], [c.eyes, -21.5], [c.off4 + 0.01, -20.5]], { ...clp, pan: 0.15 }],
         ["dl/662311.mp3", 1.2, [[c.on7 + 0.02, -19], [c.on7 + 0.1, -17], [c.off8, -18]], { ...clp, dur: 2.6, q: 0.88, pan: 0.1 }],
-        ["dl/655747.mp3", 1.6, [[c.on12 + 0.05, -30], [c.on12 + 0.3, -26], [c.door + 0.3, -31], [c.off13 + 0.01, -30]], { ...clp, hi: 2600, pan: 0.18 }],
+        ["dl/655747.mp3", 1.6, [[c.on12 + 0.05, -30], [c.on12 + 0.3, -26], [c.door + 0.3, -31], [L.w("l13", 5) + 0.2, -31], [L.w("l13", 5) + 0.35, -40], [c.off13 + 0.01, -38]], { ...clp, hi: 2600, pan: 0.18 }],
         /* the van: its diesel idles behind the glass; from the street we stand beside it (brighter, louder) until the cut back inside */
         ["dl/622829.mp3", 8.2, [[c.eng + 0.22, -40], [c.eng + 0.45, -26], [c.cr1, -25], [c.up18 - H, -29], [c.up18 + H, -33], [c.out - H, -33], [c.out, -50]], { lo: 90, hi: 3600, flat: 1, fi: 0.05, pan: -0.1 }],
-        ["dl/622829.mp3", 11.0, [[c.out - H, -40], [c.out + H, -21], [c.flop - H, -21], [c.flop, -40]], { lo: 80, hi: 9000, flat: 1, pan: 0.2 }],
+        ["dl/622829.mp3", 11.0, [[c.out - H, -40], [c.out + H, -30], [c.slam - 0.02, -30], [c.slam + 0.1, -21], [c.flop - H, -21], [c.flop, -40]], { lo: 80, hi: 9000, flat: 1, pan: 0.2 }],
       ]; },
     rooms: (c) => [["dl/860933.mp3", 0, c.flop + 0.26, -46], ["dl/860933.mp3", c.tw2, c.filmEnd - 0.05, -46]],
   });

@@ -88,7 +88,7 @@ if mode == "lines":
     print(json.dumps(o)); sys.exit()
 N = int(plan["total"] * SR); vo = np.zeros((N, 2)); fx = np.zeros((N, 2)); over = np.zeros((N, 2)); nd = np.zeros((N, 2)); cache = {}
 for q in plan["lines"]:
-    y, _ = voice(q); y = tempo(y, plan.get("speed", 1)); y = colour(y, q.get("fx", "")) * db(q.get("db", 0)); add(vo, wet(y, q["room"]) if q["room"] else y, q["start"], q.get("pan", 0))
+    y, _ = voice({**q, "tempo": q.get("tempo", 1) * plan.get("speed", 1)}); y = colour(y, q.get("fx", "")) * db(q.get("db", 0)); add(vo, wet(y, q["room"]) if q["room"] else y, q["start"], q.get("pan", 0))
 log = []
 cnt = {}
 for e in plan["ev"]:

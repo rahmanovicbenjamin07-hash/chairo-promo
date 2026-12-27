@@ -1,7 +1,8 @@
 /* config.js: "Kolika je plata?" (2026-12-27). Engine: na-nulu / drzi-ovo (2.5D drawn, no music). episodes/plata.js = lines, plata-cues.js = named moments, plata-sound.js = sounds, plata-picture.js = the picture.
    Voices: ElevenLabs v4 since v4 (owner 2026-12-27: "generate voices"): Edin = Luka, Dino = Dominik, Tarik = Martin, Faruk = Davor, Kenan = Ivan, Senad = Boris, cut by tools/v4-cut.py; remove `takes` for the free edge-tts voices (`voices`). tools/build.mjs → timing.js + assets/audio/mix.wav */
 window.Z = {
-  episode: "plata", speed: 1,
+  episode: "plata", speed: 1.1,   /* owner on v5: the whole film (picture and voices) 1.1x, pitch unchanged; v7: no line held back, only the scream l16 keeps its own tempo. All cues are in story time = finished time x 1.1; timing-real.js has the finished seconds, for the check tools */
+ 
   voices: {
     edin: { v: "bs-BA-GoranNeural", rate: "+4%", pitch: "+6Hz", pan: 0 },
     dino: { v: "hr-HR-SreckoNeural", rate: "+2%", pitch: "-8Hz", pan: -0.16 },

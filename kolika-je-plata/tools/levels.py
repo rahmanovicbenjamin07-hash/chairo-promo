@@ -1,6 +1,6 @@
 """levels.py: per line voice level over the sounds (dB, RMS), silences (< -50 dB) in the mix"""
 import json,re,subprocess,numpy as np
-T=json.loads(re.search(r"window\.Z\.T = (\{.*\});",open("timing.js").read())[1]); SR=48000
+T=json.loads(re.search(r"window\.Z\.T = (\{.*\});",open("timing-real.js").read())[1]); SR=48000
 L=lambda f:np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32)
 vo,fx,mx=[L(f"assets/audio/{n}.wav") for n in("vo","fx","mix")]; d=lambda x:20*np.log10(max(1e-6,np.sqrt(np.mean(x**2))))
 print(" ".join(f"{k}:{d(vo[int(v['start']*SR):int(v['end']*SR)])-d(fx[int(v['start']*SR):int(v['end']*SR)]):.0f}" for k,v in T["lines"].items()))

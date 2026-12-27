@@ -1,7 +1,7 @@
 /* episodes/plata.js: the lines (NARACIJA.md: l1-l13 = v1, l15, l16, l18 = v2, both approved by the owner 2026-12-27; l14 = the owner's own line, v3). gap = the pause before a line; the action beats sit in the longer gaps. keep = longest pause kept inside a line.
-   Since v3 the real takes (config.takes): only gap, keep, fx, takeTempo and dbT count for them; rate, pitch, say, db, tail are for the free voices.
+   Since v3 the real takes (config.takes): only gap, keep, fx, takeTempo (x speed), net (the finished tempo, whatever the speed is) and dbT count for them; rate, pitch, say, db, tail are for the free voices.
    `say` = only how the free voice is told to say it. l1, l2, l3, l8, l14, l18, cta = Edin to us (no bubble).
-   Spelling traps of the free voices: "malo gurnuti" as "burnuti" → "malo... gurnuti" (l15); l6. Check with Whisper after ANY change of voice, tempo or keep. */
+   Spelling traps of the free voices: "malo gurnuti" as "burnuti" → "malo... gurnuti" (l15); l6. v7, speed 1.1 (owner): every line runs at its v5 tempo x 1.1, nothing is held back; only the scream (l16, `net`) keeps its own tempo. Check with Whisper after ANY change of voice, tempo or keep. */
 Object.assign(window.Z, {
   vo: [
     { id: "l1", takeTempo: 1.12, who: "edin", gap: 0.1, rate: "+5%", keep: 0.16, tail: 3, speak: "Kad god dođem iz Njemačke za praznike, kod frizera nema mjesta." },
@@ -19,8 +19,8 @@ Object.assign(window.Z, {
     { id: "l13", who: "senad", gap: 0.6, keep: 0.2, rate: "-4%", tail: 3, speak: "Čiji je onaj novi Mercedes? Zatvorio me." },
     { id: "l14", takeTempo: 1, who: "edin", gap: 0.4, keep: 0.1, rate: "+4%", tail: 3, speak: "Ne smijem im reć da je moj, inače je gotovo!" },   /* v3, the owner's line. To us, the key in his hand; the car blinks on "moj" */
     { id: "l15", who: "senad", gap: 0.2, keep: 0.2, rate: "-12%", tail: 3, say: "Ničiji? Onda ću ga malo... gurnuti.", speak: "Ničiji? Onda ću ga malo gurnuti." },   /* straight after "gotovo" */
-    { id: "l16", dbT: 2, who: "edin", gap: 2.18, keep: 0.05, rate: "-6%", pitch: "+20Hz", db: 2.5, tail: 3, say: "Moooj autooo!", speak: "MOJ AUTO!" },   /* Senad walks out, the crash: both sit in the gap */
-    { id: "l18", takeTempo: 1.05, who: "edin", gap: 3.4, keep: 0.24, rate: "+4%", tail: 3, say: "Auto ide limaru. Al' prvi put sam za praznike ošišan bez čekanja.", speak: "Auto ide limaru. Al' prvi put sam za praznike ošišan bez čekanja." },   /* sad; the pane, the silence, the twenty and the jacket go back in the gap */
-    { id: "cta", who: "edin", gap: 0.5, keep: 0.14, rate: "+4%", tail: 3, speak: "Klikni link u bio, tamo imaš sve." },
+    { id: "l16", net: 1, dbT: 4.5, who: "edin", gap: 2.1, keep: 0.12, rate: "-6%", pitch: "+20Hz", db: 2.5, tail: 3, say: "Moooj autooo!", speak: "MOJ AUTO!" },   /* v6 (owner: stronger): a real scream, as the actor gave it (net 1: no stretch, no effect), 4.5 dB over his talking. Senad walks out, the crash: both sit in the gap; the slam on the glass cuts it off */
+    { id: "l18", takeTempo: 1.05, who: "edin", gap: 3.3, keep: 0.24, rate: "+4%", tail: 3, say: "Auto ide limaru. Al' prvi put sam za praznike ošišan bez čekanja.", speak: "Auto ide limaru. Al' prvi put sam za praznike ošišan bez čekanja." },   /* sad; the pane, the silence, the twenty and the jacket go back in the gap */
+    { id: "cta", who: "edin", gap: 0.5, keep: 0.24, rate: "+4%", tail: 3, speak: "Frizeru, nek te dijaspora ne zove tek kad stigne. Klikni link u bio, tamo imaš aplikaciju besplatno." },   /* v6, the owner's line */
   ],
 });

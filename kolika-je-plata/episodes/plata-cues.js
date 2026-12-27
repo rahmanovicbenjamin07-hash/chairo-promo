@@ -17,7 +17,8 @@ window.Z.cues = (L) => { const { s, e, w } = L, c = {};
     /* the one picture: his face big, the window behind him. ONE crash: the van hits the tail (cr1), the nose is in the lamp post in the same breath (cr2) */
     c.one = c.go + 1; c.eng = c.one + 0.04; c.cr1 = c.one + 0.82; c.light = c.cr1 + 0.06; c.cr2 = c.cr1 + 0.15; c.lamp = c.cr2 + 0.02;
     /* 16 out of the chair, hands on his head; then from the street: he slams into the glass, slides, remembers that everybody heard him */
-    c.up18 = c.cr1 + 0.42; c.out = e("l16") - 0.05; c.slam = c.out + 0.12; c.slide = c.slam + 0.3; c.real = c.slam + 0.85;
+    /* v6: one scream over the cut: yell = MOOOJ opens (the camera crashes in), yell2 = AU, out = the cut in the t, he runs at the glass on TOOO, the slam cuts the scream off */
+    c.up18 = c.cr1 + 0.42; c.yell = s("l16") + 0.15; c.yell2 = w("l16", 1); c.out = w("l16", 2) - 0.03; c.slam = e("l16") - 0.03; c.slide = c.slam + 0.3; c.real = c.slam + 0.85;
     /* back in the chair: silence, everything goes back */
     c.flop = c.slam + 1.55; c.tw2 = c.flop + 0.62; c.jk2 = c.tw2 + 0.38;
     /* 18, to us: the finished haircut; the outro */

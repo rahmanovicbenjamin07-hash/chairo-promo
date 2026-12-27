@@ -339,3 +339,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-27 · nesto-sam-zaboravio: FINISHED by the owner ("ok were done, commit and push it"), v8 (nesto-sam-zaboravio/renders/v8-final.mp4, 32.6 s, the video itself is local only)
 - 2026-12-27 samo-nemoj-zvat: owner on v3: outro "tamo imaš aplikaciju besplatno" + "generate voices"; v4 rendered (samo-nemoj-zvat/renders/v4-final.mp4, 40.6 s, ElevenLabs voices), waiting for the owner's notes
 - 2026-12-27 samo-nemoj-zvat: owner on v4: "yes commit it and push"; v4 is the version in git (samo-nemoj-zvat/renders/v4-final.mp4, 40.6 s, the video itself is local only)
+- 2026-12-27 kolika-je-plata: reopened by the owner: 1.1x, stronger "MOJ AUTO!", outro "Frizeru, nek te dijaspora ne zove tek kad stigne…" over the same card; v7 rendered (kolika-je-plata/renders/v7-final.mp4, 45.3 s), waiting for notes
+- 2026-12-27 kolika-je-plata: owner on v7: "yes commit it and push"; v7 is the version in git (kolika-je-plata/renders/v7-final.mp4, 45.3 s, the video itself is local only)

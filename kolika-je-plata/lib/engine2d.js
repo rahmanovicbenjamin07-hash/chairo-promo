@@ -117,6 +117,12 @@
     const r = 32, hw = 24, P = (x, y) => `${f1(x)} ${f1(y)}`, bx = clamp(tx, L + r + hw + 6, R - r - hw - 6), up = ty < Tp;
     return `M${P(L + r, Tp)} ${up ? `H${f1(bx - hw)} L${P(tx, ty)} L${P(bx + hw, Tp)} ` : ""}H${f1(R - r)} Q${P(R, Tp)} ${P(R, Tp + r)} V${f1(Bm - r)} Q${P(R, Bm)} ${P(R - r, Bm)} ${up ? "" : `H${f1(bx + hw)} L${P(tx, ty)} L${P(bx - hw, Bm)} `}H${f1(L + r)} Q${P(L, Bm)} ${P(L, Bm - r)} V${f1(Tp + r)} Q${P(L, Tp)} ${P(L + r, Tp)}Z`;
   }
+  /* v4, a shout: a jagged comic burst instead of the bubble (B.burst); its longest spike points at the speaker, and it "boils" (another shape every 0.08 s) while he shouts. B.bw = the width of the burst alone (the words keep their size) */
+  function burstPath(cx, cy, w, h, tx, ty, seed) {
+    const N = 15, a0 = Math.atan2((ty - cy) / h, (tx - cx) / w), rnd = (i) => { const v = Math.sin((i + 1) * 12.9898 + seed * 78.233) * 43758.5453; return v - Math.floor(v); }; let d = "";
+    for (let i = 0; i < N * 2; i++) { const a = a0 + (i * Math.PI) / N, out = i % 2 === 0, k = out ? 1.3 + 0.2 * rnd(i) : 1 + 0.05 * rnd(i), p = i === 0 ? [tx, ty] : [cx + w * k * Math.cos(a), cy + h * k * Math.sin(a)]; d += `${i ? "L" : "M"}${f1(p[0])} ${f1(p[1])} `; }
+    return d + "Z";
+  }
   const bubLast = {};
   /* B.tl = the longest tail. Two replies may overlap for a moment: the later one uses the second slot */
   function bubbleAt(t, C0) { const on = BUBS.filter((q) => t >= q.a && t < q.b); bubbleOne("", on[0], t, C0); bubbleOne("B", on[1], t, C0); }
@@ -130,11 +136,12 @@
     if (hy < BTp) { /* the speaker is ABOVE the bubble (e.g. mama at the upstairs window): the tail points up */
       const bx = clamp(X, L + 62, R - 62), dx = X - bx, dy = Math.min(-46, hy + 6 - BTp), len = Math.hypot(dx, dy), m = Math.min(1, TL / len); tx = bx + dx * m; ty = BTp + dy * m;
     } else { const bx = clamp(X, L + 62, R - 62), dx = X - bx, dy = Math.max(46, hy - 6 - BBm), len = Math.hypot(dx, dy), m = Math.min(1, TL / len); tx = bx + dx * m; ty = BBm + dy * m; }
-    const d = bubPath(L, BTp, R, BBm, tx, ty), sc = backOut(clamp((t - B.a) / 0.12 + 0.2)), key = d + sc.toFixed(3) + B.lines.join("|");
+    const cy0 = (BTp + BBm) / 2, on = B.burst && t < B.b - 0.18; if (B.burst) { const a = Math.atan2(hy - cy0, X - CX), w2 = (B.w / 2 * 1.16 + 16) * (B.bw || 1), h2 = (BBm - BTp) / 2 * 1.2 + 8, m = 1.62; tx = CX + w2 * m * Math.cos(a); ty = cy0 + h2 * (m + 0.25) * Math.sin(a); }
+    const d = B.burst ? burstPath(CX, cy0, (B.w / 2 * 1.16 + 16) * (B.bw || 1), (BBm - BTp) / 2 * 1.2 + 8, tx, ty, on ? Math.floor((t - B.a) / 0.088) % 4 : 0) : bubPath(L, BTp, R, BBm, tx, ty), sc = backOut(clamp((t - B.a) / 0.12 + 0.2)), rot = B.burst ? (B.rot || 0) + (on ? 1.6 * Math.sin((t - B.a) * 63) : 0) : 0, key = d + sc.toFixed(3) + rot.toFixed(2) + B.lines.join("|");
     if (key === bubLast[n]) return; bubLast[n] = key;
-    byId("bubP" + n).setAttribute("d", d);
+    byId("bubP" + n).setAttribute("d", d); byId("bubP" + n).setAttribute("stroke-width", B.burst ? 5 : 6);
     [0, 1, 2].forEach((i) => { const e = byId(`bubT${n}${i}`); if (!e) return; const ln = B.lines[i] || ""; if (e.textContent !== ln) bubSet(e, ln); e.setAttribute("x", f1(CX)); e.setAttribute("y", f1(BTp + BPY + BF * 0.88 + i * BLH)); });
-    G.setAttribute("transform", `scale(${kk}) translate(${f1(tx)} ${f1(ty)}) scale(${Math.max(0.01, sc * (B.k || 1)).toFixed(3)}) translate(${f1(-tx)} ${f1(-ty)})`); G.setAttribute("opacity", 1);
+    G.setAttribute("transform", `scale(${kk}) translate(${f1(tx)} ${f1(ty)}) rotate(${f1(rot)}) scale(${Math.max(0.01, sc * (B.k || 1)).toFixed(3)}) translate(${f1(-tx)} ${f1(-ty)})`); G.setAttribute("opacity", 1);
   }
 
   /* ================= build + one frame ================= */

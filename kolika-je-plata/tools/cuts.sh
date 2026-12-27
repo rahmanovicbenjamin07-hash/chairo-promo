@@ -2,7 +2,7 @@
 # tools/cuts.sh renders/vN.mp4 → snaps/<vN>-cuts.jpg (3 frames before and after every cut, two cuts per row) + every frame whose picture jumps (mean abs diff), so one-frame flashes show up
 cd "$(dirname "$0")/.."; V=$1; n=$(basename "$V" .mp4); T=$(mktemp -d)
 ffmpeg -v error -i "$V" -vf "scale=130:-2,pad=iw+4:ih+4:2:2:white" "$T/%05d.png"
-node -e 'global.window={Z:{}};require("./timing.js");const c=window.Z.T.cues;const Q={door:-.02};for(const k of "de shop k5 k6 k7 back9 jump k11 k12 door win13 k14 k15 one up18 out flop k20".split(" "))console.log(k,Math.ceil((c[k]+(Q[k]||0))*30-1e-6)+1)' > "$T/cuts"
+node -e 'global.window={Z:{}};require("./timing-real.js");const c=window.Z.T.cues;const Q={door:-.02};for(const k of "de shop k5 k6 k7 back9 jump k11 k12 door win13 k14 k15 one up18 out flop k20".split(" "))console.log(k,Math.ceil((c[k]+(Q[k]||0))*30-1e-6)+1)' > "$T/cuts"
 i=0; while read k f; do for d in -3 -2 -1 0 1 2; do cp "$T/$(printf %05d $((f+d))).png" "$T/c$(printf %04d $i).png"; i=$((i+1)); done; done < "$T/cuts"
 ffmpeg -v error -y -i "$T/c%04d.png" -vf "tile=12x$(( (i+11)/12 ))" -frames:v 1 -q:v 3 "snaps/$n-cuts.jpg"
 python3 - "$V" "$T/cuts" <<'P'

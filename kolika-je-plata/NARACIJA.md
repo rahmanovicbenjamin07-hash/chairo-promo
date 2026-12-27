@@ -103,7 +103,7 @@ Lines 1-13 stay. Lines 14-20 of v1 above are replaced by 14-18 here.
 | – | – | *silence* | Everybody stares. The twenty and the jacket go back. |
 | 17 | – | *(OUT since v5, owner: "we should not do anything extra": …A kolika je rata?)* | The twenty and the jacket go back, straight on to 18. |
 | 18 | Edin, to us | Auto ide limaru. Al' prvi put sam za praznike ošišan bez čekanja. | Finished haircut. SAD since v5 (owner: "make client sad and he is telling the outro"). Answers line 1 ("kod frizera nema mjesta"): the booking is what went right. |
-| cta | Edin | Klikni link u bio, tamo imaš sve. | as in v1 |
+| cta | Edin | **Frizeru, nek te dijaspora ne zove tek kad stigne. Klikni link u bio, tamo imaš aplikaciju besplatno.** (v7, owner; before: "Klikni link u bio, tamo imaš sve.") | card as in v1 |
 
 **Out:** "Otkud njemu!", "Ne znam", the second crash, the tear and the hug ("Teško je gore"), the van's run-up, "Termin sam zakazao. Mir nisam."
-**Length:** 45.3 s (v5).
+**Length:** 45.3 s (v5 and v7; v7 runs at 1.1x with a longer outro and scream).

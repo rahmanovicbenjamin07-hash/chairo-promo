@@ -1,6 +1,6 @@
 """quiet.py: measured quiet between replies in vo.wav (below -40 dB of its loudest 20 ms) and F0 per speaker"""
 import json, re, subprocess, numpy as np
-T = json.loads(re.search(r"window\.Z\.T = (\{.*\});", open("timing.js").read())[1]); SR = 48000
+T = json.loads(re.search(r"window\.Z\.T = (\{.*\});", open("timing-real.js").read())[1]); SR = 48000
 x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", "assets/audio/vo.wav", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout, np.float32)
 h = SR // 100; r = np.array([np.sqrt(np.mean(x[i:i + h] ** 2)) for i in range(0, len(x) - h, h)]); on = r > r.max() * 10 ** (-32 / 20)
 L = list(T["lines"].items())
