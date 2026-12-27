@@ -3,7 +3,7 @@
 Owner: "gimme more ideas", minutes after picking drzi-ovo and hrabar. Those two, and the four films finished today, have a body in trouble, one place and a picture you get without sound. So these do too.
 Numbers and links: `research.md`. Story beats are Claude's and not proven; Bosnian lines are drafts.
 
-## 1. Budi miran (slug: budi-miran) · shares between parents, leads from barbers · Claude's first choice
+## 1. Budi miran (slug: budi-miran) · shares between parents, leads from barbers · Claude's first choice · PICKED
 - WHY HERE: every child here has heard "budi miran, inače će ti čiko odrezati uho". Every barber hates it. PROOF: a barber's cut-off-ear prank, 87,404,422 views, 1.5M likes. The threat itself has no number.
 - STORY: little Ajdin wriggles in the chair. His dad, on his phone: "Budi miran, inače će ti čiko odrezati uho!" Ajdin freezes and looks at the scissors. Kenan: "Ja?!"
   He opens a drawer and shows Ajdin, only him, a rubber ear. "Sad ćemo mi njemu." Now dad is in the chair, phone in his hand, head everywhere. "Budi miran." "Ma radi ti." SNIP. "Ups."
@@ -23,7 +23,7 @@ Numbers and links: `research.md`. Story beats are Claude's and not proven; Bosni
 - APP: the price is in Chairo, the same for everybody, wherever you come from.
 - RISKS: the crunching must be seen through the window. No mocking of people who work abroad: he is one of us. petnaest-maraka (a lie about money, not picked on 24 December) has a similar engine.
 
-## 3. Odoh ja (slug: odoh-ja) · shares, can play in an endless loop
+## 3. Odoh ja (slug: odoh-ja) · shares, can play in an endless loop · PICKED
 - WHY HERE: "ajde, odoh ja" means at least another hour. PROOF: the American version, 2,139,148 views and 181,413 likes, the best like rate of anything found so far. Local clips about it are tiny.
 - STORY: Haris, fresh cut, hand on the door handle: "Ajde, odoh ja." A car horn, his wife outside: "Kasnimo na svadbu!" "Evo me!" Then, to Kenan: "E, nego, jesi čuo za Dinu?"
   Same picture, hand still on the handle: snow outside, his hair is longer. "Ajde, odoh ja. Nego…" Same picture: spring, a beard. The horn is getting tired. Clients come and go around him.
@@ -31,7 +31,7 @@ Numbers and links: `research.md`. Story beats are Claude's and not proven; Bosni
   Haris sees himself in the mirror, hair to his shoulders: "Kenane… kad sam već tu." Kenan: "Zakaži." He books, gets cut, puts his hand on the handle: "Ajde, odoh ja." And the film starts again.
 - AT STAKE: the wedding, and his wife with the engine running. WRONG TURN: his own son comes to fetch him.
 - APP: even his son has a termin, he doesn't.
-- RISKS: samo-jos-jedan also lets years pass in one shop, so keep these two well apart. The stake is comic, not real.
+- RISKS: samo-jos-jedan also lets years pass in one shop, and it already ends with a grandson who has a termin (missed when this card was written), so the son's termin has to be replaced. The stake is comic, not real.
 
 ## 4. Prvo šišanje (slug: prvo-sisanje) · shares, parents
 - WHY HERE: the whole family comes to a child's first haircut. PROOF: six men holding one "child", 73,605,070 views; a real first haircut from Bosnia, 1,919,679.

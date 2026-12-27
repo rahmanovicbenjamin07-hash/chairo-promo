@@ -271,3 +271,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-27 PICKED drzi-ovo, hrabar (round 2026-12-27, six cards from videos that already got big; each in its own nebula session, script first)
 - 2026-12-27 NOT PICKED onaj-novi, ogledalo, 37-2, za-goste (round 2026-12-27; no reason given)
 - 2026-12-27 FINISHED samo-jos-jedan v4, sjedi v14, promaha v4, na-nulu v11 (owner: "the finished ones u listed can wrap up as finished"); the "waiting for review" notes above are closed, folders committed. samo-jos-jedan must be posted before 31 December 2026
+- 2026-12-27 PICKED budi-miran, odoh-ja (round 2026-12-27-2; each in its own nebula session, script first). odoh-ja: the card's "his son has a termin" is the same punchline as samo-jos-jedan, found after the pick; the session offers the owner a replacement (son and wife catch the same habit)
+- 2026-12-27 NOT PICKED kolika-je-plata, prvo-sisanje, top-ili-petarda, istina (round 2026-12-27-2; no reason given; top-ili-petarda only fits Ramazan, about 8 February 2027)
