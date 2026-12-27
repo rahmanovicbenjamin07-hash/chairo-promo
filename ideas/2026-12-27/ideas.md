@@ -16,7 +16,7 @@ natural speaking speed (so 35 to 45 s), nobody on the bench repeats another man'
 - SHARE LINE: "Označi frizera za kojeg nikom ne govoriš."
 - RISKS: same shape as kod-drugarice (the father behind the newspaper), which worked. The apron must be readable in frame 0.
 
-## 2. Drži ovo (slug: drzi-ovo) · views
+## 2. Drži ovo (slug: drzi-ovo) · views · PICKED
 - WHY HERE: "evo me za minut". PROOF: 1,110,241 views, Belgrade salon (a client plays hairdresser while the real one moves her car).
 - STORY: Haris is caped, half his head is done. Kenan looks out of the window: "Pauk mi diže auto! Drži ovo, evo me za minut!" He puts the clipper in his hand and runs.
   A huge man walks in, sits down in the other chair: "Jedinica sa strane. Žurim." Haris: "Ja nisam…" The man turns round: "Šta nisi?" Haris: "…Nisam te odavno vidio."
@@ -28,7 +28,7 @@ natural speaking speed (so 35 to 45 s), nobody on the bench repeats another man'
 - APP: choosing the barber when booking is what gives him away.
 - RISKS: Sjedi also has a half-done head, so keep days between them. The original is close, so the tow truck, the huge man and the ending have to carry it.
 
-## 3. Hrabar (slug: hrabar) · views, barbers will share it
+## 3. Hrabar (slug: hrabar) · views, barbers will share it · PICKED
 - WHY HERE: everybody walks out of the barber's braver than he came in. PROOF: 8,126,999 views; and 2,028,255 with 63,054 likes in the last five days. Neither is from here.
 - STORY: Haris is tiny in the big chair, his boss is on speaker: "U subotu radiš!" "Može, šefe," in a mouse voice. One stroke of the clipper: he grows a head, his voice drops. "I u nedjelju!" "Neću."
   Second stroke, his knees are over the armrests: "I hoću povišicu. Dođi ovamo da ti kažem u lice!" Quiet. "Dolazim."
