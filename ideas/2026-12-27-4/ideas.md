@@ -49,7 +49,7 @@ Numbers and links: `research.md`. They prove the topic, not the story. Bosnian l
 - PROOF: men asleep at the barber's, 2,918,955 and 2,774,850 views, both from abroad and both pranks.
 - RISKS: the calmest hero, so the shop has to do all the moving. The mum at home needs her half hour too: one line, or people will say it in the comments.
 
-## 5. Nešto sam zaboravio (slug: nesto-sam-zaboravio) · views
+## 5. Nešto sam zaboravio (slug: nesto-sam-zaboravio) · views · PICKED
 - POINT: all day he knows he has forgotten something.
 - STORY: 1. Haris stops in the middle of the street, to us: "Znaš kad znaš da si nešto zaboravio, a ne znaš šta?"
   2. Runs home: the iron. It's off. 3. The stove. Off. 4. The boy! The boy sits at the table: "Tata, ovdje sam."
@@ -60,7 +60,7 @@ Numbers and links: `research.md`. They prove the topic, not the story. Bosnian l
 - PROOF: none with numbers.
 - RISKS: many places in a short time. An early card about a forgotten slot was dropped in November because it spoke to clients, not barbers.
 
-## 6. Samo nemoj zvat (slug: samo-nemoj-zvat) · younger clients
+## 6. Samo nemoj zvat (slug: samo-nemoj-zvat) · younger clients · PICKED
 - POINT: he can do anything, except make a phone call.
 - STORY: 1. Haris, 20, to us: "Ne bojim se ničega. Osim ovog." On the table, lit like a bomb: his phone. "Moram nazvat frizera."
   2. He has written it down: "Dobar dan. Haris ovdje." He practises in the mirror. Two friends massage his shoulders.

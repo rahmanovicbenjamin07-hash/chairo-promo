@@ -305,3 +305,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-27 DROPPED odoh-ja — Odoh ja (round 2026-12-27-2; v2 with free voices: "generate voices for this i might like it currently its a bit meh"; v4, 49.8 s, ElevenLabs voices, no music: "nope delete this one", no reason given). Folder moved to the Trash (`~/.Trash/odoh-ja-2026-12-27`), never committed. Do not re-pitch the man stuck at the barber's door while the seasons change.
 - 2026-12-27 PICKED kod-zubara, brojim-glave (round 2026-12-27-3, "the app has to solve exactly his problem"; each in its own nebula session, script first)
 - 2026-12-27 NOT PICKED ne-vodi-jarana, samo-sat-vremena, prije-i-danas, papuca-je-prva (round 2026-12-27-3; no reason given)
+- 2026-12-27 PICKED nesto-sam-zaboravio, samo-nemoj-zvat (round 2026-12-27-4; each in its own nebula session, script first). The reminder comes 2 hours before, so nesto-sam-zaboravio must not turn into a race against the clock
+- 2026-12-27 NOT PICKED harisova-mama, bez-price, devet-pecata, tata-spava (round 2026-12-27-4; no reason given; harisova-mama was the recommended one)
