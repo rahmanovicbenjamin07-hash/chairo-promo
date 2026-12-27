@@ -6,7 +6,7 @@ Owner: "gimme more ideas". Of today's five picks three were dropped after the bu
 - has one joke and at most seven steps.
 Numbers and links: `research.md`. They prove the topic, not the story. Bosnian lines are drafts.
 
-## 1. Kod zubara (slug: kod-zubara) · leads from barbers, shares · Claude's first choice
+## 1. Kod zubara (slug: kod-zubara) · leads from barbers, shares · Claude's first choice · PICKED
 - POINT: a barber can't even sit at the dentist's without somebody wanting a slot.
 - STORY: 1. Kenan lies in the dentist's chair, to us: "Kad si frizer, nigdje nemaš mira. Evo, gledaj."
   2. The dentist leans in with the drill: "Zini. …E, ima l' mjesta u petak?" Kenan, mouth open: "A-a." "Šta kažeš?" "A-A!"
@@ -18,7 +18,7 @@ Numbers and links: `research.md`. They prove the topic, not the story. Bosnian l
 - PROOF: strongest of the round and local: 7,056,260, 3,391,142 and 964,204 views for Bosnian dentist sketches.
 - RISKS: a dentist card (pola-plombe, he takes revenge for a double booking) was not picked on 15 December. No blood, no needle close up. The name has to be read correctly right after "Fairo".
 
-## 2. Brojim glave (slug: brojim-glave) · shares, "ovo sam ja"
+## 2. Brojim glave (slug: brojim-glave) · shares, "ovo sam ja" · PICKED
 - POINT: every man walks past the barber's window to count who is waiting.
 - STORY: 1. Haris in the street, to us: "Svaki muškarac ovo radi. Prođeš pored frizera i brojiš glave." He passes, eyes only: "Četiri. Ma jok."
   2. Round the block. "Pet?!" 3. Again, now with a hood up. "Sedam! Odakle?!"
