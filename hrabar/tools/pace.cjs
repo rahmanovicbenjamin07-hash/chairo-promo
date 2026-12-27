@@ -1,0 +1,5 @@
+const fs=require("fs"),path=require("path");
+for(const f of process.argv.slice(2)){try{global.window={Z:{},CHAIRO:{}};delete require.cache[path.resolve(f,"timing.js")];require(path.resolve(f,"timing.js"));const T=window.Z.T;
+ let src="";const ep=path.join(f,"episodes");if(fs.existsSync(ep))for(const q of fs.readdirSync(ep))if(q.endsWith(".js"))src+=fs.readFileSync(path.join(ep,q),"utf8");src+=fs.readFileSync(path.join(f,"config.js"),"utf8");
+ let sy=0,s=0,n=0,wds=0;const per=[];for(const id in T.lines){const m=new RegExp('id:\\s*"'+id+'"[^\\n]*?speak:\\s*"((?:[^"\\\\]|\\\\.)*)"').exec(src);if(!m)continue;const l=T.lines[id],v=(m[1].toLowerCase().match(/[aeiou]/g)||[]).length,d=l.end-l.start;if(d<=0||v<2)continue;sy+=v;s+=d;n++;wds+=m[1].split(/\s+/).length;per.push(v/d)}
+ per.sort((a,b)=>a-b);console.log(f.padEnd(18),"total",T.total,"lines",n,"syll/s",(sy/s).toFixed(2),"median",(per[per.length>>1]||0).toFixed(2),"max",(per[per.length-1]||0).toFixed(2),"words/s",(wds/s).toFixed(2))}catch(e){console.log(f,e.message.split("\n")[0])}}
