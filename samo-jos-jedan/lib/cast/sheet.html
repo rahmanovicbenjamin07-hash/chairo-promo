@@ -1,0 +1,13 @@
+<!doctype html><!-- the cast sheet (QA only, not part of the film) --><html><head><meta charset="utf-8"><style>body{margin:0;background:#EFE8DB;position:relative;width:2160px;height:1500px;overflow:hidden}.pp{position:absolute;width:160px;height:440px;transform-origin:80px 432px}.pp svg{position:absolute;left:0;top:0;overflow:visible}.n{position:absolute;font:700 22px sans-serif;width:200px;text-align:center}</style></head><body>
+<script>window.Z = { T: { cues: {}, total: 1, lines: {}, speed: 1 } };</script><script src="../people2d.js"></script><script src="../engine2d.js"></script><script src="../rig.js"></script><script src="cast.js"></script>
+<script>
+const L = CAST.LOOK, rows = [
+ [["kenan","cool"],["t18","joy",{hair:1}],["t18","warm",{hair:.55,cap:0,q:1}],["t18","warm",{cap:1,q:1}],["t30","hopeful",{cap:0}],["t45","sleepy",{cap:0}],["t70","warm",{cap:0}],["t70","surprised",{}],["t70","proud",{}]],
+ [["amra","annoyed"],["amra","warm"],["amra70","love"],["amra70","smirk"],["sin","calm",{s:.86}],["unuk","warm",{s:.96}],["n1","calm"],["n2","shock"],["n3","side"]],
+ [["tul","shock"],["k26","smile"],["k38","smile"],["k53","smile"],["t30","sleepy",{cap:1}],["t45","warm",{cap:1}],["t70","warm",{cap:1}],["t45","cool",{cap:0}]]];
+let h = "", todo = [];
+rows.forEach((r, j) => r.forEach(([k, m, o = {}], i) => { const id = `c${j}_${i}`, look = Object.assign({}, L[k]), fix = (s) => s && s.split(`_${k}`).join(`_${id}`); look.headTop = fix(look.headTop); look.headBack = fix(look.headBack); const hf = look.hair.startsWith("bush_") ? P2.HAIR[look.hair]() : null; if (hf) { P2.HAIR[`bush_${id}`] = () => fix(hf); look.hair = `bush_${id}`; }
+  h += P2.el(id, look, 130 + i * 236, 470 + j * 495); todo.push([id, k, m, o]); }));
+document.body.insertAdjacentHTML("beforeend", h);
+todo.forEach(([id, k, m, o]) => { P2.pose(document.getElementById(id), { mood: m, s: o.s || 1 }); if (/bush/.test(L[k].hair)) CAST.bush(id, { k: o.hair || 1, q: o.q || 0 }); CAST.cap(id, { on: o.cap != null, d: o.cap || 0 }); });
+</script></body></html>
