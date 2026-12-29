@@ -3,7 +3,7 @@
 Owner: "gimme more ideas". The recipe of rounds 3 and 4 of 27 December worked: all four picks were built and finished (kod-zubara, brojim-glave, nesto-sam-zaboravio, samo-nemoj-zvat). So the same rules: the hero tells us his trouble in the first line, "the trouble is X, the app does Y, so X is gone", one joke, at most seven steps, nothing after the payoff, no arrivals or explaining at the end. New: no child or sister who says "zakaži u Chairu" (we have used that twice), and each card has its own last line to the barber ("Frizeru, nek…").
 Numbers and links: `research.md`. They prove the topic, not the story. Bosnian lines are drafts.
 
-## 1. Štela (slug: stela) · shares, comments · Claude's first choice
+## 1. Štela (slug: stela) · shares, comments · Claude's first choice · PICKED
 - POINT: he has a connection at the barber's. So does everybody else, and it's the same man.
 - STORY: 1. Adi in a suit, a bag with coffee and a box of chocolates in his hand, to us: "Kod nas ti za sve treba štela. Za doktora, za posao… i za frizera."
   2. He walks past the whole bench, leans over to Kenan, whispers: "Poslao me Suljo."

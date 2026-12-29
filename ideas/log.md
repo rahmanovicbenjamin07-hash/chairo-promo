@@ -341,3 +341,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-27 samo-nemoj-zvat: owner on v4: "yes commit it and push"; v4 is the version in git (samo-nemoj-zvat/renders/v4-final.mp4, 40.6 s, the video itself is local only)
 - 2026-12-27 kolika-je-plata: reopened by the owner: 1.1x, stronger "MOJ AUTO!", outro "Frizeru, nek te dijaspora ne zove tek kad stigne…" over the same card; v7 rendered (kolika-je-plata/renders/v7-final.mp4, 45.3 s), waiting for notes
 - 2026-12-27 kolika-je-plata: owner on v7: "yes commit it and push"; v7 is the version in git (kolika-je-plata/renders/v7-final.mp4, 45.3 s, the video itself is local only)
+- 2026-12-29 PICKED stela (round 2026-12-29; own nebula session, script first; owner: no background sound, silence plus effects only where needed)
+- 2026-12-29 NOT PICKED ko-te-sisao, od-prvog, ti-mozes-cekat, pogresan-red, zasto-brate (round 2026-12-29; no reason given; the most local card won over the ones with the biggest foreign numbers)
