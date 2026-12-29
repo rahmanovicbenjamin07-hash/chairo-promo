@@ -50,7 +50,7 @@ SOUND: no background sound, effects only where one is needed. Proof: `research.m
   2. Kenan: "Opet? Bio je u srijedu." "Brzo mu raste." There is almost nothing left on his head. (new: everybody sees it, except Kenan)
   3. Saturday, zero. Kenan: "Nema više šta." Lana: "…Obrve?" "NE!" (new: now it costs the boy something)
   4. The boy takes her phone and types.
-  5. Kenan's phone: "Novi termin, Lana, 18:00. Napomena: Ne za šišanje. Za kafu." (new: it's out)
+  5. Kenan's phone: "Novi termin, Lana, 18:00." He opens it, the note: "Ne za šišanje. Za kafu." (new: it's out)
   6. "ŠTA SI URADIO?!" Kenan, quite calm: "U šest. Nemoj kasnit."
   7. Two months later. The boy in the door, hair over his eyes: "A ko će MENE ošišat?" The two of them drink coffee and don't hear him. End.
 - APP: what she can't say is in the note with the booking.

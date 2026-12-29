@@ -16,7 +16,7 @@ Our own films (owner's numbers): platio-na-maturi 220k, nije-termin, kod-njenih 
 ## App facts (bsaas-app, checked today)
 - "Pronađi svoj salon" / "Pronađi salon": a client can look for a shop. "Upute do salona" is on the home screen.
 - "Dodaj napomenu za salon" when booking; the shop sees it as "Napomena klijenta". "Novi termin" is the real push title.
-- Not checked: whether the push also shows the note (needed for `opet`), and whether a shave is one of the ready-made services (for `tri-dlake`).
+- "Brijanje" is one of the ready-made services (`tri-dlake`). The note stands on the booking card in the shop's schedule; no sign of it in the push code that was searched, so in `opet` and `ne-pitaj` Kenan opens the booking and reads it there.
 
 ## Left out
 - The barber is her brother: that is kod-njenih again.
