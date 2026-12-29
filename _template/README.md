@@ -214,6 +214,10 @@ can end at `c.ctaFree` (the dark is fully down by then). The CTA runs ~9–10 s 
 
 ## 5. House rules (learned from earlier films; add to these)
 
+**Never** (owner, 2026-12-29)
+- **No rough versions**: never show voices over still pictures or an animatic. After the script is approved the first thing the owner sees is the real animated film, checked by us.
+- **No phone floating over a blurred scene**: a person in the sharp scene holds it out to us with a stretched arm (`lib/handphone.js` `grip`).
+
 **Story**
 - **Build the story as loops** (owner's framework):
   1. **Stakes:** a hero to root for, something at risk, and urgency.
