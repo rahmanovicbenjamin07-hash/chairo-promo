@@ -4,7 +4,7 @@ Owner: "more ideas", after picking Dlaka na nosu and Vidio je from round 3 (and 
 TEST for every card: one small real problem with the haircut, clear in the first line, the viewer has had it. Everything stays possible, only faces and bodies exaggerate. The app ends exactly that problem.
 SOUND: no background sound, effects only where one is needed. Proof: `research.md`. Bosnian lines are drafts.
 
-## 1. U pet il' u petak? (slug: u-pet-il-u-petak) · everybody who says "važi" on the phone · Claude's first choice
+## 1. U pet il' u petak? (slug: u-pet-il-u-petak) · everybody who says "važi" on the phone · Claude's first choice · PICKED
 - PROBLEM: you didn't hear what the barber said on the phone, and you said "Važi."
 - STORY: 1. Haris on the phone, the clipper roars at the other end. Kenan: "Može u pet–KRRR." "Molim?" "U PET–KRRR!" "…Molim?" "U PET–KRRRR!" Haris: "Aha. Važi." He hangs up. To us: "Nemam pojma šta je reko."
   2. His friend: "U pet? Il' u petak?" "Ne znam." "Zovi ga opet." "Četvrti put?! Nema šanse."
