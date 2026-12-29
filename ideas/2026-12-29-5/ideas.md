@@ -31,7 +31,7 @@ SOUND: no background sound, effects only where one is needed. Proof: `research.m
 - LENGTH: about 38 s.
 - RISKS: mamina-frizura (mum ruins his hair) was dropped, "joke not hitting"; here the joke is the skipped ad, not the bad hair. An own invented tutorial man, no YouTube logo.
 
-## 3. Mali pita za tebe (slug: mali-pita-za-tebe) · shares, barbers and their girlfriends · sibling of ubaci-malog
+## 3. Mali pita za tebe (slug: mali-pita-za-tebe) · shares, barbers and their girlfriends · sibling of ubaci-malog · PICKED
 - PROBLEM: clients write to the barber privately, late in the evening, and his girlfriend reads it.
 - STORY: 1. Kenan at home, hands full of dough, to us: "Kad si frizer, pišu ti u svako doba." The phone lights up beside Lana. She reads: "Amra: Jesi slobodan u petak?" "Klijentica." "Ti si MUŠKI frizer." (new: suspicion)
   2. Ping: "Mali pita za tebe." "KOJI MALI?!" (new: a child)
@@ -58,7 +58,7 @@ SOUND: no background sound, effects only where one is needed. Proof: `research.m
 - LENGTH: about 38 s.
 - RISKS: the app link is the loosest of the six (it is the one of kod-drugarice). The man must have a reason to stay until step 6: he is paying and looking for his keys. Haris gets caught, so he doesn't win by cheating.
 
-## 5. Daska (slug: daska) · the emotional one · built like platio-na-maturi
+## 5. Daska (slug: daska) · the emotional one · built like platio-na-maturi · PICKED
 - PROBLEM: his father can't sit on the bench for an hour any more, so he doesn't come any more.
 - STORY: 1. 2001. The board across the arms of the barber's chair, Haris, five, on top, his father's hand on his back. Father: "Kratko. Da ga učiteljica prepozna." Haris: "Nemoj kratko!"
   2. Same chair, same picture. He is twelve, the board is gone. "Kratko." "Tata!"
