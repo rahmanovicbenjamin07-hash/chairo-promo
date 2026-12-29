@@ -353,3 +353,6 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-29 DROPPED slucajno-prolazim, ne-pitaj, pola-je-moje, opet, tri-dlake, preselio (round 2026-12-29-6; owner: "more ideas, none here are something im thinking has potential"; our reading: only the topic had proof, the scenes were invented)
 - 2026-12-29 PICKED nije-ovo-doktor (round 2026-12-29-7, "barber scenes that already went big"; own nebula session, script first, then a rough version with voices over still pictures before the full build)
 - 2026-12-29 NOT PICKED potpis-mama, stavio-sam-srce, nemas-bradu, pantomima (round 2026-12-29-7; no reason given; potpis-mama was the recommended one)
+- 2026-12-29 NEW DIRECTION from the owner: "generate some ideas like barber life barber can use the app and whateverm we dont need to push the app so muhc, like usual day as a barber myb or similar i feel like we are forcing so much shit" → round 2026-12-29-8 has the app only in the background and in the outro
+- 2026-12-29 PICKED samo-upalim-masinicu (round 2026-12-29-8, "barber life"; own nebula session, script first, then a rough version with voices over still pictures before the full build)
+- 2026-12-29 NOT PICKED nista-posebno, dino-samo-sjedi, cija-je-ova-dlaka, ne-gledam-te-u-oci, a-kako-si-ti (round 2026-12-29-8; no reason given; nista-posebno was the recommended one)

@@ -18,7 +18,7 @@ OUTRO for all: one line in the film's own words, then "Klikni link u bio, tamo i
 - LENGTH: about 38 s, short scenes, no time to get bored.
 - RISKS: it's a chain of small scenes, so each one needs its own picture and its own ending. The frame (question at the start, answer at the end) holds it together. dan-u-zivotu (18 December, a calm vlog) wasn't picked.
 
-## 2. Samo upalim mašinicu (slug: samo-upalim-masinicu) · funny, and then it gets you
+## 2. Samo upalim mašinicu (slug: samo-upalim-masinicu) · funny, and then it gets you · PICKED
 - STORY: 1. Kenan, to us: "Kad klijent krene pričat gluposti, ja samo upalim mašinicu."
   2. A client: "Slušaj, imam jednu investiciju za tebe–" BZZZ. Kenan smiles and nods. (new: the trick works)
   3. At home, his wife: "Kad ćeš okačit onu policu?" Kenan takes the clipper out of his jacket pocket. BZZZ. (new: he does it everywhere)
