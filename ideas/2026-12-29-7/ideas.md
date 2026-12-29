@@ -49,7 +49,7 @@ SOUND: no background sound, effects only where one is needed. Proof: `research.m
 - LENGTH: about 38 s.
 - RISKS: Kenan asks twice, so it isn't his mistake. The face without a beard stays simple and drawn small (dlaka-na-nosu: "cursed" close-ups). Step 5 jumps two months, because a beard has to grow.
 
-## 4. Nije ovo doktor (slug: nije-ovo-doktor) · leads, comments from both camps
+## 4. Nije ovo doktor (slug: nije-ovo-doktor) · leads, comments from both camps · PICKED
 - PROOF: Druski, "These new age Barbers be thinking they Celebs", 3.9M views. The top comment (25K likes) mourns the day a barber first asked for an online appointment.
 - PROBLEM: "My clients will never book in an app."
 - STORY: 1. Haris in the door: "Kakav termin?! Pa nije ovo doktor!" He sits down on the bench, arms folded. "Ja ću čekat. Ko čovjek."
