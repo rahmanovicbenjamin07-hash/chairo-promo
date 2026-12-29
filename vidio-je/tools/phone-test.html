@@ -1,0 +1,10 @@
+<!doctype html>
+<!-- lib/app-screens.js test page: window.at(t) poses both screens with the film's cues; tools/phone-snap.cjs photographs it -->
+<html><head><meta charset="utf-8"><base href="../"><style>html,body{margin:0;background:#C9D2D8}#h{position:absolute;left:0;top:0;width:780px;height:1688px;overflow:hidden}#s{position:absolute;left:0;top:0;transform:scale(2);transform-origin:0 0;width:390px;height:844px}</style></head><body>
+<div id="h"><div id="s"></div></div><script src="lib/people2d.js"></script><script src="lib/cast/cast.js"></script><script src="lib/iphone.js"></script><script src="lib/app-screens.js"></script><script>
+const st = document.createElement("style"); st.textContent = AppS.css; document.head.appendChild(st);
+const ph = IPhone.create(document.getElementById("s"), { id: "ptest", time: "12:10", battery: 64, glare: false }); ph.content.innerHTML = AppS.html("ap");
+window.at = (t) => AppS.pose("ap", t, { de: 0, tap: 1.8, ok: 1.85 });
+window.fits = () => { const w = (txt, css) => { const e = document.createElement("span"); e.style.cssText = "position:absolute;white-space:pre;font-family:ChInter;" + css; e.textContent = txt; document.querySelector(".ua").appendChild(e); const v = e.offsetWidth; e.remove(); return v; }, d = (x) => w(x, "font-weight:700;font-size:22px;letter-spacing:-.99px;font-variant-numeric:tabular-nums"), q = (s) => document.querySelector(s).getBoundingClientRect().width;
+  return { titleStep: [w("uto 29.12. u 11:00", "font-weight:600;font-size:28px;letter-spacing:-.7px"), "room 354"], titleBooked: [w("uto 29.12. u 11:00.", "font-weight:600;font-size:32px;letter-spacing:-.7px"), "room 288"], card: [w("Utorak, 29. decembar · za 3 sedmice", "font-size:14px"), "room 252"], days: ["Ponedjeljak", "Četvrtak", "Utorak"].map(d), drum: document.getElementById("apAd3").offsetWidth, time: w("11:00", "font-weight:700;font-size:62px;letter-spacing:-2.79px;font-variant-numeric:tabular-nums"), timeDrum: document.getElementById("apAh2").offsetWidth }; };
+</script></body></html>

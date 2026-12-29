@@ -346,13 +346,22 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-29 DROPPED samo-gledam, ko-se-zeni, u-pet, poslije-praznika, radis-li, dvije-minute (round 2026-12-29-2; owner: "neither has that click, somehow weird i dont know, make new ideas, should show a problem be relatable")
 - 2026-12-29 PICKED dlaka-na-nosu, vidio-je (round 2026-12-29-3, "one small real haircut problem"; each in its own nebula session, script first)
 - 2026-12-29 NOT PICKED je-l-sad, preko-noci, u-pet-svi, zvao-sam-te (round 2026-12-29-3; no reason given; je-l-sad was the recommended one)
+- 2026-12-29 vidio-je: script v1 written (vidio-je/NARACIJA.md, about 39 s; a parked car at night recommended instead of the couch, the booking link stands under the story), waiting for the owner's OK; nothing built
+- 2026-12-29 vidio-je: script v1 APPROVED by the owner ("ok go build it, in the parked car"), all [NEW] lines in; build started, cast and car stills first
 - 2026-12-29 PICKED u-pet-il-u-petak (round 2026-12-29-4, "small embarrassing moments around a haircut"; own nebula session, script first)
 - 2026-12-29 NOT PICKED cekam-kenana, moram-a-ne-smijem, nisam-nista-reko, sta-ovo-pise, do-cigle (round 2026-12-29-4; no reason given)
+- 2026-12-29 vidio-je: first render ready (vidio-je/renders/v3-final.mp4, 40.8 s, free voices), waiting for the owner's notes; nothing committed
+- 2026-12-29 vidio-je: owner notes on the first render (buzzing phone scene, "delivered" instead of "seen", new last exchange); script v2 written, waiting for the OK
 - 2026-12-29 PICKED mali-pita-za-tebe, daska (round 2026-12-29-5, "stories that move"; both built like the owner's winners; each in its own nebula session, script first, then a rough version with voices over still pictures before the full build)
 - 2026-12-29 NOT PICKED ne-slusaj-me, vrati-reklamu, ko-nov, ja-sam-haris (round 2026-12-29-5; no reason given; ne-slusaj-me was the recommended one)
+- 2026-12-29 vidio-je: round 2 shown (vidio-je/renders/v5-final.mp4, 42.8 s, ElevenLabs voices, buzzing phone scene, "Poslano", no three dots), waiting for the owner's notes; nothing committed
 - 2026-12-29 DROPPED slucajno-prolazim, ne-pitaj, pola-je-moje, opet, tri-dlake, preselio (round 2026-12-29-6; owner: "more ideas, none here are something im thinking has potential"; our reading: only the topic had proof, the scenes were invented)
 - 2026-12-29 PICKED nije-ovo-doktor (round 2026-12-29-7, "barber scenes that already went big"; own nebula session, script first, then a rough version with voices over still pictures before the full build)
 - 2026-12-29 NOT PICKED potpis-mama, stavio-sam-srce, nemas-bradu, pantomima (round 2026-12-29-7; no reason given; potpis-mama was the recommended one)
 - 2026-12-29 NEW DIRECTION from the owner: "generate some ideas like barber life barber can use the app and whateverm we dont need to push the app so muhc, like usual day as a barber myb or similar i feel like we are forcing so much shit" → round 2026-12-29-8 has the app only in the background and in the outro
 - 2026-12-29 PICKED samo-upalim-masinicu (round 2026-12-29-8, "barber life"; own nebula session, script first, then a rough version with voices over still pictures before the full build)
 - 2026-12-29 NOT PICKED nista-posebno, dino-samo-sjedi, cija-je-ova-dlaka, ne-gledam-te-u-oci, a-kako-si-ti (round 2026-12-29-8; no reason given; nista-posebno was the recommended one)
+- 2026-12-29 vidio-je: round 3 shown (vidio-je/renders/v8-final.mp4, 34.4 s at 1.2x, Haris = Slobodan, client's line re-spoken, "Jel online?", smaller gaps), waiting for the owner's notes; nothing committed
+- 2026-12-29 vidio-je: round 4 shown (vidio-je/renders/v10-final.mp4, 37.9 s: "A meni ništa." + sigh into the wheel, ending "Zar jesi? Ja sam vidio samo termin."), waiting for the owner's notes; nothing committed
+- 2026-12-29 vidio-je: round 5 shown (vidio-je/renders/v11-final.mp4, 37.5 s: blur + card as Kenan finishes, outro as voice-over), waiting for the owner's notes; nothing committed
+- 2026-12-29 vidio-je: FINISHED by the owner ("were done", commit and push), v11 (37.5 s; the video itself is not in git, rebuild it with `npm run render` + `node tools/final.mjs` in vidio-je/); post one to two weeks apart from samo-nemoj-zvat
