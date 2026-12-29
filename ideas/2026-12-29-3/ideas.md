@@ -17,7 +17,7 @@ SOUND: no background sound, effects only where one is needed. Proof: `research.m
 - TO THE BARBER: "Frizeru, nek ti ne pitaju: je l' sad?"
 - RISKS: the boy has to be sweet, not a brat. A real boy's voice, low (the owner heard "a little girl" twice).
 
-## 2. Dlaka na nosu (slug: dlaka-na-nosu) · everybody who has ever sat under a cape
+## 2. Dlaka na nosu (slug: dlaka-na-nosu) · everybody who has ever sat under a cape · PICKED
 - PROBLEM: a hair on your nose, your hands under the cape, and the barber is on the phone.
 - STORY: 1. Haris's face, big, to us, hardly moving his lips: "Dlaka. Na nosu. A ruke pod plaštom."
   2. He blows: pfff. It stays. His nose goes left, right, up. "Neću da smetam."
@@ -30,7 +30,7 @@ SOUND: no background sound, effects only where one is needed. Proof: `research.m
 - TO THE BARBER: "Frizeru, nek ti ruke budu slobodne."
 - RISKS: samo-sekunda also has a client who sits there while Kenan is on the phone; this one lives off one face. Few words, so the face has to act without stopping.
 
-## 3. Vidio je (slug: vidio-je) · younger clients, barbers feel caught
+## 3. Vidio je (slug: vidio-je) · younger clients, barbers feel caught · PICKED
 - PROBLEM: the barber has seen your message, doesn't answer, but posts a story.
 - STORY: 1. Haris on the couch, phone in his hand, to us: "Pisao sam frizeru. Vidio je. Nije odgovorio."
   2. Two friends bend over the phone like detectives: "Kad je vidio?" "U dva i petnest." "Online?" "Online."
