@@ -412,3 +412,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-29 mali-pita-za-tebe: FINISHED by the owner ("were done, commit and push it"), v6 (48.2 s; the video itself is not in git, rebuild it with `npm run render` + `node tools/final.mjs` in mali-pita-za-tebe/)
 - 2026-12-30 hrabar: FINISHED by the owner ("mark both finished"), v6 (39.1 s); closes the "waiting for notes" line of 2026-12-27
 - 2026-12-30 auto-u-salonu: FINISHED by the owner ("mark both finished"), v19 (31.4 s); closes the "waiting for the owner's review" line of 2026-12-23
+- 2026-12-30 PICKED pola-sata, zgrada (round 2026-12-30, "one real barber moment, one camera move that tells it"; owner's brief: OG client / client 30 minutes late, smooth moves like the garage scene, something new; script first, no rough version). Both are about being late: post them weeks apart
+- 2026-12-30 NOT PICKED pet-maraka, u-kovertu, nikad, ko-je-prvi (round 2026-12-30; no reason given; pet-maraka was the recommended one)
