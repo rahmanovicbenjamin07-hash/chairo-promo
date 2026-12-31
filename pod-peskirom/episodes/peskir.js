@@ -1,0 +1,28 @@
+/* episodes/peskir.js: the lines (NARACIJA.md). gap = the pause before a line. say = what the free voice is told (spelling tricks), speak = the real words. with = starts together with that line (+ off s). fx = tools/audio.py colour1 (cloth:x = he talks through his towel), pitch / pan = this line only. takes (ElevenLabs): takeTempo = brings the actor to v1's length, the film's 1.1x comes on top (0.91 = a shout at its natural length); fxT = the effect on the take; dbT = its level. Check with Whisper after ANY change. */
+Object.assign(window.Z, {
+  vo: [
+    { id: "l1", takeTempo: 1.2, fxT: "cloth:0.3", who: "haris", gap: 0.1, keep: 0.12, rate: "+4%", fx: "cloth:0.4", speak: "Kenane, ja sam Dini ogrebao auto. Nemoj mu reć." },
+    { id: "l2", takeTempo: 1.18, who: "kenan", gap: 0.12, keep: 0.12, rate: "+2%", speak: "Harise, pametno je šutit." },
+    { id: "l3", takeTempo: 1.15, fxT: "cloth:0.3", who: "haris", gap: 0.1, keep: 0.12, rate: "+4%", fx: "cloth:0.4", speak: "Ma kakvi, misli da je komšinica! Dvije godine s njom ne priča!" },
+    { id: "l4", takeTempo: 1.05, fxT: "near", who: "dino", gap: 0.9, keep: 0.1, rate: "-4%", fx: "near", say: "Нема везе, брате.", speak: "Nema veze, brate." },
+    { id: "l5", takeTempo: 0.91, fxT: "cloth:0.25", who: "haris", gap: 0.22, rate: "-8%", pitch: "+45Hz", fx: "shout+cloth:0.35", db: 4.5, say: "Dinooo?!", speak: "DINO?!" },
+    { id: "l6", takeTempo: 1.03, fxT: "cloth:0.45", who: "dino", gap: 0.12, keep: 0.12, rate: "+2%", fx: "cloth:0.6", say: "Бицикл ти није украден. Продао сам га.", speak: "Bicikl ti nije ukraden. Prodao sam ga." },
+    { id: "l7", takeTempo: 1.07, fxT: "cloth:0.45", who: "haris", gap: 0.12, keep: 0.1, rate: "+0%", fx: "call+cloth:0.6", db: 1, speak: "Gledam filmove na tvoj račun! Četiri godine!" },
+    { id: "l8", takeTempo: 1.13, fxT: "cloth:0.45", who: "dino", gap: 0.06, keep: 0.1, rate: "-4%", fx: "call+cloth:0.6", db: 1, say: "Потрошио сам ти парфем! Унутра је вода!", speak: "Potrošio sam ti parfem! Unutra je voda!" },
+    { id: "l9", takeTempo: 1.14, who: "haris", gap: 0.06, rate: "+6%", fx: "call", db: 1.5, speak: "Brkovi ti ne stoje!" },
+    { id: "l10", takeTempo: 1.06, who: "dino", gap: 0.08, rate: "-4%", fx: "call", db: 1.5, say: "Реко си да ми стоје!", speak: "Rek'o si da mi stoje!" },
+    { id: "l11", takeTempo: 0.91, who: "haris", gap: 0.05, rate: "-10%", pitch: "+35Hz", fx: "shout", db: 4.5, say: "Lagaao sam!", speak: "LAGAO SAM!" },
+    { id: "l12", who: "dino", gap: 0.12, rate: "+0%", fx: "call", db: 1.5, say: "Никад више поред тебе!", speak: "Nikad više pored tebe!" },
+    { id: "l13", takeTempo: 1.25, who: "haris", gap: 0.06, rate: "+6%", fx: "call", db: 1, speak: "Ja ću u pet!" },
+    { id: "l14", takeTempo: 1.2, who: "dino", gap: 0.06, rate: "+0%", fx: "call", db: 1, say: "А ја у седам!", speak: "A ja u sedam!" },
+    { id: "l15", takeTempo: 1.05, who: "kenan", gap: 0.7, keep: 0.16, rate: "+0%", db: -2, speak: "Kad smo već iskreni… Harise, ona crta na obrvi. Nije to bila moda." },
+    { id: "l16", takeTempo: 1.12, who: "dino", gap: 0.4, rate: "+4%", fx: "call", db: 1, say: "А моја?!", speak: "A moja?!" },
+    { id: "l17", takeTempo: 1.2, who: "kenan", gap: 0.25, rate: "+6%", db: 2.5, speak: "Komšinice!" },
+    { id: "l18", takeTempo: 1.08, who: "amra", gap: 0.12, rate: "+4%", speak: "Ima li šta novo?" },
+    { id: "l19", takeTempo: 0.91, who: "kenan", gap: 0.62, rate: "-20%", pitch: "+20Hz", pan: 0, fx: "shout", db: 4, say: "NEMA!", speak: "NEMA!" },
+    { id: "l19h", takeTempo: 0.91, who: "haris", gap: 0, with: "l19", off: 0.01, rate: "-30%", pitch: "+30Hz", pan: -0.55, fx: "shout", db: 3.5, say: "Nema!", speak: "NEMA!" },
+    { id: "l19d", takeTempo: 0.91, who: "dino", gap: 0, with: "l19", off: 0.03, rate: "-20%", pitch: "+20Hz", pan: 0.55, fx: "shout", db: 3.5, say: "НЕМА!", speak: "NEMA!" },
+    { id: "o1", who: "kenan", gap: 0.35, keep: 0.08, rate: "+4%", speak: "Frizeru, za tebe ima nešto novo." },
+    { id: "cta", who: "kenan", gap: 0.12, keep: 0.1, rate: "+4%", speak: "Klikni link u bio, tamo imaš aplikaciju besplatno." },
+  ],
+});
