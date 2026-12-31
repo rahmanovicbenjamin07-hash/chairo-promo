@@ -418,8 +418,12 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-30 PICKED nestalo-struje, po-hljeb, pod-peskirom (round 2026-12-30-2, "one thing goes wrong and spreads"; each in its own nebula session, straight to the full film). po-hljeb: keep a few weeks away from kolika-je-plata, both are about the diaspora
 - 2026-12-30 NOT PICKED nije-moj, nemoj-nikom-rec, nevina-frizura (round 2026-12-30-2; no reason given)
 - 2026-12-30 pola-sata: built from the picked card, straight to the full film (pola-sata/renders/v1-final.mp4, 52.2 s, free voices), waiting for the owner's notes; nothing committed
+- 2026-12-30 zgrada: built from the picked card, straight to the full film (zgrada/renders/v3-final.mp4, 47.1 s, free voices), waiting for the owner's notes; nothing committed
 - 2026-12-31 pola-sata: owner notes on v1-final: kick out "Svježa", one line "Fina frizura. Vozač ima istu." instead of a dialogue, 1.2x, real voices; done in pola-sata/renders/v2-final.mp4 (42.9 s, ElevenLabs), waiting for the owner; nothing committed
+- 2026-12-31 zgrada: owner on v3: "this looks cool put it at 1.1x generate voices" → zgrada/renders/v5-final.mp4 (44.6 s, ElevenLabs voices, 1.1x); nothing committed
 - 2026-12-31 pola-sata: owner notes on v2-final: split screen on "TI?!" (the father turns on top while the two stand in the door below), no pause before "TI?!"; done in pola-sata/renders/v3-final.mp4 (42.1 s), waiting for the owner; nothing committed
+- 2026-12-31 zgrada: owner on v5: "I think we should put the video at 1.2x" → zgrada/renders/v6-final.mp4 (41.5 s); nothing committed
 - 2026-12-31 pola-sata: owner notes on v3-final: faster turn + one eye twitching, everybody at the bus stop angry (the driver too, new angry take), the cake must be seen breaking; done in pola-sata/renders/v4-final.mp4 (43.0 s), waiting for the owner; nothing committed
 - 2026-12-31 pola-sata: owner notes on v4-final: "TO SI TI?!" instead of "TI?!", the father appears on top while he says it, no turn, only the twitching eye + a tension sound; done in pola-sata/renders/v5-final.mp4 (42.9 s), waiting for the owner; nothing committed
 - 2026-12-31 pola-sata: FINISHED by the owner ("commit and push it"), v5 (42.9 s; the video itself is not in git, rebuild it with `npm run render` + `node tools/final.mjs` in pola-sata/)
+- 2026-12-31 zgrada: FINISHED by the owner ("commit and push were done"), v6 (41.5 s; the video itself is not in git, rebuild it with `npm run render` + `node tools/final.mjs` in zgrada/)
