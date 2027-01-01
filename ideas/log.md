@@ -436,4 +436,5 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-31 pola-sata: FINISHED by the owner ("commit and push it"), v5 (42.9 s; the video itself is not in git, rebuild it with `npm run render` + `node tools/final.mjs` in pola-sata/)
 - 2026-12-31 zgrada: FINISHED by the owner ("commit and push were done"), v6 (41.5 s; the video itself is not in git, rebuild it with `npm run render` + `node tools/final.mjs` in zgrada/)
 - 2026-12-31 pod-peskirom: FINISHED by the owner ("commit and push it"), v3 (38.5 s; the video itself is not in git, rebuild it with `npm run render` + `node tools/final.mjs` in pod-peskirom/)
-- 2027-01-01 SHOWN round 2027-01-01 ("somebody gets found out"): ana, pauk, prije, bio-na-moru, kenan-i-ja, tata-ima-fade; waiting for the pick
+- 2027-01-01 PICKED ana, pauk (round 2027-01-01, "somebody gets found out"; each in its own nebula session, straight to the full film). ana: post weeks apart from mali-pita-za-tebe, both have a suspicious Lana
+- 2027-01-01 NOT PICKED prije, bio-na-moru, kenan-i-ja, tata-ima-fade (round 2027-01-01; no reason given). Both picks play in one room and the viewer knows something one person doesn't

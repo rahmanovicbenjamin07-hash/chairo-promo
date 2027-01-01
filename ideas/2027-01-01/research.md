@@ -22,7 +22,7 @@ Method: about 90 YouTube search phrases, top comments under 13 videos, 6 web sea
 ## App facts (checked in `bsaas-app/src/i18n/locales/bs/`, read only)
 - "Dodaj napomenu za salon" (`bookings.ts`), up to 300 characters; the shop sees "Napomena klijenta".
 - "Novi termin" is the barber's push.
-- kenan-i-ja: how days off are shown to clients has to be checked in the app before the build.
+- kenan-i-ja: "Neradni dani i praznici" on the profile; on those days clients can't book (`help.ts`).
 
 ## Left out
 - No local (Bosnian) video was found for any of the six. Local are only the people, the tow truck and its price, and Jahorina.
