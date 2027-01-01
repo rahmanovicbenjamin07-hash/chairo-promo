@@ -1,0 +1,9 @@
+#!/bin/bash
+# tools/key.sh [names…] → snaps/key/<nn-name>.jpg : the key stills, their times taken from the cues (never typed)
+cd "$(dirname "$0")/.."; mkdir -p snaps/key
+node -e '
+global.window={Z:{}};require("./timing.js");const T=window.Z.T,c=T.cues,s=(i)=>T.lines[i].start,e=(i)=>T.lines[i].end,w=(i,n)=>T.lines[i].words[n],mid=(i,k=.5)=>s(i)+k*(e(i)-s(i));
+const K={"01-frame0":0,"02-nulu":mid("l1",.7),"03-smije":mid("l2",.6),"04-napokon":mid("l3",.15),"05-zakaz":mid("l3",.6),"06-push":c.ping+.5,"07-push2":c.kdn-.2,"08-hair":c.b1+.3,"09-A":c.s1+c.sD-.1,"10-AN":c.s2+c.sD-.1,"11-ANA":c.crest-.3,"12-crest":(c.crest+c.land)/2,"13-wife":c.land+.3,"14-kakav":mid("l4",.6),"15-pull":c.pull+.2,"16-harise":mid("l5",.25),"17-koana":mid("l5",.8),"18-osamn":mid("l6",.4),"19-zabor":mid("l6",.85),"20-daj":mid("l7",.5),"21-turn1":c.t1+.15,"22-hid1":c.t1+.6,"23-pokazi":mid("l8",.5),"24-hid2":c.see+.2,"25-idea":c.idea+.2,"26-pen":c.pen+.35,"27-L0":c.L0+.1,"28-Lmid":(c.L0+c.L1)/2,"29-LANA":c.L1+.35,"30-izvoli":mid("l10",.6),"31-lana":mid("l11",.5),"32-tetov":mid("l12",.35),"33-mene":mid("l12",.85),"34-drugog":mid("l13",.5),"35-kiss":c.kiss+.2,"36-aww":mid("l14",.5),"37-b3":c.b3+.1,"38-off":c.off+.1,"39-eyes":c.eyes+.5,"40-mir":c.mir+.2,"41-sum":c.sum+.2,"42-ko":mid("l15",.5),"43-run":c.run+.06,"44-chair":c.run+.5,"45-blur":c.cta+.3,"46-cta":c.cta+2};
+const a=process.argv.slice(1);for(const k in K)if(!a.length||a.some(q=>k.startsWith(q)))console.log(k,Math.max(0,Math.round(K[k]/T.speed*30)/30).toFixed(4))' "$@" > snaps/.kt$$
+tools/qa-snap.sh "$(awk '{print $2}' snaps/.kt$$ | paste -sd, -)" snaps/.k$$ | grep -v '^ok\|^loaded'
+while read n t; do f=$(node -e 'console.log(Number(process.argv[1]))' $t); cp "snaps/.k$$/s-$f.jpg" "snaps/key/$n.jpg"; done < snaps/.kt$$; rm -rf snaps/.k$$ snaps/.kt$$
