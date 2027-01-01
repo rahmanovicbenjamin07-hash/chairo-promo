@@ -27,9 +27,9 @@ Both came from the owner in chat and count as picked: straight to the full film,
   3. Third door, light: the most beautiful toilet in the world, golden, by a waterfall. "Napokon."
   4. On top the waterfall and his happiest face. Below, in the same second: drip, drip, a stream from under the cape. Dino lifts his feet: "Kenane, pušta ti lavabo." "Lavabo je TAMO." (cause and reaction at once)
   5. "HARISE!" In the dream the lid opens, Kenan's head inside: "HARISE!" He wakes up, and it doesn't stop. "NE MOGU STAT!" The chair spins like a garden sprinkler, everybody dives for cover. [NEW: sprinkler]
-  6. Silence. Drip. Kenan, soaked, dries one finger and taps "Označi nedolazak". Haris's phone: "Propušten termin." "AL' TU SAM!" "Nisi više."
-  7. A month later. The door, Haris. The whole bench in raincoats, umbrellas up, Dino in a diving mask: "PRVO WC!" End. [NEW]
-- APP: Chairo has no "ban" button. A client is blocked once he reaches the shop's no-show limit (1 to 20), then he can only book by phone. So Kenan marks him as a no-show while he is sitting there. The buttons and the push are real, the use is the joke. The shop can lift it again.
-- TO THE BARBER: "Frizeru, nek ti salon ostane suh, a raspored pun."
-- LENGTH: about 38 s.
+  6. Silence. Drip. Kenan, soaked, dries one finger and types on his phone. Haris, very small: "Šta pišeš?" "Ništa." He holds the phone out to us, the note on Haris: "Ne daj mu da zaspi!" End. [O, 2027-01-01: "we can instead put a note dont let him sleep and thats it"]
+- APP: "+ Dodaj bilješku", title "Bilješka (vidi samo osoblje)". It stays with the client on all his termins, and the client never sees it. That's why "Ništa." works.
+- TO THE BARBER: "Frizeru, neke stvari je bolje zapisat."
+- CHANGED by the owner right after the start: no blocking, no "Označi nedolazak", no scene a month later with raincoats. The note is the end.
+- LENGTH: about 32 s.
 - RISKS: clear, light blue cartoon water, always from under the cape, he is never shown undressed, in the dream only from behind and from the waist up. moram-a-ne-smijem (29 December, not picked) was about holding it on the bench, another story.

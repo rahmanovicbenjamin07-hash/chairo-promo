@@ -10,6 +10,5 @@ About 18 YouTube search phrases, comments under 4 videos, 1 web search. Nobody w
 | sanjao-sam-wc | "That's not a sneeze! Barber shop prank" (uf-Bp-fOE6U) | 5.3M views, 38K likes | water all over the barber shop works |
 
 ## App facts (`bsaas-app/src`, read only)
-- `agenda.ts`: "Označi nedolazak" / "Poništi nedolazak" in the drawer of a termin (`components/agenda-booking-drawer.tsx`, `canMarkNoShow`).
-- `notifications.ts`, to the client: "Propušten termin", "Zakazivanje u aplikaciji više nije moguće, nazovi salon da zakažeš."
-- `settings.ts`: "Granica nedolazaka" 1 to 20; with the limit at 1: "Sa 1 nedolaskom klijent je blokiran i zakazuje samo pozivom."; the client's row says "blokiran"; the shop can lift it.
+- `agenda.ts`, in the drawer of a termin: "Bilješka (vidi samo osoblje)", "+ Dodaj bilješku", hint "Bilješka ide uz klijenta, ne uz jedan termin: vidi je svako u salonu na svim terminima ovog klijenta. Klijent je ne vidi."
+- Not used any more: Chairo has no ban button, a client is only blocked through the no-show limit.
