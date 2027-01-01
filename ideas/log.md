@@ -438,3 +438,4 @@ its ok if video is a bit longer than 30s dont stress about that)
 - 2026-12-31 pod-peskirom: FINISHED by the owner ("commit and push it"), v3 (38.5 s; the video itself is not in git, rebuild it with `npm run render` + `node tools/final.mjs` in pod-peskirom/)
 - 2027-01-01 PICKED ana, pauk (round 2027-01-01, "somebody gets found out"; each in its own nebula session, straight to the full film). ana: post weeks apart from mali-pita-za-tebe, both have a suspicious Lana
 - 2027-01-01 NOT PICKED prije, bio-na-moru, kenan-i-ja, tata-ima-fade (round 2027-01-01; no reason given). Both picks play in one room and the viewer knows something one person doesn't
+- 2027-01-01 SHOWN round 2027-01-01-2 ("everybody in the shop knows, except one"): na-zvucniku, trideset-osam-poziva, zadrzi-ga, mali-sve-kaze, najbolja-kosa, kihnuce; waiting for the pick
